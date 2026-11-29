@@ -1,0 +1,93 @@
+# Sillage
+
+Savoir qui visite votre site, d'où il vient et ce qu'il lit, **sans cookie, sans bandeau de consentement et sans payer de service tiers**.
+
+Sillage est une petite balise (626 octets compressés) et un Worker Cloudflare qui tourne sur l'offre **gratuite** de Cloudflare Workers et D1. Pour chaque visite, il donne :
+
+- la ville approximative et le réseau d'accès (opérateur grand public, entreprise ou organisation, hébergeur, relais privé comme iCloud Private Relay) ;
+- l'appareil, le navigateur et le système ;
+- le parcours page par page, avec le temps passé sur chaque page ;
+- le site de provenance et la campagne (`utm_source`, `utm_medium`, `utm_campaign`) ;
+- des classements : pages les plus vues, provenances, entreprises, villes, appareils ;
+- plusieurs sites dans un même tableau de bord.
+
+Robots et hébergeurs sont repérés et masqués par défaut.
+
+## Confidentialité
+
+- **Aucune adresse IP n'est enregistrée.** Pour relier les pages d'un même visiteur au cours d'une journée, le serveur calcule `SHA-256(sel du jour | site | IP | navigateur)`. Le sel est tiré au hasard chaque jour et effacé le lendemain : l'empreinte ne peut ni être recalculée à partir d'une IP, ni rapprochée d'un autre jour ou d'un autre site. C'est la méthode de [Plausible](https://plausible.io/data-policy).
+- **Rien n'est déposé sur l'appareil du visiteur**, sauf son refus s'il en exprime un.
+- La balise n'envoie rien si le navigateur émet le signal **Global Privacy Control**, si la mesure a été refusée, ou si le navigateur est piloté par un robot.
+- Les données sont conservées 13 mois par défaut (`RETENTION_MONTHS`), puis effacées par une tâche quotidienne.
+- Le tableau de bord n'est pas indexé par les moteurs de recherche.
+
+En France, la CNIL dispense de consentement les outils de mesure d'audience qui respectent certaines conditions ([CNIL](https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies-solutions-pour-les-outils-de-mesure-daudience)) : finalité limitée à la mesure, données non recoupées, information des visiteurs et droit d'opposition. Un modèle de texte pour votre politique de confidentialité et le bouton d'opposition sont dans [docs/confidentialite.md](docs/confidentialite.md). **Ce n'est pas un avis juridique** : faites valider votre usage, surtout si vous exploitez le nom des entreprises à des fins commerciales.
+
+Sillage n'identifie jamais une personne : pas d'empreinte du navigateur, pas de nom, pas d'e-mail, pas de recoupement avec d'autres services.
+
+## Installation (environ 15 minutes)
+
+Il vous faut un compte Cloudflare gratuit et Node.js 20 ou plus récent.
+
+1. **Récupérer le code et installer**
+   ```bash
+   git clone <adresse-du-dépôt> sillage && cd sillage
+   npm install
+   npx wrangler login
+   ```
+2. **Indiquer vos sites** dans `wrangler.jsonc`, variable `ALLOWED_SITES` : les domaines exacts qui enverront des visites, séparés par des virgules (par exemple `www.example.com,example.com`).
+3. **Créer la base**
+   ```bash
+   npx wrangler d1 create sillage
+   ```
+   Copiez l'identifiant affiché (`database_id`) dans `wrangler.jsonc`, puis créez les tables :
+   ```bash
+   npm run db:init
+   ```
+4. **Choisir le mot de passe du tableau de bord** (12 caractères ou plus)
+   ```bash
+   npx wrangler secret put DASHBOARD_PASSWORD
+   ```
+5. **Publier**
+   ```bash
+   npm run deploy
+   ```
+   Wrangler affiche l'adresse du Worker, par exemple `https://sillage.<votre-compte>.workers.dev`.
+6. **Installer la balise** dans le `<head>` de chaque page de votre site :
+   ```html
+   <script defer src="https://sillage.<votre-compte>.workers.dev/s.js"></script>
+   ```
+7. Ouvrez l'adresse du Worker, connectez-vous : les visites arrivent quelques secondes après leur passage.
+
+Pour ne pas compter vos propres visites, ouvrez une fois votre site avec `?sillage=exclure` à la fin de l'adresse, sur chacun de vos appareils (`?sillage=inclure` annule).
+
+## Limites de l'offre gratuite de Cloudflare
+
+100 000 requêtes par jour pour le Worker et 100 000 lignes écrites par jour dans D1 ([Workers](https://developers.cloudflare.com/workers/platform/limits/), [D1](https://developers.cloudflare.com/d1/platform/pricing/)). Une page vue coûte une requête et une ligne, plus une mise à jour pour la durée : comptez environ 40 000 pages vues par jour au maximum.
+
+## Ce qu'il faut savoir
+
+- **Les entreprises ne sont reconnues que si elles ont leur propre réseau.** Une PME connectée par Orange, Free ou SFR apparaît comme « opérateur grand public ». Le nom du réseau vient de Cloudflare.
+- Un visiteur revenu un autre jour compte comme un nouveau visiteur : c'est le prix de l'absence de cookie.
+- La ville est approximative.
+
+## Développer
+
+```bash
+npm run db:init:local
+npx wrangler dev --var ALLOWED_SITES:site.test --var DASHBOARD_PASSWORD:un-mot-de-passe-de-test
+npm run verify   # construction, tests, poids de la balise, absence de clé
+```
+
+Structure : `tag/` la balise, `worker/` le Worker et le schéma SQL, `dashboard/` le tableau de bord (React), `shared/` les types communs, `test/` les tests.
+
+## Feuille de route
+
+- **v0.1** (cette version) : balise, Worker, tableau de bord, plusieurs sites, installation documentée.
+- **v0.2** : un accès par site, événements automatiques (clic sortant, téléchargement, formulaire envoyé), temps actif et défilement, onglet des robots d'IA.
+- **v0.3** : reconnaissance des entreprises (ASN, RDAP, rapprochement SIREN avec l'API publique Recherche d'entreprises), entreprises individuelles toujours masquées, score, alertes, export et webhook.
+- **v1.0** : version Docker auto-hébergée, mode « avec consentement » optionnel, audit d'accessibilité, documentation de conformité.
+
+## Licence
+
+[MIT](LICENSE).

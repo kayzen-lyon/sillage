@@ -1,0 +1,26 @@
+{
+  // Sillage — un Worker Cloudflare (offre gratuite) qui reçoit les visites,
+  // les range dans une base D1 et sert le tableau de bord.
+  // Avant le premier déploiement : remplacez database_id (README, étape 3)
+  // et ALLOWED_SITES par vos domaines.
+  "name": "sillage",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // Domaines autorisés à envoyer des visites, séparés par des virgules.
+    "ALLOWED_SITES": "www.example.com,example.com",
+    // Durée de conservation des pages vues, en mois.
+    "RETENTION_MONTHS": "13"
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "sillage", "database_id": "REMPLACER-PAR-L-ID-DE-VOTRE-BASE" }
+  ],
+  // Purge quotidienne : pages vues trop anciennes, sel de la veille, essais de connexion.
+  "triggers": { "crons": ["17 4 * * *"] }
+}
