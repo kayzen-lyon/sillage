@@ -1,3 +1,0 @@
-# Tableau de bord privé : rien à indexer.
-User-agent: *
-Disallow: /

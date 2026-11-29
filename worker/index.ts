@@ -1,18 +1,25 @@
-// Sillage — Worker Cloudflare.
-//   POST /api/collect   page vue, sortie de page ou événement, envoyés par la balise
-//                       (public, domaines de ALLOWED_SITES seulement)
-//   POST /api/hit       passage d'un robot d'IA, signalé par le serveur du site (clé HIT_KEY)
-//   POST /api/login     connexion au tableau de bord (cookie de session)
-//   POST /api/logout
-//   GET  /api/data      pages vues, événements, robots d'IA et entreprises de la période (session)
-//   GET  /api/export    les mêmes pages vues en CSV (session requise)
-// Tout le reste (tableau de bord, balise /s.js) est servi depuis dist/.
+// Sillage — Worker Cloudflare (routes déclarées avec Hono en bas de fichier).
+//   POST /api/collect      page vue, sortie de page ou événement, envoyés par la balise
+//                          (public, domaines de ALLOWED_SITES seulement)
+//   POST /api/hit          passage d'un robot d'IA, signalé par le serveur du site (clé HIT_KEY)
+//   POST /api/login, /api/logout   session du tableau de bord (cookie)
+//   GET  /api/session      sites visibles ; sans session, les sites de démonstration (PUBLIC_SITES)
+//   GET  /api/stats        totaux et courbe de la période, et de la période précédente
+//   GET  /api/top          classement d'une dimension (pages, provenances, pays…)
+//   GET  /api/temps-reel   visiteurs des 30 dernières minutes
+//   GET  /api/evenements, /api/robots, /api/performances
+//   GET  /api/entreprises, /api/journal, /api/export   (session requise, jamais en démonstration)
+// Tout le reste (site, tableau de bord, balise /s.js) est servi depuis dist/.
 //
 // L'adresse IP n'est jamais enregistrée. Avec le navigateur et le site, elle
 // entre dans l'empreinte du jour : SHA-256(sel du jour | site | IP | User-Agent).
 // Le sel est tiré au hasard chaque jour et effacé le lendemain.
 import { lireCible } from "../shared/score";
-import { TYPES_EVENEMENT, type Donnees, type Evenement, type OrganisationVue, type PageVue, type PassageRobot, type Performance, type TypeEvenement } from "../shared/types";
+import { Hono, type Context } from "hono";
+import { TYPES_EVENEMENT, type OrganisationVue, type TypeEvenement } from "../shared/types";
+import { DIMENSIONS_TOP, type DimensionTop, type ReponseStats, type Session } from "../shared/stats";
+import { rattraper } from "./agreger";
+import { classement, clausePeriode, lireFiltres, lirePeriode, periodePrecedente, tempsReel, totauxEtSerie, type Requete } from "./stats";
 import { declencher, lireRegles } from "./alertes";
 import { cleOrganisation, enCache, memoriser, resoudre } from "./entreprises";
 import { lireAppareil, robotIA, sitesAutorises, typeDeReseau } from "./classer";
@@ -36,10 +43,13 @@ export interface Env {
   ALERTES?: string;
   /** Secret optionnel : signe les alertes (en-tête x-sillage-signature). */
   WEBHOOK_SECRET?: string;
+  /** Sites lisibles sans connexion, en lecture seule (démonstration), séparés par des virgules. */
+  PUBLIC_SITES?: string;
+  /** « 1 » : les moteurs de recherche peuvent indexer le site de présentation (instance officielle seulement). */
+  INDEXER?: string;
 }
 
-const LIGNES_MAX = 20000;
-const JOURS_POSSIBLES = [1, 7, 30, 90];
+const EXPORT_MAX = 50000;
 const SESSION_JOURS = 30;
 const ESSAIS_MAX = 10;
 const COOKIE = "sillage_session";
@@ -356,70 +366,233 @@ function deconnecter(request: Request): Response {
   return json({ ok: true }, 200, { "set-cookie": `${COOKIE}=; Path=/api; Max-Age=0; HttpOnly; Secure; SameSite=Strict` });
 }
 
-/* ── GET /api/data?days=7&site=example.com ─────────────────────────────── */
 
-type Ligne = Omit<PageVue, "typeReseau" | "robot"> & { robot: number };
+/* ── Lecture des statistiques ──────────────────────────────────────────── */
 
-async function donnees(request: Request, env: Env): Promise<Response> {
+const listeSites = (valeur: string | undefined) =>
+  (valeur ?? "")
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+
+/** Sites de démonstration : lisibles sans connexion, et seulement s'ils sont autorisés. */
+const sitesPublics = (env: Env) => listeSites(env.PUBLIC_SITES).filter((s) => sitesAutorises(env.ALLOWED_SITES).includes(s));
+
+interface Lecteur {
+  acces: string;
+  sites: string[];
+  /** Vrai pour une vraie session ; faux pour la démonstration publique. */
+  connecte: boolean;
+}
+
+async function lecteur(request: Request, env: Env): Promise<Lecteur | null> {
   const acces = await accesSession(request, env);
-  if (!acces) return json({ erreur: "Connexion requise." }, 401);
-  const params = new URL(request.url).searchParams;
-  const jours = JOURS_POSSIBLES.includes(Number(params.get("days"))) ? Number(params.get("days")) : 7;
-  const sites = acces === TOUS ? sitesAutorises(env.ALLOWED_SITES) : [acces];
-  const demande = params.get("site")?.toLowerCase() ?? null;
-  // Un accès limité à un site ne voit que ce site, quoi que demande l'adresse.
-  const site = acces !== TOUS ? acces : demande && sites.includes(demande) ? demande : null;
+  if (acces) return { acces, sites: acces === TOUS ? sitesAutorises(env.ALLOWED_SITES) : [acces], connecte: true };
+  const publics = sitesPublics(env);
+  return publics.length ? { acces: "public", sites: publics, connecte: false } : null;
+}
 
-  const filtre = site ? " AND site = ?" : "";
-  const valeurs = (limite: number): unknown[] => [`-${jours} days`, ...(site ? [site] : []), limite];
-  const [pages, evenements, robots, performances] = await Promise.all([
-    env.DB.prepare(
-      `SELECT id, date, site, ville, region, pays, reseau, page, provenance, campagne, visiteur, appareil, navigateur, systeme, robot, duree, defilement, org FROM visites WHERE date >= datetime('now', ?)${filtre} ORDER BY id DESC LIMIT ?`,
-    )
-      .bind(...valeurs(LIGNES_MAX + 1))
-      .all<Ligne>(),
-    env.DB.prepare(`SELECT id, date, site, visiteur, page, type, cible FROM evenements WHERE date >= datetime('now', ?)${filtre} ORDER BY id DESC LIMIT ?`)
-      .bind(...valeurs(LIGNES_MAX))
-      .all<Evenement>(),
-    env.DB.prepare(`SELECT id, date, site, robot, editeur, page FROM robots_ia WHERE date >= datetime('now', ?)${filtre} ORDER BY id DESC LIMIT ?`)
-      .bind(...valeurs(LIGNES_MAX))
-      .all<PassageRobot>(),
-    env.DB.prepare(`SELECT page, lcp, inp, cls FROM performances WHERE date >= datetime('now', ?)${filtre} ORDER BY id DESC LIMIT ?`)
-      .bind(...valeurs(LIGNES_MAX))
-      .all<Performance>(),
+type C = Context<{ Bindings: Env }>;
+
+/** Sites, période et filtres demandés ; null si la demande est invalide (400). */
+function requete(c: C, l: Lecteur): Requete | null {
+  const params = new URL(c.req.url).searchParams;
+  const periode = lirePeriode(params);
+  if (!periode) return null;
+  const demande = params.get("site")?.toLowerCase();
+  const sites = demande ? l.sites.filter((s) => s === demande) : l.sites;
+  if (!sites.length) return null;
+  return { ...periode, sites, filtres: lireFiltres(params) };
+}
+
+const refus = (c: C) => c.json({ erreur: "Connexion requise." }, 401);
+const invalide = (c: C) => c.json({ erreur: "Période ou site invalide." }, 400);
+
+const app = new Hono<{ Bindings: Env }>();
+
+app.use("/api/*", async (c, next) => {
+  await next();
+  c.res.headers.set("x-robots-tag", "noindex, nofollow");
+  c.res.headers.set("x-content-type-options", "nosniff");
+  if (!c.res.headers.has("cache-control")) c.res.headers.set("cache-control", "no-store");
+});
+
+app.all("/api/collect", (c) => collecter(c.req.raw, c.env, c.executionCtx as unknown as ExecutionContext));
+app.all("/api/hit", (c) => signalerRobot(c.req.raw, c.env));
+app.all("/api/login", (c) => connecter(c.req.raw, c.env));
+app.all("/api/logout", (c) => deconnecter(c.req.raw));
+
+app.get("/api/session", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const corps: Session = { acces: l.acces, sites: l.sites, entreprisesActives: l.connecte && c.env.ENTREPRISES === "1", publics: sitesPublics(c.env) };
+  return c.json(corps);
+});
+
+app.get("/api/stats", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const r = requete(c, l);
+  if (!r) return invalide(c);
+  const comparer = c.req.query("comparer") === "1";
+  const avant = periodePrecedente(r);
+  const [actuel, precedent] = await Promise.all([totauxEtSerie(c.env.DB, r), comparer ? totauxEtSerie(c.env.DB, { ...r, ...avant }) : null]);
+  const corps: ReponseStats = {
+    periode: { de: r.de, a: r.a },
+    totaux: actuel.totaux,
+    serie: actuel.serie,
+    precedent: precedent?.totaux ?? null,
+    seriePrecedente: precedent?.serie ?? null,
+    provisoire: r.a >= new Date().toISOString().slice(0, 10),
+  };
+  return c.json(corps);
+});
+
+app.get("/api/top", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const r = requete(c, l);
+  const dim = c.req.query("dim") as DimensionTop;
+  if (!r || !DIMENSIONS_TOP.includes(dim)) return invalide(c);
+  const limite = Math.min(Math.max(Number(c.req.query("limite")) || 10, 1), 500);
+  return c.json({ lignes: await classement(c.env.DB, r, dim, limite) });
+});
+
+app.get("/api/temps-reel", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const demande = c.req.query("site")?.toLowerCase();
+  const sites = demande ? l.sites.filter((s) => s === demande) : l.sites;
+  if (!sites.length) return invalide(c);
+  return c.json(await tempsReel(c.env.DB, sites));
+});
+
+app.get("/api/evenements", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const r = requete(c, l);
+  if (!r) return invalide(c);
+  const w = clausePeriode(r.sites, r);
+  const { results } = await c.env.DB.prepare(
+    `SELECT type, COALESCE(cible, '') AS cible, COUNT(*) AS n, COUNT(DISTINCT substr(date, 1, 10) || COALESCE(visiteur, id)) AS visiteurs FROM evenements WHERE ${w.sql} GROUP BY type, cible ORDER BY n DESC LIMIT 100`,
+  )
+    .bind(...w.valeurs)
+    .all();
+  return c.json({ lignes: results });
+});
+
+app.get("/api/robots", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const r = requete(c, l);
+  if (!r) return invalide(c);
+  const w = clausePeriode(r.sites, r);
+  const [robots, pages] = await Promise.all([
+    c.env.DB.prepare(`SELECT robot, editeur, COUNT(*) AS n FROM robots_ia WHERE ${w.sql} GROUP BY robot, editeur ORDER BY n DESC LIMIT 50`).bind(...w.valeurs).all(),
+    c.env.DB.prepare(`SELECT page, COUNT(*) AS n FROM robots_ia WHERE ${w.sql} GROUP BY page ORDER BY n DESC LIMIT 20`).bind(...w.valeurs).all(),
   ]);
+  return c.json({ robots: robots.results, pages: pages.results });
+});
 
-  const cles = [...new Set(pages.results.map((p) => p.org).filter((c): c is string => !!c))];
-  const organisations: OrganisationVue[] = [];
-  // Par paquets : D1 limite le nombre de paramètres d'une requête.
+/** 75e centile d'une liste de mesures (seuil retenu par les Web Vitals). */
+export const centile75 = (valeurs: number[]): number | null => {
+  if (!valeurs.length) return null;
+  const tri = [...valeurs].sort((a, b) => a - b);
+  return tri[Math.min(tri.length - 1, Math.ceil(tri.length * 0.75) - 1)];
+};
+
+type Mesure = { page: string; lcp: number | null; inp: number | null; cls: number | null };
+
+const resumer = (liste: Mesure[]) => ({
+  n: liste.length,
+  lcp: centile75(liste.map((m) => m.lcp).filter((v): v is number => v !== null)),
+  inp: centile75(liste.map((m) => m.inp).filter((v): v is number => v !== null)),
+  cls: centile75(liste.map((m) => m.cls).filter((v): v is number => v !== null)),
+});
+
+app.get("/api/performances", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const r = requete(c, l);
+  if (!r) return invalide(c);
+  const w = clausePeriode(r.sites, r);
+  const { results } = await c.env.DB.prepare(`SELECT page, lcp, inp, cls FROM performances WHERE ${w.sql} ORDER BY id DESC LIMIT 5000`)
+    .bind(...w.valeurs)
+    .all<Mesure>();
+  const parPage = new Map<string, Mesure[]>();
+  for (const m of results) parPage.set(m.page, [...(parPage.get(m.page) ?? []), m]);
+  return c.json({
+    global: resumer(results),
+    pages: [...parPage.entries()]
+      .map(([page, liste]) => ({ page, ...resumer(liste) }))
+      .sort((a, b) => b.n - a.n)
+      .slice(0, 30),
+  });
+});
+
+/* Entreprises, journal et export : jamais en démonstration publique. */
+
+app.get("/api/entreprises", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l?.connecte) return refus(c);
+  const r = requete(c, l);
+  if (!r) return invalide(c);
+  const w = clausePeriode(r.sites, r);
+  const { results: vues } = await c.env.DB.prepare(
+    `SELECT org, COUNT(*) AS pv, COUNT(DISTINCT substr(date, 1, 10)) AS jours, MAX(date) AS derniere, GROUP_CONCAT(DISTINCT page) AS pages FROM visites WHERE ${w.sql} AND org IS NOT NULL AND robot = 0 GROUP BY org ORDER BY pv DESC LIMIT 300`,
+  )
+    .bind(...w.valeurs)
+    .all<{ org: string; pv: number; jours: number; derniere: string; pages: string | null }>();
+  const orgs = new Map<string, OrganisationVue>();
+  const cles = vues.map((v) => v.org);
   for (let i = 0; i < cles.length; i += 90) {
     const paquet = cles.slice(i, i + 90);
-    const { results } = await env.DB.prepare(
+    const { results } = await c.env.DB.prepare(
       `SELECT cle, statut, nom, siren, naf, effectif, categorie, commune, region, source, confiance FROM organisations WHERE cle IN (${paquet.map(() => "?").join(", ")})`,
     )
       .bind(...paquet)
       .all<OrganisationVue>();
-    organisations.push(...results);
+    for (const o of results) orgs.set(o.cle, o);
   }
+  const lignes = vues.flatMap((v) => {
+    const o = orgs.get(v.org);
+    if (!o || o.statut === "aucune") return [];
+    // Entreprise individuelle ou effectif inconnu : jamais de nom, de SIREN ni de commune.
+    const masquee = o.statut !== "entreprise";
+    return [
+      {
+        cle: v.org,
+        masquee,
+        nom: masquee ? null : o.nom,
+        siren: masquee ? null : o.siren,
+        naf: masquee ? null : o.naf,
+        effectif: masquee ? null : o.effectif,
+        categorie: masquee ? null : o.categorie,
+        commune: masquee ? null : o.commune,
+        confiance: o.confiance,
+        pv: v.pv,
+        jours: v.jours,
+        derniere: v.derniere,
+        pages: (v.pages ?? "").split(",").slice(0, 12),
+      },
+    ];
+  });
+  return c.json({ actives: c.env.ENTREPRISES === "1", lignes });
+});
 
-  const corps: Donnees = {
-    jours,
-    sites,
-    site,
-    acces,
-    organisations,
-    entreprisesActives: env.ENTREPRISES === "1",
-    cible: lireCible(env.CIBLE),
-    tronque: pages.results.length > LIGNES_MAX,
-    pages: pages.results.slice(0, LIGNES_MAX).map((l) => ({ ...l, robot: l.robot === 1, typeReseau: typeDeReseau(l.reseau) })),
-    evenements: evenements.results,
-    robots: robots.results,
-    performances: performances.results,
-  };
-  return json(corps);
-}
-
-/* ── GET /api/export?days=30&site=… : pages vues en CSV ─────────────────── */
+app.get("/api/journal", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l?.connecte) return refus(c);
+  const r = requete(c, l);
+  if (!r) return invalide(c);
+  const w = clausePeriode(r.sites, r);
+  const { results } = await c.env.DB.prepare(
+    `SELECT id, date, site, page, provenance, pays, ville, appareil, navigateur, systeme, duree, defilement, visiteur FROM visites WHERE ${w.sql} AND robot = 0 ORDER BY id DESC LIMIT 200`,
+  )
+    .bind(...w.valeurs)
+    .all();
+  return c.json({ lignes: results });
+});
 
 const champ = (v: unknown) => {
   const t = v === null || v === undefined ? "" : String(v);
@@ -428,25 +601,64 @@ const champ = (v: unknown) => {
   return /[",;\n]/.test(sur) ? `"${sur.replace(/"/g, '""')}"` : sur;
 };
 
-async function exporter(request: Request, env: Env): Promise<Response> {
-  const reponse = await donnees(request, env);
-  if (!reponse.ok) return reponse;
-  const d = (await reponse.json()) as Donnees;
-  const orgs = new Map(d.organisations.map((o) => [o.cle, o]));
+app.get("/api/export", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l?.connecte) return refus(c);
+  const r = requete(c, l);
+  if (!r) return invalide(c);
+  const w = clausePeriode(r.sites, r);
+  const { results } = await c.env.DB.prepare(
+    `SELECT v.date, v.site, v.page, v.ville, v.pays, v.reseau, v.appareil, v.navigateur, v.provenance, v.campagne, v.visiteur, v.duree, v.defilement, o.statut, o.nom, o.siren, o.naf
+     FROM visites v LEFT JOIN organisations o ON o.cle = v.org WHERE ${w.sql.replace(/\b(site|date)\b/g, "v.$1")} AND v.robot = 0 ORDER BY v.id LIMIT ${EXPORT_MAX}`,
+  )
+    .bind(...w.valeurs)
+    .all<Record<string, unknown>>();
   const entete = ["date_utc", "site", "page", "ville", "pays", "reseau", "type_reseau", "appareil", "navigateur", "provenance", "campagne", "visiteur_du_jour", "lecture_s", "defilement_pct", "entreprise", "siren", "naf"];
-  const lignes = d.pages.map((p) => {
-    const o = p.org ? orgs.get(p.org) : undefined;
-    const nom = o?.statut === "entreprise" ? o.nom : o?.statut === "masquee" ? "petite structure (masquée)" : "";
-    return [p.date, p.site, p.page, p.ville, p.pays, p.reseau, p.typeReseau, p.appareil, p.navigateur, p.provenance, p.campagne, p.visiteur, p.duree, p.defilement, nom, o?.statut === "entreprise" ? o.siren : "", o?.statut === "entreprise" ? o.naf : ""].map(champ).join(",");
+  const lignes = results.map((p) => {
+    const ok = p.statut === "entreprise";
+    const nom = ok ? p.nom : p.statut === "masquee" ? "petite structure (masquée)" : "";
+    return [p.date, p.site, p.page, p.ville, p.pays, p.reseau, typeDeReseau((p.reseau as string | null) ?? null), p.appareil, p.navigateur, p.provenance, p.campagne, p.visiteur, p.duree, p.defilement, nom, ok ? p.siren : "", ok ? p.naf : ""]
+      .map(champ)
+      .join(",");
   });
-  return new Response("\ufeff" + [entete.join(","), ...lignes].join("\r\n"), {
+  return new Response("﻿" + [entete.join(","), ...lignes].join("\r\n"), {
     headers: {
       "content-type": "text/csv; charset=utf-8",
-      "content-disposition": `attachment; filename="sillage-${d.site ?? "tous-les-sites"}-${d.jours}j.csv"`,
+      "content-disposition": `attachment; filename="sillage-${r.sites.length === 1 ? r.sites[0] : "tous-les-sites"}-${r.de}-${r.a}.csv"`,
       "cache-control": "no-store",
     },
   });
-}
+});
+
+app.all("/api/*", (c) => c.json({ erreur: "Introuvable." }, 404));
+// Le site de présentation n'est indexé que sur l'instance officielle (INDEXER=1) :
+// une installation ordinaire ne doit pas apparaître dans les moteurs de recherche.
+app.get("/robots.txt", (c) =>
+  c.text(
+    c.env.INDEXER === "1"
+      ? `User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /api/
+
+Sitemap: ${new URL("/sitemap.xml", c.req.url).href}
+`
+      : "User-agent: *\nDisallow: /\n",
+    200,
+    { "cache-control": "public, max-age=3600" },
+  ),
+);
+app.use("*", async (c, next) => {
+  await next();
+  if (c.env.INDEXER !== "1" && !c.req.path.startsWith("/api/")) {
+    c.res = new Response(c.res.body, c.res);
+    c.res.headers.set("x-robots-tag", "noindex, nofollow");
+  }
+});
+
+// Toutes les adresses de l'application (/app/temps-reel…) servent la même page.
+app.get("/app/*", (c) => c.env.ASSETS.fetch(new Request(new URL("/app/", c.req.url), c.req.raw)));
+app.all("*", (c) => c.env.ASSETS.fetch(c.req.raw));
 
 /* ── Purge quotidienne ─────────────────────────────────────────────────── */
 
@@ -456,6 +668,9 @@ export async function purger(env: Env): Promise<void> {
   await env.DB.prepare("DELETE FROM evenements WHERE date < datetime('now', ?)").bind(age).run();
   await env.DB.prepare("DELETE FROM robots_ia WHERE date < datetime('now', ?)").bind(age).run();
   await env.DB.prepare("DELETE FROM performances WHERE date < datetime('now', ?)").bind(age).run();
+  // Les agrégats ne contiennent aucune empreinte : gardés 25 mois pour comparer d'une année à l'autre.
+  await env.DB.prepare("DELETE FROM agregats WHERE jour < date('now', '-25 months')").run();
+  await env.DB.prepare("DELETE FROM jours WHERE jour < date('now', '-25 months')").run();
   await env.DB.prepare("DELETE FROM organisations WHERE date < datetime('now', '-30 days')").run();
   await env.DB.prepare("DELETE FROM quota_api WHERE seconde < ?").bind(new Date(Date.now() - 3600_000).toISOString().slice(0, 19)).run();
   await env.DB.prepare("DELETE FROM alertes_envoyees WHERE jour < date('now', '-2 days')").run();
@@ -463,24 +678,17 @@ export async function purger(env: Env): Promise<void> {
   await env.DB.prepare("DELETE FROM echecs WHERE date < datetime('now', '-1 day')").run();
 }
 
-export default {
-  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    const { pathname } = new URL(request.url);
-    let reponse: Response;
-    if (pathname === "/api/collect") reponse = await collecter(request, env, ctx);
-    else if (pathname === "/api/hit") reponse = await signalerRobot(request, env);
-    else if (pathname === "/api/login") reponse = await connecter(request, env);
-    else if (pathname === "/api/logout") reponse = deconnecter(request);
-    else if (pathname === "/api/data") reponse = await donnees(request, env);
-    else if (pathname === "/api/export") reponse = await exporter(request, env);
-    else return env.ASSETS.fetch(request);
-    const sortie = new Response(reponse.body, reponse);
-    sortie.headers.set("x-robots-tag", "noindex, nofollow");
-    sortie.headers.set("x-content-type-options", "nosniff");
-    return sortie;
-  },
+const sansContexte = { waitUntil: (p: Promise<unknown>) => void p.catch(() => undefined), passThroughOnException: () => undefined, props: {} } as unknown as ExecutionContext;
 
-  async scheduled(_evenement: ScheduledController, env: Env): Promise<void> {
-    await purger(env);
+/** La tâche « 17 4 * * * » purge ; l'autre (toutes les 15 minutes) agrège les jours clos. */
+const CRON_PURGE = "17 4 * * *";
+
+export default {
+  // Sans contexte (tests), les tâches lancées après la réponse sont simplement attendues en arrière-plan.
+  fetch: (request: Request, env: Env, ctx?: ExecutionContext) => app.fetch(request, env, ctx ?? sansContexte),
+
+  async scheduled(evenement: ScheduledController, env: Env): Promise<void> {
+    if (evenement.cron === CRON_PURGE) await purger(env);
+    else await rattraper(env.DB, sitesAutorises(env.ALLOWED_SITES));
   },
 } satisfies ExportedHandler<Env>;

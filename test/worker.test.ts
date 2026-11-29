@@ -2,7 +2,6 @@
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { beforeEach, describe, expect, it } from "vitest";
-import type { Donnees } from "../shared/types";
 import worker, { oublierSel, purger, type Env } from "../worker/index";
 
 const BASE = "https://mesure.example.net";
@@ -54,10 +53,11 @@ async function seConnecter(motDePasse: string): Promise<string> {
   return (r.headers.get("set-cookie") ?? "").split(";")[0];
 }
 
-async function lire(cookie: string, requete = "?days=1"): Promise<Donnees> {
-  const r = await appel(`/api/data${requete}`, { headers: { cookie } });
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function lire(cookie: string, chemin: string): Promise<any> {
+  const r = await appel(chemin, { headers: { cookie } });
   expect(r.status).toBe(200);
-  return (await r.json()) as Donnees;
+  return r.json();
 }
 
 describe("collecte", () => {
@@ -95,9 +95,9 @@ describe("robots d'IA", () => {
   ])("%s apparaît dans les robots d'IA et ne compte pas comme visite", async (robot, ua) => {
     expect((await collecter("a.test", { p: "/" }, ua)).status).toBe(204);
     expect(db.prepare("SELECT COUNT(*) AS n FROM visites").get()).toEqual({ n: 0 });
-    const donnees = await lire(await seConnecter("mot-admin-123456"));
-    expect(donnees.robots.map((r) => r.robot)).toEqual([robot]);
-    expect(donnees.pages).toHaveLength(0);
+    const cookie = await seConnecter("mot-admin-123456");
+    expect((await lire(cookie, "/api/robots")).robots.map((r: { robot: string }) => r.robot)).toEqual([robot]);
+    expect((await lire(cookie, "/api/stats")).totaux.pv).toBe(0);
   });
 
   it("/api/hit accepte un passage signalé par le serveur, avec la bonne clé seulement", async () => {
@@ -124,28 +124,30 @@ describe("accès au tableau de bord", () => {
   });
 
   it("refuse les données sans session et un mauvais mot de passe", async () => {
-    expect((await appel("/api/data")).status).toBe(401);
+    expect((await appel("/api/stats")).status).toBe(401);
     const r = await appel("/api/login", { method: "POST", headers: { origin: BASE }, body: JSON.stringify({ motDePasse: "faux" }) });
     expect(r.status).toBe(401);
   });
 
   it("l'accès du site A ne voit aucune ligne du site B, même en la demandant", async () => {
     const cookie = await seConnecter("mot-du-site-a");
-    for (const requete of ["?days=1", "?days=1&site=b.test"]) {
-      const d = await lire(cookie, requete);
-      expect(d.acces).toBe("a.test");
-      expect(d.sites).toEqual(["a.test"]);
-      expect(d.pages.map((p) => p.site)).toEqual(["a.test"]);
-      expect(d.evenements).toHaveLength(0);
+    const session = await lire(cookie, "/api/session");
+    expect(session.acces).toBe("a.test");
+    expect(session.sites).toEqual(["a.test"]);
+    expect((await lire(cookie, "/api/journal")).lignes.map((p: { site: string }) => p.site)).toEqual(["a.test"]);
+    expect((await lire(cookie, "/api/evenements")).lignes).toHaveLength(0);
+    for (const chemin of ["/api/journal?site=b.test", "/api/stats?site=b.test", "/api/top?dim=page&site=b.test"]) {
+      expect((await appel(chemin, { headers: { cookie } })).status).toBe(400);
     }
   });
 
   it("l'accès général voit tous les sites et peut filtrer", async () => {
     const cookie = await seConnecter("mot-admin-123456");
-    const tout = await lire(cookie);
-    expect(tout.acces).toBe("*");
-    expect(new Set(tout.pages.map((p) => p.site))).toEqual(new Set(["a.test", "b.test"]));
-    expect((await lire(cookie, "?days=1&site=b.test")).pages.map((p) => p.site)).toEqual(["b.test"]);
+    expect((await lire(cookie, "/api/session")).acces).toBe("*");
+    const tout = await lire(cookie, "/api/journal");
+    expect(new Set(tout.lignes.map((p: { site: string }) => p.site))).toEqual(new Set(["a.test", "b.test"]));
+    expect((await lire(cookie, "/api/journal?site=b.test")).lignes.map((p: { site: string }) => p.site)).toEqual(["b.test"]);
+    expect((await lire(cookie, "/api/stats")).totaux.pv).toBe(2);
   });
 
   it("un jeton modifié à la main est refusé", async () => {
@@ -153,7 +155,7 @@ describe("accès au tableau de bord", () => {
     const [nom, valeur] = cookie.split("=");
     const [exp, , sig] = valeur.split(".");
     const falsifie = `${nom}=${exp}.${btoa("*").replace(/=+$/, "")}.${sig}`;
-    expect((await appel("/api/data", { headers: { cookie: falsifie } })).status).toBe(401);
+    expect((await appel("/api/stats", { headers: { cookie: falsifie } })).status).toBe(401);
   });
 
   it("bloque les essais après dix mots de passe faux", async () => {
@@ -223,13 +225,12 @@ describe("entreprises (ENTREPRISES=1) et export", () => {
     }
 
     const cookie = await seConnecter("mot-admin-123456");
-    const d = await lire(cookie);
-    expect(d.entreprisesActives).toBe(true);
-    expect(d.organisations).toEqual([expect.objectContaining({ statut: "entreprise", siren: "197819444" })]);
-    expect(d.pages[0].org).toBe(d.organisations[0].cle);
+    expect((await lire(cookie, "/api/session")).entreprisesActives).toBe(true);
+    const d = await lire(cookie, "/api/entreprises");
+    expect(d.lignes).toEqual([expect.objectContaining({ masquee: false, siren: "197819444", pv: 1 })]);
     expect(JSON.stringify(db.prepare("SELECT * FROM organisations").all())).not.toContain("193.51.24");
 
-    const csv = await (await appel("/api/export?days=1", { headers: { cookie } })).text();
+    const csv = await (await appel("/api/export", { headers: { cookie } })).text();
     expect(csv).toContain("197819444");
     // Une valeur qui commence par « = » est neutralisée pour les tableurs.
     expect(csv).toContain("'=UNIVERSITE");
@@ -261,8 +262,8 @@ describe("v1.0 : performances, erreurs, consentement", () => {
       { page: "/", lcp: null, inp: null, cls: 100 },
     ]);
     expect(db.prepare("SELECT COUNT(*) AS n FROM visites").get()).toEqual({ n: 0 });
-    const d = await lire(await seConnecter("mot-admin-123456"));
-    expect(d.performances).toHaveLength(2);
+    const d = await lire(await seConnecter("mot-admin-123456"), "/api/performances");
+    expect(d.global.n).toBe(2);
   });
 
   it("accepte les erreurs JavaScript comme événements", async () => {

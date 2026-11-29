@@ -7,3 +7,5 @@ dist/
 !.env.example
 *.log
 data-essai/
+test-results/
+playwright-report/

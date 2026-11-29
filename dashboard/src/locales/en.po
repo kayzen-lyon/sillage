@@ -1,0 +1,710 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-29 18:23+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#: dashboard/src/composants/Courbe.tsx:159
+msgid "{libelle} par jour"
+msgstr "{libelle} per day"
+
+#: dashboard/src/composants/Commandes.tsx:122
+msgid "12 derniers mois"
+msgstr "Last 12 months"
+
+#: dashboard/src/ecrans/Autres.tsx:192
+#: dashboard/src/ecrans/Autres.tsx:194
+msgid "200 dernières pages vues de la période"
+msgstr "Last 200 pageviews of the period"
+
+#: dashboard/src/composants/Commandes.tsx:120
+msgid "30 derniers jours"
+msgstr "Last 30 days"
+
+#: dashboard/src/composants/Commandes.tsx:119
+msgid "7 derniers jours"
+msgstr "Last 7 days"
+
+#: dashboard/src/composants/Commandes.tsx:121
+msgid "90 derniers jours"
+msgstr "Last 90 days"
+
+#: dashboard/src/ecrans/Synthese.tsx:160
+msgid "à améliorer"
+msgstr "needs improvement"
+
+#: dashboard/src/Coque.tsx:48
+msgid "Accès direct"
+msgstr "Direct"
+
+#: dashboard/src/ecrans/Synthese.tsx:245
+msgid "Accès direct ou inconnu"
+msgstr "Direct or unknown"
+
+#: dashboard/src/Coque.tsx:199
+msgid "Accessibilité"
+msgstr "Accessibility"
+
+#: dashboard/src/ecrans/Synthese.tsx:100
+msgid "Actions des visiteurs"
+msgstr "Visitor actions"
+
+#: dashboard/src/ecrans/Autres.tsx:105
+msgid "Activité"
+msgstr "Industry"
+
+#: dashboard/src/composants/Commandes.tsx:101
+msgid "Afficher cette période"
+msgstr "Show this period"
+
+#: dashboard/src/composants/Courbe.tsx:153
+msgid "Afficher les données en tableau"
+msgstr "Show data as a table"
+
+#: dashboard/src/ecrans/Autres.tsx:260
+msgid "Ajoutez ?sillage=exclure à une adresse de votre site pour ne pas compter vos propres visites."
+msgstr "Add ?sillage=exclure to any URL of your site to stop counting your own visits."
+
+#: dashboard/src/ecrans/Synthese.tsx:198
+msgid "Ajoutez le module facultatif v.js à côté de la balise pour mesurer LCP, INP et CLS."
+msgstr "Add the optional v.js module next to the tag to measure LCP, INP and CLS."
+
+#: dashboard/src/ecrans/Synthese.tsx:246
+msgid "Ajoutez utm_source, utm_medium et utm_campaign à vos liens."
+msgstr "Add utm_source, utm_medium and utm_campaign to your links."
+
+#: dashboard/src/Coque.tsx:106
+msgid "Aller au contenu"
+msgstr "Skip to content"
+
+#: dashboard/src/composants/Commandes.tsx:98
+msgid "Annuler"
+msgstr "Cancel"
+
+#: dashboard/src/Coque.tsx:34
+#: dashboard/src/ecrans/Autres.tsx:201
+#: dashboard/src/ecrans/Synthese.tsx:258
+msgid "Appareil"
+msgstr "Device"
+
+#: dashboard/src/ecrans/Synthese.tsx:258
+#: dashboard/src/ecrans/Synthese.tsx:316
+msgid "Appareils"
+msgstr "Devices"
+
+#: dashboard/src/composants/Commandes.tsx:91
+msgid "Au"
+msgstr "To"
+
+#: dashboard/src/ecrans/Synthese.tsx:258
+msgid "Aucun appareil"
+msgstr "No device"
+
+#: dashboard/src/ecrans/Synthese.tsx:259
+msgid "Aucun navigateur"
+msgstr "No browser"
+
+#: dashboard/src/ecrans/Synthese.tsx:254
+msgid "Aucun pays"
+msgstr "No country"
+
+#: dashboard/src/ecrans/Synthese.tsx:135
+msgid "Aucun robot d'IA sur la période"
+msgstr "No AI crawler in this period"
+
+#: dashboard/src/ecrans/Synthese.tsx:260
+msgid "Aucun système"
+msgstr "No operating system"
+
+#: dashboard/src/ecrans/Synthese.tsx:106
+msgid "Aucune action sur la période"
+msgstr "No action in this period"
+
+#: dashboard/src/ecrans/Synthese.tsx:246
+msgid "Aucune campagne"
+msgstr "No campaign"
+
+#: dashboard/src/ecrans/Autres.tsx:92
+msgid "Aucune entreprise reconnue sur la période"
+msgstr "No company identified in this period"
+
+#: dashboard/src/ecrans/Synthese.tsx:197
+msgid "Aucune mesure de vitesse"
+msgstr "No speed measurement"
+
+#: dashboard/src/ecrans/Synthese.tsx:250
+msgid "Aucune page d'entrée"
+msgstr "No entry page"
+
+#: dashboard/src/ecrans/Synthese.tsx:249
+msgid "Aucune page vue"
+msgstr "No pageview"
+
+#: dashboard/src/ecrans/Autres.tsx:188
+msgid "Aucune page vue sur la période"
+msgstr "No pageview in this period"
+
+#: dashboard/src/ecrans/Synthese.tsx:245
+msgid "Aucune provenance"
+msgstr "No referrer"
+
+#: dashboard/src/ecrans/Synthese.tsx:255
+msgid "Aucune ville"
+msgstr "No city"
+
+#: dashboard/src/ecrans/Synthese.tsx:304
+msgid "Aucune visite sur cette période"
+msgstr "No visit in this period"
+
+#: dashboard/src/composants/Commandes.tsx:117
+msgid "Aujourd'hui"
+msgstr "Today"
+
+#: dashboard/src/ecrans/Synthese.tsx:160
+msgid "bon"
+msgstr "good"
+
+#: dashboard/src/Coque.tsx:37
+msgid "Campagne"
+msgstr "Campaign"
+
+#: dashboard/src/ecrans/Synthese.tsx:246
+msgid "Campagnes"
+msgstr "Campaigns"
+
+#: dashboard/src/ecrans/Synthese.tsx:253
+msgid "Carte"
+msgstr "Map"
+
+#: dashboard/src/composants/Carte.tsx:34
+msgid "Carte des visiteurs par pays. Les mêmes chiffres sont dans l'onglet Pays."
+msgstr "Map of visitors by country. The same figures are in the Countries tab."
+
+#: dashboard/src/ecrans/Synthese.tsx:270
+msgid "Chiffres clés et courbe"
+msgstr "Key figures and chart"
+
+#: dashboard/src/composants/Commandes.tsx:74
+msgid "Choisir deux dates"
+msgstr "Pick two dates"
+
+#: dashboard/src/ecrans/Synthese.tsx:91
+msgid "Clic sortant"
+msgstr "Outbound click"
+
+#: dashboard/src/ecrans/Synthese.tsx:95
+msgid "Clic sur un e-mail"
+msgstr "Email click"
+
+#: dashboard/src/ecrans/Synthese.tsx:94
+msgid "Clic sur un téléphone"
+msgstr "Phone click"
+
+#: dashboard/src/composants/Commandes.tsx:163
+msgid "Comparer"
+msgstr "Compare"
+
+#: dashboard/src/Coque.tsx:196
+msgid "Confidentialité"
+msgstr "Privacy"
+
+#: dashboard/src/Coque.tsx:137
+#: dashboard/src/ecrans/Autres.tsx:296
+msgid "Connexion"
+msgstr "Sign in"
+
+#: dashboard/src/ecrans/Autres.tsx:312
+msgid "Connexion impossible."
+msgstr "Sign-in failed."
+
+#: dashboard/src/ecrans/Autres.tsx:340
+msgid "Connexion…"
+msgstr "Signing in…"
+
+#: dashboard/src/ecrans/Autres.tsx:254
+msgid "Copié"
+msgstr "Copied"
+
+#: dashboard/src/ecrans/Autres.tsx:254
+msgid "Copier"
+msgstr "Copy"
+
+#. placeholder {0}: libelle.toLowerCase()
+#. placeholder {1}: nombre(total)
+#: dashboard/src/composants/Courbe.tsx:83
+msgid "Courbe des {0} par jour : {1} sur la période. Flèches gauche et droite pour lire chaque jour."
+msgstr "Chart of {0} per day: {1} over the period. Use the left and right arrows to read each day."
+
+#: dashboard/src/ecrans/Autres.tsx:197
+msgid "Date"
+msgstr "Date"
+
+#: dashboard/src/composants/Commandes.tsx:123
+msgid "Dates libres…"
+msgstr "Custom dates…"
+
+#: dashboard/src/Coque.tsx:129
+msgid "Déconnexion"
+msgstr "Sign out"
+
+#. placeholder {0}: s.sites.join(", ")
+#: dashboard/src/Coque.tsx:169
+msgid "Démonstration publique : vous voyez les vraies visites de <0>{0}</0>. Les entreprises et le journal des visites ne sont jamais publics."
+msgstr "Public demo: you are seeing the real visits of <0>{0}</0>. Companies and the visit log are never public."
+
+#: dashboard/src/ecrans/Autres.tsx:117
+msgid "Dernière visite"
+msgstr "Last visit"
+
+#: dashboard/src/ecrans/Autres.tsx:181
+#: dashboard/src/ecrans/Autres.tsx:187
+msgid "Dernières pages vues"
+msgstr "Latest pageviews"
+
+#: dashboard/src/ecrans/Autres.tsx:214
+msgid "Direct"
+msgstr "Direct"
+
+#: dashboard/src/composants/Commandes.tsx:87
+msgid "Du"
+msgstr "From"
+
+#: dashboard/src/ecrans/Autres.tsx:108
+msgid "Effectif"
+msgstr "Headcount"
+
+#: dashboard/src/ecrans/Autres.tsx:87
+msgid "Elle s'active avec la variable ENTREPRISES=1 du Worker. Lisez d'abord la page confidentialité : elle doit être mentionnée dans votre politique."
+msgstr "Turn it on with the Worker variable ENTREPRISES=1. Read the privacy page first: it must be disclosed in your privacy policy."
+
+#: dashboard/src/ecrans/Synthese.tsx:26
+msgid "en baisse de"
+msgstr "down"
+
+#: dashboard/src/ecrans/Autres.tsx:23
+msgid "En ce moment"
+msgstr "Right now"
+
+#: dashboard/src/ecrans/Synthese.tsx:26
+msgid "en hausse de"
+msgstr "up"
+
+#: dashboard/src/ecrans/Synthese.tsx:250
+msgid "Entrées"
+msgstr "Entry pages"
+
+#: dashboard/src/ecrans/Autres.tsx:102
+msgid "Entreprise"
+msgstr "Company"
+
+#: dashboard/src/Coque.tsx:99
+#: dashboard/src/ecrans/Autres.tsx:79
+#: dashboard/src/ecrans/Autres.tsx:91
+msgid "Entreprises"
+msgstr "Companies"
+
+#: dashboard/src/ecrans/Autres.tsx:76
+msgid "Entreprises qui vous visitent"
+msgstr "Companies visiting you"
+
+#: dashboard/src/ecrans/Autres.tsx:96
+#: dashboard/src/ecrans/Autres.tsx:98
+msgid "Entreprises reconnues sur la période"
+msgstr "Companies identified in this period"
+
+#: dashboard/src/ecrans/Synthese.tsx:97
+msgid "Erreur JavaScript"
+msgstr "JavaScript error"
+
+#: dashboard/src/ecrans/Autres.tsx:177
+msgid "Exporter en CSV"
+msgstr "Export as CSV"
+
+#: dashboard/src/composants/Panneau.tsx:113
+msgid "Fermer"
+msgstr "Close"
+
+#: dashboard/src/composants/Panneau.tsx:57
+msgid "Filtrer sur cette valeur"
+msgstr "Filter on this value"
+
+#: dashboard/src/Coque.tsx:50
+msgid "Filtres actifs"
+msgstr "Active filters"
+
+#: dashboard/src/ecrans/Synthese.tsx:93
+msgid "Formulaire envoyé"
+msgstr "Form submitted"
+
+#: dashboard/src/ecrans/Autres.tsx:272
+msgid "Guide complet d'installation"
+msgstr "Full installation guide"
+
+#: dashboard/src/composants/Commandes.tsx:118
+msgid "Hier"
+msgstr "Yesterday"
+
+#: dashboard/src/composants/Etats.tsx:37
+msgid "Impossible de charger ces données."
+msgstr "These figures could not be loaded."
+
+#: dashboard/src/Coque.tsx:48
+#: dashboard/src/ecrans/Synthese.tsx:241
+msgid "Inconnu"
+msgstr "Unknown"
+
+#: dashboard/src/Coque.tsx:48
+msgid "Inconnue"
+msgstr "Unknown"
+
+#: dashboard/src/Coque.tsx:100
+msgid "Installer"
+msgstr "Install"
+
+#: dashboard/src/ecrans/Autres.tsx:238
+msgid "Installer la balise"
+msgstr "Install the tag"
+
+#: dashboard/src/composants/Courbe.tsx:163
+msgid "Jour"
+msgstr "Day"
+
+#: dashboard/src/Coque.tsx:99
+msgid "Journal"
+msgstr "Log"
+
+#: dashboard/src/ecrans/Autres.tsx:173
+msgid "Journal des visites"
+msgstr "Visit log"
+
+#: dashboard/src/ecrans/Autres.tsx:114
+msgid "Jours"
+msgstr "Days"
+
+#: dashboard/src/composants/Commandes.tsx:95
+msgid "La date de début doit précéder la date de fin, et ni l'une ni l'autre ne peut être future."
+msgstr "The start date must come before the end date, and neither can be in the future."
+
+#: dashboard/src/ecrans/Autres.tsx:86
+msgid "La reconnaissance des entreprises n'est pas activée"
+msgstr "Company identification is turned off"
+
+#: dashboard/src/composants/Commandes.tsx:196
+msgid "Langue"
+msgstr "Language"
+
+#: dashboard/src/ecrans/Autres.tsx:258
+msgid "Le domaine de votre site doit figurer dans ALLOWED_SITES, dans wrangler.jsonc."
+msgstr "Your site's domain must be listed in ALLOWED_SITES, in wrangler.jsonc."
+
+#: dashboard/src/ecrans/Autres.tsx:299
+msgid "Le mot de passe est celui défini avec wrangler secret put DASHBOARD_PASSWORD."
+msgstr "Use the password set with wrangler secret put DASHBOARD_PASSWORD."
+
+#: dashboard/src/ecrans/Autres.tsx:202
+msgid "Lecture"
+msgstr "Reading"
+
+#: dashboard/src/ecrans/Synthese.tsx:38
+msgid "Lecture moyenne"
+msgstr "Avg. reading time"
+
+#: dashboard/src/ecrans/Synthese.tsx:294
+msgid "Les chiffres du jour en cours sont provisoires. Les jours sont comptés en temps universel (UTC)."
+msgstr "Today's figures are provisional. Days are counted in Coordinated Universal Time (UTC)."
+
+#: dashboard/src/ecrans/Synthese.tsx:107
+msgid "Les clics sortants, téléchargements, formulaires et objectifs marqués data-sillage apparaîtront ici."
+msgstr "Outbound clicks, downloads, forms and goals marked with data-sillage will appear here."
+
+#: dashboard/src/ecrans/Autres.tsx:154
+msgid "Les entreprises individuelles et celles dont l'effectif est inconnu ne sont jamais nommées."
+msgstr "Sole proprietorships and companies with an unknown headcount are never named."
+
+#: dashboard/src/ecrans/Autres.tsx:48
+msgid "Les pages ouvertes ces 30 dernières minutes apparaîtront ici."
+msgstr "Pages opened in the last 30 minutes will appear here."
+
+#: dashboard/src/ecrans/Synthese.tsx:136
+msgid "Les passages de GPTBot, ClaudeBot, PerplexityBot et des autres sont comptés ici, jamais comme des visites."
+msgstr "Visits from GPTBot, ClaudeBot, PerplexityBot and others are counted here, never as visits."
+
+#: dashboard/src/ecrans/Synthese.tsx:249
+msgid "Les plus vues"
+msgstr "Top pages"
+
+#: dashboard/src/ecrans/Autres.tsx:200
+msgid "Lieu"
+msgstr "Location"
+
+#: dashboard/src/ecrans/Synthese.tsx:315
+msgid "Lieux"
+msgstr "Locations"
+
+#: dashboard/src/composants/Courbe.tsx:153
+msgid "Masquer le tableau"
+msgstr "Hide the table"
+
+#: dashboard/src/ecrans/Synthese.tsx:160
+msgid "mauvais"
+msgstr "poor"
+
+#: dashboard/src/Coque.tsx:202
+msgid "Mentions légales"
+msgstr "Legal notice"
+
+#: dashboard/src/ecrans/Synthese.tsx:218
+msgid "Mesures"
+msgstr "Samples"
+
+#: dashboard/src/ecrans/Autres.tsx:168
+#: dashboard/src/ecrans/Synthese.tsx:240
+msgid "Mobile"
+msgstr "Mobile"
+
+#: dashboard/src/ecrans/Autres.tsx:259
+msgid "Moins de 2 Ko compressée, aucun cookie, Global Privacy Control respecté."
+msgstr "Under 2 KB compressed, no cookie, Global Privacy Control honoured."
+
+#: dashboard/src/ecrans/Autres.tsx:320
+msgid "Mot de passe"
+msgstr "Password"
+
+#: dashboard/src/Coque.tsx:35
+#: dashboard/src/ecrans/Synthese.tsx:259
+msgid "Navigateur"
+msgstr "Browser"
+
+#: dashboard/src/ecrans/Synthese.tsx:259
+msgid "Navigateurs"
+msgstr "Browsers"
+
+#: dashboard/src/ecrans/Synthese.tsx:96
+msgid "Objectif"
+msgstr "Goal"
+
+#: dashboard/src/ecrans/Autres.tsx:263
+msgid "Objectifs et vitesse"
+msgstr "Goals and speed"
+
+#: dashboard/src/ecrans/Autres.tsx:168
+#: dashboard/src/ecrans/Synthese.tsx:240
+msgid "Ordinateur"
+msgstr "Desktop"
+
+#: dashboard/src/Coque.tsx:30
+#: dashboard/src/ecrans/Autres.tsx:198
+#: dashboard/src/ecrans/Synthese.tsx:206
+#: dashboard/src/ecrans/Synthese.tsx:249
+msgid "Page"
+msgstr "Page"
+
+#: dashboard/src/ecrans/Synthese.tsx:250
+msgid "Page d'entrée"
+msgstr "Entry page"
+
+#: dashboard/src/ecrans/Synthese.tsx:314
+msgid "Pages"
+msgstr "Pages"
+
+#: dashboard/src/ecrans/Autres.tsx:43
+msgid "Pages lues en ce moment"
+msgstr "Pages being read now"
+
+#: dashboard/src/composants/Courbe.tsx:70
+#: dashboard/src/composants/Courbe.tsx:169
+#: dashboard/src/composants/Panneau.tsx:147
+#: dashboard/src/ecrans/Autres.tsx:111
+#: dashboard/src/ecrans/Synthese.tsx:36
+msgid "Pages vues"
+msgstr "Pageviews"
+
+#: dashboard/src/ecrans/Autres.tsx:345
+msgid "Pas de compte ? <0>Voir la démonstration publique</0>."
+msgstr "No account? <0>See the public demo</0>."
+
+#: dashboard/src/composants/Commandes.tsx:180
+msgid "Passer en mode clair"
+msgstr "Switch to light mode"
+
+#: dashboard/src/composants/Commandes.tsx:180
+msgid "Passer en mode sombre"
+msgstr "Switch to dark mode"
+
+#: dashboard/src/Coque.tsx:32
+#: dashboard/src/ecrans/Synthese.tsx:254
+msgid "Pays"
+msgstr "Countries"
+
+#: dashboard/src/composants/Commandes.tsx:136
+msgid "Période"
+msgstr "Period"
+
+#: dashboard/src/composants/Courbe.tsx:131
+#: dashboard/src/composants/Courbe.tsx:148
+msgid "Période précédente"
+msgstr "Previous period"
+
+#: dashboard/src/ecrans/Autres.tsx:47
+msgid "Personne en ce moment"
+msgstr "Nobody right now"
+
+#: dashboard/src/ecrans/Autres.tsx:128
+msgid "Petite structure, masquée"
+msgstr "Small business, hidden"
+
+#: dashboard/src/Coque.tsx:31
+#: dashboard/src/ecrans/Autres.tsx:199
+msgid "Provenance"
+msgstr "Referrer"
+
+#: dashboard/src/ecrans/Synthese.tsx:245
+msgid "Provenances"
+msgstr "Referrers"
+
+#: dashboard/src/composants/Panneau.tsx:126
+msgid "Rechercher"
+msgstr "Search"
+
+#: dashboard/src/composants/Panneau.tsx:120
+msgid "Rechercher dans la liste"
+msgstr "Search the list"
+
+#: dashboard/src/ecrans/Autres.tsx:85
+msgid "Reconnaissance désactivée"
+msgstr "Identification turned off"
+
+#: dashboard/src/composants/Etats.tsx:43
+msgid "Réessayer"
+msgstr "Retry"
+
+#. placeholder {0}: libelles[d]
+#: dashboard/src/Coque.tsx:65
+msgid "Retirer le filtre {0}"
+msgstr "Remove the {0} filter"
+
+#: dashboard/src/ecrans/Synthese.tsx:129
+msgid "Robots des assistants d'IA"
+msgstr "AI assistant crawlers"
+
+#: dashboard/src/ecrans/Synthese.tsx:246
+msgid "Sans campagne"
+msgstr "No campaign"
+
+#: dashboard/src/ecrans/Autres.tsx:340
+msgid "Se connecter"
+msgstr "Sign in"
+
+#: dashboard/src/Coque.tsx:146
+msgid "Sections du tableau de bord"
+msgstr "Dashboard sections"
+
+#: dashboard/src/ecrans/Synthese.tsx:305
+msgid "Si vous venez d'installer Sillage, vérifiez que la balise est bien sur vos pages : <0>voir comment l'installer</0>."
+msgstr "If you just installed Sillage, check that the tag is on your pages: <0>see how to install it</0>."
+
+#: dashboard/src/Coque.tsx:110
+msgid "Sillage, retour au site"
+msgstr "Sillage, back to the website"
+
+#: dashboard/src/composants/Commandes.tsx:42
+msgid "Site"
+msgstr "Site"
+
+#: dashboard/src/ecrans/Synthese.tsx:313
+msgid "Sources"
+msgstr "Sources"
+
+#: dashboard/src/Coque.tsx:36
+#: dashboard/src/ecrans/Synthese.tsx:260
+msgid "Système"
+msgstr "Operating system"
+
+#: dashboard/src/ecrans/Synthese.tsx:260
+msgid "Systèmes"
+msgstr "Systems"
+
+#: dashboard/src/ecrans/Autres.tsx:168
+#: dashboard/src/ecrans/Synthese.tsx:240
+msgid "Tablette"
+msgstr "Tablet"
+
+#: dashboard/src/ecrans/Synthese.tsx:92
+msgid "Téléchargement"
+msgstr "Download"
+
+#: dashboard/src/Coque.tsx:98
+#: dashboard/src/ecrans/Autres.tsx:21
+msgid "Temps réel"
+msgstr "Realtime"
+
+#: dashboard/src/composants/Commandes.tsx:49
+msgid "Tous les sites"
+msgstr "All sites"
+
+#: dashboard/src/composants/Panneau.tsx:93
+msgid "Tout afficher"
+msgstr "Show all"
+
+#: dashboard/src/Coque.tsx:73
+msgid "Tout effacer"
+msgstr "Clear all"
+
+#: dashboard/src/ecrans/Synthese.tsx:223
+msgid "Tout le site"
+msgstr "Whole site"
+
+#: dashboard/src/ecrans/Autres.tsx:265
+msgid "Un attribut data-sillage=\"devis\" sur un bouton compte un objectif à chaque clic. Le module facultatif v.js mesure la vitesse des pages :"
+msgstr "A data-sillage=\"quote\" attribute on a button counts a goal on every click. The optional v.js module measures page speed:"
+
+#: dashboard/src/ecrans/Autres.tsx:240
+msgid "Une ligne dans l'en-tête de vos pages"
+msgstr "One line in the head of your pages"
+
+#: dashboard/src/Coque.tsx:33
+msgid "Ville"
+msgstr "City"
+
+#: dashboard/src/ecrans/Synthese.tsx:255
+msgid "Villes"
+msgstr "Cities"
+
+#: dashboard/src/ecrans/Synthese.tsx:37
+msgid "Visites d'une page"
+msgstr "Single-page visits"
+
+#: dashboard/src/ecrans/Autres.tsx:203
+msgid "Visiteur du jour"
+msgstr "Daily visitor"
+
+#: dashboard/src/composants/Courbe.tsx:70
+#: dashboard/src/composants/Courbe.tsx:166
+#: dashboard/src/composants/Panneau.tsx:87
+#: dashboard/src/composants/Panneau.tsx:144
+#: dashboard/src/ecrans/Synthese.tsx:35
+msgid "Visiteurs"
+msgstr "Visitors"
+
+#: dashboard/src/ecrans/Autres.tsx:38
+msgid "visiteurs ces 30 dernières minutes. Mise à jour toutes les 30 secondes."
+msgstr "visitors in the last 30 minutes. Refreshed every 30 seconds."
+
+#: dashboard/src/ecrans/Synthese.tsx:191
+msgid "Vitesse des pages (Web Vitals, 75e centile)"
+msgstr "Page speed (Web Vitals, 75th percentile)"
+
+#: dashboard/src/ecrans/Synthese.tsx:201
+msgid "Vitesse par page"
+msgstr "Speed by page"
+
+#: dashboard/src/Coque.tsx:97
+msgid "Vue d'ensemble"
+msgstr "Overview"
+
+#: dashboard/src/ecrans/Synthese.tsx:268
+msgid "Vue d'ensemble de l'audience"
+msgstr "Audience overview"

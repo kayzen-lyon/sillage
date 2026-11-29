@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+<!--#include head-->
+    <title>Fonctionnalités de Sillage : audience, entreprises, robots d'IA</title>
+    <meta name="description" content="Tout ce que mesure Sillage : visiteurs, pages, provenances, campagnes, pays, appareils, objectifs, entreprises visiteuses, robots d'IA et Web Vitals." />
+    <link rel="canonical" href="https://sillage.kayzen-lyon.com/fonctionnalites/" />
+  </head>
+  <body>
+<!--#include header-->
+    <main id="contenu" class="pt-16">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <h1 class="max-w-3xl text-4xl font-bold text-foreground sm:text-5xl">Ce que mesure Sillage</h1>
+        <p class="mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">Les questions que l'on se pose vraiment sur un site, et la réponse que Sillage y apporte. Rien n'est calculé dans votre navigateur : les totaux sont préparés par le serveur, ils restent justes sur deux ans de données.</p>
+
+        <div class="mt-14 space-y-16">
+          <section class="grid gap-8 lg:grid-cols-[320px_1fr]" aria-labelledby="f-audience">
+            <div>
+              <h2 id="f-audience" class="text-2xl font-bold text-foreground">Audience</h2>
+              <p class="mt-2 text-sm leading-6 text-muted-foreground">Combien de personnes, et est-ce que ça progresse ?</p>
+            </div>
+            <ul class="grid gap-x-10 gap-y-4 text-[15px] leading-7 text-muted-foreground sm:grid-cols-2">
+              <li><strong class="text-foreground">Visiteurs et pages vues</strong>, avec l'écart sur la période précédente de même durée.</li>
+              <li><strong class="text-foreground">Visites d'une seule page</strong> et <strong class="text-foreground">temps de lecture actif</strong> (onglet visible seulement).</li>
+              <li><strong class="text-foreground">Courbe</strong> jour par jour, la période précédente en pointillés, doublée d'un tableau lisible par les lecteurs d'écran.</li>
+              <li><strong class="text-foreground">Temps réel</strong> : visiteurs des 30 dernières minutes et pages en cours de lecture.</li>
+              <li><strong class="text-foreground">Périodes libres</strong> : aujourd'hui, 7, 30 ou 90 jours, 12 mois, ou deux dates au choix.</li>
+              <li><strong class="text-foreground">Plusieurs sites</strong> dans un même tableau, ou un site à la fois.</li>
+            </ul>
+          </section>
+
+          <section class="grid gap-8 border-t border-border pt-16 lg:grid-cols-[320px_1fr]" aria-labelledby="f-contenu">
+            <div>
+              <h2 id="f-contenu" class="text-2xl font-bold text-foreground">Contenus et provenances</h2>
+              <p class="mt-2 text-sm leading-6 text-muted-foreground">Qu'est-ce qui est lu, et d'où viennent les lecteurs ?</p>
+            </div>
+            <ul class="grid gap-x-10 gap-y-4 text-[15px] leading-7 text-muted-foreground sm:grid-cols-2">
+              <li><strong class="text-foreground">Pages les plus lues</strong> et <strong class="text-foreground">pages d'entrée</strong>.</li>
+              <li><strong class="text-foreground">Sites de provenance</strong> : moteurs de recherche, réseaux sociaux, sites qui vous citent.</li>
+              <li><strong class="text-foreground">Campagnes</strong> : utm_source, utm_medium et utm_campaign.</li>
+              <li><strong class="text-foreground">Pays et villes</strong>, sur une carte et en liste.</li>
+              <li><strong class="text-foreground">Appareils, navigateurs et systèmes</strong>.</li>
+              <li><strong class="text-foreground">Filtres combinables</strong> : cliquez sur une ligne, tout le tableau se recalcule pour elle.</li>
+            </ul>
+          </section>
+
+          <section class="grid gap-8 border-t border-border pt-16 lg:grid-cols-[320px_1fr]" aria-labelledby="f-actions">
+            <div>
+              <h2 id="f-actions" class="text-2xl font-bold text-foreground">Actions des visiteurs</h2>
+              <p class="mt-2 text-sm leading-6 text-muted-foreground">Est-ce que le site fait ce pour quoi il existe ?</p>
+            </div>
+            <ul class="grid gap-x-10 gap-y-4 text-[15px] leading-7 text-muted-foreground sm:grid-cols-2">
+              <li><strong class="text-foreground">Clics sortants, téléchargements</strong> et <strong class="text-foreground">formulaires envoyés</strong>, sans jamais lire ce qui est saisi.</li>
+              <li><strong class="text-foreground">Clics sur un numéro de téléphone ou une adresse e-mail</strong>.</li>
+              <li><strong class="text-foreground">Objectifs personnalisés</strong> par un simple attribut <code class="rounded bg-muted px-1 font-mono text-[13px]">data-sillage</code>.</li>
+              <li><strong class="text-foreground">Erreurs JavaScript</strong> rencontrées par vos visiteurs.</li>
+              <li><strong class="text-foreground">Web Vitals</strong> (LCP, INP, CLS) au 75e centile, page par page.</li>
+            </ul>
+          </section>
+
+          <section class="grid gap-8 border-t border-border pt-16 lg:grid-cols-[320px_1fr]" aria-labelledby="f-b2b">
+            <div>
+              <h2 id="f-b2b" class="text-2xl font-bold text-foreground">Entreprises et robots</h2>
+              <p class="mt-2 text-sm leading-6 text-muted-foreground">Qui, parmi vos prospects, s'intéresse à vous ?</p>
+            </div>
+            <ul class="grid gap-x-10 gap-y-4 text-[15px] leading-7 text-muted-foreground sm:grid-cols-2">
+              <li><strong class="text-foreground">Entreprises reconnues</strong> par leur réseau : nom, SIREN, activité, effectif, pages vues et jours de visite.</li>
+              <li><strong class="text-foreground">Entreprises individuelles toujours masquées</strong>, comme celles dont l'effectif est inconnu.</li>
+              <li><strong class="text-foreground">Alertes</strong> vers Slack ou un webhook signé quand une entreprise cible lit une page choisie.</li>
+              <li><strong class="text-foreground">Robots des assistants d'IA</strong> (OpenAI, Anthropic, Perplexity, Google, Mistral…), comptés à part.</li>
+              <li><strong class="text-foreground">Export CSV</strong> de la période, protégé contre l'injection de formules dans les tableurs.</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="mt-20 flex flex-wrap gap-3 border-t border-border pt-10">
+          <a href="/app/" class="bouton-plein">Essayer sur la démo</a>
+          <a href="/installation/" class="bouton-bord">Installer Sillage</a>
+        </div>
+      </div>
+    </main>
+<!--#include footer-->
+  </body>
+</html>

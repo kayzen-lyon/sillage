@@ -1,0 +1,128 @@
+// Tableau de bord : démonstration publique, filtres, périodes, connexion, langue, accessibilité.
+import { expect, test } from "@playwright/test";
+import { MOT_DE_PASSE, sansDebordement, sansViolation, seConnecter, theme } from "./outils";
+
+test.beforeAll(async ({ request }) => {
+  const stats = await (await request.get("/api/stats")).json();
+  expect(stats.totaux.pv, "base locale vide : lancez npm run e2e:preparer").toBeGreaterThan(0);
+});
+
+test("démonstration publique : chiffres, courbe et panneaux sans connexion", async ({ page }) => {
+  await page.goto("/app/");
+  await expect(page.getByText("Démonstration publique")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Visiteurs/ }).first()).toBeVisible();
+  await expect(page.getByRole("img", { name: /Courbe des visiteurs/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sources" })).toBeVisible();
+  // Jamais d'entreprises ni de journal en démonstration.
+  await expect(page.getByRole("link", { name: "Entreprises" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Journal" })).toHaveCount(0);
+  expect((await page.request.get("/api/journal")).status()).toBe(401);
+});
+
+test("un clic sur une ligne filtre tout le tableau, et le filtre se retire", async ({ page }) => {
+  await page.goto("/app/");
+  const total = await page.getByRole("button", { name: /Visiteurs/ }).first().innerText();
+  await page.getByRole("button", { name: /www\.google\.com/ }).first().click();
+  await expect(page).toHaveURL(/filtres=/);
+  await expect(page.getByRole("group", { name: "Filtres actifs" })).toContainText("www.google.com");
+  await expect.poll(async () => page.getByRole("button", { name: /Visiteurs/ }).first().innerText()).not.toBe(total);
+  await page.getByRole("button", { name: /Retirer le filtre/ }).click();
+  await expect(page).not.toHaveURL(/filtres=/);
+});
+
+test("période, comparaison et dates libres restent dans l'adresse", async ({ page }) => {
+  await page.goto("/app/");
+  await page.getByRole("button", { name: /30 derniers jours/ }).click();
+  await page.getByRole("option", { name: "7 derniers jours" }).click();
+  await expect(page).toHaveURL(/periode=7j/);
+  await page.getByText("Comparer", { exact: true }).click();
+  await expect(page).toHaveURL(/comparer=true/);
+  await expect(page.getByText("Période précédente").first()).toBeVisible();
+  await page.getByRole("button", { name: /7 derniers jours/ }).click();
+  await page.getByRole("option", { name: /Dates libres/ }).click();
+  const dialogue = page.getByRole("dialog", { name: "Choisir deux dates" });
+  await expect(dialogue).toBeVisible();
+  await dialogue.getByRole("button", { name: "Annuler" }).click();
+  await expect(dialogue).toHaveCount(0);
+});
+
+test("tout afficher ouvre une liste complète avec recherche, fermée par Échap", async ({ page }) => {
+  await page.goto("/app/");
+  await page.getByRole("button", { name: "Tout afficher" }).first().click();
+  const dialogue = page.getByRole("dialog");
+  await expect(dialogue).toBeVisible();
+  await dialogue.getByPlaceholder("Rechercher").fill("google");
+  await expect(dialogue.getByRole("row")).toHaveCount(2);
+  await page.keyboard.press("Escape");
+  await expect(dialogue).toHaveCount(0);
+});
+
+test("la courbe se lit au clavier et en tableau", async ({ page }) => {
+  await page.goto("/app/");
+  const courbe = page.getByRole("img", { name: /Courbe des visiteurs/ });
+  await courbe.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("status")).toBeVisible();
+  await page.getByRole("button", { name: "Afficher les données en tableau" }).click();
+  await expect(page.getByRole("table").first()).toBeVisible();
+});
+
+test("anglais : l'interface change de langue et retient le choix", async ({ page }) => {
+  await page.goto("/app/");
+  await page.getByRole("button", { name: /Langue/ }).click();
+  await page.getByRole("option", { name: "English" }).click();
+  await expect(page.getByRole("link", { name: "Overview" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("link", { name: "Overview" })).toBeVisible();
+  await page.getByRole("button", { name: /Language/ }).click();
+  await page.getByRole("option", { name: "Français" }).click();
+  await expect(page.getByRole("link", { name: "Vue d'ensemble" })).toBeVisible();
+});
+
+test("connexion : mauvais mot de passe refusé, puis entreprises, journal et export", async ({ page }) => {
+  await page.goto("/app/connexion");
+  await page.getByLabel("Mot de passe").fill("faux-mot-de-passe");
+  await page.getByRole("button", { name: "Se connecter" }).click();
+  await expect(page.getByRole("alert")).toContainText("incorrect");
+  await page.getByLabel("Mot de passe").fill(MOT_DE_PASSE);
+  await page.getByRole("button", { name: "Se connecter" }).click();
+  await expect(page.getByRole("link", { name: "Journal" })).toBeVisible();
+  await page.getByRole("link", { name: "Journal" }).click();
+  await expect(page.getByRole("heading", { name: "Journal des visites" })).toBeVisible();
+  await expect(page.getByRole("table")).toBeVisible();
+  const csv = await page.request.get("/api/export");
+  expect(csv.headers()["content-type"]).toContain("text/csv");
+  await page.getByRole("link", { name: "Entreprises" }).click();
+  await expect(page.getByText("La reconnaissance des entreprises n'est pas activée")).toBeVisible();
+  await page.getByRole("button", { name: "Déconnexion" }).click();
+  await expect(page).toHaveURL(/connexion/);
+});
+
+const ECRANS = ["/app/", "/app/temps-reel", "/app/installer", "/app/connexion"];
+
+for (const chemin of ECRANS) {
+  test(`${chemin} : aucune violation axe, clair et sombre`, async ({ page }) => {
+    await page.goto(chemin);
+    await page.waitForLoadState("networkidle");
+    await sansViolation(page, `${chemin} clair`);
+    await theme(page, true);
+    await sansViolation(page, `${chemin} sombre`);
+  });
+}
+
+test("écrans connectés : aucune violation axe", async ({ page }) => {
+  await seConnecter(page);
+  for (const chemin of ["/app/journal", "/app/entreprises"]) {
+    await page.goto(chemin);
+    await page.waitForLoadState("networkidle");
+    await sansViolation(page, chemin);
+  }
+});
+
+test("mobile : tableau de bord sans débordement ni violation", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/app/");
+  await page.waitForLoadState("networkidle");
+  await sansDebordement(page);
+  await sansViolation(page, "tableau de bord mobile");
+});

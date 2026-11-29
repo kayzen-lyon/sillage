@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+<!--#include head-->
+    <title>Installer Sillage sur Cloudflare : guide pas à pas</title>
+    <meta name="description" content="Déployer Sillage sur votre compte Cloudflare gratuit en dix minutes : base D1, Worker, mot de passe et balise de mesure." />
+    <link rel="canonical" href="https://sillage.kayzen-lyon.com/installation/" />
+  </head>
+  <body>
+<!--#include header-->
+    <main id="contenu" class="pt-16">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <h1 class="text-4xl font-bold text-foreground sm:text-5xl">Installation</h1>
+        <p class="mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">Sillage tourne sur votre propre compte Cloudflare. Il vous faut un compte gratuit, Node.js 20 ou plus récent, et une dizaine de minutes.</p>
+
+        <div class="mt-12 grid gap-12 lg:grid-cols-[220px_1fr]">
+          <nav aria-label="Sommaire" class="hidden lg:block">
+            <ul class="sticky top-24 space-y-2 text-sm">
+              <li><a class="text-muted-foreground hover:text-foreground" href="#deployer">Déployer</a></li>
+              <li><a class="text-muted-foreground hover:text-foreground" href="#balise">Ajouter la balise</a></li>
+              <li><a class="text-muted-foreground hover:text-foreground" href="#options">Options</a></li>
+              <li><a class="text-muted-foreground hover:text-foreground" href="#mise-a-jour">Mettre à jour depuis la 1.0</a></li>
+              <li><a class="text-muted-foreground hover:text-foreground" href="#limites">Limites de l'offre gratuite</a></li>
+            </ul>
+          </nav>
+          <div class="prose-sillage min-w-0">
+            <h2 id="deployer">Déployer</h2>
+            <p>Récupérez le code et installez ses dépendances :</p>
+            <pre><code>git clone https://github.com/kayzen-lyon/sillage.git
+cd sillage
+npm install
+npx wrangler login</code></pre>
+            <p>Créez la base de données, puis recopiez l'identifiant affiché (<code>database_id</code>) dans <code>wrangler.jsonc</code> :</p>
+            <pre><code>npx wrangler d1 create sillage</code></pre>
+            <p>Toujours dans <code>wrangler.jsonc</code>, remplacez <code>ALLOWED_SITES</code> par vos domaines, séparés par des virgules (par exemple <code>www.mon-site.fr,mon-site.fr</code>). Seuls ces sites peuvent envoyer des visites.</p>
+            <p>Créez les tables, choisissez le mot de passe du tableau de bord, puis déployez :</p>
+            <pre><code>npm run db:init
+npx wrangler secret put DASHBOARD_PASSWORD
+npm run deploy</code></pre>
+            <p>Wrangler affiche l'adresse du Worker, du type <code>https://sillage.votre-compte.workers.dev</code>. Le tableau de bord est à l'adresse <code>/app/</code> de ce Worker. Vous pouvez aussi lui donner un sous-domaine à vous dans <code>wrangler.jsonc</code> (rubrique <code>routes</code>, avec <code>custom_domain</code>).</p>
+
+            <h2 id="balise">Ajouter la balise</h2>
+            <p>Collez cette ligne dans l'en-tête (<code>&lt;head&gt;</code>) de chaque page, en remplaçant l'adresse par celle de votre Worker :</p>
+            <div class="relative">
+              <pre><code id="extrait-balise">&lt;script defer src="https://sillage.votre-compte.workers.dev/s.js"&gt;&lt;/script&gt;</code></pre>
+              <button type="button" class="bouton-bord absolute right-2 top-2 min-h-[36px] px-3 text-xs" data-copier="extrait-balise">Copier</button>
+            </div>
+            <p>La balise pèse moins de 2 Ko compressée. Elle n'envoie rien si le navigateur émet le signal Global Privacy Control, ni si le visiteur a refusé la mesure (<code>sillage.refuser()</code>). Ajouter <code>?sillage=exclure</code> à une adresse de votre site écarte votre propre appareil.</p>
+
+            <h2 id="options">Options</h2>
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Options, tableau défilable"><table>
+              <thead><tr><th scope="col">Réglage</th><th scope="col">Effet</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-sillage="nom"</code></td><td>Sur un bouton ou un lien : compte un objectif à chaque clic. En JavaScript : <code>sillage.objectif("nom")</code>.</td></tr>
+                <tr><td><code>/v.js</code></td><td>Second script facultatif : mesure LCP, INP et CLS (Web Vitals), sans lien avec le visiteur.</td></tr>
+                <tr><td><code>PUBLIC_SITES</code></td><td>Sites dont les statistiques sont lisibles sans connexion, comme une démonstration. Jamais les entreprises, le journal ni l'export.</td></tr>
+                <tr><td><code>SITE_PASSWORDS</code></td><td>Secret JSON <code>{"www.a.fr": "mot de passe"}</code> : un accès limité à un seul site, pour un client.</td></tr>
+                <tr><td><code>ENTREPRISES</code></td><td>« 1 » active la reconnaissance des entreprises. Lisez d'abord la page <a href="/confidentialite/">confidentialité</a>.</td></tr>
+                <tr><td><code>HIT_KEY</code></td><td>Secret qui autorise votre serveur à signaler les robots d'IA sur <code>/api/hit</code>.</td></tr>
+                <tr><td><code>RETENTION_MONTHS</code></td><td>Conservation des pages vues brutes, 13 mois par défaut. Les totaux par jour sont gardés 25 mois.</td></tr>
+              </tbody>
+            </table></div>
+
+            <h2 id="mise-a-jour">Mettre à jour depuis la 1.0</h2>
+            <p>Récupérez la nouvelle version, ajoutez les tables d'agrégats, puis redéployez :</p>
+            <pre><code>git pull
+npm install
+npx wrangler d1 execute sillage --remote --file worker/migrations/0005-v2.0.sql
+npm run deploy</code></pre>
+            <p>Dans <code>wrangler.jsonc</code>, la rubrique <code>triggers</code> doit contenir les deux tâches planifiées : <code>"*/15 * * * *"</code> (calcul des totaux) et <code>"17 4 * * *"</code> (purge). Les jours passés sont rattrapés automatiquement, quelques jours à chaque passage.</p>
+
+            <h2 id="limites">Limites de l'offre gratuite</h2>
+            <p>L'offre gratuite de Cloudflare permet 100 000 requêtes par jour sur les Workers, et 100 000 lignes écrites et 5 millions de lignes lues par jour sur D1. En pratique, Sillage tient environ <strong>20 000 pages vues par jour</strong> pour l'ensemble de vos sites. Au-delà, l'offre payante de Cloudflare (Workers Paid) prend le relais ; Sillage lui-même reste gratuit.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+<!--#include footer-->
+  </body>
+</html>

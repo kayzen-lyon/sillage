@@ -23,6 +23,9 @@
   "include": [
     "dashboard/src",
     "shared",
-    "vite.config.ts"
+    "web/site.ts",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "lingui.config.ts"
   ]
 }

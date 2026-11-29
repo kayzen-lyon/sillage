@@ -9,12 +9,14 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/app/*", "/robots.txt"]
   },
   "vars": {
     // Domaines autorisés à envoyer des visites, séparés par des virgules.
     "ALLOWED_SITES": "www.example.com,example.com",
+    // Sites lisibles sans connexion (démonstration publique), facultatif.
+    "PUBLIC_SITES": "",
     // Durée de conservation des pages vues, en mois.
     "RETENTION_MONTHS": "13",
     // Reconnaissance des entreprises : « 1 » pour l'activer (lire le README avant).
@@ -29,6 +31,6 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "sillage", "database_id": "REMPLACER-PAR-L-ID-DE-VOTRE-BASE" }
   ],
-  // Purge quotidienne : pages vues trop anciennes, sel de la veille, essais de connexion.
-  "triggers": { "crons": ["17 4 * * *"] }
+  // Toutes les 15 minutes : totaux des jours clos. À 4 h 17 : purge des données trop anciennes.
+  "triggers": { "crons": ["*/15 * * * *", "17 4 * * *"] }
 }

@@ -1,0 +1,29 @@
+{
+  // Instance de KAYZEN : site et démonstration publique sur sillage.kayzen-lyon.com.
+  // Déploiement : npm run build && npx wrangler deploy -c wrangler.kayzen.jsonc
+  // Pour votre propre installation, partez de wrangler.jsonc.
+  "name": "sillage",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "sillage.kayzen-lyon.com", "custom_domain": true }],
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/app/*", "/robots.txt"]
+  },
+  "vars": {
+    "ALLOWED_SITES": "sillage.kayzen-lyon.com",
+    "PUBLIC_SITES": "sillage.kayzen-lyon.com",
+    "RETENTION_MONTHS": "13",
+    "ENTREPRISES": "0",
+    "CIBLE": "{}",
+    "ALERTES": "[]",
+    "INDEXER": "1"
+  },
+  // Base créée dans l'Union européenne (juridiction « eu »).
+  "d1_databases": [{ "binding": "DB", "database_name": "sillage", "database_id": "bd6b95c1-6720-427a-b72f-ac7cfc006e91" }],
+  "triggers": { "crons": ["*/15 * * * *", "17 4 * * *"] },
+  "observability": { "enabled": true }
+}

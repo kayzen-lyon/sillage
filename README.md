@@ -2,7 +2,9 @@
 
 Savoir qui visite votre site, d'où il vient et ce qu'il lit, **sans cookie, sans bandeau de consentement et sans payer de service tiers**.
 
-Sillage est une petite balise (1,4 Ko compressé) et un Worker Cloudflare qui tourne sur l'offre **gratuite** de Cloudflare Workers et D1 : pas de serveur à louer, aucun ordinateur à laisser allumé, en ligne jour et nuit. Pour chaque visite, il donne :
+Site et démonstration en direct : **https://sillage.kayzen-lyon.com**. Sillage est édité par KAYZEN.
+
+Sillage est une petite balise (moins de 2 Ko compressée) et un Worker Cloudflare qui tourne sur l'offre **gratuite** de Cloudflare Workers et D1 : pas de serveur à louer, aucun ordinateur à laisser allumé, en ligne jour et nuit. Pour chaque visite, il donne :
 
 - la ville approximative et le réseau d'accès (opérateur grand public, entreprise ou organisation, hébergeur, relais privé comme iCloud Private Relay) ;
 - l'appareil, le navigateur et le système ;
@@ -35,14 +37,14 @@ Il vous faut un compte Cloudflare gratuit et Node.js 20 ou plus récent.
 
 1. **Récupérer le code et installer**
    ```bash
-   git clone <adresse-du-dépôt> sillage && cd sillage
+   git clone https://github.com/kayzen-lyon/sillage.git && cd sillage
    npm install
    npx wrangler login
    ```
 2. **Indiquer vos sites** dans `wrangler.jsonc`, variable `ALLOWED_SITES` : les domaines exacts qui enverront des visites, séparés par des virgules (par exemple `www.example.com,example.com`).
 3. **Créer la base**
    ```bash
-   npx wrangler d1 create sillage
+   npx wrangler d1 create sillage --jurisdiction eu
    ```
    Copiez l'identifiant affiché (`database_id`) dans `wrangler.jsonc`, puis créez les tables :
    ```bash
@@ -61,7 +63,9 @@ Il vous faut un compte Cloudflare gratuit et Node.js 20 ou plus récent.
    ```html
    <script defer src="https://sillage.<votre-compte>.workers.dev/s.js"></script>
    ```
-7. Ouvrez l'adresse du Worker, connectez-vous : les visites arrivent quelques secondes après leur passage.
+7. Ouvrez l'adresse du Worker suivie de `/app/`, connectez-vous : les visites arrivent quelques secondes après leur passage. La page d'accueil du Worker présente Sillage ; le fichier `wrangler.kayzen.jsonc` montre une installation complète avec un sous-domaine (`custom_domain`).
+
+Pour rendre les statistiques d'un site lisibles sans connexion, comme une démonstration, ajoutez-le à `PUBLIC_SITES`. Les entreprises, le journal des visites et l'export restent toujours privés.
 
 Pour ne pas compter vos propres visites, ouvrez une fois votre site avec `?sillage=exclure` à la fin de l'adresse, sur chacun de vos appareils (`?sillage=inclure` annule).
 
@@ -143,8 +147,11 @@ npm install
 npx wrangler d1 execute sillage --remote --file worker/migrations/0002-v0.2.sql   # depuis la v0.1
 npx wrangler d1 execute sillage --remote --file worker/migrations/0003-v0.3.sql   # depuis la v0.2
 npx wrangler d1 execute sillage --remote --file worker/migrations/0004-v1.0.sql   # depuis la v0.3
+npx wrangler d1 execute sillage --remote --file worker/migrations/0005-v2.0.sql   # depuis la v1.0
 npm run deploy
 ```
+
+Depuis la 2.0, la rubrique `triggers` de `wrangler.jsonc` contient deux tâches : `"*/15 * * * *"` calcule les totaux des jours clos (quelques jours par passage, les jours passés sont rattrapés seuls) et `"17 4 * * *"` purge les données trop anciennes. Reportez-les dans votre configuration.
 
 ## Mettre à jour depuis la v0.1 (rappel)
 
@@ -176,7 +183,7 @@ Le nom trouvé est rapproché d'un SIREN par l'[API Recherche d'entreprises](htt
 
 ### Score et cible
 
-Réglez l'entreprise idéale dans `CIBLE` (codes NAF ou leurs débuts, tranches d'effectif INSEE, codes région, pages à fort intérêt, seuil). L'onglet « Entreprises » classe les entreprises par score et détaille chaque point : activité visée, taille, région, pages vues, retour sur plusieurs jours, visite récente.
+Réglez l'entreprise idéale dans `CIBLE` (codes NAF ou leurs débuts, tranches d'effectif INSEE, codes région, pages à fort intérêt, seuil). Le score sert aux alertes ci-dessous ; l'onglet « Entreprises » de la 2.0 liste les entreprises de la période avec leurs pages vues, leurs jours de visite et leur dernière visite.
 
 ### Alertes
 
@@ -192,11 +199,11 @@ Avec le secret `WEBHOOK_SECRET` (`npx wrangler secret put WEBHOOK_SECRET`), chaq
 
 ### Export
 
-Le bouton « Exporter (CSV) » du tableau de bord télécharge les pages vues de la période, avec l'entreprise et son SIREN quand ils sont connus.
+Le bouton « Exporter en CSV » de l'onglet « Journal » télécharge les pages vues de la période, avec l'entreprise et son SIREN quand ils sont connus.
 
 ## Limites de l'offre gratuite de Cloudflare
 
-100 000 requêtes par jour pour le Worker et 100 000 lignes écrites par jour dans D1 ([Workers](https://developers.cloudflare.com/workers/platform/limits/), [D1](https://developers.cloudflare.com/d1/platform/pricing/)). Une page vue coûte une requête et une ligne, plus une mise à jour à la sortie, et chaque événement une requête et une ligne : comptez environ 40 000 pages vues par jour au maximum.
+100 000 requêtes par jour pour le Worker et 100 000 lignes écrites par jour dans D1 ([Workers](https://developers.cloudflare.com/workers/platform/limits/), [D1](https://developers.cloudflare.com/d1/platform/pricing/)). Une page vue coûte une requête et une ligne, plus une mise à jour à la sortie et les écritures des index ; les totaux quotidiens et les vues filtrées lisent des lignes (5 millions par jour). Comptez environ **20 000 pages vues par jour** au maximum pour l'ensemble de vos sites. Les versions 1.x annonçaient 40 000 : ce chiffre oubliait les écritures des index.
 
 ## Ce qu'il faut savoir
 
@@ -207,21 +214,36 @@ Le bouton « Exporter (CSV) » du tableau de bord télécharge les pages vues de
 ## Développer
 
 ```bash
-npm run db:init:local
-npx wrangler dev --var ALLOWED_SITES:site.test --var DASHBOARD_PASSWORD:un-mot-de-passe-de-test
-npm test          # dont les tests d'intégration du Worker sur SQLite (Node 22.5 ou plus récent)
-npm run verify   # construction, tests, poids de la balise, absence de clé
+npm run build
+npm run e2e:preparer   # base locale remplie de visites fictives
+npm run local:essai    # Worker local sur http://localhost:8790, mot de passe essai-local-sillage
+npm test               # tests unitaires et d'intégration du Worker (Node 22.5 ou plus récent)
+npm run e2e            # tests de bout en bout Playwright, audit axe-core, captures
+npm run verify         # tout ce qui précède, plus le poids de la balise et l'absence de clé
 ```
 
-Structure : `tag/` la balise, `worker/` le Worker, le schéma SQL et les migrations, `dashboard/` le tableau de bord (React), `shared/` les types communs, `test/` les tests.
+Les textes du tableau de bord sont en français ; leur traduction anglaise est dans `dashboard/src/locales/en.json` (`npm run i18n` signale tout texte non traduit).
+
+Structure : `tag/` la balise, `worker/` le Worker (Hono), le schéma SQL, les agrégats et les migrations, `web/` le site et la page de l'application, `dashboard/` le tableau de bord (React, TanStack Router et Query, React Aria, Lingui), `shared/` les types communs, `test/` les tests, `docs/captures/` les captures clair, sombre et mobile.
 
 ## Feuille de route
 
 - **v0.1** : balise, Worker, tableau de bord, plusieurs sites, installation documentée.
 - **v0.2** : un accès par site, événements automatiques (clic sortant, téléchargement, formulaire envoyé, téléphone, e-mail, objectifs), temps de lecture actif et défilement, onglet des robots d'IA.
 - **v0.3** : reconnaissance des entreprises (table partagée, RDAP, DNS inverse, rapprochement SIREN avec l'API publique Recherche d'entreprises), entreprises individuelles toujours masquées, score expliqué, alertes signées, export CSV.
-- **v1.0** (cette version) : module Web Vitals et erreurs, mode « avec consentement », audit d'accessibilité WCAG 2.2 AA ([docs/accessibilite.md](docs/accessibilite.md)), dossier de conformité RGPD ([docs/conformite.md](docs/conformite.md)).
+- **v1.0** : module Web Vitals et erreurs, mode « avec consentement », audit d'accessibilité WCAG 2.2 AA ([docs/accessibilite.md](docs/accessibilite.md)), dossier de conformité RGPD ([docs/conformite.md](docs/conformite.md)).
+
+- **v2.0** (cette version) : statistiques calculées par le serveur (totaux quotidiens écrits une fois, plus de limite de 20 000 lignes), comparaison de périodes, dates libres, filtres combinables dans l'adresse, carte du monde, temps réel, démonstration publique, tableau de bord en français et en anglais, site de présentation.
 
 ## Licence
 
-[MIT](LICENSE).
+Depuis la version 2.0, Sillage est distribué sous **Business Source License 1.1** ([LICENSE](LICENSE)) :
+
+- usage gratuit, production comprise, pour mesurer les sites que vous possédez ou exploitez vous-même ;
+- une licence commerciale est nécessaire pour l'installer pour des clients ou le proposer comme service hébergé ou géré (contact@kayzen-lyon.fr) ;
+- chaque version passe automatiquement sous licence Apache 2.0 quatre ans après sa publication ;
+- les versions 0.1.0 à 1.0.0 restent sous licence MIT.
+
+> **À faire relire par un juriste.** Le texte de la licence et ses paramètres ont été rédigés sans avis juridique. Faites-les valider avant d'accorder une licence commerciale.
+
+Composants tiers : [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -1,6 +1,4 @@
-import type { Cible } from "./score";
-
-/** Une page vue, telle que GET /api/data la renvoie (worker/index.ts). */
+/** Une page vue (table visites). */
 export interface PageVue {
   id: number;
   /** UTC, « AAAA-MM-JJ HH:MM:SS ». */
@@ -73,26 +71,4 @@ export interface OrganisationVue {
   region: string | null;
   source: string | null;
   confiance: string | null;
-}
-
-export interface Donnees {
-  jours: number;
-  /** Sites que la session peut voir, pour le sélecteur. */
-  sites: string[];
-  /** Site affiché, ou null pour tous. */
-  site: string | null;
-  /** « * » pour l'accès à tous les sites, sinon le seul site autorisé. */
-  acces: string;
-  pages: PageVue[];
-  evenements: Evenement[];
-  robots: PassageRobot[];
-  /** Mesures du module v.js sur la période (les plus récentes d'abord). */
-  performances: Performance[];
-  /** Entreprises des visites de la période (vide si ENTREPRISES n'est pas activé). */
-  organisations: OrganisationVue[];
-  entreprisesActives: boolean;
-  /** Cible réglée dans CIBLE, pour le score. */
-  cible: Cible;
-  /** true si la limite de lignes a coupé la période. */
-  tronque: boolean;
 }

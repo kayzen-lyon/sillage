@@ -1,0 +1,123 @@
+// Appels à l'API du Worker, via TanStack Query.
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import type { DimensionTop, LigneTop, ReponseStats, Session } from "../../shared/stats";
+import { parametres, type Recherche } from "./recherche";
+
+export class ErreurApi extends Error {
+  constructor(
+    public statut: number,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+export async function lireApi<T>(chemin: string, params?: URLSearchParams): Promise<T> {
+  const r = await fetch(`/api/${chemin}${params ? `?${params}` : ""}`, { credentials: "same-origin" });
+  if (!r.ok) {
+    let message = `Erreur ${r.status}`;
+    try {
+      message = ((await r.json()) as { erreur?: string }).erreur ?? message;
+    } catch {
+      /* corps illisible */
+    }
+    throw new ErreurApi(r.status, message);
+  }
+  return (await r.json()) as T;
+}
+
+const sansNouvelEssai401 = (n: number, e: Error) => !(e instanceof ErreurApi && e.statut < 500) && n < 2;
+
+export const useSession = () =>
+  useQuery({ queryKey: ["session"], queryFn: () => lireApi<Session>("session"), retry: sansNouvelEssai401, staleTime: 60_000 });
+
+const commun = { placeholderData: keepPreviousData, retry: sansNouvelEssai401, staleTime: 30_000 } as const;
+
+export const useStats = (r: Recherche) =>
+  useQuery({ queryKey: ["stats", r], queryFn: () => lireApi<ReponseStats>("stats", parametres(r, r.comparer ? { comparer: "1" } : {})), ...commun });
+
+export const useTop = (r: Recherche, dim: DimensionTop, limite = 9) =>
+  useQuery({ queryKey: ["top", dim, limite, r], queryFn: () => lireApi<{ lignes: LigneTop[] }>("top", parametres(r, { dim, limite: String(limite) })), ...commun });
+
+export interface LigneEvenement {
+  type: string;
+  cible: string;
+  n: number;
+  visiteurs: number;
+}
+export const useEvenements = (r: Recherche) =>
+  useQuery({ queryKey: ["evenements", r], queryFn: () => lireApi<{ lignes: LigneEvenement[] }>("evenements", parametres(r)), ...commun });
+
+export const useRobots = (r: Recherche) =>
+  useQuery({
+    queryKey: ["robots", r],
+    queryFn: () => lireApi<{ robots: { robot: string; editeur: string; n: number }[]; pages: { page: string; n: number }[] }>("robots", parametres(r)),
+    ...commun,
+  });
+
+export interface Mesures {
+  n: number;
+  lcp: number | null;
+  inp: number | null;
+  cls: number | null;
+}
+export const usePerformances = (r: Recherche) =>
+  useQuery({ queryKey: ["performances", r], queryFn: () => lireApi<{ global: Mesures; pages: (Mesures & { page: string })[] }>("performances", parametres(r)), ...commun });
+
+export const useTempsReel = (site?: string) =>
+  useQuery({
+    queryKey: ["temps-reel", site],
+    queryFn: () => lireApi<{ visiteurs: number; pages: LigneTop[] }>("temps-reel", site ? new URLSearchParams({ site }) : undefined),
+    refetchInterval: 30_000,
+    refetchIntervalInBackground: false,
+    retry: sansNouvelEssai401,
+  });
+
+export interface Entreprise {
+  cle: string;
+  masquee: boolean;
+  nom: string | null;
+  siren: string | null;
+  naf: string | null;
+  effectif: string | null;
+  categorie: string | null;
+  commune: string | null;
+  confiance: string | null;
+  pv: number;
+  jours: number;
+  derniere: string;
+  pages: string[];
+}
+export const useEntreprises = (r: Recherche, actif: boolean) =>
+  useQuery({ queryKey: ["entreprises", r], queryFn: () => lireApi<{ actives: boolean; lignes: Entreprise[] }>("entreprises", parametres(r)), enabled: actif, ...commun });
+
+export interface LigneJournal {
+  id: number;
+  date: string;
+  site: string;
+  page: string;
+  provenance: string | null;
+  pays: string | null;
+  ville: string | null;
+  appareil: string | null;
+  navigateur: string | null;
+  systeme: string | null;
+  duree: number | null;
+  defilement: number | null;
+  visiteur: string | null;
+}
+export const useJournal = (r: Recherche, actif: boolean) =>
+  useQuery({ queryKey: ["journal", r], queryFn: () => lireApi<{ lignes: LigneJournal[] }>("journal", parametres(r)), enabled: actif, ...commun });
+
+export async function connecter(motDePasse: string): Promise<void> {
+  const r = await fetch("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ motDePasse }) });
+  if (!r.ok) throw new ErreurApi(r.status, ((await r.json().catch(() => ({}))) as { erreur?: string }).erreur ?? `Erreur ${r.status}`);
+}
+
+export const deconnecter = () => fetch("/api/logout", { method: "POST" });
+
+declare module "@tanstack/react-query" {
+  interface Register {
+    defaultError: Error;
+  }
+}

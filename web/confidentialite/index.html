@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+<!--#include head-->
+    <title>Confidentialité et RGPD : comment Sillage mesure sans cookie</title>
+    <meta name="description" content="Ce que Sillage enregistre, ce qu'il n'enregistre jamais, la base légale, la durée de conservation et vos droits. Politique de confidentialité de ce site." />
+    <link rel="canonical" href="https://sillage.kayzen-lyon.com/confidentialite/" />
+  </head>
+  <body>
+<!--#include header-->
+    <main id="contenu" class="pt-16">
+      <div class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:py-20">
+        <h1 class="text-4xl font-bold text-foreground">Confidentialité</h1>
+        <div class="prose-sillage mt-6">
+          <p>Cette page décrit le fonctionnement de Sillage et sert de politique de confidentialité au site sillage.kayzen-lyon.com. Elle décrit un outil ; elle ne remplace pas l'avis d'un juriste sur votre propre traitement.</p>
+
+          <h2>Ce que Sillage enregistre</h2>
+          <p>Pour chaque page vue : la page consultée, le domaine du site de provenance s'il est externe, la campagne d'un lien (paramètres utm), le pays, la région et la ville approximatives et le réseau d'accès déduits par Cloudflare, le type d'appareil, de navigateur et de système, le temps de lecture actif et la part de la page parcourue.</p>
+          <p>Pour relier les pages vues d'une même journée, le serveur calcule une <strong>empreinte du jour</strong> : SHA-256 d'une clé tirée au hasard chaque jour, du site, de l'adresse IP et du navigateur, tronquée. La clé est effacée le lendemain : l'empreinte ne peut plus être recalculée à partir d'une adresse, ni rapprochée d'un autre jour.</p>
+
+          <h2>Ce que Sillage n'enregistre jamais</h2>
+          <ul>
+            <li>L'adresse IP, ni le texte complet du navigateur (User-Agent).</li>
+            <li>Un cookie, ou tout autre identifiant sur l'appareil du visiteur. La seule écriture possible est le refus de la mesure, à la demande du visiteur.</li>
+            <li>Une empreinte du navigateur (polices, écran, cartes graphiques) : Sillage n'en calcule aucune.</li>
+            <li>Ce que le visiteur saisit dans un formulaire.</li>
+            <li>Le nom d'une entreprise individuelle, ou d'une entreprise dont l'effectif est inconnu.</li>
+          </ul>
+
+          <h2>Base légale et consentement</h2>
+          <p>Sillage ne lit ni n'écrit rien sur l'appareil du visiteur : la règle du consentement préalable aux traceurs (article 82 de la loi Informatique et Libertés) ne s'applique pas. Le traitement repose sur l'<strong>intérêt légitime</strong> de l'éditeur à mesurer la fréquentation de son site (article 6.1.f du RGPD). Le visiteur peut s'y opposer à tout moment, et le signal Global Privacy Control de son navigateur est respecté.</p>
+          <p>La reconnaissance des entreprises est désactivée par défaut. Si vous l'activez, le bloc d'adresses de la connexion est rapproché des registres publics (RIPE, répertoire SIRENE) ; seule une empreinte du bloc est gardée, et seules les personnes morales employeuses sont nommées. Vous devez alors le mentionner dans votre politique de confidentialité.</p>
+
+          <h2>Durées de conservation</h2>
+          <table>
+            <thead><tr><th scope="col">Donnée</th><th scope="col">Durée</th></tr></thead>
+            <tbody>
+              <tr><td>Clé de l'empreinte du jour</td><td>Effacée le lendemain</td></tr>
+              <tr><td>Pages vues et événements</td><td>13 mois (réglable)</td></tr>
+              <tr><td>Totaux par jour, sans empreinte</td><td>25 mois</td></tr>
+              <tr><td>Entreprises reconnues</td><td>30 jours, puis nouvelle recherche</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Hébergement</h2>
+          <p>Chaque installation de Sillage tourne sur le compte Cloudflare de celui qui l'installe : les données restent chez lui. Pour ce site, la base de données est hébergée par Cloudflare dans l'Union européenne. Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis.</p>
+
+          <h2>Sur ce site</h2>
+          <p>Ce site mesure sa propre audience avec Sillage, sans reconnaissance des entreprises. Ses statistiques agrégées sont publiques, sur la <a href="/app/">démo en direct</a> : elles ne contiennent ni empreinte, ni journal des visites. Le tableau de bord dépose un cookie de session, strictement nécessaire, seulement si vous vous y connectez.</p>
+          <p>Responsable du traitement : KAYZEN, 6 rue Pierre Termier, 69009 Lyon. Pour exercer vos droits d'accès, d'effacement ou d'opposition : <a href="mailto:contact@kayzen-lyon.fr">contact@kayzen-lyon.fr</a>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+          <div class="not-prose mt-6 rounded-xl border border-border bg-card p-5">
+            <p class="text-sm text-foreground" id="sillage-etat" aria-live="polite">Les statistiques de fréquentation sont actives sur ce navigateur.</p>
+            <button type="button" class="bouton-bord mt-3" id="sillage-bouton">Refuser les statistiques de fréquentation</button>
+          </div>
+
+          <h2>Pour votre propre site</h2>
+          <p>Le dépôt contient un <a href="https://github.com/kayzen-lyon/sillage/blob/main/docs/confidentialite.md">modèle de paragraphe</a> pour votre politique de confidentialité, et une <a href="https://github.com/kayzen-lyon/sillage/blob/main/docs/conformite.md">fiche de conformité</a> à verser à votre registre des traitements.</p>
+        </div>
+      </div>
+    </main>
+<!--#include footer-->
+  </body>
+</html>

@@ -1,9 +1,10 @@
-// Garde-fou : le dépôt ne doit contenir ni nom de client, ni clé, ni fichier .env.
+// Garde-fou : le dépôt ne doit contenir ni clé, ni fichier .env.
+// Depuis la 2.0, KAYZEN est l'éditeur et le concédant de la licence : son nom est admis.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const IGNORES = new Set(["node_modules", "dist", ".git", ".wrangler", "check-neutre.mjs"]);
-const INTERDITS = [/kayzen/i, /sk-[A-Za-z0-9]{20,}/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/];
+const IGNORES = new Set(["node_modules", "dist", ".git", ".wrangler", "test-results", "playwright-report", "check-neutre.mjs"]);
+const INTERDITS = [/sk-[A-Za-z0-9]{20,}/, /AKIA[0-9A-Z]{16}/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/];
 const fautes = [];
 
 const parcourir = (dossier) => {
@@ -13,8 +14,7 @@ const parcourir = (dossier) => {
     if (statSync(chemin).isDirectory()) parcourir(chemin);
     else if (/^\.env/.test(nom) && nom !== ".env.example") fautes.push(`${chemin} : fichier d'environnement`);
     else {
-      // Seule mention admise : l'adresse du dépôt lui-même.
-      const contenu = readFileSync(chemin, "utf8").replaceAll("github.com/kayzen-lyon/sillage", "");
+      const contenu = readFileSync(chemin, "utf8");
       for (const motif of INTERDITS) if (motif.test(contenu)) fautes.push(`${chemin} : ${motif}`);
     }
   }
@@ -24,4 +24,4 @@ if (fautes.length) {
   console.error(fautes.join("\n"));
   process.exit(1);
 }
-console.log("Aucun nom de client, aucune clé, aucun fichier .env.");
+console.log("Aucune clé, aucun fichier .env.");

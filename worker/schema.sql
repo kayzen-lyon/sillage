@@ -98,3 +98,30 @@ CREATE TABLE IF NOT EXISTS sels (jour TEXT PRIMARY KEY, valeur TEXT NOT NULL);
 
 -- Mots de passe refusés (limite les essais de connexion).
 CREATE TABLE IF NOT EXISTS echecs (date TEXT NOT NULL DEFAULT (datetime('now')));
+
+-- v2.0 : agrégats quotidiens écrits une fois par la tâche planifiée (worker/agreger.ts).
+-- Les visiteurs sont comptés par jour : les additionner sur plusieurs jours est exact.
+CREATE TABLE IF NOT EXISTS agregats (
+  site TEXT NOT NULL,
+  jour TEXT NOT NULL,
+  dim TEXT NOT NULL,         -- page, entree, provenance, pays, ville, appareil, navigateur, systeme, campagne
+  valeur TEXT NOT NULL,
+  pv INTEGER NOT NULL,       -- pages vues
+  visiteurs INTEGER NOT NULL,
+  PRIMARY KEY (site, dim, jour, valeur)
+) WITHOUT ROWID;
+
+-- Totaux d'un jour clos : pages vues, visiteurs, visiteurs d'une seule page, lecture.
+CREATE TABLE IF NOT EXISTS jours (
+  site TEXT NOT NULL,
+  jour TEXT NOT NULL,
+  pv INTEGER NOT NULL,
+  visiteurs INTEGER NOT NULL,
+  rebonds INTEGER NOT NULL,
+  duree INTEGER NOT NULL,    -- somme des secondes de lecture signalées
+  lectures INTEGER NOT NULL, -- pages vues dont la lecture a été signalée
+  PRIMARY KEY (site, jour)
+) WITHOUT ROWID;
+
+-- Dernier jour agrégé par site (clé « agrege:<site> », valeur AAAA-MM-JJ).
+CREATE TABLE IF NOT EXISTS etat (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL);

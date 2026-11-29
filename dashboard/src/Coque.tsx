@@ -1,0 +1,209 @@
+// Mise en page commune : barre du haut (bascules au même endroit que sur Nexus),
+// onglets, filtres actifs, bandeau de démonstration, pied de page.
+import { Trans, useLingui } from "@lingui/react/macro";
+import { useQueryClient } from "@tanstack/react-query";
+import { Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
+import { LogIn, LogOut, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import type { DimensionFiltre } from "../../shared/stats";
+import { deconnecter, ErreurApi, useSession } from "./api";
+import { BasculeTheme, ChoixLangue, ChoixPeriode, ChoixSite, Comparer } from "./composants/Commandes";
+import { Erreur } from "./composants/Etats";
+import { useMaj, useRecherche } from "./etat";
+import { nomPays } from "./format";
+import { i18n, type Langue } from "./i18n";
+
+function Logo() {
+  return (
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" className="shrink-0">
+      <rect width="32" height="32" rx="9" fill="hsl(var(--navy-deep))" />
+      <path d="M6 20c4-1 7-5 10-5s6 4 10 5" fill="none" stroke="hsl(var(--gold-bright))" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M9 24.5c3-.6 5-3 7-3s4 2.4 7 3" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="16" cy="10" r="2.6" fill="#fff" />
+    </svg>
+  );
+}
+
+export function useLibellesDimensions(): Record<DimensionFiltre, string> {
+  const { t } = useLingui();
+  return {
+    page: t`Page`,
+    provenance: t`Provenance`,
+    pays: t`Pays`,
+    ville: t`Ville`,
+    appareil: t`Appareil`,
+    navigateur: t`Navigateur`,
+    systeme: t`Système`,
+    campagne: t`Campagne`,
+  };
+}
+
+function FiltresActifs() {
+  const { t } = useLingui();
+  const r = useRecherche();
+  const maj = useMaj();
+  const libelles = useLibellesDimensions();
+  const filtres = Object.entries(r.filtres ?? {}) as [DimensionFiltre, string][];
+  if (!filtres.length) return null;
+  const valeur = (d: DimensionFiltre, v: string) => (d === "pays" ? nomPays(v) : d === "ville" ? v.split("|")[0] || t`Inconnue` : d === "provenance" && !v ? t`Accès direct` : v || t`Inconnu`);
+  return (
+    <div className="flex flex-wrap items-center gap-2" aria-label={t`Filtres actifs`} role="group">
+      {filtres.map(([d, v]) => (
+        <span key={d} className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-primary/40 bg-primary-soft pl-3 pr-1 text-sm text-foreground">
+          <span className="text-muted-foreground">{libelles[d]}</span>
+          <span className="max-w-[220px] truncate font-semibold">{valeur(d, v)}</span>
+          <button
+            type="button"
+            onClick={() =>
+              maj((s) => {
+                const f = { ...s.filtres };
+                delete f[d];
+                return { ...s, filtres: Object.keys(f).length ? f : undefined };
+              })
+            }
+            className="flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground hover:bg-card hover:text-foreground"
+            aria-label={t`Retirer le filtre ${libelles[d]}`}
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </span>
+      ))}
+      {filtres.length > 1 && (
+        <button type="button" className="min-h-[32px] px-2 text-sm font-semibold text-primary hover:underline" onClick={() => maj((s) => ({ ...s, filtres: undefined }))}>
+          <Trans>Tout effacer</Trans>
+        </button>
+      )}
+    </div>
+  );
+}
+
+export default function Coque() {
+  const { t } = useLingui();
+  const session = useSession();
+  const location = useLocation();
+  const naviguer = useNavigate();
+  const client = useQueryClient();
+  const [langue, setLangue] = useState<Langue>(i18n.locale as Langue);
+  const surConnexion = location.pathname.endsWith("/connexion");
+
+  // Sans session ni démonstration : écran de connexion.
+  useEffect(() => {
+    if (session.error instanceof ErreurApi && session.error.statut === 401 && !surConnexion) naviguer({ to: "/connexion" });
+  }, [session.error, surConnexion, naviguer]);
+
+  const s = session.data;
+  const connecte = !!s && s.acces !== "public";
+  const onglets = [
+    { to: "/", libelle: t`Vue d'ensemble` },
+    { to: "/temps-reel", libelle: t`Temps réel` },
+    ...(connecte ? [{ to: "/entreprises", libelle: t`Entreprises` }, { to: "/journal", libelle: t`Journal` }] : []),
+    { to: "/installer", libelle: t`Installer` },
+  ];
+
+  return (
+    <div className="flex min-h-[100dvh] flex-col bg-sunken">
+      <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-toast focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
+        <Trans>Aller au contenu</Trans>
+      </a>
+      <header className="sticky top-0 z-header border-b border-border bg-background/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          <a href="/" className="flex shrink-0 items-center gap-2.5 rounded-lg" aria-label={t`Sillage, retour au site`}>
+            <Logo />
+            <span className="hidden font-heading text-lg font-bold tracking-tight text-foreground sm:inline">Sillage</span>
+          </a>
+          <div className="flex items-center gap-1">
+            <ChoixLangue langue={langue} changer={setLangue} />
+            <BasculeTheme />
+            {connecte ? (
+              <button
+                type="button"
+                className="relative ml-1 flex min-h-[44px] items-center gap-2 rounded-full px-3 text-sm font-heading font-semibold text-foreground hover:bg-muted"
+                onClick={async () => {
+                  await deconnecter();
+                  client.clear();
+                  naviguer({ to: "/connexion" });
+                }}
+              >
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+                <span className="sr-only sm:not-sr-only">
+                  <Trans>Déconnexion</Trans>
+                </span>
+              </button>
+            ) : (
+              !surConnexion && (
+                <Link to="/connexion" className="bouton-plein ml-1 px-4">
+                  <LogIn className="h-4 w-4" aria-hidden="true" />
+                  <span className="sr-only sm:not-sr-only">
+                    <Trans>Connexion</Trans>
+                  </span>
+                </Link>
+              )
+            )}
+          </div>
+        </div>
+        {!surConnexion && s && (
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <nav aria-label={t`Sections du tableau de bord`} className="-mb-px flex gap-1 overflow-x-auto">
+              {onglets.map((o) => (
+                <Link
+                  key={o.to}
+                  to={o.to}
+                  search={(prev: Record<string, unknown>) => prev}
+                  activeOptions={{ exact: true, includeSearch: false }}
+                  className="flex min-h-[44px] shrink-0 items-center border-b-2 border-transparent px-3 text-sm font-heading font-semibold text-muted-foreground transition-colors hover:text-foreground data-[status=active]:border-primary data-[status=active]:text-foreground"
+                >
+                  {o.libelle}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        )}
+      </header>
+
+      <main id="contenu" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        {session.isError && !(session.error instanceof ErreurApi && session.error.statut === 401) && <Erreur message={session.error.message} reessayer={() => session.refetch()} />}
+        {s && !surConnexion && (
+          <>
+            {s.acces === "public" && (
+              <p className="mb-5 rounded-lg border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
+                <Trans>
+                  Démonstration publique : vous voyez les vraies visites de <strong className="font-semibold text-foreground">{s.sites.join(", ")}</strong>. Les entreprises et le journal des visites ne sont jamais publics.
+                </Trans>
+              </p>
+            )}
+            <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <ChoixSite sites={s.sites} />
+              <ChoixPeriode />
+              <Comparer />
+            </div>
+            <div className="mb-5 empty:hidden">
+              <FiltresActifs />
+            </div>
+          </>
+        )}
+        {(s || surConnexion) && <Outlet />}
+      </main>
+
+      <footer className="border-t border-border bg-background">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-muted-foreground sm:px-6 lg:px-8">
+          <p>
+            <a href="/" className="font-semibold text-foreground hover:underline">
+              Powered by Sillage, by KAYZEN
+            </a>
+          </p>
+          <p className="flex gap-4">
+            <a href="/confidentialite/" className="hover:text-foreground">
+              <Trans>Confidentialité</Trans>
+            </a>
+            <a href="/accessibilite/" className="hover:text-foreground">
+              <Trans>Accessibilité</Trans>
+            </a>
+            <a href="/mentions-legales/" className="hover:text-foreground">
+              <Trans>Mentions légales</Trans>
+            </a>
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}

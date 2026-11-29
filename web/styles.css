@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Polices servies par Sillage lui-même (SIL Open Font License) : aucune requête vers un tiers. */
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/outfit-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Jetons de couleur (HSL), repris de Nexus by KAYZEN. L'accent est le marine
+   (bleu vif en sombre) : pas de terracotta. Contrastes vérifiés au jalon d'accessibilité. */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 215 28% 17%;
+    --surface-sunken: 214 33% 97%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 17%;
+    --primary: 214 62% 33%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 214 70% 95%;
+    --secondary: 214 25% 95%;
+    --secondary-foreground: 215 28% 17%;
+    --muted: 214 25% 95%;
+    --muted-foreground: 215 16% 37%;
+    --accent: 214 52% 25%;
+    --accent-foreground: 0 0% 100%;
+    --navy: 214 52% 25%;
+    --navy-deep: 213 56% 17%;
+    --gold-bright: 41 88% 62%;
+    --kayzen-green: 152 45% 28%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 20% 89%;
+    --border-strong: 214 16% 56%;
+    --input: 214 16% 52%;
+    --ring: 214 62% 33%;
+    --serie: 214 70% 45%;
+    --serie-2: 214 15% 62%;
+    --radius: 0.75rem;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 213 45% 8%;
+    --foreground: 213 30% 94%;
+    --surface-sunken: 213 42% 6%;
+    --card: 213 36% 12%;
+    --card-foreground: 213 30% 94%;
+    --primary: 212 90% 72%;
+    --primary-foreground: 213 45% 9%;
+    --primary-soft: 213 50% 20%;
+    --secondary: 213 30% 17%;
+    --secondary-foreground: 213 30% 94%;
+    --muted: 213 30% 17%;
+    --muted-foreground: 214 22% 74%;
+    --accent: 41 85% 62%;
+    --accent-foreground: 213 45% 10%;
+    --navy: 213 35% 88%;
+    --navy-deep: 213 50% 13%;
+    --gold-bright: 41 85% 62%;
+    --kayzen-green: 152 40% 62%;
+    --destructive: 0 78% 70%;
+    --destructive-foreground: 213 45% 9%;
+    --border: 213 26% 24%;
+    --border-strong: 213 22% 52%;
+    --input: 213 22% 56%;
+    --ring: 212 90% 72%;
+    --serie: 212 90% 68%;
+    --serie-2: 213 15% 48%;
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 80px;
+  }
+  body {
+    @apply bg-background font-body text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection { background: hsl(var(--primary) / 0.2); }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .bouton {
+    @apply relative inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-sm font-heading font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .bouton-plein { @apply bouton bg-primary text-primary-foreground hover:bg-primary/90; }
+  .bouton-bord { @apply bouton border border-border-strong bg-card text-foreground hover:bg-muted; }
+  .bouton-icone {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground;
+  }
+  .lien { @apply font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary; }
+  .prose-sillage { @apply max-w-[68ch] text-[15px] leading-7 text-muted-foreground; }
+  .prose-sillage h2 { @apply mb-3 mt-10 text-xl font-semibold text-foreground; }
+  .prose-sillage h3 { @apply mb-2 mt-6 text-base font-semibold text-foreground; }
+  .prose-sillage p, .prose-sillage ul, .prose-sillage ol { @apply mb-4; }
+  .prose-sillage ul { @apply list-disc pl-5; }
+  .prose-sillage ol { @apply list-decimal pl-5; }
+  .prose-sillage a { @apply lien; }
+  .prose-sillage strong { @apply font-semibold text-foreground; }
+  .prose-sillage code { @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[13px] text-foreground; }
+  .prose-sillage pre { @apply mb-4 overflow-x-auto rounded-lg border border-border bg-sunken p-4 font-mono text-[13px] leading-6 text-foreground; }
+  .prose-sillage pre code { @apply bg-transparent p-0; }
+  .prose-sillage table { @apply mb-4 w-full border-collapse text-sm; }
+  .prose-sillage th { @apply border-b border-border py-2 pr-4 text-left font-semibold text-foreground; }
+  .prose-sillage td { @apply border-b border-border py-2 pr-4 align-top; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
