@@ -6,6 +6,18 @@ Texte à adapter et à faire valider : il décrit le fonctionnement de Sillage, 
 
 > **Statistiques de fréquentation sans cookie.** Pour mesurer la fréquentation du site, nous enregistrons pour chaque page vue : la ville approximative et le réseau d'accès à Internet (opérateur ou organisation) déduits par notre hébergeur, le type d'appareil et de navigateur, la page consultée, le temps passé, le site de provenance et la campagne d'un lien. Pour relier les pages vues au cours d'une même journée, notre serveur calcule une empreinte à partir de votre adresse IP et de votre navigateur, avec une clé tirée au hasard chaque jour et effacée le lendemain : votre adresse IP n'est pas enregistrée et rien n'est déposé sur votre appareil. Fondement : notre intérêt légitime à mesurer la fréquentation du site. Données conservées 13 mois. Vous pouvez vous y opposer avec le bouton ci-dessous ; le signal Global Privacy Control est aussi respecté.
 
+## Si vous ajoutez le module de performances (v.js)
+
+Ajoutez au paragraphe :
+
+> Nous mesurons aussi la vitesse d'affichage et la réactivité des pages, et les erreurs techniques qu'elles rencontrent dans votre navigateur, sans lien avec votre visite.
+
+## Si vous activez le mode « avec consentement »
+
+Remplacez le fondement par le consentement et ajoutez :
+
+> Si vous l'acceptez, un identifiant aléatoire est enregistré sur votre appareil pour 13 mois au plus, afin de reconnaître vos visites d'un jour à l'autre. Vous pouvez retirer votre accord à tout moment depuis le bandeau de consentement, ce qui l'efface.
+
 ## Si vous activez la reconnaissance des entreprises
 
 Ajoutez au paragraphe :

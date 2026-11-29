@@ -29,9 +29,17 @@ export interface PageVue {
 
 export type TypeReseau = "operateur" | "entreprise" | "hebergeur" | "relais" | "inconnu";
 
-export type TypeEvenement = "sortant" | "telechargement" | "formulaire" | "telephone" | "email" | "objectif";
+export type TypeEvenement = "sortant" | "telechargement" | "formulaire" | "telephone" | "email" | "objectif" | "erreur";
 
-export const TYPES_EVENEMENT: readonly TypeEvenement[] = ["sortant", "telechargement", "formulaire", "telephone", "email", "objectif"];
+export const TYPES_EVENEMENT: readonly TypeEvenement[] = ["sortant", "telechargement", "formulaire", "telephone", "email", "objectif", "erreur"];
+
+/** Mesure du module v.js (Web Vitals). */
+export interface Performance {
+  page: string;
+  lcp: number | null;
+  inp: number | null;
+  cls: number | null;
+}
 
 export interface Evenement {
   id: number;
@@ -78,6 +86,8 @@ export interface Donnees {
   pages: PageVue[];
   evenements: Evenement[];
   robots: PassageRobot[];
+  /** Mesures du module v.js sur la période (les plus récentes d'abord). */
+  performances: Performance[];
   /** Entreprises des visites de la période (vide si ENTREPRISES n'est pas activé). */
   organisations: OrganisationVue[];
   entreprisesActives: boolean;

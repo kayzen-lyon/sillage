@@ -3,9 +3,11 @@ import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 
 const LIMITE = 2048;
-const octets = gzipSync(readFileSync("dist/s.js")).length;
-console.log(`dist/s.js : ${octets} octets en gzip (limite ${LIMITE}).`);
-if (octets > LIMITE) {
-  console.error("La balise dépasse la limite de poids.");
-  process.exit(1);
+for (const fichier of ["dist/s.js", "dist/v.js"]) {
+  const octets = gzipSync(readFileSync(fichier)).length;
+  console.log(`${fichier} : ${octets} octets en gzip (limite ${LIMITE}).`);
+  if (octets > LIMITE) {
+    console.error(`${fichier} dépasse la limite de poids.`);
+    process.exit(1);
+  }
 }

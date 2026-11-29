@@ -4,11 +4,11 @@ import type { Donnees, TypeReseau } from "../../shared/types";
 import { Connexion } from "./Connexion";
 import { ListeVisites } from "./ListeVisites";
 import { Entreprises } from "./Entreprises";
-import { Evenements, RobotsIA } from "./Onglets";
+import { Evenements, Performances, RobotsIA } from "./Onglets";
 import { regrouper } from "./regrouper";
 import { Chiffres, Classements, Courbe } from "./Synthese";
 
-type Onglet = "visites" | "entreprises" | "evenements" | "robots";
+type Onglet = "visites" | "entreprises" | "evenements" | "performances" | "robots";
 
 const PERIODES = [
   { jours: 1, libelle: "24 h" },
@@ -150,6 +150,7 @@ export default function Tableau() {
                 ["visites", `Visites (${visibles.length})`],
                 ["entreprises", `Entreprises (${new Set(etat.donnees.organisations.filter((o) => o.statut === "entreprise").map((o) => o.cle)).size})`],
                 ["evenements", `Événements (${etat.donnees.evenements.length})`],
+                ["performances", `Performances (${etat.donnees.performances.length})`],
                 ["robots", `Robots d'IA (${etat.donnees.robots.length})`],
               ] as [Onglet, string][]).map(([id, libelle]) => (
                 <button
@@ -179,6 +180,7 @@ export default function Tableau() {
               />
             )}
             {onglet === "evenements" && <Evenements evenements={etat.donnees.evenements} />}
+            {onglet === "performances" && <Performances mesures={etat.donnees.performances} />}
             {onglet === "robots" && <RobotsIA robots={etat.donnees.robots} />}
             {onglet === "visites" && (
             <>

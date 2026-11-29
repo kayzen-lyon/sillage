@@ -80,6 +80,18 @@ CREATE TABLE IF NOT EXISTS robots_ia (
 );
 CREATE INDEX IF NOT EXISTS robots_ia_site_date ON robots_ia (site, date);
 
+-- Performances mesurées par le module facultatif v.js (Web Vitals), une ligne par page vue.
+CREATE TABLE IF NOT EXISTS performances (
+  id INTEGER PRIMARY KEY,
+  date TEXT NOT NULL DEFAULT (datetime('now')),
+  site TEXT NOT NULL,
+  page TEXT NOT NULL,
+  lcp INTEGER,               -- millisecondes
+  inp INTEGER,               -- millisecondes
+  cls REAL
+);
+CREATE INDEX IF NOT EXISTS performances_site_date ON performances (site, date);
+
 -- Sel de l'empreinte, un par jour, effacé le lendemain : une empreinte ne peut
 -- plus être recalculée à partir d'une IP, ni rapprochée d'un autre jour.
 CREATE TABLE IF NOT EXISTS sels (jour TEXT PRIMARY KEY, valeur TEXT NOT NULL);

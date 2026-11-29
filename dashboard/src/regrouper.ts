@@ -138,4 +138,5 @@ export const LIBELLE_EVENEMENT: Record<TypeEvenement, string> = {
   telephone: "Clic sur le téléphone",
   email: "Clic sur l'e-mail",
   objectif: "Objectif",
+  erreur: "Erreur JavaScript",
 };

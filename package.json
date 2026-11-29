@@ -1,6 +1,6 @@
 {
   "name": "sillage",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "Analyse des visites d'un site sans cookie ni adresse IP stockée, sur l'offre gratuite de Cloudflare Workers et D1.",
   "license": "MIT",
   "private": true,
@@ -28,6 +28,7 @@
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^5.0.0",
     "autoprefixer": "^10.4.21",
+    "axe-core": "^4.14.1",
     "esbuild": "^0.25.0",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.17",

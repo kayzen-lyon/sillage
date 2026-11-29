@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 1.0.0 — 2026-11-29
+
+- Sillage reste hébergé sur l'offre gratuite de Cloudflare uniquement : aucun serveur ni ordinateur à laisser allumé. La piste d'une version Docker auto-hébergée a été écartée.
+- Module facultatif `v.js` : Web Vitals (LCP, INP, CLS) et erreurs JavaScript ; onglet « Performances » au 75e centile.
+- Mode « avec consentement » : rien avant `sillage.consentir()`, identifiant aléatoire de 13 mois au plus, haché avec le site, `sillage.retirer()`.
+- Audit d'accessibilité : 0 violation WCAG 2.2 AA (axe-core) sur tous les onglets, thèmes clair et sombre ; grille des chiffres corrigée sur mobile.
+- Dossier de conformité RGPD (`docs/conformite.md`).
+- Migration : `worker/migrations/0004-v1.0.sql`.
+
 ## 0.3.0 — 2026-11-29
 
 - Reconnaissance des entreprises, désactivée par défaut (`ENTREPRISES=1`) : table partagée, titulaire du bloc d'adresses (RDAP du RIPE, interrogé avec l'adresse du bloc seulement), DNS inverse ; rapprochement SIREN par l'API publique Recherche d'entreprises, 7 appels par seconde au plus ; cache de 30 jours par bloc, sous une empreinte.

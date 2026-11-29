@@ -20,14 +20,17 @@ function element(tag: string, attributs: Record<string, string> = {}) {
   return el;
 }
 
-function executer(options: { gpc?: boolean; refus?: boolean; recherche?: string } = {}) {
+function executer(options: { gpc?: boolean; refus?: boolean; recherche?: string; consentement?: boolean; stockage?: [string, string][] } = {}) {
   const envois: Record<string, unknown>[] = [];
   const urls: string[] = [];
-  const stockage = new Map<string, string>(options.refus ? [["sillage-refus", "1"]] : []);
+  const stockage = new Map<string, string>([...(options.refus ? ([["sillage-refus", "1"]] as [string, string][]) : []), ...(options.stockage ?? [])]);
   const ecouteursDoc: Record<string, Ecouteur> = {};
   const ecouteursFen: Record<string, Ecouteur> = {};
   const document = {
-    currentScript: { src: "https://mesure.example.net/s.js" },
+    currentScript: {
+      src: "https://mesure.example.net/s.js",
+      getAttribute: (n: string) => (n === "data-consentement" && options.consentement ? "requis" : null),
+    },
     referrer: "https://www.google.com/",
     visibilityState: "visible",
     documentElement: { scrollHeight: 2000 },
@@ -147,5 +150,44 @@ describe("refus", () => {
     const { envois, stockage } = executer({ recherche: "?sillage=exclure" });
     expect(envois).toHaveLength(0);
     expect(stockage.get("sillage-refus")).toBe("1");
+  });
+});
+
+describe("mode avec consentement", () => {
+  it("sans accord, rien n'est envoyé ni écrit sur l'appareil", () => {
+    const { envois, stockage, cliquer, visibilite } = executer({ consentement: true });
+    cliquer(element("a", { href: "tel:+33400000000" }));
+    visibilite("hidden");
+    expect(envois).toHaveLength(0);
+    expect([...stockage.keys()]).toEqual([]);
+  });
+
+  it("après l'accord, un identifiant de 13 mois relie les visites et part avec chaque envoi", () => {
+    const { envois, stockage, window } = executer({ consentement: true });
+    (window.sillage as { consentir: () => void }).consentir();
+    const [id, date] = String(stockage.get("sillage-id")).split(".");
+    expect(id).toMatch(/^[0-9a-f]{32}$/);
+    expect(Math.abs(Number(date) - Date.now())).toBeLessThan(5000);
+    expect(envois).toEqual([{ p: "/tarifs", r: "https://www.google.com/", i: id }]);
+  });
+
+  it("un identifiant de plus de 13 mois est effacé et la mesure s'arrête", () => {
+    const vieux = Date.now() - 400 * 864e5;
+    const { envois, stockage } = executer({ consentement: true, stockage: [["sillage-id", "0123456789abcdef0123456789abcdef." + vieux]] });
+    expect(envois).toHaveLength(0);
+    expect(stockage.has("sillage-id")).toBe(false);
+  });
+
+  it("le retrait efface l'identifiant", () => {
+    const { stockage, window } = executer({ consentement: true });
+    const api = window.sillage as { consentir: () => void; retirer: () => void };
+    api.consentir();
+    api.retirer();
+    expect(stockage.has("sillage-id")).toBe(false);
+  });
+
+  it("sans le mode, aucun identifiant n'est jamais envoyé", () => {
+    const { envois } = executer();
+    expect(envois[0]).not.toHaveProperty("i");
   });
 });

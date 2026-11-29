@@ -12,7 +12,7 @@
 // entre dans l'empreinte du jour : SHA-256(sel du jour | site | IP | User-Agent).
 // Le sel est tiré au hasard chaque jour et effacé le lendemain.
 import { lireCible } from "../shared/score";
-import { TYPES_EVENEMENT, type Donnees, type Evenement, type OrganisationVue, type PageVue, type PassageRobot, type TypeEvenement } from "../shared/types";
+import { TYPES_EVENEMENT, type Donnees, type Evenement, type OrganisationVue, type PageVue, type PassageRobot, type Performance, type TypeEvenement } from "../shared/types";
 import { declencher, lireRegles } from "./alertes";
 import { cleOrganisation, enCache, memoriser, resoudre } from "./entreprises";
 import { lireAppareil, robotIA, sitesAutorises, typeDeReseau } from "./classer";
@@ -135,7 +135,7 @@ async function collecter(request: Request, env: Env, ctx: ExecutionContext): Pro
   const site = hoteOrigine(request);
   if (!site || !sitesAutorises(env.ALLOWED_SITES).includes(site)) return new Response(null, { status: 403 });
 
-  let corps: { p?: unknown; r?: unknown; c?: unknown; d?: unknown; s?: unknown; e?: unknown; t?: unknown };
+  let corps: { p?: unknown; r?: unknown; c?: unknown; d?: unknown; s?: unknown; e?: unknown; t?: unknown; v?: unknown; i?: unknown };
   try {
     const brut = await request.text();
     if (brut.length > 2000) return new Response(null, { status: 413 });
@@ -158,7 +158,23 @@ async function collecter(request: Request, env: Env, ctx: ExecutionContext): Pro
     return new Response(null, { status: 204 });
   }
 
-  const visiteur = await empreinte(request, db, site);
+  // Mesures du module v.js : bornées, sans lien avec le visiteur.
+  if (corps.v !== undefined) {
+    const v = (corps.v ?? {}) as Record<string, unknown>;
+    const borne = (x: unknown, max: number) => (typeof x === "number" && Number.isFinite(x) && x >= 0 ? Math.min(x, max) : null);
+    await db
+      .prepare("INSERT INTO performances (site, page, lcp, inp, cls) VALUES (?, ?, ?, ?, ?)")
+      .bind(site, page, borne(v.lcp, 120000), borne(v.inp, 60000), borne(v.cls, 100))
+      .run();
+    return new Response(null, { status: 204 });
+  }
+
+  // Mode « avec consentement » : l'identifiant du visiteur, haché avec le site, remplace
+  // l'empreinte du jour et relie ses visites d'un jour à l'autre.
+  const consenti = typeof corps.i === "string" && /^[0-9a-f]{32}$/.test(corps.i) ? corps.i : null;
+  const visiteur = consenti
+    ? hex(await sha256(`sillage-consentement|${site}|${consenti}`)).slice(0, 16)
+    : await empreinte(request, db, site);
 
   // Événement : type connu, cible courte, aucune valeur saisie.
   if (corps.e !== undefined) {
@@ -356,7 +372,7 @@ async function donnees(request: Request, env: Env): Promise<Response> {
 
   const filtre = site ? " AND site = ?" : "";
   const valeurs = (limite: number): unknown[] => [`-${jours} days`, ...(site ? [site] : []), limite];
-  const [pages, evenements, robots] = await Promise.all([
+  const [pages, evenements, robots, performances] = await Promise.all([
     env.DB.prepare(
       `SELECT id, date, site, ville, region, pays, reseau, page, provenance, campagne, visiteur, appareil, navigateur, systeme, robot, duree, defilement, org FROM visites WHERE date >= datetime('now', ?)${filtre} ORDER BY id DESC LIMIT ?`,
     )
@@ -368,6 +384,9 @@ async function donnees(request: Request, env: Env): Promise<Response> {
     env.DB.prepare(`SELECT id, date, site, robot, editeur, page FROM robots_ia WHERE date >= datetime('now', ?)${filtre} ORDER BY id DESC LIMIT ?`)
       .bind(...valeurs(LIGNES_MAX))
       .all<PassageRobot>(),
+    env.DB.prepare(`SELECT page, lcp, inp, cls FROM performances WHERE date >= datetime('now', ?)${filtre} ORDER BY id DESC LIMIT ?`)
+      .bind(...valeurs(LIGNES_MAX))
+      .all<Performance>(),
   ]);
 
   const cles = [...new Set(pages.results.map((p) => p.org).filter((c): c is string => !!c))];
@@ -395,6 +414,7 @@ async function donnees(request: Request, env: Env): Promise<Response> {
     pages: pages.results.slice(0, LIGNES_MAX).map((l) => ({ ...l, robot: l.robot === 1, typeReseau: typeDeReseau(l.reseau) })),
     evenements: evenements.results,
     robots: robots.results,
+    performances: performances.results,
   };
   return json(corps);
 }
@@ -435,6 +455,7 @@ export async function purger(env: Env): Promise<void> {
   await env.DB.prepare("DELETE FROM visites WHERE date < datetime('now', ?)").bind(age).run();
   await env.DB.prepare("DELETE FROM evenements WHERE date < datetime('now', ?)").bind(age).run();
   await env.DB.prepare("DELETE FROM robots_ia WHERE date < datetime('now', ?)").bind(age).run();
+  await env.DB.prepare("DELETE FROM performances WHERE date < datetime('now', ?)").bind(age).run();
   await env.DB.prepare("DELETE FROM organisations WHERE date < datetime('now', '-30 days')").run();
   await env.DB.prepare("DELETE FROM quota_api WHERE seconde < ?").bind(new Date(Date.now() - 3600_000).toISOString().slice(0, 19)).run();
   await env.DB.prepare("DELETE FROM alertes_envoyees WHERE jour < date('now', '-2 days')").run();

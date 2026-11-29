@@ -2,7 +2,7 @@
 
 Savoir qui visite votre site, d'où il vient et ce qu'il lit, **sans cookie, sans bandeau de consentement et sans payer de service tiers**.
 
-Sillage est une petite balise (environ 1,2 Ko compressé) et un Worker Cloudflare qui tourne sur l'offre **gratuite** de Cloudflare Workers et D1. Pour chaque visite, il donne :
+Sillage est une petite balise (1,4 Ko compressé) et un Worker Cloudflare qui tourne sur l'offre **gratuite** de Cloudflare Workers et D1 : pas de serveur à louer, aucun ordinateur à laisser allumé, en ligne jour et nuit. Pour chaque visite, il donne :
 
 - la ville approximative et le réseau d'accès (opérateur grand public, entreprise ou organisation, hébergeur, relais privé comme iCloud Private Relay) ;
 - l'appareil, le navigateur et le système ;
@@ -12,6 +12,7 @@ Sillage est une petite balise (environ 1,2 Ko compressé) et un Worker Cloudflar
 - des classements : pages les plus vues, provenances, entreprises, villes, appareils ;
 - plusieurs sites dans un même tableau de bord, avec un accès réservé à chaque site si vous le voulez ;
 - les passages des robots des assistants d'IA (ChatGPT, Claude, Perplexity…), comptés à part ;
+- en option, les performances réelles de vos pages (Web Vitals) et les erreurs JavaScript ;
 - en option, l'entreprise derrière la visite (SIREN, activité, taille), un score expliqué, des alertes et un export CSV, à partir des seules données publiques.
 
 Les autres robots et les hébergeurs sont repérés et masqués par défaut.
@@ -24,7 +25,7 @@ Les autres robots et les hébergeurs sont repérés et masqués par défaut.
 - Les données sont conservées 13 mois par défaut (`RETENTION_MONTHS`), puis effacées par une tâche quotidienne.
 - Le tableau de bord n'est pas indexé par les moteurs de recherche.
 
-En France, la CNIL dispense de consentement les outils de mesure d'audience qui respectent certaines conditions ([CNIL](https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies-solutions-pour-les-outils-de-mesure-daudience)) : finalité limitée à la mesure, données non recoupées, information des visiteurs et droit d'opposition. Un modèle de texte pour votre politique de confidentialité et le bouton d'opposition sont dans [docs/confidentialite.md](docs/confidentialite.md). **Ce n'est pas un avis juridique** : faites valider votre usage, surtout si vous exploitez le nom des entreprises à des fins commerciales.
+En France, la CNIL dispense de consentement les outils de mesure d'audience qui respectent certaines conditions ([CNIL](https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies-solutions-pour-les-outils-de-mesure-daudience)) : finalité limitée à la mesure, données non recoupées, information des visiteurs et droit d'opposition. Un modèle de texte pour votre politique de confidentialité et le bouton d'opposition sont dans [docs/confidentialite.md](docs/confidentialite.md), et un dossier de conformité à compléter (registre, conditions de l'exemption CNIL, analyse d'impact) dans [docs/conformite.md](docs/conformite.md). **Ce n'est pas un avis juridique** : faites valider votre usage, surtout si vous exploitez le nom des entreprises à des fins commerciales.
 
 Sillage n'identifie jamais une personne : pas d'empreinte du navigateur, pas de nom, pas d'e-mail, pas de recoupement avec d'autres services. La reconnaissance des entreprises, désactivée par défaut, masque les entreprises individuelles.
 
@@ -63,6 +64,26 @@ Il vous faut un compte Cloudflare gratuit et Node.js 20 ou plus récent.
 7. Ouvrez l'adresse du Worker, connectez-vous : les visites arrivent quelques secondes après leur passage.
 
 Pour ne pas compter vos propres visites, ouvrez une fois votre site avec `?sillage=exclure` à la fin de l'adresse, sur chacun de vos appareils (`?sillage=inclure` annule).
+
+## Performances et erreurs (module facultatif)
+
+Ajoutez à côté de la balise :
+
+```html
+<script defer src="https://sillage.<votre-compte>.workers.dev/v.js"></script>
+```
+
+Le module (0,6 Ko) mesure chez vos vrais visiteurs le LCP (affichage du plus grand élément), l'INP (réactivité) et le CLS (stabilité), et envoie les 5 premières erreurs JavaScript de chaque page (message coupé à 100 caractères). L'onglet « Performances » montre, page par page, la valeur atteinte par 75 % des visites, avec les seuils de Google. Mêmes règles de confidentialité que la balise. Sur un site à une seule page (React, Vue…), une mesure est envoyée par chargement complet.
+
+## Mode « avec consentement » (facultatif)
+
+Par défaut, un visiteur n'est reconnu que sur une journée. Si votre site a un bandeau de consentement, vous pouvez reconnaître les visiteurs qui acceptent d'un jour à l'autre :
+
+```html
+<script defer src="https://sillage.<votre-compte>.workers.dev/s.js" data-consentement="requis"></script>
+```
+
+Avec `data-consentement="requis"`, la balise n'envoie rien et n'écrit rien avant que votre bandeau appelle `sillage.consentir()`. Elle garde alors un identifiant aléatoire sur l'appareil, valable 13 mois, que le serveur hache avec le site avant de l'utiliser. `sillage.retirer()` l'efface. Ce mode exige le consentement préalable du visiteur : ne l'activez qu'avec un bandeau conforme.
 
 ## Accès réservé à un site
 
@@ -114,13 +135,14 @@ Le filtre se fait chez vous : les requêtes de vos visiteurs ne sont jamais tran
 
 ## Mettre à jour
 
-Appliquez les migrations manquantes dans l'ordre, puis publiez :
+Sur Cloudflare, appliquez les migrations manquantes dans l'ordre, puis publiez :
 
 ```bash
 git pull
 npm install
 npx wrangler d1 execute sillage --remote --file worker/migrations/0002-v0.2.sql   # depuis la v0.1
 npx wrangler d1 execute sillage --remote --file worker/migrations/0003-v0.3.sql   # depuis la v0.2
+npx wrangler d1 execute sillage --remote --file worker/migrations/0004-v1.0.sql   # depuis la v0.3
 npm run deploy
 ```
 
@@ -197,8 +219,8 @@ Structure : `tag/` la balise, `worker/` le Worker, le schéma SQL et les migrati
 
 - **v0.1** : balise, Worker, tableau de bord, plusieurs sites, installation documentée.
 - **v0.2** : un accès par site, événements automatiques (clic sortant, téléchargement, formulaire envoyé, téléphone, e-mail, objectifs), temps de lecture actif et défilement, onglet des robots d'IA.
-- **v0.3** (cette version) : reconnaissance des entreprises (table partagée, RDAP, DNS inverse, rapprochement SIREN avec l'API publique Recherche d'entreprises), entreprises individuelles toujours masquées, score expliqué, alertes signées, export CSV.
-- **v1.0** : version Docker auto-hébergée, mode « avec consentement » optionnel, audit d'accessibilité, documentation de conformité.
+- **v0.3** : reconnaissance des entreprises (table partagée, RDAP, DNS inverse, rapprochement SIREN avec l'API publique Recherche d'entreprises), entreprises individuelles toujours masquées, score expliqué, alertes signées, export CSV.
+- **v1.0** (cette version) : module Web Vitals et erreurs, mode « avec consentement », audit d'accessibilité WCAG 2.2 AA ([docs/accessibilite.md](docs/accessibilite.md)), dossier de conformité RGPD ([docs/conformite.md](docs/conformite.md)).
 
 ## Licence
 

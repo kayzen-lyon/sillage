@@ -251,3 +251,33 @@ describe("entreprises (ENTREPRISES=1) et export", () => {
     expect(db.prepare("SELECT org FROM visites").get()).toEqual({ org: null });
   });
 });
+
+describe("v1.0 : performances, erreurs, consentement", () => {
+  it("enregistre les Web Vitals bornés, sans lien avec le visiteur", async () => {
+    expect((await collecter("a.test", { p: "/", v: { lcp: 1834.4, inp: 96, cls: 0.04 } })).status).toBe(204);
+    expect((await collecter("a.test", { p: "/", v: { lcp: -5, inp: "x", cls: 1e9 } })).status).toBe(204);
+    expect(db.prepare("SELECT page, lcp, inp, cls FROM performances ORDER BY id").all()).toEqual([
+      { page: "/", lcp: 1834.4, inp: 96, cls: 0.04 },
+      { page: "/", lcp: null, inp: null, cls: 100 },
+    ]);
+    expect(db.prepare("SELECT COUNT(*) AS n FROM visites").get()).toEqual({ n: 0 });
+    const d = await lire(await seConnecter("mot-admin-123456"));
+    expect(d.performances).toHaveLength(2);
+  });
+
+  it("accepte les erreurs JavaScript comme événements", async () => {
+    expect((await collecter("a.test", { p: "/", e: "erreur", t: "x is not defined" })).status).toBe(204);
+    expect(db.prepare("SELECT type, cible FROM evenements").get()).toEqual({ type: "erreur", cible: "x is not defined" });
+  });
+
+  it("avec consentement, le même visiteur est reconnu quelle que soit son adresse, sans garder l'identifiant brut", async () => {
+    const id = "0123456789abcdef0123456789abcdef";
+    await collecter("a.test", { p: "/", i: id }, NAVIGATEUR, "90.1.1.1");
+    await collecter("a.test", { p: "/b", i: id }, NAVIGATEUR, "80.2.2.2");
+    await collecter("a.test", { p: "/c" }, NAVIGATEUR, "80.2.2.2");
+    const lignes = db.prepare("SELECT visiteur FROM visites ORDER BY id").all() as { visiteur: string }[];
+    expect(lignes[0].visiteur).toBe(lignes[1].visiteur);
+    expect(lignes[2].visiteur).not.toBe(lignes[0].visiteur);
+    expect(JSON.stringify(db.prepare("SELECT * FROM visites").all())).not.toContain(id);
+  });
+});

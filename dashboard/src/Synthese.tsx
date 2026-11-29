@@ -21,7 +21,7 @@ export function Chiffres({ visites }: { visites: Visite[] }) {
     ["Visites d'une seule page", `${uneSeulePage} %`],
   ];
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">
+    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3 lg:grid-cols-5 [&>div:last-child]:col-span-2 lg:[&>div:last-child]:col-span-1">
       {chiffres.map(([libelle, valeur]) => (
         <div key={libelle} className="bg-card px-4 py-3">
           <dt className="text-sm text-muted-foreground">{libelle}</dt>

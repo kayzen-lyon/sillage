@@ -12,7 +12,13 @@
    émet Global Privacy Control, s'il est piloté par un robot (navigator.webdriver),
    ou si la mesure a été refusée : sillage.refuser() / sillage.accepter() /
    sillage.refuse. Ajouter ?sillage=exclure à une adresse du site écarte cet
-   appareil (?sillage=inclure le réintègre). */
+   appareil (?sillage=inclure le réintègre).
+
+   Mode « avec consentement » (facultatif) : data-consentement="requis" sur la
+   balise. Rien n'est alors envoyé ni écrit avant sillage.consentir(), à appeler
+   par votre bandeau quand le visiteur accepte. Un identifiant aléatoire, valable
+   13 mois, relie ensuite ses visites d'un jour à l'autre ; sillage.retirer()
+   l'efface et coupe la mesure. */
 (function () {
   var script = document.currentScript;
   if (!script) return;
@@ -25,9 +31,21 @@
   if (ls && q === "exclure") ls.setItem(CLE, "1");
   if (ls && q === "inclure") ls.removeItem(CLE);
 
+  var requis = script.getAttribute("data-consentement") === "requis", ID = "sillage-id", TREIZE_MOIS = 395 * 864e5;
   function refuse() { return !!(ls && ls.getItem(CLE)); }
-  function actif() { return !n.webdriver && !n.globalPrivacyControl && !refuse(); }
-  function envoyer(o) { if (actif() && n.sendBeacon) n.sendBeacon(point, JSON.stringify(o)); }
+  /** Identifiant de consentement encore valable, ou "". */
+  function identifiant() {
+    var v = ls && ls.getItem(ID), m = v && v.split(".");
+    if (m && +m[1] + TREIZE_MOIS > Date.now()) return m[0];
+    if (v && ls) ls.removeItem(ID); // expiré : effacé
+    return "";
+  }
+  function actif() { return !n.webdriver && !n.globalPrivacyControl && !refuse() && (!requis || !!identifiant()); }
+  function envoyer(o) {
+    if (!actif() || !n.sendBeacon) return;
+    if (requis) o.i = identifiant();
+    n.sendBeacon(point, JSON.stringify(o));
+  }
   function visible() { return d.visibilityState !== "hidden"; }
 
   var page = "", lu = 0, depuis = 0, vu = 0;
@@ -94,6 +112,15 @@
     refuser: function () { if (ls) ls.setItem(CLE, "1"); },
     accepter: function () { if (ls) ls.removeItem(CLE); },
     objectif: function (nom) { evenement("objectif", nom); },
+    consentir: function () {
+      if (!requis || !ls || identifiant()) return;
+      var a = new Uint8Array(16);
+      crypto.getRandomValues(a);
+      ls.setItem(ID, Array.prototype.map.call(a, function (x) { return (x + 256).toString(16).slice(1); }).join("") + "." + Date.now());
+      page = "";
+      vue();
+    },
+    retirer: function () { if (ls) ls.removeItem(ID); },
   };
   vue();
 })();
