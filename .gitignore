@@ -9,3 +9,4 @@ dist/
 data-essai/
 test-results/
 playwright-report/
+.secrets/
