@@ -2,16 +2,18 @@
 
 Savoir qui visite votre site, d'où il vient et ce qu'il lit, **sans cookie, sans bandeau de consentement et sans payer de service tiers**.
 
-Sillage est une petite balise (626 octets compressés) et un Worker Cloudflare qui tourne sur l'offre **gratuite** de Cloudflare Workers et D1. Pour chaque visite, il donne :
+Sillage est une petite balise (environ 1,2 Ko compressé) et un Worker Cloudflare qui tourne sur l'offre **gratuite** de Cloudflare Workers et D1. Pour chaque visite, il donne :
 
 - la ville approximative et le réseau d'accès (opérateur grand public, entreprise ou organisation, hébergeur, relais privé comme iCloud Private Relay) ;
 - l'appareil, le navigateur et le système ;
-- le parcours page par page, avec le temps passé sur chaque page ;
+- le parcours page par page, avec le temps de lecture réel (page visible) et la part de la page parcourue ;
+- les actions : clics sortants, téléchargements, formulaires envoyés (jamais leur contenu), clics sur un numéro de téléphone ou une adresse e-mail, objectifs que vous marquez ;
 - le site de provenance et la campagne (`utm_source`, `utm_medium`, `utm_campaign`) ;
 - des classements : pages les plus vues, provenances, entreprises, villes, appareils ;
-- plusieurs sites dans un même tableau de bord.
+- plusieurs sites dans un même tableau de bord, avec un accès réservé à chaque site si vous le voulez ;
+- les passages des robots des assistants d'IA (ChatGPT, Claude, Perplexity…), comptés à part.
 
-Robots et hébergeurs sont repérés et masqués par défaut.
+Les autres robots et les hébergeurs sont repérés et masqués par défaut.
 
 ## Confidentialité
 
@@ -61,9 +63,66 @@ Il vous faut un compte Cloudflare gratuit et Node.js 20 ou plus récent.
 
 Pour ne pas compter vos propres visites, ouvrez une fois votre site avec `?sillage=exclure` à la fin de l'adresse, sur chacun de vos appareils (`?sillage=inclure` annule).
 
+## Accès réservé à un site
+
+Le mot de passe `DASHBOARD_PASSWORD` ouvre tous les sites. Pour donner à un client l'accès à son seul site, ajoutez un secret `SITE_PASSWORDS` au format JSON :
+
+```bash
+npx wrangler secret put SITE_PASSWORDS
+# puis collez par exemple : {"www.client-a.fr": "un mot de passe long", "www.client-b.fr": "un autre"}
+```
+
+Avec ce mot de passe, le client ne voit que les visites de son site, même s'il modifie l'adresse de la page. Changer un mot de passe déconnecte toutes les sessions.
+
+## Événements et objectifs
+
+Sans rien ajouter, la balise enregistre les clics vers un autre site, les téléchargements (PDF, ZIP, documents Office, audio, vidéo…), les formulaires envoyés, et les clics sur un lien `tel:` ou `mailto:`. D'un formulaire, seul son nom part (attribut `data-sillage`, sinon `id`, `name` ou adresse d'envoi) : **jamais ce que le visiteur a saisi**.
+
+Pour suivre un objectif précis, marquez l'élément :
+
+```html
+<button data-sillage="demande-de-devis">Demander un devis</button>
+```
+
+ou appelez `sillage.objectif("demande-de-devis")` depuis votre code. Les événements apparaissent dans l'onglet « Événements » et dans le parcours de chaque visite.
+
+## Robots des assistants d'IA
+
+Les robots de ChatGPT, Claude, Perplexity et des autres assistants sont comptés à part, dans l'onglet « Robots d'IA », et jamais comme visiteurs. La plupart n'exécutent pas JavaScript : la balise ne les voit donc pas. Pour les compter tous, faites signaler leurs passages par votre serveur :
+
+1. Créez une clé : `npx wrangler secret put HIT_KEY`.
+2. Dans votre serveur, envoyez seulement les requêtes des robots d'IA au point `/api/hit`. Exemple avec Express :
+
+```js
+const ROBOTS_IA = /GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-User|Claude-SearchBot|PerplexityBot|Perplexity-User|Applebot|Meta-ExternalAgent|Amazonbot|Bytespider|CCBot|MistralAI-User|DuckAssistBot|cohere-ai/i;
+
+app.use((req, res, next) => {
+  const ua = req.get("user-agent") || "";
+  if (ROBOTS_IA.test(ua)) {
+    fetch("https://sillage.<votre-compte>.workers.dev/api/hit", {
+      method: "POST",
+      headers: { authorization: `Bearer ${process.env.SILLAGE_HIT_KEY}`, "content-type": "application/json" },
+      body: JSON.stringify({ site: req.hostname, page: req.path, ua }),
+    }).catch(() => {});
+  }
+  next();
+});
+```
+
+Le filtre se fait chez vous : les requêtes de vos visiteurs ne sont jamais transmises. Le Worker n'enregistre que les robots qu'il reconnaît (liste dans `worker/classer.ts`).
+
+## Mettre à jour depuis la v0.1
+
+```bash
+git pull
+npm install
+npx wrangler d1 execute sillage --remote --file worker/migrations/0002-v0.2.sql
+npm run deploy
+```
+
 ## Limites de l'offre gratuite de Cloudflare
 
-100 000 requêtes par jour pour le Worker et 100 000 lignes écrites par jour dans D1 ([Workers](https://developers.cloudflare.com/workers/platform/limits/), [D1](https://developers.cloudflare.com/d1/platform/pricing/)). Une page vue coûte une requête et une ligne, plus une mise à jour pour la durée : comptez environ 40 000 pages vues par jour au maximum.
+100 000 requêtes par jour pour le Worker et 100 000 lignes écrites par jour dans D1 ([Workers](https://developers.cloudflare.com/workers/platform/limits/), [D1](https://developers.cloudflare.com/d1/platform/pricing/)). Une page vue coûte une requête et une ligne, plus une mise à jour à la sortie, et chaque événement une requête et une ligne : comptez environ 40 000 pages vues par jour au maximum.
 
 ## Ce qu'il faut savoir
 
@@ -76,15 +135,16 @@ Pour ne pas compter vos propres visites, ouvrez une fois votre site avec `?silla
 ```bash
 npm run db:init:local
 npx wrangler dev --var ALLOWED_SITES:site.test --var DASHBOARD_PASSWORD:un-mot-de-passe-de-test
+npm test          # dont les tests d'intégration du Worker sur SQLite (Node 22.5 ou plus récent)
 npm run verify   # construction, tests, poids de la balise, absence de clé
 ```
 
-Structure : `tag/` la balise, `worker/` le Worker et le schéma SQL, `dashboard/` le tableau de bord (React), `shared/` les types communs, `test/` les tests.
+Structure : `tag/` la balise, `worker/` le Worker, le schéma SQL et les migrations, `dashboard/` le tableau de bord (React), `shared/` les types communs, `test/` les tests.
 
 ## Feuille de route
 
-- **v0.1** (cette version) : balise, Worker, tableau de bord, plusieurs sites, installation documentée.
-- **v0.2** : un accès par site, événements automatiques (clic sortant, téléchargement, formulaire envoyé), temps actif et défilement, onglet des robots d'IA.
+- **v0.1** : balise, Worker, tableau de bord, plusieurs sites, installation documentée.
+- **v0.2** (cette version) : un accès par site, événements automatiques (clic sortant, téléchargement, formulaire envoyé, téléphone, e-mail, objectifs), temps de lecture actif et défilement, onglet des robots d'IA.
 - **v0.3** : reconnaissance des entreprises (ASN, RDAP, rapprochement SIREN avec l'API publique Recherche d'entreprises), entreprises individuelles toujours masquées, score, alertes, export et webhook.
 - **v1.0** : version Docker auto-hébergée, mode « avec consentement » optionnel, audit d'accessibilité, documentation de conformité.
 

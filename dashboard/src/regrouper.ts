@@ -1,4 +1,4 @@
-import type { PageVue, TypeReseau } from "../../shared/types";
+import type { Evenement, PageVue, TypeEvenement, TypeReseau } from "../../shared/types";
 
 /** Au-delà de 30 minutes sans page vue, la visite suivante commence (usage courant). */
 const PAUSE_MAX = 30 * 60_000;
@@ -7,8 +7,10 @@ export const dateDe = (d: string) => new Date(d.replace(" ", "T") + "Z");
 
 export interface Etape {
   page: PageVue;
-  /** Secondes passées sur la page : jusqu'à la page suivante, ou signalées à la sortie. */
+  /** Secondes de lecture : signalées à la sortie (temps actif), sinon jusqu'à la page suivante. */
   duree: number | null;
+  /** Clics, téléchargements, formulaires… faits sur cette page pendant cette étape. */
+  evenements: Evenement[];
 }
 
 export interface Visite {
@@ -23,12 +25,21 @@ export interface Visite {
   provenance: string | null;
   campagne: string | null;
   masquee: boolean;
+  nbEvenements: number;
 }
 
 export const estMasquee = (p: PageVue) => p.robot || p.typeReseau === "hebergeur";
 
-/** Pages vues (dans n'importe quel ordre) → visites, de la plus récente à la plus ancienne. */
-export function regrouper(pages: PageVue[]): Visite[] {
+/** Pages vues et événements (dans n'importe quel ordre) → visites, de la plus récente à la plus ancienne. */
+export function regrouper(pages: PageVue[], evenements: Evenement[] = []): Visite[] {
+  const evParVisiteur = new Map<string, Evenement[]>();
+  for (const e of [...evenements].sort((a, b) => a.id - b.id)) {
+    if (!e.visiteur) continue;
+    const liste = evParVisiteur.get(e.visiteur);
+    if (liste) liste.push(e);
+    else evParVisiteur.set(e.visiteur, [e]);
+  }
+
   const parVisiteur = new Map<string, PageVue[]>();
   for (const p of [...pages].sort((a, b) => a.id - b.id)) {
     // Avant l'empreinte du jour, rien ne relie deux lignes : chacune est sa propre visite.
@@ -45,7 +56,7 @@ export function regrouper(pages: PageVue[]): Visite[] {
     const clore = () => {
       if (!groupe.length) return;
       rang += 1;
-      visites.push(construire(`${cle}-${groupe[0].id}`, groupe, rang));
+      visites.push(construire(`${cle}-${groupe[0].id}`, groupe, rang, evParVisiteur.get(groupe[0].visiteur ?? "") ?? []));
       groupe = [];
     };
     for (const p of liste) {
@@ -58,14 +69,23 @@ export function regrouper(pages: PageVue[]): Visite[] {
   return visites.sort((a, b) => b.debut.getTime() - a.debut.getTime());
 }
 
-function construire(cle: string, pages: PageVue[], rang: number): Visite {
+function construire(cle: string, pages: PageVue[], rang: number, evenements: Evenement[]): Visite {
   const etapes: Etape[] = pages.map((page, i) => {
     const suivante = pages[i + 1];
-    const duree = suivante
-      ? Math.round((dateDe(suivante.date).getTime() - dateDe(page.date).getTime()) / 1000)
-      : page.duree;
-    return { page, duree };
+    const debut = dateDe(page.date).getTime();
+    const duree = page.duree ?? (suivante ? Math.round((dateDe(suivante.date).getTime() - debut) / 1000) : null);
+    return { page, duree, evenements: [] };
   });
+  // Chaque événement va à la dernière étape sur la même page commencée avant lui
+  // (à la seconde près : un clic peut tomber dans la seconde de l'arrivée).
+  const ouverture = dateDe(pages[0].date).getTime();
+  const fermeture = dateDe(pages[pages.length - 1].date).getTime() + PAUSE_MAX;
+  for (const e of evenements) {
+    const t = dateDe(e.date).getTime();
+    if (t < ouverture || t >= fermeture) continue;
+    const etape = etapes.findLast((x) => x.page.page === e.page && dateDe(x.page.date).getTime() <= t);
+    etape?.evenements.push(e);
+  }
   const connues = etapes.filter((e) => e.duree !== null);
   return {
     cle,
@@ -78,6 +98,7 @@ function construire(cle: string, pages: PageVue[], rang: number): Visite {
     provenance: pages.find((p) => p.provenance)?.provenance ?? null,
     campagne: pages.find((p) => p.campagne)?.campagne ?? null,
     masquee: pages.some(estMasquee),
+    nbEvenements: etapes.reduce((n, e) => n + e.evenements.length, 0),
   };
 }
 
@@ -109,3 +130,12 @@ export function formaterDuree(s: number | null): string {
 
 /** Libellé court et stable d'un visiteur : « Visiteur 3F2A ». */
 export const nomVisiteur = (v: string | null) => (v ? `Visiteur ${v.slice(0, 4).toUpperCase()}` : "Visiteur non suivi");
+
+export const LIBELLE_EVENEMENT: Record<TypeEvenement, string> = {
+  sortant: "Lien sortant",
+  telechargement: "Téléchargement",
+  formulaire: "Formulaire envoyé",
+  telephone: "Clic sur le téléphone",
+  email: "Clic sur l'e-mail",
+  objectif: "Objectif",
+};

@@ -59,6 +59,36 @@ export function typeDeReseau(nom: string | null): TypeReseau {
   return "entreprise";
 }
 
+/* Robots des assistants d'IA, d'après le jeton que chacun publie dans son User-Agent.
+   Sources : pages des éditeurs (OpenAI, Anthropic, Perplexity, Google, Apple, Meta,
+   Amazon, ByteDance, Common Crawl, Mistral, DuckDuckGo, Cohere). */
+const ROBOTS_IA: [RegExp, string, string][] = [
+  [/GPTBot/i, "GPTBot", "OpenAI"],
+  [/OAI-SearchBot/i, "OAI-SearchBot", "OpenAI"],
+  [/ChatGPT-User/i, "ChatGPT-User", "OpenAI"],
+  [/ClaudeBot/i, "ClaudeBot", "Anthropic"],
+  [/Claude-User/i, "Claude-User", "Anthropic"],
+  [/Claude-SearchBot/i, "Claude-SearchBot", "Anthropic"],
+  [/anthropic-ai/i, "anthropic-ai", "Anthropic"],
+  [/PerplexityBot/i, "PerplexityBot", "Perplexity"],
+  [/Perplexity-User/i, "Perplexity-User", "Perplexity"],
+  [/Google-CloudVertexBot/i, "Google-CloudVertexBot", "Google"],
+  [/Applebot/i, "Applebot", "Apple"],
+  [/Meta-ExternalAgent|meta-externalfetcher/i, "Meta-ExternalAgent", "Meta"],
+  [/Amazonbot/i, "Amazonbot", "Amazon"],
+  [/Bytespider/i, "Bytespider", "ByteDance"],
+  [/CCBot/i, "CCBot", "Common Crawl"],
+  [/MistralAI-User/i, "MistralAI-User", "Mistral AI"],
+  [/DuckAssistBot/i, "DuckAssistBot", "DuckDuckGo"],
+  [/cohere-ai|cohere-training-data-crawler/i, "cohere-ai", "Cohere"],
+];
+
+/** Robot d'assistant d'IA reconnu dans le User-Agent, ou null. */
+export function robotIA(ua: string): { robot: string; editeur: string } | null {
+  for (const [motif, robot, editeur] of ROBOTS_IA) if (motif.test(ua)) return { robot, editeur };
+  return null;
+}
+
 /** Liste ALLOWED_SITES → domaines en minuscules, sans espaces. */
 export const sitesAutorises = (valeur: string | undefined): string[] =>
   (valeur ?? "")

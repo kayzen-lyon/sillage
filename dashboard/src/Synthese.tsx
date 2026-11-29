@@ -86,7 +86,7 @@ export function Courbe({ visites, jours }: { visites: Visite[]; jours: number })
   );
 }
 
-function Classement({ titre, lignes, vide }: { titre: string; lignes: [string, number][]; vide: string }) {
+export function Classement({ titre, lignes, vide }: { titre: string; lignes: [string, number][]; vide: string }) {
   const max = Math.max(1, ...lignes.map(([, n]) => n));
   return (
     <section className="rounded-xl border border-border bg-card p-4">

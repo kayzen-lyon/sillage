@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronDown, ExternalLink } from "lucide-react";
-import { LIBELLE_RESEAU, formaterDuree, nomVisiteur, type Visite } from "./regrouper";
+import { LIBELLE_EVENEMENT, LIBELLE_RESEAU, formaterDuree, nomVisiteur, type Visite } from "./regrouper";
 
 const heure = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" });
 const jourHeure = new Intl.DateTimeFormat("fr-FR", {
@@ -85,7 +85,8 @@ export function ListeVisites({ visites, plusieursJours, afficherSite, visiteurFi
                   <span className="mt-0.5 block truncate text-sm text-foreground">
                     {afficherSite && `${p.site} · `}
                     {v.etapes.length} page{v.etapes.length > 1 ? "s" : ""}
-                    {v.duree !== null && ` · ${formaterDuree(v.duree)}`} · arrivée sur {p.page}
+                    {v.duree !== null && ` · ${formaterDuree(v.duree)}`}
+                    {v.nbEvenements > 0 && ` · ${v.nbEvenements} action${v.nbEvenements > 1 ? "s" : ""}`} · arrivée sur {p.page}
                     {v.provenance && ` depuis ${v.provenance}`}
                     {v.campagne && ` · campagne ${v.campagne}`}
                   </span>
@@ -143,13 +144,13 @@ function Parcours({
         )}
       </div>
       <ol className="relative space-y-3 border-l-2 border-border pl-5">
-        {visite.etapes.map(({ page, duree }) => {
+        {visite.etapes.map(({ page, duree, evenements }) => {
           const ecart = Math.round((new Date(page.date.replace(" ", "T") + "Z").getTime() - debut) / 1000);
           return (
             <li key={page.id} className="relative">
               <span aria-hidden="true" className="absolute -left-[1.6rem] top-1.5 size-2.5 rounded-full bg-accent" />
               <a
-                href={page.page}
+                href={`https://${page.site}${page.page}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 font-medium text-foreground underline-offset-4 hover:underline"
@@ -160,8 +161,19 @@ function Parcours({
               </a>
               <span className="block text-xs text-muted-foreground">
                 {ecart === 0 ? "arrivée" : `+${formaterDuree(ecart)}`} ·{" "}
-                {duree === null ? "temps passé inconnu" : `${formaterDuree(duree)} sur la page`}
+                {duree === null ? "temps de lecture inconnu" : `${formaterDuree(duree)} de lecture`}
+                {page.defilement !== null && ` · ${page.defilement} % de la page parcourus`}
               </span>
+              {evenements.length > 0 && (
+                <ul className="mt-1 space-y-0.5 text-xs text-foreground">
+                  {evenements.map((e) => (
+                    <li key={e.id}>
+                      <span className="font-semibold">{LIBELLE_EVENEMENT[e.type]}</span>
+                      {e.cible && ` : ${e.cible}`}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           );
         })}

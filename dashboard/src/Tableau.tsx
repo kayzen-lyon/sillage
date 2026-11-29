@@ -3,8 +3,11 @@ import { LogOut, RefreshCw } from "lucide-react";
 import type { Donnees, TypeReseau } from "../../shared/types";
 import { Connexion } from "./Connexion";
 import { ListeVisites } from "./ListeVisites";
+import { Evenements, RobotsIA } from "./Onglets";
 import { regrouper } from "./regrouper";
 import { Chiffres, Classements, Courbe } from "./Synthese";
+
+type Onglet = "visites" | "evenements" | "robots";
 
 const PERIODES = [
   { jours: 1, libelle: "24 h" },
@@ -38,6 +41,7 @@ export default function Tableau() {
   const [voirMasquees, setVoirMasquees] = useState(false);
   const [typeReseau, setTypeReseau] = useState<TypeReseau | "tous">("tous");
   const [visiteur, setVisiteur] = useState<string | null>(null);
+  const [onglet, setOnglet] = useState<Onglet>("visites");
 
   const charger = useCallback(() => lire(jours, site).then(setEtat), [jours, site]);
 
@@ -49,7 +53,7 @@ export default function Tableau() {
     };
   }, [jours, site]);
 
-  const toutes = useMemo(() => (etat.statut === "pret" ? regrouper(etat.donnees.pages) : []), [etat]);
+  const toutes = useMemo(() => (etat.statut === "pret" ? regrouper(etat.donnees.pages, etat.donnees.evenements) : []), [etat]);
   const nbMasquees = toutes.filter((v) => v.masquee).length;
   const visibles = toutes.filter(
     (v) =>
@@ -134,6 +138,34 @@ export default function Tableau() {
             <Chiffres visites={visibles} />
             <Courbe visites={visibles} jours={etat.donnees.jours} />
 
+            <div role="tablist" aria-label="Vues" className="flex gap-1 border-b border-border">
+              {([
+                ["visites", `Visites (${visibles.length})`],
+                ["evenements", `Événements (${etat.donnees.evenements.length})`],
+                ["robots", `Robots d'IA (${etat.donnees.robots.length})`],
+              ] as [Onglet, string][]).map(([id, libelle]) => (
+                <button
+                  key={id}
+                  id={`onglet-${id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={onglet === id}
+                  aria-controls="panneau"
+                  onClick={() => setOnglet(id)}
+                  className={`-mb-px border-b-2 px-4 py-2 text-sm font-semibold transition-colors ${
+                    onglet === id ? "border-accent text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {libelle}
+                </button>
+              ))}
+            </div>
+
+            <div id="panneau" role="tabpanel" aria-labelledby={`onglet-${onglet}`} className="space-y-6">
+            {onglet === "evenements" && <Evenements evenements={etat.donnees.evenements} />}
+            {onglet === "robots" && <RobotsIA robots={etat.donnees.robots} />}
+            {onglet === "visites" && (
+            <>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
               <label className="inline-flex items-center gap-2 text-foreground">
                 Réseau
@@ -174,6 +206,9 @@ export default function Tableau() {
               <aside aria-label="Classements">
                 <Classements visites={visibles} />
               </aside>
+            </div>
+            </>
+            )}
             </div>
 
             <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
