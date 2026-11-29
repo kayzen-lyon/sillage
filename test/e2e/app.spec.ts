@@ -70,12 +70,12 @@ test("la courbe se lit au clavier et en tableau", async ({ page }) => {
 test("anglais : l'interface change de langue et retient le choix", async ({ page }) => {
   await page.goto("/app/");
   await page.getByRole("button", { name: /Langue/ }).click();
-  await page.getByRole("option", { name: "English" }).click();
+  await page.getByRole("menuitem", { name: "English" }).click();
   await expect(page.getByRole("link", { name: "Overview" })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("link", { name: "Overview" })).toBeVisible();
   await page.getByRole("button", { name: /Language/ }).click();
-  await page.getByRole("option", { name: "Français" }).click();
+  await page.getByRole("menuitem", { name: "Français" }).click();
   await expect(page.getByRole("link", { name: "Vue d'ensemble" })).toBeVisible();
 });
 
@@ -158,4 +158,26 @@ test("démonstration publique : logo Sillage, sans erreur de politique de sécur
   await expect(page.locator('header img[src*="sillage-symbole"]').first()).toBeAttached();
   await page.waitForLoadState("networkidle");
   expect(csp).toEqual([]);
+});
+
+test("options d'accessibilité de KAYZEN : taille, contraste, police lisible, noir OLED en sombre", async ({ page }) => {
+  await page.goto("/app/");
+  await page.getByRole("button", { name: "Options d'accessibilité" }).click();
+  await page.getByRole("button", { name: "Augmenter la taille du texte" }).click();
+  await expect(page.locator("html")).toHaveCSS("font-size", "17.92px");
+  await page.getByRole("button", { name: "Contraste renforcé" }).click();
+  await expect(page.locator("html")).toHaveClass(/high-contrast/);
+  // Le noir pur n'agit qu'en thème sombre.
+  await expect(page.getByRole("button", { name: /Noir pur/ })).toBeDisabled();
+  await page.getByRole("button", { name: "Thème sombre", exact: true }).click();
+  // Un clic hors du panneau le ferme, comme sur kayzen-lyon.com : on le rouvre.
+  await page.getByRole("button", { name: "Options d'accessibilité" }).click();
+  await page.getByRole("button", { name: /Noir pur/ }).click();
+  await expect(page.locator("html")).toHaveClass(/oled/);
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/high-contrast/);
+  await page.getByRole("button", { name: "Options d'accessibilité" }).click();
+  await page.getByRole("button", { name: "Réinitialiser les options" }).click();
+  await expect(page.locator("html")).not.toHaveClass(/high-contrast|oled/);
+  await page.getByRole("button", { name: "Thème sombre", exact: true }).click();
 });

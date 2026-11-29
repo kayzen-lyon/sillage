@@ -24,13 +24,13 @@ test("aucun cookie n'est déposé par le site", async ({ page, context }) => {
   expect(await context.cookies()).toEqual([]);
 });
 
-test("la bascule de thème est au même endroit que sur Nexus et retient le choix", async ({ page }) => {
+test("la bascule de thème suit le modèle KAYZEN (libellé fixe, état annoncé) et retient le choix", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Passer en mode sombre" }).click();
+  await page.getByRole("button", { name: "Thème sombre", pressed: false }).click();
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page.goto("/tarifs/");
   await expect(page.locator("html")).toHaveClass(/dark/);
-  await page.getByRole("button", { name: "Passer en mode clair" }).click();
+  await page.getByRole("button", { name: "Thème sombre", pressed: true }).click();
 });
 
 test("mobile : menu, aucun débordement, aucune violation", async ({ page }) => {
@@ -63,4 +63,20 @@ test("instance officielle : robots.txt autorise le site et annonce le plan, jama
   expect(robots).toContain("Disallow: /app/");
   expect(robots).toContain("Sitemap: ");
   expect((await request.get("/sitemap.xml")).ok()).toBe(true);
+});
+
+test("options d'accessibilité de KAYZEN sur le site, appliquées avant l'affichage", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Options d'accessibilité" }).click();
+  await page.getByRole("button", { name: "Police lisible" }).click();
+  await expect(page.locator("html")).toHaveClass(/dyslexic-font/);
+  await page.goto("/tarifs/");
+  await expect(page.locator("html")).toHaveClass(/dyslexic-font/);
+  await page.getByRole("button", { name: "Options d'accessibilité" }).click();
+  await expect(page.getByRole("button", { name: "Police lisible" })).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Options d'accessibilité" })).toBeFocused();
+  await page.getByRole("button", { name: "Options d'accessibilité" }).click();
+  await page.getByRole("button", { name: "Réinitialiser les options" }).click();
+  await expect(page.locator("html")).not.toHaveClass(/dyslexic-font/);
 });

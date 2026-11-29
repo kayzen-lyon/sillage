@@ -7,6 +7,7 @@ import { BarChart3, LogIn, LogOut, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { DimensionFiltre, Marque } from "../../shared/stats";
 import { deconnecter, ErreurApi, useMarque, useSession } from "./api";
+import { Accessibilite } from "./composants/Accessibilite";
 import { BasculeTheme, ChoixLangue, ChoixPeriode, ChoixSite, Comparer } from "./composants/Commandes";
 import { Erreur } from "./composants/Etats";
 import { useMaj, useRecherche } from "./etat";
@@ -190,7 +191,7 @@ export default function Coque() {
           <a href={demo ? "/" : "/app/"} className="flex shrink-0 items-center gap-2.5 rounded-lg">
             <Enseigne demo={demo} marque={marque} site={siteAffiche} />
           </a>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             <ChoixLangue langue={langue} changer={setLangue} />
             <BasculeTheme />
             {connecte ? (
@@ -290,6 +291,7 @@ export default function Coque() {
           </p>
         </div>
       </footer>
+      <Accessibilite />
     </div>
   );
 }

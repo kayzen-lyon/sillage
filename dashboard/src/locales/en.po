@@ -16,7 +16,7 @@ msgstr ""
 msgid "{libelle} par jour"
 msgstr "{libelle} per day"
 
-#: dashboard/src/Coque.tsx:174
+#: dashboard/src/Coque.tsx:175
 msgid "{nom} · Statistiques"
 msgstr "{nom} · Analytics"
 
@@ -45,7 +45,7 @@ msgstr "Last 90 days"
 msgid "à améliorer"
 msgstr "needs improvement"
 
-#: dashboard/src/Coque.tsx:104
+#: dashboard/src/Coque.tsx:105
 msgid "Accès direct"
 msgstr "Direct"
 
@@ -53,7 +53,9 @@ msgstr "Direct"
 msgid "Accès direct ou inconnu"
 msgstr "Direct or unknown"
 
-#: dashboard/src/Coque.tsx:285
+#: dashboard/src/composants/Accessibilite.tsx:96
+#: dashboard/src/composants/Accessibilite.tsx:99
+#: dashboard/src/Coque.tsx:286
 msgid "Accessibilité"
 msgstr "Accessibility"
 
@@ -85,7 +87,7 @@ msgstr "Add the optional v.js module next to the tag to measure LCP, INP and CLS
 msgid "Ajoutez utm_source, utm_medium et utm_campaign à vos liens."
 msgstr "Add utm_source, utm_medium and utm_campaign to your links."
 
-#: dashboard/src/Coque.tsx:186
+#: dashboard/src/Coque.tsx:187
 msgid "Aller au contenu"
 msgstr "Skip to content"
 
@@ -93,7 +95,7 @@ msgstr "Skip to content"
 msgid "Annuler"
 msgstr "Cancel"
 
-#: dashboard/src/Coque.tsx:90
+#: dashboard/src/Coque.tsx:91
 #: dashboard/src/ecrans/Autres.tsx:201
 #: dashboard/src/ecrans/Synthese.tsx:258
 msgid "Appareil"
@@ -168,6 +170,10 @@ msgstr "No city"
 msgid "Aucune visite sur cette période"
 msgstr "No visit in this period"
 
+#: dashboard/src/composants/Accessibilite.tsx:123
+msgid "Augmenter la taille du texte"
+msgstr "Increase text size"
+
 #: dashboard/src/composants/Commandes.tsx:117
 msgid "Aujourd'hui"
 msgstr "Today"
@@ -176,7 +182,7 @@ msgstr "Today"
 msgid "bon"
 msgstr "good"
 
-#: dashboard/src/Coque.tsx:93
+#: dashboard/src/Coque.tsx:94
 msgid "Campagne"
 msgstr "Campaign"
 
@@ -200,6 +206,10 @@ msgstr "Key figures and chart"
 msgid "Choisir deux dates"
 msgstr "Pick two dates"
 
+#: dashboard/src/composants/Commandes.tsx:260
+msgid "Choisir la langue"
+msgstr "Choose language"
+
 #: dashboard/src/ecrans/Synthese.tsx:91
 msgid "Clic sortant"
 msgstr "Outbound click"
@@ -216,11 +226,11 @@ msgstr "Phone click"
 msgid "Comparer"
 msgstr "Compare"
 
-#: dashboard/src/Coque.tsx:282
+#: dashboard/src/Coque.tsx:283
 msgid "Confidentialité"
 msgstr "Privacy"
 
-#: dashboard/src/Coque.tsx:216
+#: dashboard/src/Coque.tsx:217
 #: dashboard/src/ecrans/Autres.tsx:297
 msgid "Connexion"
 msgstr "Sign in"
@@ -232,6 +242,10 @@ msgstr "Sign-in failed."
 #: dashboard/src/ecrans/Autres.tsx:348
 msgid "Connexion…"
 msgstr "Signing in…"
+
+#: dashboard/src/composants/Accessibilite.tsx:136
+msgid "Contraste renforcé"
+msgstr "High contrast"
 
 #: dashboard/src/ecrans/Autres.tsx:254
 msgid "Copié"
@@ -255,17 +269,17 @@ msgstr "Date"
 msgid "Dates libres…"
 msgstr "Custom dates…"
 
-#: dashboard/src/Coque.tsx:208
+#: dashboard/src/Coque.tsx:209
 msgid "Déconnexion"
 msgstr "Sign out"
 
 #. placeholder {0}: s.sites.join(", ")
-#: dashboard/src/Coque.tsx:248
+#: dashboard/src/Coque.tsx:249
 msgid "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 msgstr "Demo: <0>{0}</0> is a sample website and its visits are fictitious, generated throughout the day. Sign in to see your own figures."
 
 #. placeholder {0}: s.sites.join(", ")
-#: dashboard/src/Coque.tsx:255
+#: dashboard/src/Coque.tsx:256
 msgid "Démonstration publique : vous voyez les vraies visites de <0>{0}</0>. Les entreprises et le journal des visites ne sont jamais publics."
 msgstr "Public demo: you are seeing the real visits of <0>{0}</0>. Companies and the visit log are never public."
 
@@ -281,6 +295,10 @@ msgstr "Latest pageviews"
 #: dashboard/src/ecrans/Autres.tsx:214
 msgid "Direct"
 msgstr "Direct"
+
+#: dashboard/src/composants/Accessibilite.tsx:160
+msgid "Disponible en thème sombre"
+msgstr "Available in dark theme"
 
 #: dashboard/src/composants/Commandes.tsx:87
 msgid "Du"
@@ -314,7 +332,7 @@ msgstr "Entry pages"
 msgid "Entreprise"
 msgstr "Company"
 
-#: dashboard/src/Coque.tsx:179
+#: dashboard/src/Coque.tsx:180
 #: dashboard/src/ecrans/Autres.tsx:79
 #: dashboard/src/ecrans/Autres.tsx:91
 msgid "Entreprises"
@@ -345,7 +363,7 @@ msgstr "Close"
 msgid "Filtrer sur cette valeur"
 msgstr "Filter on this value"
 
-#: dashboard/src/Coque.tsx:106
+#: dashboard/src/Coque.tsx:107
 msgid "Filtres actifs"
 msgstr "Active filters"
 
@@ -353,10 +371,14 @@ msgstr "Active filters"
 msgid "Formulaire envoyé"
 msgstr "Form submitted"
 
-#: dashboard/src/Coque.tsx:44
-#: dashboard/src/Coque.tsx:76
+#: dashboard/src/Coque.tsx:45
+#: dashboard/src/Coque.tsx:77
 msgid "Fréquentation du site"
 msgstr "Website traffic"
+
+#: dashboard/src/composants/Accessibilite.tsx:41
+msgid "Grand"
+msgstr "Large"
 
 #: dashboard/src/ecrans/Autres.tsx:272
 msgid "Guide complet d'installation"
@@ -370,16 +392,16 @@ msgstr "Yesterday"
 msgid "Impossible de charger ces données."
 msgstr "These figures could not be loaded."
 
-#: dashboard/src/Coque.tsx:104
+#: dashboard/src/Coque.tsx:105
 #: dashboard/src/ecrans/Synthese.tsx:241
 msgid "Inconnu"
 msgstr "Unknown"
 
-#: dashboard/src/Coque.tsx:104
+#: dashboard/src/Coque.tsx:105
 msgid "Inconnue"
 msgstr "Unknown"
 
-#: dashboard/src/Coque.tsx:180
+#: dashboard/src/Coque.tsx:181
 msgid "Installer"
 msgstr "Install"
 
@@ -391,7 +413,7 @@ msgstr "Install the tag"
 msgid "Jour"
 msgstr "Day"
 
-#: dashboard/src/Coque.tsx:179
+#: dashboard/src/Coque.tsx:180
 msgid "Journal"
 msgstr "Log"
 
@@ -412,8 +434,13 @@ msgid "La reconnaissance des entreprises n'est pas activée"
 msgstr "Company identification is turned off"
 
 #: dashboard/src/composants/Commandes.tsx:196
-msgid "Langue"
-msgstr "Language"
+#~ msgid "Langue"
+#~ msgstr "Language"
+
+#. placeholder {0}: LANGUES[langue]
+#: dashboard/src/composants/Commandes.tsx:254
+msgid "Langue : {0}"
+msgstr "Language: {0}"
 
 #: dashboard/src/ecrans/Autres.tsx:258
 msgid "Le domaine de votre site doit figurer dans ALLOWED_SITES, dans wrangler.jsonc."
@@ -475,7 +502,7 @@ msgstr "Hide the table"
 msgid "mauvais"
 msgstr "poor"
 
-#: dashboard/src/Coque.tsx:288
+#: dashboard/src/Coque.tsx:289
 msgid "Mentions légales"
 msgstr "Legal notice"
 
@@ -496,7 +523,7 @@ msgstr "Under 2 KB compressed, no cookie, Global Privacy Control honoured."
 msgid "Mot de passe"
 msgstr "Password"
 
-#: dashboard/src/Coque.tsx:91
+#: dashboard/src/Coque.tsx:92
 #: dashboard/src/ecrans/Synthese.tsx:259
 msgid "Navigateur"
 msgstr "Browser"
@@ -504,6 +531,14 @@ msgstr "Browser"
 #: dashboard/src/ecrans/Synthese.tsx:259
 msgid "Navigateurs"
 msgstr "Browsers"
+
+#: dashboard/src/composants/Accessibilite.tsx:157
+msgid "Noir pur (OLED)"
+msgstr "Pure black (OLED)"
+
+#: dashboard/src/composants/Accessibilite.tsx:41
+msgid "Normal"
+msgstr "Normal"
 
 #: dashboard/src/ecrans/Synthese.tsx:96
 msgid "Objectif"
@@ -513,12 +548,17 @@ msgstr "Goal"
 msgid "Objectifs et vitesse"
 msgstr "Goals and speed"
 
+#: dashboard/src/composants/Accessibilite.tsx:87
+#: dashboard/src/composants/Accessibilite.tsx:94
+msgid "Options d'accessibilité"
+msgstr "Accessibility options"
+
 #: dashboard/src/ecrans/Autres.tsx:168
 #: dashboard/src/ecrans/Synthese.tsx:240
 msgid "Ordinateur"
 msgstr "Desktop"
 
-#: dashboard/src/Coque.tsx:86
+#: dashboard/src/Coque.tsx:87
 #: dashboard/src/ecrans/Autres.tsx:198
 #: dashboard/src/ecrans/Synthese.tsx:206
 #: dashboard/src/ecrans/Synthese.tsx:249
@@ -545,7 +585,7 @@ msgstr "Pages being read now"
 msgid "Pages vues"
 msgstr "Pageviews"
 
-#: dashboard/src/Coque.tsx:58
+#: dashboard/src/Coque.tsx:59
 msgid "par KAYZEN"
 msgstr "by KAYZEN"
 
@@ -554,14 +594,14 @@ msgid "Pas de compte ? <0>Voir la démonstration publique</0>."
 msgstr "No account? <0>See the public demo</0>."
 
 #: dashboard/src/composants/Commandes.tsx:180
-msgid "Passer en mode clair"
-msgstr "Switch to light mode"
+#~ msgid "Passer en mode clair"
+#~ msgstr "Switch to light mode"
 
 #: dashboard/src/composants/Commandes.tsx:180
-msgid "Passer en mode sombre"
-msgstr "Switch to dark mode"
+#~ msgid "Passer en mode sombre"
+#~ msgstr "Switch to dark mode"
 
-#: dashboard/src/Coque.tsx:88
+#: dashboard/src/Coque.tsx:89
 #: dashboard/src/ecrans/Synthese.tsx:254
 msgid "Pays"
 msgstr "Countries"
@@ -583,7 +623,11 @@ msgstr "Nobody right now"
 msgid "Petite structure, masquée"
 msgstr "Small business, hidden"
 
-#: dashboard/src/Coque.tsx:87
+#: dashboard/src/composants/Accessibilite.tsx:145
+msgid "Police lisible"
+msgstr "Readable font"
+
+#: dashboard/src/Coque.tsx:88
 #: dashboard/src/ecrans/Autres.tsx:199
 msgid "Provenance"
 msgstr "Referrer"
@@ -604,12 +648,20 @@ msgstr "Search the list"
 msgid "Reconnaissance désactivée"
 msgstr "Identification turned off"
 
+#: dashboard/src/composants/Accessibilite.tsx:111
+msgid "Réduire la taille du texte"
+msgstr "Decrease text size"
+
 #: dashboard/src/composants/Etats.tsx:43
 msgid "Réessayer"
 msgstr "Retry"
 
+#: dashboard/src/composants/Accessibilite.tsx:170
+msgid "Réinitialiser les options"
+msgstr "Reset options"
+
 #. placeholder {0}: libelles[d]
-#: dashboard/src/Coque.tsx:121
+#: dashboard/src/Coque.tsx:122
 msgid "Retirer le filtre {0}"
 msgstr "Remove the {0} filter"
 
@@ -629,7 +681,7 @@ msgstr "No campaign"
 msgid "Se connecter"
 msgstr "Sign in"
 
-#: dashboard/src/Coque.tsx:225
+#: dashboard/src/Coque.tsx:226
 msgid "Sections du tableau de bord"
 msgstr "Dashboard sections"
 
@@ -637,7 +689,7 @@ msgstr "Dashboard sections"
 msgid "Si vous venez d'installer Sillage, vérifiez que la balise est bien sur vos pages : <0>voir comment l'installer</0>."
 msgstr "If you just installed Sillage, check that the tag is on your pages: <0>see how to install it</0>."
 
-#: dashboard/src/Coque.tsx:174
+#: dashboard/src/Coque.tsx:175
 msgid "Sillage · Démonstration"
 msgstr "Sillage · Demo"
 
@@ -657,12 +709,12 @@ msgstr "Site"
 msgid "Sources"
 msgstr "Sources"
 
-#: dashboard/src/Coque.tsx:74
-#: dashboard/src/Coque.tsx:174
+#: dashboard/src/Coque.tsx:75
+#: dashboard/src/Coque.tsx:175
 msgid "Statistiques"
 msgstr "Analytics"
 
-#: dashboard/src/Coque.tsx:92
+#: dashboard/src/Coque.tsx:93
 #: dashboard/src/ecrans/Synthese.tsx:260
 msgid "Système"
 msgstr "Operating system"
@@ -676,14 +728,22 @@ msgstr "Systems"
 msgid "Tablette"
 msgstr "Tablet"
 
+#: dashboard/src/composants/Accessibilite.tsx:103
+msgid "Taille du texte"
+msgstr "Text size"
+
 #: dashboard/src/ecrans/Synthese.tsx:92
 msgid "Téléchargement"
 msgstr "Download"
 
-#: dashboard/src/Coque.tsx:178
+#: dashboard/src/Coque.tsx:179
 #: dashboard/src/ecrans/Autres.tsx:21
 msgid "Temps réel"
 msgstr "Realtime"
+
+#: dashboard/src/composants/Commandes.tsx:187
+msgid "Thème sombre"
+msgstr "Dark theme"
 
 #: dashboard/src/composants/Commandes.tsx:49
 msgid "Tous les sites"
@@ -693,13 +753,17 @@ msgstr "All sites"
 msgid "Tout afficher"
 msgstr "Show all"
 
-#: dashboard/src/Coque.tsx:129
+#: dashboard/src/Coque.tsx:130
 msgid "Tout effacer"
 msgstr "Clear all"
 
 #: dashboard/src/ecrans/Synthese.tsx:223
 msgid "Tout le site"
 msgstr "Whole site"
+
+#: dashboard/src/composants/Accessibilite.tsx:41
+msgid "Très grand"
+msgstr "Extra large"
 
 #: dashboard/src/ecrans/Autres.tsx:265
 msgid "Un attribut data-sillage=\"devis\" sur un bouton compte un objectif à chaque clic. Le module facultatif v.js mesure la vitesse des pages :"
@@ -709,7 +773,7 @@ msgstr "A data-sillage=\"quote\" attribute on a button counts a goal on every cl
 msgid "Une ligne dans l'en-tête de vos pages"
 msgstr "One line in the head of your pages"
 
-#: dashboard/src/Coque.tsx:89
+#: dashboard/src/Coque.tsx:90
 msgid "Ville"
 msgstr "City"
 
@@ -745,7 +809,7 @@ msgstr "Page speed (Web Vitals, 75th percentile)"
 msgid "Vitesse par page"
 msgstr "Speed by page"
 
-#: dashboard/src/Coque.tsx:177
+#: dashboard/src/Coque.tsx:178
 msgid "Vue d'ensemble"
 msgstr "Overview"
 

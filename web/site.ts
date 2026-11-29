@@ -6,7 +6,7 @@ const bascule = document.querySelector<HTMLButtonElement>("[data-theme-bascule]"
 
 function afficherTheme() {
   const sombre = racine.classList.contains("dark");
-  bascule?.setAttribute("aria-label", sombre ? "Passer en mode clair" : "Passer en mode sombre");
+  bascule?.setAttribute("aria-pressed", String(sombre));
   bascule?.querySelector("[data-icone-lune]")?.classList.toggle("hidden", sombre);
   bascule?.querySelector("[data-icone-soleil]")?.classList.toggle("hidden", !sombre);
 }
@@ -17,7 +17,9 @@ bascule?.addEventListener("click", () => {
   } catch {
     /* stockage indisponible : le choix vaut pour cette page */
   }
+  document.documentElement.style.colorScheme = sombre ? "dark" : "light";
   afficherTheme();
+  afficherA11y();
 });
 afficherTheme();
 
@@ -56,6 +58,86 @@ new IntersectionObserver(([e]) => {
   entete?.classList.toggle("border-border", !e.isIntersecting);
   entete?.classList.toggle("border-transparent", e.isIntersecting);
 }).observe(repere);
+
+// ── Options d'accessibilité (AccessibilityToggle de kayzen-lyon.com) ──────────
+// Mêmes clés et classes que public/theme.js, qui les applique avant l'affichage.
+type A11y = { fontSize: number; highContrast: boolean; dyslexicFont: boolean; oled: boolean };
+const CLE_A11Y = "sillage-a11y";
+const A11Y_DEFAUT: A11y = { fontSize: 0, highContrast: false, dyslexicFont: false, oled: false };
+const TAILLES = ["100%", "112%", "125%"];
+const LIBELLES_TAILLE = ["Normal", "Grand", "Très grand"];
+function lireA11y(): A11y {
+  try {
+    return { ...A11Y_DEFAUT, ...JSON.parse(localStorage.getItem(CLE_A11Y) ?? "{}") };
+  } catch {
+    return { ...A11Y_DEFAUT };
+  }
+}
+let a11y = lireA11y();
+const zoneA11y = document.querySelector<HTMLElement>("[data-a11y]");
+const boutonA11y = document.getElementById("a11y-bouton");
+const panneauA11y = document.getElementById("a11y-panneau");
+
+function afficherA11y() {
+  const racine = document.documentElement;
+  racine.style.fontSize = TAILLES[a11y.fontSize] ?? "100%";
+  racine.classList.toggle("high-contrast", a11y.highContrast);
+  racine.classList.toggle("dyslexic-font", a11y.dyslexicFont);
+  racine.classList.toggle("oled", a11y.oled);
+  const sombre = racine.classList.contains("dark");
+  const valeur = zoneA11y?.querySelector("[data-a11y-taille-valeur]");
+  if (valeur) valeur.textContent = LIBELLES_TAILLE[a11y.fontSize] ?? "Normal";
+  for (const b of zoneA11y?.querySelectorAll<HTMLButtonElement>("[data-a11y-taille]") ?? []) {
+    b.disabled = Number(b.dataset.a11yTaille) < 0 ? a11y.fontSize === 0 : a11y.fontSize === 2;
+  }
+  for (const b of zoneA11y?.querySelectorAll<HTMLButtonElement>("[data-a11y-option]") ?? []) {
+    const cle = b.dataset.a11yOption as keyof A11y;
+    const oled = cle === "oled";
+    // Le noir pur n'agit qu'en thème sombre : ailleurs le bouton est désactivé.
+    b.disabled = oled && !sombre;
+    b.setAttribute("aria-pressed", String(!!a11y[cle] && !(oled && !sombre)));
+    if (oled) {
+      if (sombre) b.removeAttribute("aria-describedby");
+      else b.setAttribute("aria-describedby", "a11y-oled-indice");
+      document.getElementById("a11y-oled-indice")?.classList.toggle("hidden", sombre);
+    }
+  }
+}
+function changerA11y(nouveau: A11y) {
+  a11y = nouveau;
+  try {
+    localStorage.setItem(CLE_A11Y, JSON.stringify(a11y));
+  } catch {
+    /* stockage indisponible : le réglage vaut pour cette page */
+  }
+  afficherA11y();
+}
+function ouvrirA11y(ouvert: boolean) {
+  if (!panneauA11y || !boutonA11y) return;
+  panneauA11y.hidden = !ouvert;
+  boutonA11y.setAttribute("aria-expanded", String(ouvert));
+}
+boutonA11y?.addEventListener("click", () => ouvrirA11y(panneauA11y?.hidden ?? false));
+zoneA11y?.addEventListener("click", (e) => {
+  const cible = (e.target as HTMLElement).closest<HTMLButtonElement>("button");
+  if (!cible) return;
+  if (cible.dataset.a11yTaille) changerA11y({ ...a11y, fontSize: Math.min(2, Math.max(0, a11y.fontSize + Number(cible.dataset.a11yTaille))) });
+  else if (cible.dataset.a11yOption) {
+    const cle = cible.dataset.a11yOption as "highContrast" | "dyslexicFont" | "oled";
+    changerA11y({ ...a11y, [cle]: !a11y[cle] });
+  } else if (cible.hasAttribute("data-a11y-reinitialiser")) changerA11y({ ...A11Y_DEFAUT });
+});
+// Échap ferme et rend le focus au bouton ; un clic hors du panneau le ferme.
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && panneauA11y && !panneauA11y.hidden) {
+    ouvrirA11y(false);
+    boutonA11y?.focus();
+  }
+});
+document.addEventListener("mousedown", (e) => {
+  if (zoneA11y && !zoneA11y.contains(e.target as Node)) ouvrirA11y(false);
+});
+afficherA11y();
 
 // Révélations du kit KAYZEN : un groupe déjà visible au chargement n'est jamais masqué.
 if ("IntersectionObserver" in window) {

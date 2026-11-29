@@ -115,5 +115,41 @@
     <p class="filigrane -mb-[3vw] text-center font-heading text-[14vw] font-extrabold leading-[0.8] tracking-tighter text-white/[0.06]"></p>
   </div>
 </footer>
+<!-- Options d'accessibilité, repris de kayzen-lyon.com (AccessibilityToggle.tsx) :
+     taille du texte, contraste renforcé, police lisible, noir pur OLED. Logique : site.ts. -->
+<div class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-[max(1rem,env(safe-area-inset-left))] z-overlay md:bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:left-[max(1.5rem,env(safe-area-inset-left))]" data-a11y>
+  <button type="button" id="a11y-bouton" class="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-e2 transition-colors hover:bg-accent/90" aria-label="Options d'accessibilité" aria-expanded="false" aria-controls="a11y-panneau">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="4" r="1" /><path d="m18 19 1-7-6 1" /><path d="m5 8 3-3 5.5 3-2.36 3.5" /><path d="M4.24 14.5a5 5 0 0 0 6.88 6" /><path d="M13.76 17.5a5 5 0 0 0-6.88-6" /></svg>
+  </button>
+  <div id="a11y-panneau" role="group" aria-label="Options d'accessibilité" hidden class="absolute bottom-14 left-0 w-64 space-y-4 rounded-2xl border border-border bg-card p-5 text-foreground shadow-e3">
+    <h2 class="sr-only">Accessibilité</h2>
+    <p class="font-heading text-sm font-bold" aria-hidden="true">Accessibilité</p>
+    <div class="space-y-2">
+      <p class="font-heading text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground" id="a11y-taille-libelle">Taille du texte</p>
+      <div class="flex items-center gap-2" role="group" aria-labelledby="a11y-taille-libelle">
+        <button type="button" data-a11y-taille="-1" class="flex h-11 w-11 items-center justify-center rounded-xl border border-border transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40" aria-label="Réduire la taille du texte">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3M8 11h6" /></svg>
+        </button>
+        <div class="flex-1 text-center text-sm font-semibold" aria-live="polite" data-a11y-taille-valeur>Normal</div>
+        <button type="button" data-a11y-taille="1" class="flex h-11 w-11 items-center justify-center rounded-xl border border-border transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40" aria-label="Augmenter la taille du texte">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3M11 8v6M8 11h6" /></svg>
+        </button>
+      </div>
+    </div>
+    <button type="button" data-a11y-option="highContrast" aria-pressed="false" class="a11y-option">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0" /><circle cx="12" cy="12" r="3" /></svg>
+      Contraste renforcé
+    </button>
+    <button type="button" data-a11y-option="dyslexicFont" aria-pressed="false" class="a11y-option">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16" /></svg>
+      Police lisible
+    </button>
+    <button type="button" data-a11y-option="oled" aria-pressed="false" class="a11y-option">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+      <span class="text-left">Noir pur (OLED)<span id="a11y-oled-indice" class="block text-xs font-normal text-muted-foreground">Disponible en thème sombre</span></span>
+    </button>
+    <button type="button" data-a11y-reinitialiser class="min-h-11 w-full text-center text-xs text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground">Réinitialiser les options</button>
+  </div>
+</div>
 <script type="module" src="/site.ts"></script>
 <script defer src="/s.js"></script>

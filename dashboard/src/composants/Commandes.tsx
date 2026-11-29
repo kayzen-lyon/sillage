@@ -1,7 +1,7 @@
 // Commandes de la barre du haut : site, période (dont dates libres), comparaison, thème, langue.
 import { Trans, useLingui } from "@lingui/react/macro";
 import { CalendarRange, Check, ChevronDown, Globe2, Moon, Sun } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button, Dialog, Heading, Label, ListBox, ListBoxItem, Modal, ModalOverlay, Popover, Select, SelectValue, Switch } from "react-aria-components";
 import { changerLangue, LANGUES, type Langue } from "../i18n";
 import { aujourdhui, bornes, PERIODES, type CodePeriode } from "../recherche";
@@ -165,11 +165,14 @@ export function Comparer() {
   );
 }
 
+/** Thème, comme kayzen-lyon.com : libellé FIXE « Thème sombre » et aria-pressed ;
+ *  seule l'icône change (un nom qui change avec l'état se contredisait avec lui). */
 export function BasculeTheme() {
   const { t } = useLingui();
   const [sombre, setSombre] = useState(() => document.documentElement.classList.contains("dark"));
   useEffect(() => {
     document.documentElement.classList.toggle("dark", sombre);
+    document.documentElement.style.colorScheme = sombre ? "dark" : "light";
     try {
       localStorage.setItem("sillage-theme", sombre ? "sombre" : "clair");
     } catch {
@@ -177,34 +180,104 @@ export function BasculeTheme() {
     }
   }, [sombre]);
   return (
-    <button type="button" className="bouton-icone" onClick={() => setSombre((v) => !v)} aria-label={sombre ? t`Passer en mode clair` : t`Passer en mode sombre`}>
-      {sombre ? <Sun className="h-[18px] w-[18px]" aria-hidden="true" /> : <Moon className="h-[18px] w-[18px]" aria-hidden="true" />}
+    <button
+      type="button"
+      className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
+      onClick={() => setSombre((v) => !v)}
+      aria-label={t`Thème sombre`}
+      aria-pressed={sombre}
+    >
+      {sombre ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
     </button>
   );
 }
 
+const DRAPEAUX: Record<Langue, string> = { fr: "fr", en: "gb" };
+
+/** Sélecteur de langue de kayzen-lyon.com (LanguageSwitcher) : drapeau seul dans le
+ *  déclencheur, panneau des langues sous leur propre nom (endonyme). Le drapeau est
+ *  décoratif, le texte porte le sens ; Échap ferme et rend le focus, les flèches
+ *  parcourent la liste, un clic ou un focus hors du composant le referme. */
 export function ChoixLangue({ langue, changer }: { langue: Langue; changer: (l: Langue) => void }) {
   const { t } = useLingui();
+  const [ouvert, setOuvert] = useState(false);
+  const racine = useRef<HTMLDivElement>(null);
+  const declencheur = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!ouvert) return;
+    racine.current?.querySelector<HTMLButtonElement>("[role='menuitem']")?.focus();
+    const touche = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOuvert(false);
+        declencheur.current?.focus();
+        return;
+      }
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const items = Array.from(racine.current?.querySelectorAll<HTMLButtonElement>("[role='menuitem']") ?? []);
+      if (!items.length) return;
+      e.preventDefault();
+      const i = items.indexOf(document.activeElement as HTMLButtonElement);
+      items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus();
+    };
+    const clic = (e: MouseEvent) => {
+      if (!racine.current?.contains(e.target as Node)) setOuvert(false);
+    };
+    document.addEventListener("keydown", touche);
+    document.addEventListener("mousedown", clic);
+    return () => {
+      document.removeEventListener("keydown", touche);
+      document.removeEventListener("mousedown", clic);
+    };
+  }, [ouvert]);
+  const choisir = (l: Langue) => {
+    setOuvert(false);
+    declencheur.current?.focus();
+    if (l === langue) return;
+    changerLangue(l);
+    changer(l);
+  };
   return (
-    <Select
-      selectedKey={langue}
-      onSelectionChange={(k) => {
-        changerLangue(k as Langue);
-        changer(k as Langue);
+    <div
+      ref={racine}
+      className="relative"
+      onBlur={(e) => {
+        const suivant = e.relatedTarget as Node | null;
+        if (suivant && !e.currentTarget.contains(suivant)) setOuvert(false);
       }}
     >
-      <Label className="sr-only">{t`Langue`}</Label>
-      <Button className="flex h-11 cursor-pointer items-center gap-1 rounded-full px-3 text-sm font-semibold uppercase text-muted-foreground outline-none hover:bg-muted hover:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
-        <SelectValue>{langue}</SelectValue>
-        <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-      </Button>
-      <Liste>
-        {(Object.keys(LANGUES) as Langue[]).map((l) => (
-          <Option key={l} id={l}>
-            {LANGUES[l]}
-          </Option>
-        ))}
-      </Liste>
-    </Select>
+      <button
+        ref={declencheur}
+        type="button"
+        onClick={() => setOuvert((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={ouvert}
+        aria-label={t`Langue : ${LANGUES[langue]}`}
+        className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
+      >
+        <img src={`/flags/${DRAPEAUX[langue]}.svg`} alt="" width={22} height={16} className="h-4 w-[22px] rounded-[2px] object-cover shadow-[0_0_0_1px_hsl(var(--border))]" />
+      </button>
+      {ouvert && (
+        <div role="menu" aria-label={t`Choisir la langue`} className="absolute end-0 top-full z-dropdown mt-2 min-w-[13rem] rounded-2xl border border-border bg-card py-2 shadow-e3">
+          {(Object.keys(LANGUES) as Langue[]).map((l) => {
+            const actif = l === langue;
+            return (
+              <button
+                key={l}
+                type="button"
+                role="menuitem"
+                lang={l}
+                onClick={() => choisir(l)}
+                aria-current={actif ? "true" : undefined}
+                className={`flex w-full items-center gap-3 px-4 py-2.5 text-start font-heading text-sm font-semibold transition-colors duration-150 ${actif ? "bg-muted/60 text-primary" : "text-foreground hover:bg-muted"}`}
+              >
+                <img src={`/flags/${DRAPEAUX[l]}.svg`} alt="" width={22} height={16} className="h-4 w-[22px] shrink-0 rounded-[2px] object-cover shadow-[0_0_0_1px_hsl(var(--border))]" />
+                <span className="flex-1">{LANGUES[l]}</span>
+                {actif && <Check className="h-4 w-4 shrink-0" aria-hidden="true" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }

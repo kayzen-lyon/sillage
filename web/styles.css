@@ -15,6 +15,57 @@
   font-weight: 200 800;
   font-display: swap;
 }
+/* Police « lisible » du panneau d'accessibilité (Atkinson Hyperlegible Next, Braille
+   Institute, OFL), demandée seulement quand le visiteur l'active : comme kayzen-lyon.com. */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* ── Modes d'accessibilité, repris de kayzen-lyon.com (index.css) ─────────────
+   Contraste renforcé : texte, bordures, champs, action et focus renforcés. */
+.high-contrast {
+  --muted-foreground: 0 0% 15%;
+  --foreground: 0 0% 0%;
+  --border: 0 0% 35%;
+  --border-strong: 0 0% 20%;
+  --input: 0 0% 20%;
+  --primary: 16 71% 36%;
+  --ring: 0 0% 0%;
+}
+.dark.high-contrast {
+  --muted-foreground: 0 0% 94%;
+  --foreground: 0 0% 100%;
+  --border: 0 0% 70%;
+  --border-strong: 0 0% 85%;
+  --input: 0 0% 85%;
+  --primary: 15 85% 68%;
+  --ring: 0 0% 100%;
+}
+/* Noir pur OLED : seulement sous .dark (le bouton est désactivé en thème clair). */
+.dark.oled {
+  --background: 0 0% 0%;
+  --surface-sunken: 0 0% 4%;
+  --card: 0 0% 4%;
+  --muted: 0 0% 8%;
+  --secondary: 0 0% 6%;
+  --navy-deep: 0 0% 4%;
+  --border: 0 0% 16%;
+  --border-strong: 0 0% 56%;
+  --input: 0 0% 46%;
+}
+/* Police lisible sur tout le document, titres compris. */
+.dyslexic-font,
+.dyslexic-font * {
+  font-family: "Atkinson Hyperlegible", Verdana, system-ui, sans-serif !important;
+}
+.dyslexic-font body {
+  letter-spacing: .03em;
+  word-spacing: .1em;
+  line-height: 1.75;
+}
 
 /* Jetons de couleur (HSL) du groupe KAYZEN, copiés de kayzen-lyon.com
    (kayzen-cf/src/index.css) : orange KAYZEN pour l'action, marine pour les titres. */
@@ -112,6 +163,11 @@
   .bouton-icone {
     @apply inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground;
   }
+  /* Boutons bascule du panneau d'accessibilité (état porté par aria-pressed, WCAG 4.1.2). */
+  .a11y-option { @apply flex min-h-11 w-full items-center gap-3 rounded-xl border border-border p-3 text-sm font-semibold transition-colors enabled:hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50; }
+  .a11y-option[aria-pressed="true"] { @apply border-primary bg-primary/10 text-primary; }
+  .a11y-option[data-a11y-option="dyslexicFont"][aria-pressed="true"] { @apply border-accent bg-accent/10 text-accent; }
+  .a11y-option[data-a11y-option="oled"][aria-pressed="true"] { @apply border-foreground bg-muted text-foreground; }
   /* Pied de page KAYZEN : cibles de 44 px sur mobile, 32 px dès la tablette. */
   .lien-pied { @apply flex min-h-11 items-center text-sm text-white/75 transition-colors duration-150 hover:text-white sm:min-h-8; }
   .vignette { @apply block overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-colors duration-200 hover:border-gold/50 focus-visible:border-gold; }
