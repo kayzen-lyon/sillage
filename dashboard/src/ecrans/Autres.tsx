@@ -296,7 +296,7 @@ export function Connexion() {
           <Trans>Connexion</Trans>
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          <Trans>Le mot de passe est celui défini avec wrangler secret put DASHBOARD_PASSWORD.</Trans>
+          <Trans>Saisissez le mot de passe de votre tableau de bord.</Trans>
         </p>
         <form
           className="mt-6 space-y-4"

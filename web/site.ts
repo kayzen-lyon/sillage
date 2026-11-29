@@ -41,6 +41,7 @@ for (const lien of document.querySelectorAll<HTMLAnchorElement>("[data-nav]")) {
   if (location.pathname.startsWith(new URL(lien.href).pathname)) {
     lien.setAttribute("aria-current", "page");
     lien.classList.add("text-primary", "border-primary");
+    lien.classList.remove("text-foreground", "border-transparent");
   }
 }
 
@@ -50,7 +51,30 @@ const repere = document.createElement("div");
 repere.setAttribute("aria-hidden", "true");
 repere.style.cssText = "position:absolute;top:0;height:16px;width:1px";
 document.body.prepend(repere);
-new IntersectionObserver(([e]) => entete?.classList.toggle("shadow-e2", !e.isIntersecting)).observe(repere);
+// Comme sur kayzen-lyon.com : un filet de 1 px, jamais de halo, seulement quand du contenu passe dessous.
+new IntersectionObserver(([e]) => {
+  entete?.classList.toggle("border-border", !e.isIntersecting);
+  entete?.classList.toggle("border-transparent", e.isIntersecting);
+}).observe(repere);
+
+// Révélations du kit KAYZEN : un groupe déjà visible au chargement n'est jamais masqué.
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(
+    (entrees) => {
+      for (const e of entrees) {
+        if (!e.isIntersecting) continue;
+        (e.target as HTMLElement).dataset.inview = "true";
+        io.unobserve(e.target);
+      }
+    },
+    { rootMargin: "0px 0px -6% 0px" },
+  );
+  for (const el of document.querySelectorAll<HTMLElement>("[data-reveal]")) {
+    if (el.getBoundingClientRect().top < innerHeight) continue;
+    el.dataset.inview = "false";
+    io.observe(el);
+  }
+}
 
 // Boutons « Copier » des extraits de code.
 for (const b of document.querySelectorAll<HTMLButtonElement>("[data-copier]")) {

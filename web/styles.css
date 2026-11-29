@@ -16,22 +16,22 @@
   font-display: swap;
 }
 
-/* Jetons de couleur (HSL), repris de Nexus by KAYZEN. L'accent est le marine
-   (bleu vif en sombre) : pas de terracotta. Contrastes vérifiés au jalon d'accessibilité. */
+/* Jetons de couleur (HSL) du groupe KAYZEN, copiés de kayzen-lyon.com
+   (kayzen-cf/src/index.css) : orange KAYZEN pour l'action, marine pour les titres. */
 @layer base {
   :root {
     --background: 0 0% 100%;
     --foreground: 215 28% 17%;
-    --surface-sunken: 214 33% 97%;
+    --surface-sunken: 210 33% 98%;
     --card: 0 0% 100%;
     --card-foreground: 215 28% 17%;
-    --primary: 214 62% 33%;
+    --primary: 16 71% 42%;
     --primary-foreground: 0 0% 100%;
-    --primary-soft: 214 70% 95%;
-    --secondary: 214 25% 95%;
+    --primary-soft: 16 80% 96%;
+    --secondary: 210 25% 96%;
     --secondary-foreground: 215 28% 17%;
-    --muted: 214 25% 95%;
-    --muted-foreground: 215 16% 37%;
+    --muted: 210 25% 96%;
+    --muted-foreground: 215 14% 40%;
     --accent: 214 52% 25%;
     --accent-foreground: 0 0% 100%;
     --navy: 214 52% 25%;
@@ -40,56 +40,57 @@
     --kayzen-green: 152 45% 28%;
     --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 20% 89%;
+    --border: 214 20% 90%;
     --border-strong: 214 16% 56%;
     --input: 214 16% 52%;
-    --ring: 214 62% 33%;
-    --serie: 214 70% 45%;
-    --serie-2: 214 15% 62%;
+    --ring: 214 52% 25%;
+    --serie: 16 71% 46%;
+    --serie-2: 214 16% 62%;
     --radius: 0.75rem;
     color-scheme: light;
   }
 
   .dark {
-    --background: 213 45% 8%;
+    --background: 213 45% 9%;
     --foreground: 213 30% 94%;
-    --surface-sunken: 213 42% 6%;
-    --card: 213 36% 12%;
+    --surface-sunken: 213 40% 12%;
+    --card: 213 40% 12%;
     --card-foreground: 213 30% 94%;
-    --primary: 212 90% 72%;
+    --primary: 15 72% 58%;
     --primary-foreground: 213 45% 9%;
-    --primary-soft: 213 50% 20%;
-    --secondary: 213 30% 17%;
+    --primary-soft: 15 40% 18%;
+    --secondary: 213 30% 18%;
     --secondary-foreground: 213 30% 94%;
-    --muted: 213 30% 17%;
-    --muted-foreground: 214 22% 74%;
+    --muted: 213 30% 20%;
+    --muted-foreground: 214 20% 72%;
     --accent: 41 85% 62%;
     --accent-foreground: 213 45% 10%;
     --navy: 213 35% 88%;
     --navy-deep: 213 50% 13%;
     --gold-bright: 41 85% 62%;
-    --kayzen-green: 152 40% 62%;
+    --kayzen-green: 152 40% 55%;
     --destructive: 0 78% 70%;
     --destructive-foreground: 213 45% 9%;
-    --border: 213 26% 24%;
-    --border-strong: 213 22% 52%;
+    --border: 213 26% 22%;
+    --border-strong: 213 18% 48%;
     --input: 213 22% 56%;
-    --ring: 212 90% 72%;
-    --serie: 212 90% 68%;
+    --ring: 213 30% 94%;
+    --serie: 15 72% 60%;
     --serie-2: 213 15% 48%;
     color-scheme: dark;
   }
 
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 96px;
   }
   body {
     @apply bg-background font-body text-foreground antialiased;
     font-feature-settings: "cv11", "ss01";
   }
   h1, h2, h3, h4 {
-    @apply font-heading tracking-tight;
+    @apply font-heading;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
@@ -106,15 +107,21 @@
   .bouton {
     @apply relative inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-sm font-heading font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
   }
-  .bouton-plein { @apply bouton bg-primary text-primary-foreground hover:bg-primary/90; }
+  .bouton-plein { @apply bouton font-bold bg-primary text-primary-foreground hover:bg-primary/90; }
   .bouton-bord { @apply bouton border border-border-strong bg-card text-foreground hover:bg-muted; }
   .bouton-icone {
     @apply inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground;
   }
+  /* Pied de page KAYZEN : cibles de 44 px sur mobile, 32 px dès la tablette. */
+  .lien-pied { @apply flex min-h-11 items-center text-sm text-white/75 transition-colors duration-150 hover:text-white sm:min-h-8; }
+  .vignette { @apply block overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-colors duration-200 hover:border-gold/50 focus-visible:border-gold; }
+  .vignette-cadre { @apply block aspect-[16/10] overflow-hidden bg-white/5; }
+  .vignette-cadre img { @apply h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100; }
+  .vignette-nom { @apply block px-3 py-2.5 text-sm font-medium leading-tight text-white/90 group-hover:text-white; }
   .lien { @apply font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary; }
   .prose-sillage { @apply max-w-[68ch] text-[15px] leading-7 text-muted-foreground; }
-  .prose-sillage h2 { @apply mb-3 mt-10 text-xl font-semibold text-foreground; }
-  .prose-sillage h3 { @apply mb-2 mt-6 text-base font-semibold text-foreground; }
+  .prose-sillage h2 { @apply mb-3 mt-10 text-xl font-bold text-navy; }
+  .prose-sillage h3 { @apply mb-2 mt-6 text-base font-semibold text-navy; }
   .prose-sillage p, .prose-sillage ul, .prose-sillage ol { @apply mb-4; }
   .prose-sillage ul { @apply list-disc pl-5; }
   .prose-sillage ol { @apply list-decimal pl-5; }
@@ -127,6 +134,35 @@
   .prose-sillage th { @apply border-b border-border py-2 pr-4 text-left font-semibold text-foreground; }
   .prose-sillage td { @apply border-b border-border py-2 pr-4 align-top; }
 }
+
+/* Kit d'animation KAYZEN (docs/guide-footer-et-animations-kayzen.md) :
+   transform, opacity et clip-path seulement, jouées une fois, et tout reste
+   visible sans JavaScript ou avec « réduire les animations ». */
+.link-grow { position: relative; }
+.link-grow::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px;
+  background: currentColor; transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+a:hover .link-grow::after, a:focus-visible .link-grow::after,
+button:hover .link-grow::after, button:focus-visible .link-grow::after { transform: scaleX(1); }
+.d-1 { --d: .08s; } .d-2 { --d: .16s; } .d-3 { --d: .24s; } .d-4 { --d: .32s; }
+@keyframes kz-clip-in {
+  from { clip-path: inset(0 0 100% 0); transform: translate3d(0, 14px, 0); }
+  to { clip-path: inset(-2% 0 -6% 0); transform: translate3d(0, 0, 0); }
+}
+@keyframes kz-pop-in {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.95); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-inview="false"] .rv-clip { clip-path: inset(0 0 100% 0); transform: translate3d(0, 14px, 0); }
+  [data-inview="true"] .rv-clip { animation: kz-clip-in .85s cubic-bezier(.22, 1, .36, 1) backwards; animation-delay: var(--d, 0s); }
+  [data-inview="false"] .rv-pop { opacity: 0; transform: translate3d(0, 12px, 0) scale(.95); }
+  [data-inview="true"] .rv-pop { animation: kz-pop-in .7s cubic-bezier(.34, 1.56, .64, 1) backwards; animation-delay: var(--d, 0s); }
+}
+/* Filigrane du pied de page, porté par un pseudo-élément (décor, hors contraste). */
+.filigrane::after { content: "KAYZEN"; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

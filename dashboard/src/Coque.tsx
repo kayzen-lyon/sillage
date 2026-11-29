@@ -14,14 +14,7 @@ import { nomPays } from "./format";
 import { i18n, type Langue } from "./i18n";
 
 function Logo() {
-  return (
-    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" className="shrink-0">
-      <rect width="32" height="32" rx="9" fill="hsl(var(--navy-deep))" />
-      <path d="M6 20c4-1 7-5 10-5s6 4 10 5" fill="none" stroke="hsl(var(--gold-bright))" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M9 24.5c3-.6 5-3 7-3s4 2.4 7 3" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="1.8" strokeLinecap="round" />
-      <circle cx="16" cy="10" r="2.6" fill="#fff" />
-    </svg>
-  );
+  return <img src="/kayzen/logo.webp" width={40} height={40} alt="" className="h-10 w-10 shrink-0" />;
 }
 
 export function useLibellesDimensions(): Record<DimensionFiltre, string> {
@@ -106,10 +99,15 @@ export default function Coque() {
         <Trans>Aller au contenu</Trans>
       </a>
       <header className="sticky top-0 z-header border-b border-border bg-background/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <a href="/" className="flex shrink-0 items-center gap-2.5 rounded-lg" aria-label={t`Sillage, retour au site`}>
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          <a href="/" className="flex shrink-0 items-center gap-2.5 rounded-lg">
             <Logo />
-            <span className="hidden font-heading text-lg font-bold tracking-tight text-foreground sm:inline">Sillage</span>
+            <span className="sr-only flex-col leading-none sm:not-sr-only sm:flex">
+              <span className="font-heading text-lg font-bold uppercase tracking-tight text-navy">Sillage</span>
+              <span className="mt-1 text-xs font-medium text-muted-foreground">
+                <Trans>par KAYZEN</Trans>
+              </span>
+            </span>
           </a>
           <div className="flex items-center gap-1">
             <ChoixLangue langue={langue} changer={setLangue} />

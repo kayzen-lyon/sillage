@@ -94,7 +94,6 @@
   "La reconnaissance des entreprises n'est pas activée": "Company identification is turned off",
   "Langue": "Language",
   "Le domaine de votre site doit figurer dans ALLOWED_SITES, dans wrangler.jsonc.": "Your site's domain must be listed in ALLOWED_SITES, in wrangler.jsonc.",
-  "Le mot de passe est celui défini avec wrangler secret put DASHBOARD_PASSWORD.": "Use the password set with wrangler secret put DASHBOARD_PASSWORD.",
   "Lecture": "Reading",
   "Lecture moyenne": "Avg. reading time",
   "Les chiffres du jour en cours sont provisoires. Les jours sont comptés en temps universel (UTC).": "Today's figures are provisional. Days are counted in Coordinated Universal Time (UTC).",
@@ -142,7 +141,6 @@
   "Se connecter": "Sign in",
   "Sections du tableau de bord": "Dashboard sections",
   "Si vous venez d'installer Sillage, vérifiez que la balise est bien sur vos pages : <0>voir comment l'installer</0>.": "If you just installed Sillage, check that the tag is on your pages: <0>see how to install it</0>.",
-  "Sillage, retour au site": "Sillage, back to the website",
   "Site": "Site",
   "Sources": "Sources",
   "Système": "Operating system",
@@ -165,5 +163,7 @@
   "Vitesse des pages (Web Vitals, 75e centile)": "Page speed (Web Vitals, 75th percentile)",
   "Vue d'ensemble": "Overview",
   "Vue d'ensemble de l'audience": "Audience overview",
-  "Vitesse par page": "Speed by page"
+  "Vitesse par page": "Speed by page",
+  "par KAYZEN": "by KAYZEN",
+  "Saisissez le mot de passe de votre tableau de bord.": "Enter your dashboard password."
 }
