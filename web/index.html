@@ -3,7 +3,7 @@
   <head>
 <!--#include head-->
     <title>Sillage : mesure d'audience sans cookie, gratuite, sur Cloudflare</title>
-    <meta name="description" content="Sillage mesure les visites de vos sites sans cookie ni adresse IP stockée, reconnaît les entreprises qui vous visitent et tourne gratuitement sur votre compte Cloudflare." />
+    <meta name="description" content="Sillage, alternative à Google Analytics sans cookie : vos visiteurs, leurs pages, leurs provenances et les entreprises qui vous lisent, sans bandeau ni adresse IP stockée, gratuitement sur votre compte Cloudflare." />
     <link rel="canonical" href="https://sillage.kayzen-lyon.com/" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sillage","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://sillage.kayzen-lyon.com/og/accueil.png","logo":"https://sillage.kayzen-lyon.com/icon-512.png","publisher":{"@type":"Organization","name":"KAYZEN","url":"https://www.kayzen-lyon.com/","logo":"https://www.kayzen-lyon.com/favicon-512x512.png"},"url":"https://sillage.kayzen-lyon.com/"}</script>
   </head>
@@ -13,62 +13,100 @@
       <section class="relative overflow-hidden border-b border-border">
         <div class="mx-auto grid max-w-7xl gap-12 px-4 pb-16 pt-12 sm:px-6 lg:min-h-[640px] lg:grid-cols-2 lg:items-center lg:pb-20 lg:pt-16">
           <div class="relative z-10">
-            <h1 class="text-4xl font-bold leading-[1.05] text-navy sm:text-5xl lg:text-[3.35rem]">Qui visite votre site, <span class="text-primary">sans cookie et sans bandeau.</span></h1>
-            <p class="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">Sillage compte vos visiteurs, leurs pages et leurs provenances, et vous dit quelles entreprises vous lisent. Il s'installe sur votre propre compte Cloudflare, dans l'offre gratuite : aucune adresse IP stockée, aucun abonnement.</p>
+            <p class="monte font-mono text-xs font-semibold uppercase tracking-[0.18em] text-primary">Alternative à Google Analytics, sans cookie</p>
+            <h1 data-mots class="mt-4 text-4xl font-bold leading-[1.05] text-navy sm:text-5xl lg:text-[3.35rem]">Qui visite votre site, <span class="text-primary">sans cookie et <span class="relative inline-block whitespace-nowrap">sans bandeau.<svg class="gribouillis" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 13 C 55 6, 110 17, 165 10 S 255 7, 297 12" /></svg></span></span></h1>
+            <p class="monte dm-1 mt-6 max-w-xl text-lg leading-8 text-muted-foreground">Sillage compte vos visiteurs, leurs pages et leurs provenances, et vous dit quelles entreprises vous lisent. Il s'installe sur votre propre compte Cloudflare, dans l'offre gratuite : aucune adresse IP stockée, aucun abonnement.</p>
             <ul class="mt-6 flex flex-wrap gap-2" aria-label="En bref">
-              <li class="inline-flex items-center gap-1.5 rounded-full border border-border bg-sunken px-3 py-1.5 text-xs font-medium text-muted-foreground"><svg class="h-3.5 w-3.5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Aucun cookie déposé</li>
-              <li class="inline-flex items-center gap-1.5 rounded-full border border-border bg-sunken px-3 py-1.5 text-xs font-medium text-muted-foreground"><svg class="h-3.5 w-3.5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>0 € d'hébergement</li>
-              <li class="inline-flex items-center gap-1.5 rounded-full border border-border bg-sunken px-3 py-1.5 text-xs font-medium text-muted-foreground"><svg class="h-3.5 w-3.5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" /></svg>Balise de moins de 2 Ko</li>
+              <li class="monte dm-2 inline-flex items-center gap-1.5 rounded-full border border-border bg-sunken px-3 py-1.5 text-xs font-medium text-muted-foreground"><svg class="h-3.5 w-3.5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Aucun cookie déposé</li>
+              <li class="monte dm-3 inline-flex items-center gap-1.5 rounded-full border border-border bg-sunken px-3 py-1.5 text-xs font-medium text-muted-foreground"><svg class="h-3.5 w-3.5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>0 € d'hébergement</li>
+              <li class="monte dm-4 inline-flex items-center gap-1.5 rounded-full border border-border bg-sunken px-3 py-1.5 text-xs font-medium text-muted-foreground"><svg class="h-3.5 w-3.5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" /></svg>Balise de moins de 2&nbsp;Ko</li>
             </ul>
-            <div class="mt-8 flex flex-wrap gap-3">
+            <div class="monte dm-5 mt-8 flex flex-wrap gap-3">
               <a href="/app/" class="bouton-plein group">Ouvrir la démo en direct<svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
               <a href="/installation/" class="bouton-bord">Installer en 10 minutes</a>
             </div>
           </div>
-          <figure class="relative z-10 lg:pl-16">
+          <figure class="pose relative z-10 lg:pl-16">
             <div class="overflow-hidden rounded-xl border border-border bg-white shadow-e3 ring-1 ring-black/5">
               <div class="flex items-center gap-1.5 border-b border-border bg-[#f7f9fb] px-4 py-2.5" aria-hidden="true">
                 <span class="h-2.5 w-2.5 rounded-full bg-[#c9d2dd]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#c9d2dd]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#c9d2dd]"></span>
                 <span class="ml-3 truncate text-xs text-[#55606e]">sillage.kayzen-lyon.com/app</span>
               </div>
-              <img src="/captures/tableau-clair.png" width="1440" height="900" alt="Tableau de bord Sillage : visiteurs, pages vues, courbe des 30 derniers jours, provenances et pages les plus lues." class="block h-auto w-full" />
+              <img src="/captures/tableau-clair.png" width="1440" height="900" fetchpriority="high" alt="Tableau de bord Sillage : visiteurs, pages vues, courbe des 30 derniers jours, provenances et pages les plus lues." class="block h-auto w-full" />
             </div>
             <figcaption class="mt-3 text-xs text-muted-foreground lg:text-white/80">Capture du tableau de bord sur des visites d'essai. <a class="font-medium text-primary underline underline-offset-4 lg:text-white" href="/app/">La démo</a> montre les vraies visites de ce site.</figcaption>
           </figure>
         </div>
-        <div class="absolute inset-y-0 right-0 hidden w-[47%] bg-navy-deep [clip-path:polygon(9%_0,100%_0,100%_100%,0_100%)] lg:block" aria-hidden="true"></div>
+        <div class="panneau-entree absolute inset-y-0 right-0 hidden w-[47%] bg-navy-deep [clip-path:polygon(9%_0,100%_0,100%_100%,0_100%)] lg:block" aria-hidden="true"></div>
       </section>
 
-      <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24" aria-labelledby="t-ecrans">
-        <div class="max-w-2xl">
-          <h2 id="t-ecrans" class="text-3xl font-bold text-navy sm:text-4xl">Tout ce qu'il faut lire, sur un seul écran</h2>
-          <p class="mt-4 text-lg leading-8 text-muted-foreground">Un clic sur une page, un pays ou une source filtre tout le tableau. La période, la comparaison et les filtres restent dans l'adresse : un lien partagé montre exactement la même vue.</p>
+      <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24" aria-labelledby="t-flux" data-reveal>
+        <div class="rv-pop max-w-2xl">
+          <h2 id="t-flux" class="text-3xl font-bold text-navy sm:text-4xl">Comment Sillage mesure une visite sans cookie</h2>
+          <p class="mt-4 text-lg leading-8 text-muted-foreground">De la page vue au tableau de bord, la visite ne quitte jamais votre compte Cloudflare. Rien n'est lu ni écrit sur l'appareil du visiteur.</p>
         </div>
-        <div class="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-2">
-          <div class="bg-card p-7">
-            <h3 class="text-lg font-semibold text-navy">Audience et tendance</h3>
-            <p class="mt-2 text-sm leading-6 text-muted-foreground">Visiteurs, pages vues, part des visites d'une seule page et temps de lecture actif, avec l'écart sur la période précédente.</p>
-          </div>
-          <div class="bg-card p-7">
-            <h3 class="text-lg font-semibold text-navy">Provenances et campagnes</h3>
-            <p class="mt-2 text-sm leading-6 text-muted-foreground">Moteurs, réseaux sociaux, sites qui vous citent et paramètres utm_source, utm_medium et utm_campaign.</p>
-          </div>
-          <div class="bg-card p-7">
-            <h3 class="text-lg font-semibold text-navy">Entreprises qui vous visitent</h3>
-            <p class="mt-2 text-sm leading-6 text-muted-foreground">Nom, activité et taille des sociétés reconnues par leur réseau, d'après les registres publics. Une entreprise individuelle n'est jamais nommée.</p>
-          </div>
-          <div class="bg-card p-7">
-            <h3 class="text-lg font-semibold text-navy">Robots des assistants d'IA</h3>
-            <p class="mt-2 text-sm leading-6 text-muted-foreground">Passages de GPTBot, ClaudeBot, PerplexityBot et des autres, comptés à part pour ne pas gonfler vos visites.</p>
-          </div>
-        </div>
-        <p class="mt-6 text-sm text-muted-foreground"><a class="lien" href="/fonctionnalites/">Voir toutes les fonctionnalités</a></p>
+        <ol class="mt-12 grid gap-6 lg:grid-cols-4">
+          <li class="rv-pop d-1 relative flex gap-5 lg:block">
+            <span class="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-card text-primary shadow-e1" aria-hidden="true"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6" /></svg></span>
+            <span class="faisceau d-1" aria-hidden="true"></span>
+            <div class="pt-1 lg:mt-5 lg:pt-0"><h3 class="text-lg font-semibold text-navy">La balise envoie la page vue</h3>
+            <p class="mt-2 text-sm leading-6 text-muted-foreground">Une ligne dans vos pages, moins de 2&nbsp;Ko compressée. Elle se tait si le visiteur a refusé la mesure ou émet le signal Global Privacy Control.</p></div>
+          </li>
+          <li class="rv-pop d-2 relative flex gap-5 lg:block">
+            <span class="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-card text-primary shadow-e1" aria-hidden="true"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></svg></span>
+            <span class="faisceau d-2" aria-hidden="true"></span>
+            <div class="pt-1 lg:mt-5 lg:pt-0"><h3 class="text-lg font-semibold text-navy">Votre Worker l'anonymise</h3>
+            <p class="mt-2 text-sm leading-6 text-muted-foreground">Une empreinte du jour, calculée avec un sel effacé chaque nuit, regroupe les pages d'un même visiteur. L'adresse IP n'est jamais enregistrée.</p></div>
+          </li>
+          <li class="rv-pop d-3 relative flex gap-5 lg:block">
+            <span class="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-card text-primary shadow-e1" aria-hidden="true"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></svg></span>
+            <span class="faisceau d-3" aria-hidden="true"></span>
+            <div class="pt-1 lg:mt-5 lg:pt-0"><h3 class="text-lg font-semibold text-navy">La base D1 prépare les totaux</h3>
+            <p class="mt-2 text-sm leading-6 text-muted-foreground">Toutes les 15 minutes, les visites sont agrégées par jour. Les chiffres restent justes sur deux ans de données, sans calcul dans le navigateur.</p></div>
+          </li>
+          <li class="rv-pop d-4 relative flex gap-5 lg:block">
+            <span class="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-primary bg-primary text-primary-foreground shadow-e1" aria-hidden="true"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18" /><path d="m7 15 4-4 3 3 5-6" /></svg></span>
+            <div class="pt-1 lg:mt-5 lg:pt-0"><h3 class="text-lg font-semibold text-navy">Vous lisez vos chiffres</h3>
+            <p class="mt-2 text-sm leading-6 text-muted-foreground">Le tableau de bord est servi par le même Worker, protégé par mot de passe, à votre marque.</p></div>
+          </li>
+        </ol>
       </section>
 
-      <section class="border-y border-border bg-sunken" aria-labelledby="t-compare">
+      <section class="border-y border-border bg-sunken" aria-labelledby="t-ecrans" data-reveal>
         <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
-          <h2 id="t-compare" class="max-w-2xl text-3xl font-bold text-navy sm:text-4xl">Ce qui change par rapport aux outils habituels</h2>
-          <div class="mt-10 overflow-x-auto rounded-xl border border-border bg-card" tabindex="0" role="region" aria-label="Tableau comparatif, défilable horizontalement">
+          <div class="rv-pop max-w-2xl">
+            <h2 id="t-ecrans" class="text-3xl font-bold text-navy sm:text-4xl">Tout ce qu'il faut lire, sur un seul écran</h2>
+            <p class="mt-4 text-lg leading-8 text-muted-foreground">Un clic sur une page, un pays ou une source filtre tout le tableau. La période, la comparaison et les filtres restent dans l'adresse : un lien partagé montre exactement la même vue.</p>
+          </div>
+          <div class="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-2">
+            <div class="rv-pop d-1 bg-card p-7">
+              <h3 class="text-lg font-semibold text-navy">Audience et tendance</h3>
+              <p class="mt-2 text-sm leading-6 text-muted-foreground">Visiteurs, pages vues, part des visites d'une seule page et temps de lecture actif, avec l'écart sur la période précédente.</p>
+            </div>
+            <div class="rv-pop d-2 bg-card p-7">
+              <h3 class="text-lg font-semibold text-navy">Provenances et campagnes</h3>
+              <p class="mt-2 text-sm leading-6 text-muted-foreground">Moteurs, réseaux sociaux, sites qui vous citent et paramètres utm_source, utm_medium et utm_campaign.</p>
+            </div>
+            <div class="rv-pop d-3 bg-card p-7">
+              <h3 class="text-lg font-semibold text-navy">Entreprises qui vous visitent</h3>
+              <p class="mt-2 text-sm leading-6 text-muted-foreground">Nom, activité et taille des sociétés reconnues par leur réseau, d'après les registres publics. Une entreprise individuelle n'est jamais nommée.</p>
+            </div>
+            <div class="rv-pop d-4 bg-card p-7">
+              <h3 class="text-lg font-semibold text-navy">Robots des assistants d'IA</h3>
+              <p class="mt-2 text-sm leading-6 text-muted-foreground">Passages de GPTBot, ClaudeBot, PerplexityBot et des autres, comptés à part pour ne pas gonfler vos visites.</p>
+            </div>
+          </div>
+          <p class="mt-6 text-sm text-muted-foreground"><a class="lien" href="/fonctionnalites/">Voir toutes les fonctionnalités</a></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-compare" data-reveal>
+        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+          <div class="rv-pop max-w-2xl">
+            <h2 id="t-compare" class="text-3xl font-bold text-navy sm:text-4xl">Sillage face à Google Analytics, Matomo et Plausible</h2>
+            <p class="mt-4 text-lg leading-8 text-muted-foreground">Ce qui change pour vous et pour vos visiteurs, critère par critère.</p>
+          </div>
+          <div class="rv-clip d-1 mt-10 overflow-x-auto rounded-xl border border-border bg-card" tabindex="0" role="region" aria-label="Tableau comparatif, défilable horizontalement">
             <table class="w-full min-w-[720px] text-left text-sm">
               <caption class="sr-only">Comparaison de Sillage avec Google Analytics 4, Matomo et Plausible</caption>
               <thead class="border-b border-border text-foreground">
@@ -93,40 +131,41 @@
         </div>
       </section>
 
-      <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24" aria-labelledby="t-install">
-        <div class="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
-          <div>
+      <section class="border-y border-border bg-sunken" aria-labelledby="t-install" data-reveal>
+        <div class="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr] lg:py-24">
+          <div class="rv-pop">
             <h2 id="t-install" class="text-3xl font-bold text-navy sm:text-4xl">Trois étapes, aucun serveur</h2>
             <p class="mt-4 text-lg leading-8 text-muted-foreground">Sillage est un Worker Cloudflare et une base D1. Vous le déployez une fois, il tourne seul, dans les limites gratuites de Cloudflare.</p>
             <a href="/installation/" class="bouton-plein mt-8">Lire le guide d'installation</a>
           </div>
           <ol class="space-y-4">
-            <li class="flex gap-4 rounded-xl border border-border bg-card p-5"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-deep font-heading text-sm font-bold text-white" aria-hidden="true">1</span><div><p class="font-semibold text-foreground">Créer la base et déployer</p><p class="mt-1 text-sm text-muted-foreground">Deux commandes <code class="rounded bg-muted px-1 font-mono text-[13px]">wrangler</code> depuis le code source.</p></div></li>
-            <li class="flex gap-4 rounded-xl border border-border bg-card p-5"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-deep font-heading text-sm font-bold text-white" aria-hidden="true">2</span><div><p class="font-semibold text-foreground">Ajouter la balise</p><p class="mt-1 text-sm text-muted-foreground">Une ligne dans l'en-tête de vos pages, moins de 2 Ko compressée.</p></div></li>
-            <li class="flex gap-4 rounded-xl border border-border bg-card p-5"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-deep font-heading text-sm font-bold text-white" aria-hidden="true">3</span><div><p class="font-semibold text-foreground">Lire vos chiffres</p><p class="mt-1 text-sm text-muted-foreground">Le tableau de bord est servi par le même Worker, protégé par mot de passe.</p></div></li>
+            <li class="rv-pop d-1 flex gap-4 rounded-xl border border-border bg-card p-5"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-deep font-heading text-sm font-bold text-white" aria-hidden="true">1</span><div><p class="font-semibold text-foreground">Créer la base et déployer</p><p class="mt-1 text-sm text-muted-foreground">Deux commandes <code class="rounded bg-muted px-1 font-mono text-[13px]">wrangler</code> depuis le code source.</p></div></li>
+            <li class="rv-pop d-2 flex gap-4 rounded-xl border border-border bg-card p-5"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-deep font-heading text-sm font-bold text-white" aria-hidden="true">2</span><div><p class="font-semibold text-foreground">Ajouter la balise</p><p class="mt-1 text-sm text-muted-foreground">Une ligne dans l'en-tête de vos pages, moins de 2&nbsp;Ko compressée.</p></div></li>
+            <li class="rv-pop d-3 flex gap-4 rounded-xl border border-border bg-card p-5"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-deep font-heading text-sm font-bold text-white" aria-hidden="true">3</span><div><p class="font-semibold text-foreground">Lire vos chiffres</p><p class="mt-1 text-sm text-muted-foreground">Le tableau de bord est servi par le même Worker, protégé par mot de passe.</p></div></li>
           </ol>
         </div>
       </section>
 
-      <section class="border-t border-border" aria-labelledby="t-faq">
+      <section aria-labelledby="t-faq" data-reveal>
         <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24">
-          <h2 id="t-faq" class="text-3xl font-bold text-navy">Questions fréquentes</h2>
-          <div class="mt-8 divide-y divide-border border-y border-border">
-            <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground">Faut-il un bandeau de consentement ?<span class="text-muted-foreground transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary><p class="mt-3 text-sm leading-7 text-muted-foreground">Non, dans la configuration par défaut. Sillage ne lit ni n'écrit rien sur l'appareil du visiteur : la règle du consentement aux traceurs (article 82 de la loi Informatique et Libertés) ne s'applique pas. Le RGPD, lui, s'applique toujours : votre politique de confidentialité doit mentionner la mesure d'audience. Le détail est sur la page <a class="lien" href="/confidentialite/">confidentialité</a>.</p></details>
-            <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground">Comment les visiteurs sont-ils comptés sans cookie ?<span class="text-muted-foreground transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary><p class="mt-3 text-sm leading-7 text-muted-foreground">Chaque jour, Sillage tire un sel au hasard. Une empreinte de ce sel, du site, de l'adresse IP et du navigateur sert à regrouper les pages d'un même visiteur pendant la journée. Le sel est effacé le lendemain : l'empreinte ne peut plus être recalculée ni rapprochée d'un autre jour.</p></details>
-            <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground">Est-ce vraiment gratuit ?<span class="text-muted-foreground transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary><p class="mt-3 text-sm leading-7 text-muted-foreground">Oui pour mesurer vos propres sites, y compris en production. L'offre gratuite de Cloudflare suffit jusqu'à environ 20 000 pages vues par jour. Une agence qui installe Sillage pour ses clients, ou un service qui l'héberge pour des tiers, a besoin d'une <a class="lien" href="/tarifs/">licence commerciale</a>.</p></details>
-            <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground">Comment les entreprises sont-elles reconnues ?<span class="text-muted-foreground transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary><p class="mt-3 text-sm leading-7 text-muted-foreground">Par le propriétaire du réseau d'où vient la visite, rapproché du répertoire public des entreprises. Seule une empreinte du bloc d'adresses est gardée, jamais l'adresse. Une entreprise individuelle ou dont l'effectif est inconnu apparaît comme « petite structure masquée ». La fonction est désactivée par défaut.</p></details>
+          <h2 id="t-faq" class="rv-pop text-3xl font-bold text-navy">Questions fréquentes</h2>
+          <div class="rv-pop d-1 mt-8 divide-y divide-border border-y border-border">
+            <details data-faq class="group py-5"><summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground">Sillage remplace-t-il Google Analytics ?<span class="text-muted-foreground transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary><p class="mt-3 text-sm leading-7 text-muted-foreground">Pour la mesure d'audience courante, oui : visiteurs, pages, provenances, campagnes, pays, appareils et objectifs. Sillage ne fait ni publicité ciblée ni suivi d'un jour à l'autre, et ne dépose aucun cookie. Le détail est sur la page <a class="lien" href="/fonctionnalites/">fonctionnalités</a>.</p></details>
+            <details data-faq class="group py-5"><summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground">Faut-il un bandeau de consentement ?<span class="text-muted-foreground transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary><p class="mt-3 text-sm leading-7 text-muted-foreground">Non, dans la configuration par défaut. Sillage ne lit ni n'écrit rien sur l'appareil du visiteur : la règle du consentement aux traceurs (article 82 de la loi Informatique et Libertés) ne s'applique pas. Le RGPD, lui, s'applique toujours : votre politique de confidentialité doit mentionner la mesure d'audience. Le détail est sur la page <a class="lien" href="/confidentialite/">confidentialité</a>.</p></details>
+            <details data-faq class="group py-5"><summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground">Comment les visiteurs sont-ils comptés sans cookie ?<span class="text-muted-foreground transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary><p class="mt-3 text-sm leading-7 text-muted-foreground">Chaque jour, Sillage tire un sel au hasard. Une empreinte de ce sel, du site, de l'adresse IP et du navigateur sert à regrouper les pages d'un même visiteur pendant la journée. Le sel est effacé le lendemain : l'empreinte ne peut plus être recalculée ni rapprochée d'un autre jour.</p></details>
+            <details data-faq class="group py-5"><summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground">Est-ce vraiment gratuit ?<span class="text-muted-foreground transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary><p class="mt-3 text-sm leading-7 text-muted-foreground">Oui pour mesurer vos propres sites, y compris en production. L'offre gratuite de Cloudflare suffit jusqu'à environ 20 000 pages vues par jour. Une agence qui installe Sillage pour ses clients, ou un service qui l'héberge pour des tiers, a besoin d'une <a class="lien" href="/tarifs/">licence commerciale</a>.</p></details>
+            <details data-faq class="group py-5"><summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground">Comment les entreprises sont-elles reconnues ?<span class="text-muted-foreground transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary><p class="mt-3 text-sm leading-7 text-muted-foreground">Par le propriétaire du réseau d'où vient la visite, rapproché du répertoire public des entreprises. Seule une empreinte du bloc d'adresses est gardée, jamais l'adresse. Une entreprise individuelle ou dont l'effectif est inconnu apparaît comme « petite structure masquée ». La fonction est désactivée par défaut.</p></details>
           </div>
         </div>
       </section>
 
-      <section class="border-t border-border bg-sunken" aria-labelledby="t-fin">
-        <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 lg:flex-row lg:items-center">
+      <section class="border-t border-border bg-sunken" aria-labelledby="t-fin" data-reveal>
+        <div class="rv-pop mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 lg:flex-row lg:items-center">
           <div>
             <h2 id="t-fin" class="text-2xl font-bold text-navy sm:text-3xl">Les chiffres de ce site sont publics.</h2>
             <p class="mt-2 text-base text-muted-foreground">Ouvrez la démo : ce sont les vraies visites de sillage.kayzen-lyon.com.</p>
           </div>
-          <a href="/app/" class="bouton-plein">Voir les visites en direct</a>
+          <a href="/app/" class="bouton-plein group">Voir les visites en direct<svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
         </div>
       </section>
     </main>

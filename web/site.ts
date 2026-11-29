@@ -70,7 +70,11 @@ if ("IntersectionObserver" in window) {
     { rootMargin: "0px 0px -6% 0px" },
   );
   for (const el of document.querySelectorAll<HTMLElement>("[data-reveal]")) {
-    if (el.getBoundingClientRect().top < innerHeight) continue;
+    // Déjà à l'écran au chargement : jamais masqué, mais ses faisceaux jouent quand même.
+    if (el.getBoundingClientRect().top < innerHeight) {
+      if (el.querySelector(".faisceau")) el.dataset.inview = "true";
+      continue;
+    }
     el.dataset.inview = "false";
     io.observe(el);
   }

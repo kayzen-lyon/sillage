@@ -161,6 +161,92 @@ button:hover .link-grow::after, button:focus-visible .link-grow::after { transfo
   [data-inview="false"] .rv-pop { opacity: 0; transform: translate3d(0, 12px, 0) scale(.95); }
   [data-inview="true"] .rv-pop { animation: kz-pop-in .7s cubic-bezier(.34, 1.56, .64, 1) backwards; animation-delay: var(--d, 0s); }
 }
+/* ── Accueil : chorégraphie du haut de page (kayzen-lyon.com, Hero) ──────────
+   Tout est en CSS et joue dès le premier rendu, sans attendre le JavaScript.
+   Seuls transform, opacity, clip-path et stroke-dashoffset sont animés ; sous
+   « réduire les animations », rien ne bouge et tout est visible d'emblée. */
+.sw-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: .12em; /* les jambages (p, q, g) dépassent la ligne */
+  margin-bottom: -.12em;
+}
+.sw-word { display: inline-block; transform-origin: 0 100%; }
+.swd-0 { --sw-d: .05s } .swd-1 { --sw-d: .1s } .swd-2 { --sw-d: .15s } .swd-3 { --sw-d: .2s }
+.swd-4 { --sw-d: .25s } .swd-5 { --sw-d: .3s } .swd-6 { --sw-d: .35s } .swd-7 { --sw-d: .4s }
+.swd-8 { --sw-d: .45s } .swd-9 { --sw-d: .5s } .swd-10 { --sw-d: .55s } .swd-11 { --sw-d: .6s }
+.swd-12 { --sw-d: .65s } .swd-13 { --sw-d: .7s } .swd-14 { --sw-d: .75s } .swd-15 { --sw-d: .8s }
+.dm-1 { --d: .55s } .dm-2 { --d: .65s } .dm-3 { --d: .75s } .dm-4 { --d: .85s } .dm-5 { --d: .95s }
+
+/* Trait tracé à la main sous un mot (TextScribble de Wensity UI, licence MIT,
+   transposé en SVG et CSS). Décoratif : aria-hidden. */
+.gribouillis {
+  position: absolute;
+  left: -2%;
+  bottom: -.14em;
+  width: 104%;
+  height: .32em;
+  overflow: visible;
+  pointer-events: none;
+}
+.gribouillis path {
+  fill: none;
+  stroke: hsl(var(--primary));
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* Trajet d'une visite : faisceaux entre les étapes (AnimatedBeam de Magic UI,
+   licence MIT). Adaptation KAYZEN : un trait plein, sans dégradé, parcourt la
+   ligne deux fois quand la section entre à l'écran. */
+.faisceau {
+  position: absolute;
+  overflow: hidden;
+  background: hsl(var(--border));
+  pointer-events: none;
+}
+.faisceau::after {
+  content: "";
+  position: absolute;
+  background: hsl(var(--primary));
+  border-radius: 999px;
+}
+@media (max-width: 1023.98px) {
+  .faisceau { left: 1.75rem; top: 3.75rem; bottom: -1.5rem; width: 2px; margin-left: -1px; }
+  .faisceau::after { left: 0; right: 0; top: 0; height: 40%; transform: translate3d(0, -110%, 0); }
+}
+@media (min-width: 1024px) {
+  .faisceau { top: 1.75rem; left: 4.25rem; right: -1.5rem; height: 2px; margin-top: -1px; }
+  .faisceau::after { top: 0; bottom: 0; left: 0; width: 40%; transform: translate3d(-110%, 0, 0); }
+}
+@keyframes kz-faisceau-x { from { transform: translate3d(-110%, 0, 0); } to { transform: translate3d(260%, 0, 0); } }
+@keyframes kz-faisceau-y { from { transform: translate3d(0, -110%, 0); } to { transform: translate3d(0, 260%, 0); } }
+@keyframes sw-rise { from { transform: translate3d(0, 112%, 0) rotate(2.5deg); } to { transform: none; } }
+@keyframes sw-rise-soft { from { transform: translate3d(0, .35em, 0); } to { transform: none; } }
+@keyframes kz-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes kz-panneau { from { transform: translate3d(14%, 0, 0); } to { transform: none; } }
+@keyframes kz-pose { from { transform: translate3d(0, 24px, 0) scale(1.03); } to { transform: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sw-word { animation: sw-rise .9s cubic-bezier(.22, 1, .36, 1) both; animation-delay: var(--sw-d, 0s); }
+  .monte { animation: kz-pop-in .7s cubic-bezier(.34, 1.56, .64, 1) backwards; animation-delay: var(--d, 0s); }
+  .gribouillis path { animation: kz-trace .9s cubic-bezier(.65, 0, .35, 1) 1s both; }
+  .panneau-entree { animation: kz-panneau 1.1s cubic-bezier(.22, 1, .36, 1) both; }
+  .pose { animation: kz-pose 1.1s cubic-bezier(.22, 1, .36, 1) .25s both; }
+  [data-inview="true"] .faisceau::after { animation: kz-faisceau-x 1.6s cubic-bezier(.65, 0, .35, 1) 2 both; animation-delay: var(--d, 0s); }
+}
+/* Mobile : le titre est l'élément le plus grand de l'écran (LCP) ; le masque est
+   levé et les mots se posent sans jamais être cachés. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 1023.98px) {
+  .sw-mask { overflow: visible; }
+  .sw-word { animation-name: sw-rise-soft; }
+  [data-inview="true"] .faisceau::after { animation-name: kz-faisceau-y; }
+}
+
 /* Filigrane du pied de page, porté par un pseudo-élément (décor, hors contraste). */
 .filigrane::after { content: "KAYZEN"; }
 

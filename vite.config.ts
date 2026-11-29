@@ -27,6 +27,46 @@ const morceaux = (): Plugin => ({
   },
 });
 
+/** Titre révélé mot par mot (data-mots), comme sur kayzen-lyon.com (SplitWords) :
+ *  chaque mot reste un vrai nœud texte séparé par de vrais espaces, le titre lu par
+ *  Google ou un lecteur d'écran est identique au texte source. Les délais sont des
+ *  classes (swd-N) : la politique de sécurité interdit les attributs style. */
+const mots = (): Plugin => ({
+  name: "sillage-mots",
+  transformIndexHtml: {
+    order: "pre",
+    handler: (html) =>
+      html.replace(/(<(h1|h2|p)\b[^>]*\bdata-mots\b[^>]*>)([\s\S]*?)(<\/\2>)/g, (_, ouverture, _b, contenu: string, fermeture) => {
+        let n = 0;
+        const decoupe = contenu.replace(/(<svg[\s\S]*?<\/svg>|<[^>]+>)|([^<]+)/g, (_bloc, balise, texte) => {
+          if (balise) return balise;
+          return (texte as string).replace(/[^\s]+/g, (mot) => `<span class="sw-mask"><span class="sw-word swd-${Math.min(n++, 15)}">${mot}</span></span>`);
+        });
+        return ouverture + decoupe + fermeture;
+      }),
+  },
+});
+
+const texteBrut = (h: string) => h.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+
+/** Données structurées FAQPage tirées des <details data-faq> de la page : une seule source. */
+const faq = (): Plugin => ({
+  name: "sillage-faq",
+  transformIndexHtml: {
+    order: "pre",
+    handler: (html) => {
+      const questions = [...html.matchAll(/<details\b[^>]*\bdata-faq\b[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map(([, q, r]) => ({
+        "@type": "Question",
+        name: texteBrut(q.replace(/<span[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/span>/g, "")),
+        acceptedAnswer: { "@type": "Answer", text: texteBrut(r) },
+      }));
+      if (!questions.length) return html;
+      const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: questions }).replace(/</g, "\\u003c");
+      return html.replace("</head>", `    <script type="application/ld+json">${ld}</script>\n  </head>`);
+    },
+  },
+});
+
 const SITE = "https://sillage.kayzen-lyon.com";
 
 /** Nom de l'image de partage d'une page, d'après son adresse canonique (/tarifs/ → tarifs). */
@@ -65,7 +105,7 @@ const partage = (): Plugin => ({
 
 export default defineConfig({
   root: RACINE,
-  plugins: [morceaux(), partage(), react({ babel: { plugins: ["@lingui/babel-plugin-lingui-macro"] } }), lingui()],
+  plugins: [morceaux(), partage(), mots(), faq(), react({ babel: { plugins: ["@lingui/babel-plugin-lingui-macro"] } }), lingui()],
   server: { fs: { allow: [".."] } },
   build: { outDir: "../dist", emptyOutDir: true, rollupOptions: { input: pages() } },
 });

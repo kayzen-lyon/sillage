@@ -5,6 +5,13 @@ export const MOT_DE_PASSE = "essai-local-sillage";
 
 /** Audit axe-core WCAG 2.2 A et AA : aucune violation admise. */
 export async function sansViolation(page: Page, nom: string) {
+  // Les contrastes se mesurent à l'état final : on attend la fin des animations
+  // d'apparition (opacité en cours), en ignorant celles qui bouclent.
+  await page.waitForFunction(
+    () => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity),
+    undefined,
+    { timeout: 8000 },
+  );
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   const resume = r.violations.map((v) => `${v.id} (${v.impact}) : ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`);
   expect(resume, `violations axe sur ${nom}`).toEqual([]);

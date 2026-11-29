@@ -1,0 +1,150 @@
+{
+  "tool": "eu-web-compliance check-content",
+  "disclaimer": "Automated check produced with the help of an AI. Not an audit, not legal advice. Absence of findings does not establish compliance.",
+  "target": "dist",
+  "date": "2026-11-29T21:42:20.921Z",
+  "browser": "playwright-chromium",
+  "network": "third-party requests aborted",
+  "site_declaration": null,
+  "summary": {
+    "non_conformities": 0,
+    "to_review": 1
+  },
+  "pages": [
+    {
+      "page": "404.html",
+      "url": "http://127.0.0.1:51237/404.html",
+      "lang": "fr",
+      "analysed": true,
+      "findings": [],
+      "chats": [],
+      "ai_content": [],
+      "timers": [],
+      "script_errors": []
+    },
+    {
+      "page": "accessibilite/index.html",
+      "url": "http://127.0.0.1:51237/accessibilite/index.html",
+      "lang": "fr",
+      "analysed": true,
+      "findings": [],
+      "chats": [],
+      "ai_content": [],
+      "timers": [],
+      "script_errors": []
+    },
+    {
+      "page": "app/index.html",
+      "url": "http://127.0.0.1:51237/app/index.html",
+      "lang": "en",
+      "analysed": true,
+      "findings": [],
+      "chats": [],
+      "ai_content": [],
+      "timers": [],
+      "script_errors": []
+    },
+    {
+      "page": "confidentialite/index.html",
+      "url": "http://127.0.0.1:51237/confidentialite/index.html",
+      "lang": "fr",
+      "analysed": true,
+      "findings": [],
+      "chats": [],
+      "ai_content": [],
+      "timers": [],
+      "script_errors": []
+    },
+    {
+      "page": "fonctionnalites/index.html",
+      "url": "http://127.0.0.1:51237/fonctionnalites/index.html",
+      "lang": "fr",
+      "analysed": true,
+      "findings": [],
+      "chats": [],
+      "ai_content": [],
+      "timers": [],
+      "script_errors": []
+    },
+    {
+      "page": "index.html",
+      "url": "http://127.0.0.1:51237/index.html",
+      "lang": "fr",
+      "analysed": true,
+      "findings": [
+        {
+          "detector": "content",
+          "rule": "site-declaration-missing",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[best practice]",
+          "refs": [],
+          "selector": null,
+          "message": "compliance/site.json not found: cannot tell what the site is. Not evaluated: order button, information at the start of the order, withdrawal function, AI content labels. Legal notice links are reported for review only. Add the declaration (schema in the header of scripts/check-content.mjs)."
+        }
+      ],
+      "chats": [],
+      "ai_content": [],
+      "timers": [],
+      "script_errors": []
+    },
+    {
+      "page": "installation/index.html",
+      "url": "http://127.0.0.1:51237/installation/index.html",
+      "lang": "fr",
+      "analysed": true,
+      "findings": [],
+      "chats": [],
+      "ai_content": [],
+      "timers": [],
+      "script_errors": []
+    },
+    {
+      "page": "licence/index.html",
+      "url": "http://127.0.0.1:51237/licence/index.html",
+      "lang": "fr",
+      "analysed": true,
+      "findings": [],
+      "chats": [],
+      "ai_content": [],
+      "timers": [],
+      "script_errors": []
+    },
+    {
+      "page": "mentions-legales/index.html",
+      "url": "http://127.0.0.1:51237/mentions-legales/index.html",
+      "lang": "fr",
+      "analysed": true,
+      "findings": [],
+      "chats": [],
+      "ai_content": [],
+      "timers": [],
+      "script_errors": []
+    },
+    {
+      "page": "tarifs/index.html",
+      "url": "http://127.0.0.1:51237/tarifs/index.html",
+      "lang": "fr",
+      "analysed": true,
+      "findings": [],
+      "chats": [],
+      "ai_content": [],
+      "timers": [],
+      "script_errors": []
+    }
+  ],
+  "limits": [
+    "The checker loads each page given in one fresh browser session; it does not crawl the site. It opens chat panels and the withdrawal statement, but never sends a chat message, a form or an order: it never clicks a button that submits a form, and every request other than GET, HEAD or OPTIONS is aborted.",
+    "Server-side behaviour is not seen: whether the order or the withdrawal statement is recorded, the time stamp, the order confirmation and the acknowledgement of withdrawal on a durable medium (emails), or whether the withdrawal function stays available for the whole withdrawal period.",
+    "Prices over time are not known: the checker cannot tell whether the prior price shown is the lowest price of the last 30 days, or whether a deadline is real. It only reports a reduction without any prior price, and a countdown that starts again when the page is reloaded.",
+    "Stock and demand are not known: scarcity messages are reported for review, never as true or false.",
+    "AI-generated content is only checked where compliance/site.json declares it: the checker cannot tell from a file whether it was generated, and it cannot read watermarks, provenance metadata or other machine-readable marks (Article 50(2) is the provider's duty and is not checked).",
+    "Whether a text informs the public on a matter of public interest, whether it was really reviewed by an editor, and whether an image is a deep fake are facts declared by the operator; the checker trusts the declaration.",
+    "Short texts, alt text, captions, UI labels and source code are outside Article 50 marking (AI Act Guidelines point 68) and are not checked.",
+    "The chatbot's answers are not tested: whether it says it is an AI when asked, whether the \"obvious\" exception could apply, and vendor widgets inside iframes are not inspected.",
+    "Only the wordings written in the law, as given in the skill references, are accepted as order, withdrawal and confirmation labels (English and French). Any other wording is reported for review: whether it is equally unambiguous is for a professional to decide.",
+    "Text patterns (countdown, scarcity, confirmshaming, payment and delivery information, legal notice categories) are in English and French only; other wordings are not recognised.",
+    "The legal notice is checked for the presence of categories of information, not for their accuracy. Terms of sale, mediator details and pre-contractual information are not checked.",
+    "Whether the site is an online platform under the DSA, sells at a distance to consumers, or which country's law applies is taken from compliance/site.json; the checker does not decide it."
+  ]
+}

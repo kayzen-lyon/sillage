@@ -54,7 +54,18 @@ for (const chemin of pages()) {
   const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1];
   if (!canon || !h1) continue;
-  const titre = h1.replace(/<span[^>]*>/g, "<em>").replace(/<\/span>/g, "</em>").trim();
+  // Le titre peut porter un trait décoratif (svg) et des spans imbriqués : le passage
+  // en couleur (text-primary) devient <em>, les autres balises sont retirées.
+  const pile = [];
+  const titre = h1
+    .replace(/<svg[\s\S]*?<\/svg>/g, "")
+    .replace(/<span[^>]*>|<\/span>/g, (b) => {
+      if (b.startsWith("</")) return pile.pop() ? "</em>" : "";
+      const couleur = b.includes("text-primary");
+      pile.push(couleur);
+      return couleur ? "<em>" : "";
+    })
+    .trim();
   const nom = new URL(canon).pathname.replace(/^\/|\/$/g, "") || "accueil";
   await page.setContent(gabarit(titre), { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);

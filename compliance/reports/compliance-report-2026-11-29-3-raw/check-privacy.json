@@ -1,0 +1,567 @@
+{
+  "tool": "eu-web-compliance check-privacy",
+  "disclaimer": "Automated check. Not an audit, not legal advice. Absence of findings does not establish that consent is valid.",
+  "target": "dist",
+  "date": "2026-11-29T21:42:00.643Z",
+  "browser": "playwright-chromium",
+  "network": "recorded and aborted",
+  "declaration": "compliance/trackers.json",
+  "summary": {
+    "non_conformities": 0,
+    "to_review": 1
+  },
+  "pages": [
+    {
+      "page": "404.html",
+      "url": "http://127.0.0.1:50791/404.html",
+      "findings": [],
+      "inventory": {
+        "before_consent": {
+          "requests": [],
+          "storage": []
+        },
+        "after_refusal": {
+          "requests": [],
+          "storage": []
+        }
+      },
+      "consent_flow": {
+        "banner": {
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(3)",
+          "visible": true,
+          "explicit": false
+        },
+        "controls_found": {
+          "accept": null,
+          "refuse": "Refuser la mesure d'audience",
+          "customise": null,
+          "manage": null
+        },
+        "steps": [
+          {
+            "step": "find-banner",
+            "status": "done",
+            "note": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(3)"
+          },
+          {
+            "step": "refuse-by-keyboard",
+            "status": "done",
+            "note": "Reached with the Tab key."
+          },
+          {
+            "step": "refuse-all",
+            "status": "done",
+            "note": "Clicked \"Refuser la mesure d'audience\", reloaded: 0 third-party request(s), 0 new storage item(s)."
+          },
+          {
+            "step": "accept-all",
+            "status": "skipped",
+            "note": "No visible accept control."
+          }
+        ]
+      },
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "accessibilite/index.html",
+      "url": "http://127.0.0.1:50791/accessibilite/index.html",
+      "findings": [],
+      "inventory": {
+        "before_consent": {
+          "requests": [],
+          "storage": []
+        },
+        "after_refusal": {
+          "requests": [],
+          "storage": []
+        }
+      },
+      "consent_flow": {
+        "banner": {
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(3)",
+          "visible": true,
+          "explicit": false
+        },
+        "controls_found": {
+          "accept": null,
+          "refuse": "Refuser la mesure d'audience",
+          "customise": null,
+          "manage": null
+        },
+        "steps": [
+          {
+            "step": "find-banner",
+            "status": "done",
+            "note": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(3)"
+          },
+          {
+            "step": "refuse-by-keyboard",
+            "status": "done",
+            "note": "Reached with the Tab key."
+          },
+          {
+            "step": "refuse-all",
+            "status": "done",
+            "note": "Clicked \"Refuser la mesure d'audience\", reloaded: 0 third-party request(s), 0 new storage item(s)."
+          },
+          {
+            "step": "accept-all",
+            "status": "skipped",
+            "note": "No visible accept control."
+          }
+        ]
+      },
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "app/index.html",
+      "url": "http://127.0.0.1:50791/app/index.html",
+      "findings": [],
+      "inventory": {
+        "before_consent": {
+          "requests": [],
+          "storage": [
+            {
+              "kind": "localStorage",
+              "name": "sillage-theme",
+              "party": "first-party",
+              "writer": "http://127.0.0.1:50791/assets/app/index-BOig_cq7.js",
+              "classification": "exempt-candidate",
+              "reason": "Declared exempt in compliance\\trackers.json (purpose: user-preference).",
+              "purpose": "user-preference"
+            },
+            {
+              "kind": "localStorage",
+              "name": "sillage-langue",
+              "party": "first-party",
+              "writer": "http://127.0.0.1:50791/assets/app/index-BOig_cq7.js",
+              "classification": "exempt-candidate",
+              "reason": "Declared exempt in compliance\\trackers.json (purpose: user-preference).",
+              "purpose": "user-preference"
+            }
+          ]
+        }
+      },
+      "consent_flow": {
+        "banner": null,
+        "controls_found": {
+          "accept": null,
+          "refuse": null,
+          "customise": null,
+          "manage": null
+        },
+        "steps": [
+          {
+            "step": "find-banner",
+            "status": "not-found",
+            "note": "No consent banner or consent control found."
+          }
+        ]
+      },
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "confidentialite/index.html",
+      "url": "http://127.0.0.1:50791/confidentialite/index.html",
+      "findings": [
+        {
+          "detector": "runtime",
+          "rule": "choice-not-remembered",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[CNIL recommendation: keeping the user's choice, consent or refusal]",
+          "refs": [
+            "cnil-cookies-recommendation"
+          ],
+          "selector": "#contenu > div:nth-child(1) > div:nth-child(2)",
+          "message": "The consent banner is shown again after \"refuse all\" and a reload: the refusal does not seem to be kept."
+        }
+      ],
+      "inventory": {
+        "before_consent": {
+          "requests": [],
+          "storage": []
+        },
+        "after_refusal": {
+          "requests": [],
+          "storage": [
+            {
+              "kind": "localStorage",
+              "name": "sillage-refus",
+              "party": "first-party",
+              "writer": null,
+              "classification": "exempt-candidate",
+              "reason": "Declared exempt in compliance\\trackers.json (purpose: consent-choice).",
+              "purpose": "consent-choice"
+            }
+          ]
+        }
+      },
+      "consent_flow": {
+        "banner": {
+          "selector": "#contenu > div:nth-child(1) > div:nth-child(2)",
+          "visible": true,
+          "explicit": false
+        },
+        "controls_found": {
+          "accept": null,
+          "refuse": "Refuser les statistiques de fréquentation",
+          "customise": null,
+          "manage": null
+        },
+        "steps": [
+          {
+            "step": "find-banner",
+            "status": "done",
+            "note": "#contenu > div:nth-child(1) > div:nth-child(2)"
+          },
+          {
+            "step": "refuse-by-keyboard",
+            "status": "done",
+            "note": "Reached with the Tab key."
+          },
+          {
+            "step": "refuse-all",
+            "status": "done",
+            "note": "Clicked \"Refuser les statistiques de fréquentation\", reloaded: 0 third-party request(s), 1 new storage item(s)."
+          },
+          {
+            "step": "accept-all",
+            "status": "skipped",
+            "note": "No visible accept control."
+          }
+        ]
+      },
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "fonctionnalites/index.html",
+      "url": "http://127.0.0.1:50791/fonctionnalites/index.html",
+      "findings": [],
+      "inventory": {
+        "before_consent": {
+          "requests": [],
+          "storage": []
+        },
+        "after_refusal": {
+          "requests": [],
+          "storage": []
+        }
+      },
+      "consent_flow": {
+        "banner": {
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(3)",
+          "visible": true,
+          "explicit": false
+        },
+        "controls_found": {
+          "accept": null,
+          "refuse": "Refuser la mesure d'audience",
+          "customise": null,
+          "manage": null
+        },
+        "steps": [
+          {
+            "step": "find-banner",
+            "status": "done",
+            "note": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(3)"
+          },
+          {
+            "step": "refuse-by-keyboard",
+            "status": "done",
+            "note": "Reached with the Tab key."
+          },
+          {
+            "step": "refuse-all",
+            "status": "done",
+            "note": "Clicked \"Refuser la mesure d'audience\", reloaded: 0 third-party request(s), 0 new storage item(s)."
+          },
+          {
+            "step": "accept-all",
+            "status": "skipped",
+            "note": "No visible accept control."
+          }
+        ]
+      },
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "index.html",
+      "url": "http://127.0.0.1:50791/index.html",
+      "findings": [],
+      "inventory": {
+        "before_consent": {
+          "requests": [],
+          "storage": []
+        },
+        "after_refusal": {
+          "requests": [],
+          "storage": []
+        }
+      },
+      "consent_flow": {
+        "banner": {
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(3)",
+          "visible": true,
+          "explicit": false
+        },
+        "controls_found": {
+          "accept": null,
+          "refuse": "Refuser la mesure d'audience",
+          "customise": null,
+          "manage": null
+        },
+        "steps": [
+          {
+            "step": "find-banner",
+            "status": "done",
+            "note": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(3)"
+          },
+          {
+            "step": "refuse-by-keyboard",
+            "status": "done",
+            "note": "Reached with the Tab key."
+          },
+          {
+            "step": "refuse-all",
+            "status": "done",
+            "note": "Clicked \"Refuser la mesure d'audience\", reloaded: 0 third-party request(s), 0 new storage item(s)."
+          },
+          {
+            "step": "accept-all",
+            "status": "skipped",
+            "note": "No visible accept control."
+          }
+        ]
+      },
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "installation/index.html",
+      "url": "http://127.0.0.1:50791/installation/index.html",
+      "findings": [],
+      "inventory": {
+        "before_consent": {
+          "requests": [],
+          "storage": []
+        },
+        "after_refusal": {
+          "requests": [],
+          "storage": []
+        }
+      },
+      "consent_flow": {
+        "banner": {
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(3)",
+          "visible": true,
+          "explicit": false
+        },
+        "controls_found": {
+          "accept": null,
+          "refuse": "Refuser la mesure d'audience",
+          "customise": null,
+          "manage": null
+        },
+        "steps": [
+          {
+            "step": "find-banner",
+            "status": "done",
+            "note": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(3)"
+          },
+          {
+            "step": "refuse-by-keyboard",
+            "status": "done",
+            "note": "Reached with the Tab key."
+          },
+          {
+            "step": "refuse-all",
+            "status": "done",
+            "note": "Clicked \"Refuser la mesure d'audience\", reloaded: 0 third-party request(s), 0 new storage item(s)."
+          },
+          {
+            "step": "accept-all",
+            "status": "skipped",
+            "note": "No visible accept control."
+          }
+        ]
+      },
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "licence/index.html",
+      "url": "http://127.0.0.1:50791/licence/index.html",
+      "findings": [],
+      "inventory": {
+        "before_consent": {
+          "requests": [],
+          "storage": []
+        },
+        "after_refusal": {
+          "requests": [],
+          "storage": []
+        }
+      },
+      "consent_flow": {
+        "banner": {
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(3)",
+          "visible": true,
+          "explicit": false
+        },
+        "controls_found": {
+          "accept": null,
+          "refuse": "Refuser la mesure d'audience",
+          "customise": null,
+          "manage": null
+        },
+        "steps": [
+          {
+            "step": "find-banner",
+            "status": "done",
+            "note": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(3)"
+          },
+          {
+            "step": "refuse-by-keyboard",
+            "status": "done",
+            "note": "Reached with the Tab key."
+          },
+          {
+            "step": "refuse-all",
+            "status": "done",
+            "note": "Clicked \"Refuser la mesure d'audience\", reloaded: 0 third-party request(s), 0 new storage item(s)."
+          },
+          {
+            "step": "accept-all",
+            "status": "skipped",
+            "note": "No visible accept control."
+          }
+        ]
+      },
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "mentions-legales/index.html",
+      "url": "http://127.0.0.1:50791/mentions-legales/index.html",
+      "findings": [],
+      "inventory": {
+        "before_consent": {
+          "requests": [],
+          "storage": []
+        },
+        "after_refusal": {
+          "requests": [],
+          "storage": []
+        }
+      },
+      "consent_flow": {
+        "banner": {
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(3)",
+          "visible": true,
+          "explicit": false
+        },
+        "controls_found": {
+          "accept": null,
+          "refuse": "Refuser la mesure d'audience",
+          "customise": null,
+          "manage": null
+        },
+        "steps": [
+          {
+            "step": "find-banner",
+            "status": "done",
+            "note": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(3)"
+          },
+          {
+            "step": "refuse-by-keyboard",
+            "status": "done",
+            "note": "Reached with the Tab key."
+          },
+          {
+            "step": "refuse-all",
+            "status": "done",
+            "note": "Clicked \"Refuser la mesure d'audience\", reloaded: 0 third-party request(s), 0 new storage item(s)."
+          },
+          {
+            "step": "accept-all",
+            "status": "skipped",
+            "note": "No visible accept control."
+          }
+        ]
+      },
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "tarifs/index.html",
+      "url": "http://127.0.0.1:50791/tarifs/index.html",
+      "findings": [],
+      "inventory": {
+        "before_consent": {
+          "requests": [],
+          "storage": []
+        },
+        "after_refusal": {
+          "requests": [],
+          "storage": []
+        }
+      },
+      "consent_flow": {
+        "banner": {
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(3)",
+          "visible": true,
+          "explicit": false
+        },
+        "controls_found": {
+          "accept": null,
+          "refuse": "Refuser la mesure d'audience",
+          "customise": null,
+          "manage": null
+        },
+        "steps": [
+          {
+            "step": "find-banner",
+            "status": "done",
+            "note": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(3)"
+          },
+          {
+            "step": "refuse-by-keyboard",
+            "status": "done",
+            "note": "Reached with the Tab key."
+          },
+          {
+            "step": "refuse-all",
+            "status": "done",
+            "note": "Clicked \"Refuser la mesure d'audience\", reloaded: 0 third-party request(s), 0 new storage item(s)."
+          },
+          {
+            "step": "accept-all",
+            "status": "skipped",
+            "note": "No visible accept control."
+          }
+        ]
+      },
+      "script_errors": [],
+      "analysed": true
+    }
+  ],
+  "limits": [
+    "The checker sees what happens in one fresh browser session per scenario, on the pages given only; it does not crawl the site.",
+    "It does not see server-side processing: server logs, server-to-server tracking, data the back end sends to third parties.",
+    "It does not see logged-in areas unless those pages are provided, and it does not log in.",
+    "It does not see trackers triggered by later interactions (scrolling, clicks other than the consent controls, forms, timers longer than the wait).",
+    "By default every third-party request is recorded and aborted: what a blocked script would have loaded or written is not seen. The blocked request itself is reported.",
+    "Requests that could send data (methods other than GET, HEAD and OPTIONS, such as form posts and beacons) are always aborted, even to the site itself and with --allow-network; buttons that submit a form are never clicked. A consent choice the site records on its server is therefore not seen.",
+    "A purpose cannot be known from a name. Items declared exempt in compliance\\trackers.json are trusted; a person must check each declaration.",
+    "Browser fingerprinting, storage inside third-party iframes, Cache Storage and service workers are not inspected; IndexedDB is listed by database name only.",
+    "Consent controls are found by accessible name in English and French, or by data-consent-action attributes; other wording is not recognised.",
+    "The content of the consent interface (purposes, list of third parties, proof of consent, duration of the choice) is not checked.",
+    "First party means same host name, ignoring the first labels (example.org and www.example.org); without the public suffix list, two sites under a shared suffix such as co.uk look like one."
+  ]
+}

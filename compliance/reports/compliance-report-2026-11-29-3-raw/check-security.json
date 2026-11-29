@@ -1,0 +1,629 @@
+{
+  "tool": "eu-web-compliance check-security",
+  "disclaimer": "Automated check. Not a security audit, not legal advice. Absence of findings does not establish that the site is secure.",
+  "target": "dist",
+  "date": "2026-11-29T21:42:08.192Z",
+  "browser": "playwright-chromium",
+  "baseline": "C:/Users/Maison/.claude/skills/eu-web-compliance/references/security/headers-baseline.json",
+  "headers_file": "_headers",
+  "summary": {
+    "non_conformities": 0,
+    "to_review": 20
+  },
+  "pages": [
+    {
+      "page": "404.html",
+      "url": "http://127.0.0.1:51130/404.html",
+      "final_url": "http://127.0.0.1:51130/404.html",
+      "status": 200,
+      "https": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "strict-transport-security": "max-age=63072000",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+        "date": "Sun, 29 Nov 2026 21:42:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "set_cookie": [],
+      "not_applicable": [],
+      "third_party_requests": [],
+      "findings": [
+        {
+          "detector": "headers",
+          "rule": "weak-header-value",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[ANSSI WEB R2]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Strict-Transport-Security",
+          "detail": "Strict-Transport-Security: max-age=63072000",
+          "baseline_id": "hsts",
+          "message": "Strict-Transport-Security: \"max-age=63072000\" (to review: includeSubDomains is missing; add it only once every subdomain of the domain is served over HTTPS (web-baseline.md section 1), so its absence is not a non-conformity). Checked as declared: browsers apply it only over HTTPS.",
+          "rationale": "Makes the browser use HTTPS for every later visit, so a first request over plain HTTP cannot be intercepted and an invalid certificate cannot be clicked through. One year and includeSubDomains are the values of the guide's example."
+        },
+        {
+          "detector": "headers",
+          "rule": "missing-header",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[best practice]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Cross-Origin-Resource-Policy",
+          "detail": "Cross-Origin-Resource-Policy",
+          "baseline_id": "corp",
+          "message": "The Cross-Origin-Resource-Policy header is missing.",
+          "rationale": "Declares which sites may embed the resource, reducing cross-origin data leaks. Mentioned but not recommended by number in the ANSSI guide."
+        }
+      ],
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "accessibilite/index.html",
+      "url": "http://127.0.0.1:51130/accessibilite/index.html",
+      "final_url": "http://127.0.0.1:51130/accessibilite/index.html",
+      "status": 200,
+      "https": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "strict-transport-security": "max-age=63072000",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+        "date": "Sun, 29 Nov 2026 21:42:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "set_cookie": [],
+      "not_applicable": [],
+      "third_party_requests": [],
+      "findings": [
+        {
+          "detector": "headers",
+          "rule": "weak-header-value",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[ANSSI WEB R2]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Strict-Transport-Security",
+          "detail": "Strict-Transport-Security: max-age=63072000",
+          "baseline_id": "hsts",
+          "message": "Strict-Transport-Security: \"max-age=63072000\" (to review: includeSubDomains is missing; add it only once every subdomain of the domain is served over HTTPS (web-baseline.md section 1), so its absence is not a non-conformity). Checked as declared: browsers apply it only over HTTPS.",
+          "rationale": "Makes the browser use HTTPS for every later visit, so a first request over plain HTTP cannot be intercepted and an invalid certificate cannot be clicked through. One year and includeSubDomains are the values of the guide's example."
+        },
+        {
+          "detector": "headers",
+          "rule": "missing-header",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[best practice]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Cross-Origin-Resource-Policy",
+          "detail": "Cross-Origin-Resource-Policy",
+          "baseline_id": "corp",
+          "message": "The Cross-Origin-Resource-Policy header is missing.",
+          "rationale": "Declares which sites may embed the resource, reducing cross-origin data leaks. Mentioned but not recommended by number in the ANSSI guide."
+        }
+      ],
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "app/index.html",
+      "url": "http://127.0.0.1:51130/app/index.html",
+      "final_url": "http://127.0.0.1:51130/app/index.html",
+      "status": 200,
+      "https": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "strict-transport-security": "max-age=63072000",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "strict-origin-when-cross-origin, no-referrer",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+        "x-robots-tag": "noindex, nofollow",
+        "date": "Sun, 29 Nov 2026 21:42:02 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "set_cookie": [],
+      "not_applicable": [],
+      "third_party_requests": [],
+      "findings": [
+        {
+          "detector": "headers",
+          "rule": "weak-header-value",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[ANSSI WEB R2]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Strict-Transport-Security",
+          "detail": "Strict-Transport-Security: max-age=63072000",
+          "baseline_id": "hsts",
+          "message": "Strict-Transport-Security: \"max-age=63072000\" (to review: includeSubDomains is missing; add it only once every subdomain of the domain is served over HTTPS (web-baseline.md section 1), so its absence is not a non-conformity). Checked as declared: browsers apply it only over HTTPS.",
+          "rationale": "Makes the browser use HTTPS for every later visit, so a first request over plain HTTP cannot be intercepted and an invalid certificate cannot be clicked through. One year and includeSubDomains are the values of the guide's example."
+        },
+        {
+          "detector": "headers",
+          "rule": "missing-header",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[best practice]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Cross-Origin-Resource-Policy",
+          "detail": "Cross-Origin-Resource-Policy",
+          "baseline_id": "corp",
+          "message": "The Cross-Origin-Resource-Policy header is missing.",
+          "rationale": "Declares which sites may embed the resource, reducing cross-origin data leaks. Mentioned but not recommended by number in the ANSSI guide."
+        }
+      ],
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "confidentialite/index.html",
+      "url": "http://127.0.0.1:51130/confidentialite/index.html",
+      "final_url": "http://127.0.0.1:51130/confidentialite/index.html",
+      "status": 200,
+      "https": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "strict-transport-security": "max-age=63072000",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+        "date": "Sun, 29 Nov 2026 21:42:03 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "set_cookie": [],
+      "not_applicable": [],
+      "third_party_requests": [],
+      "findings": [
+        {
+          "detector": "headers",
+          "rule": "weak-header-value",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[ANSSI WEB R2]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Strict-Transport-Security",
+          "detail": "Strict-Transport-Security: max-age=63072000",
+          "baseline_id": "hsts",
+          "message": "Strict-Transport-Security: \"max-age=63072000\" (to review: includeSubDomains is missing; add it only once every subdomain of the domain is served over HTTPS (web-baseline.md section 1), so its absence is not a non-conformity). Checked as declared: browsers apply it only over HTTPS.",
+          "rationale": "Makes the browser use HTTPS for every later visit, so a first request over plain HTTP cannot be intercepted and an invalid certificate cannot be clicked through. One year and includeSubDomains are the values of the guide's example."
+        },
+        {
+          "detector": "headers",
+          "rule": "missing-header",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[best practice]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Cross-Origin-Resource-Policy",
+          "detail": "Cross-Origin-Resource-Policy",
+          "baseline_id": "corp",
+          "message": "The Cross-Origin-Resource-Policy header is missing.",
+          "rationale": "Declares which sites may embed the resource, reducing cross-origin data leaks. Mentioned but not recommended by number in the ANSSI guide."
+        }
+      ],
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "fonctionnalites/index.html",
+      "url": "http://127.0.0.1:51130/fonctionnalites/index.html",
+      "final_url": "http://127.0.0.1:51130/fonctionnalites/index.html",
+      "status": 200,
+      "https": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "strict-transport-security": "max-age=63072000",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+        "date": "Sun, 29 Nov 2026 21:42:03 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "set_cookie": [],
+      "not_applicable": [],
+      "third_party_requests": [],
+      "findings": [
+        {
+          "detector": "headers",
+          "rule": "weak-header-value",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[ANSSI WEB R2]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Strict-Transport-Security",
+          "detail": "Strict-Transport-Security: max-age=63072000",
+          "baseline_id": "hsts",
+          "message": "Strict-Transport-Security: \"max-age=63072000\" (to review: includeSubDomains is missing; add it only once every subdomain of the domain is served over HTTPS (web-baseline.md section 1), so its absence is not a non-conformity). Checked as declared: browsers apply it only over HTTPS.",
+          "rationale": "Makes the browser use HTTPS for every later visit, so a first request over plain HTTP cannot be intercepted and an invalid certificate cannot be clicked through. One year and includeSubDomains are the values of the guide's example."
+        },
+        {
+          "detector": "headers",
+          "rule": "missing-header",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[best practice]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Cross-Origin-Resource-Policy",
+          "detail": "Cross-Origin-Resource-Policy",
+          "baseline_id": "corp",
+          "message": "The Cross-Origin-Resource-Policy header is missing.",
+          "rationale": "Declares which sites may embed the resource, reducing cross-origin data leaks. Mentioned but not recommended by number in the ANSSI guide."
+        }
+      ],
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "index.html",
+      "url": "http://127.0.0.1:51130/index.html",
+      "final_url": "http://127.0.0.1:51130/index.html",
+      "status": 200,
+      "https": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "strict-transport-security": "max-age=63072000",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+        "date": "Sun, 29 Nov 2026 21:42:04 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "set_cookie": [],
+      "not_applicable": [],
+      "third_party_requests": [],
+      "findings": [
+        {
+          "detector": "headers",
+          "rule": "weak-header-value",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[ANSSI WEB R2]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Strict-Transport-Security",
+          "detail": "Strict-Transport-Security: max-age=63072000",
+          "baseline_id": "hsts",
+          "message": "Strict-Transport-Security: \"max-age=63072000\" (to review: includeSubDomains is missing; add it only once every subdomain of the domain is served over HTTPS (web-baseline.md section 1), so its absence is not a non-conformity). Checked as declared: browsers apply it only over HTTPS.",
+          "rationale": "Makes the browser use HTTPS for every later visit, so a first request over plain HTTP cannot be intercepted and an invalid certificate cannot be clicked through. One year and includeSubDomains are the values of the guide's example."
+        },
+        {
+          "detector": "headers",
+          "rule": "missing-header",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[best practice]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Cross-Origin-Resource-Policy",
+          "detail": "Cross-Origin-Resource-Policy",
+          "baseline_id": "corp",
+          "message": "The Cross-Origin-Resource-Policy header is missing.",
+          "rationale": "Declares which sites may embed the resource, reducing cross-origin data leaks. Mentioned but not recommended by number in the ANSSI guide."
+        }
+      ],
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "installation/index.html",
+      "url": "http://127.0.0.1:51130/installation/index.html",
+      "final_url": "http://127.0.0.1:51130/installation/index.html",
+      "status": 200,
+      "https": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "strict-transport-security": "max-age=63072000",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+        "date": "Sun, 29 Nov 2026 21:42:05 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "set_cookie": [],
+      "not_applicable": [],
+      "third_party_requests": [],
+      "findings": [
+        {
+          "detector": "headers",
+          "rule": "weak-header-value",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[ANSSI WEB R2]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Strict-Transport-Security",
+          "detail": "Strict-Transport-Security: max-age=63072000",
+          "baseline_id": "hsts",
+          "message": "Strict-Transport-Security: \"max-age=63072000\" (to review: includeSubDomains is missing; add it only once every subdomain of the domain is served over HTTPS (web-baseline.md section 1), so its absence is not a non-conformity). Checked as declared: browsers apply it only over HTTPS.",
+          "rationale": "Makes the browser use HTTPS for every later visit, so a first request over plain HTTP cannot be intercepted and an invalid certificate cannot be clicked through. One year and includeSubDomains are the values of the guide's example."
+        },
+        {
+          "detector": "headers",
+          "rule": "missing-header",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[best practice]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Cross-Origin-Resource-Policy",
+          "detail": "Cross-Origin-Resource-Policy",
+          "baseline_id": "corp",
+          "message": "The Cross-Origin-Resource-Policy header is missing.",
+          "rationale": "Declares which sites may embed the resource, reducing cross-origin data leaks. Mentioned but not recommended by number in the ANSSI guide."
+        }
+      ],
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "licence/index.html",
+      "url": "http://127.0.0.1:51130/licence/index.html",
+      "final_url": "http://127.0.0.1:51130/licence/index.html",
+      "status": 200,
+      "https": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "strict-transport-security": "max-age=63072000",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+        "date": "Sun, 29 Nov 2026 21:42:06 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "set_cookie": [],
+      "not_applicable": [],
+      "third_party_requests": [],
+      "findings": [
+        {
+          "detector": "headers",
+          "rule": "weak-header-value",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[ANSSI WEB R2]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Strict-Transport-Security",
+          "detail": "Strict-Transport-Security: max-age=63072000",
+          "baseline_id": "hsts",
+          "message": "Strict-Transport-Security: \"max-age=63072000\" (to review: includeSubDomains is missing; add it only once every subdomain of the domain is served over HTTPS (web-baseline.md section 1), so its absence is not a non-conformity). Checked as declared: browsers apply it only over HTTPS.",
+          "rationale": "Makes the browser use HTTPS for every later visit, so a first request over plain HTTP cannot be intercepted and an invalid certificate cannot be clicked through. One year and includeSubDomains are the values of the guide's example."
+        },
+        {
+          "detector": "headers",
+          "rule": "missing-header",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[best practice]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Cross-Origin-Resource-Policy",
+          "detail": "Cross-Origin-Resource-Policy",
+          "baseline_id": "corp",
+          "message": "The Cross-Origin-Resource-Policy header is missing.",
+          "rationale": "Declares which sites may embed the resource, reducing cross-origin data leaks. Mentioned but not recommended by number in the ANSSI guide."
+        }
+      ],
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "mentions-legales/index.html",
+      "url": "http://127.0.0.1:51130/mentions-legales/index.html",
+      "final_url": "http://127.0.0.1:51130/mentions-legales/index.html",
+      "status": 200,
+      "https": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "strict-transport-security": "max-age=63072000",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+        "date": "Sun, 29 Nov 2026 21:42:06 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "set_cookie": [],
+      "not_applicable": [],
+      "third_party_requests": [],
+      "findings": [
+        {
+          "detector": "headers",
+          "rule": "weak-header-value",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[ANSSI WEB R2]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Strict-Transport-Security",
+          "detail": "Strict-Transport-Security: max-age=63072000",
+          "baseline_id": "hsts",
+          "message": "Strict-Transport-Security: \"max-age=63072000\" (to review: includeSubDomains is missing; add it only once every subdomain of the domain is served over HTTPS (web-baseline.md section 1), so its absence is not a non-conformity). Checked as declared: browsers apply it only over HTTPS.",
+          "rationale": "Makes the browser use HTTPS for every later visit, so a first request over plain HTTP cannot be intercepted and an invalid certificate cannot be clicked through. One year and includeSubDomains are the values of the guide's example."
+        },
+        {
+          "detector": "headers",
+          "rule": "missing-header",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[best practice]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Cross-Origin-Resource-Policy",
+          "detail": "Cross-Origin-Resource-Policy",
+          "baseline_id": "corp",
+          "message": "The Cross-Origin-Resource-Policy header is missing.",
+          "rationale": "Declares which sites may embed the resource, reducing cross-origin data leaks. Mentioned but not recommended by number in the ANSSI guide."
+        }
+      ],
+      "script_errors": [],
+      "analysed": true
+    },
+    {
+      "page": "tarifs/index.html",
+      "url": "http://127.0.0.1:51130/tarifs/index.html",
+      "final_url": "http://127.0.0.1:51130/tarifs/index.html",
+      "status": 200,
+      "https": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "strict-transport-security": "max-age=63072000",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+        "date": "Sun, 29 Nov 2026 21:42:07 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "set_cookie": [],
+      "not_applicable": [],
+      "third_party_requests": [],
+      "findings": [
+        {
+          "detector": "headers",
+          "rule": "weak-header-value",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[ANSSI WEB R2]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Strict-Transport-Security",
+          "detail": "Strict-Transport-Security: max-age=63072000",
+          "baseline_id": "hsts",
+          "message": "Strict-Transport-Security: \"max-age=63072000\" (to review: includeSubDomains is missing; add it only once every subdomain of the domain is served over HTTPS (web-baseline.md section 1), so its absence is not a non-conformity). Checked as declared: browsers apply it only over HTTPS.",
+          "rationale": "Makes the browser use HTTPS for every later visit, so a first request over plain HTTP cannot be intercepted and an invalid certificate cannot be clicked through. One year and includeSubDomains are the values of the guide's example."
+        },
+        {
+          "detector": "headers",
+          "rule": "missing-header",
+          "verdict": "NT",
+          "severity": "minor",
+          "source": "[best practice]",
+          "refs": [
+            "anssi-web",
+            "owasp-top10-2025"
+          ],
+          "header": "Cross-Origin-Resource-Policy",
+          "detail": "Cross-Origin-Resource-Policy",
+          "baseline_id": "corp",
+          "message": "The Cross-Origin-Resource-Policy header is missing.",
+          "rationale": "Declares which sites may embed the resource, reducing cross-origin data leaks. Mentioned but not recommended by number in the ANSSI guide."
+        }
+      ],
+      "script_errors": [],
+      "analysed": true
+    }
+  ],
+  "limits": [
+    "Only the response headers of the HTML pages given are checked, not those of scripts, styles, APIs, redirects or error pages.",
+    "TLS is not checked (protocol versions, cipher suites, certificate); use a dedicated TLS test against the ANSSI TLS guide.",
+    "A local folder is served over plain HTTP: HTTPS-only headers such as HSTS and the Secure cookie attribute are checked as declared, not as applied by a browser, and http:// sub-resources are reported for review rather than as mixed content. On a remote site served over plain HTTP, HTTPS-only headers are not evaluated.",
+    "CORS is only checked on the response to the page request: origin reflection needs a request with a forged Origin header, which is not sent.",
+    "Headers declared in a local `_headers` file reproduce the host configuration; check the deployed site by its URL as well.",
+    "Cookies written by JavaScript are not seen here (scripts/check-privacy.mjs lists them); only Set-Cookie headers are checked.",
+    "Server-side controls are out of reach: CSRF protection, input validation, output escaping, access control, rate limiting, vulnerable dependencies.",
+    "Secret detection uses patterns on the page and the first-party scripts it loads: other formats and other files are not seen.",
+    "Inline scripts and event handlers are reported for review: whether a strict CSP is feasible depends on the code.",
+    "Third-party scripts without integrity are reported for review: integrity cannot be used for a script its provider updates, and the risk depends on the trust placed in that provider.",
+    "Requests that could send data (methods other than GET, HEAD and OPTIONS) are always aborted; forms are never submitted."
+  ]
+}
