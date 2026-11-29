@@ -19,10 +19,42 @@ CREATE TABLE IF NOT EXISTS visites (
   systeme TEXT,
   robot INTEGER NOT NULL DEFAULT 0,
   duree INTEGER,             -- secondes de lecture active (page visible), signalées à la sortie
-  defilement INTEGER         -- part de la page parcourue, en %
+  defilement INTEGER,        -- part de la page parcourue, en %
+  org TEXT                   -- clé du bloc d'adresses (empreinte du préfixe), lien vers organisations
 );
 CREATE INDEX IF NOT EXISTS visites_site_date ON visites (site, date);
 CREATE INDEX IF NOT EXISTS visites_visiteur ON visites (visiteur, id);
+CREATE INDEX IF NOT EXISTS visites_org ON visites (org);
+
+-- Entreprise derrière un bloc d'adresses (/24 en IPv4, /48 en IPv6), si la
+-- reconnaissance est activée (ENTREPRISES=1). La clé est une empreinte du
+-- préfixe, jamais l'adresse. statut : entreprise, masquee (entreprise
+-- individuelle, effectif inconnu, opposition à l'usage commercial) ou aucune.
+CREATE TABLE IF NOT EXISTS organisations (
+  cle TEXT PRIMARY KEY,
+  date TEXT NOT NULL DEFAULT (datetime('now')),
+  statut TEXT NOT NULL,
+  nom TEXT,
+  siren TEXT,
+  naf TEXT,                  -- code d'activité (NAF)
+  effectif TEXT,             -- tranche d'effectif INSEE
+  categorie TEXT,            -- PME, ETI, GE
+  commune TEXT,
+  region TEXT,               -- code région INSEE du siège
+  source TEXT,               -- manuel, rdap, ptr
+  confiance TEXT             -- haute, moyenne, faible
+);
+
+-- Appels à l'API Recherche d'entreprises par seconde (limite : 7 par seconde).
+CREATE TABLE IF NOT EXISTS quota_api (seconde TEXT PRIMARY KEY, n INTEGER NOT NULL);
+
+-- Alertes déjà envoyées : une par entreprise, par règle et par jour.
+CREATE TABLE IF NOT EXISTS alertes_envoyees (
+  org TEXT NOT NULL,
+  regle TEXT NOT NULL,
+  jour TEXT NOT NULL,
+  PRIMARY KEY (org, regle, jour)
+);
 
 -- Événements : clic sortant, téléchargement, formulaire envoyé (jamais ses valeurs),
 -- clic sur un numéro de téléphone ou une adresse e-mail, objectif personnalisé.

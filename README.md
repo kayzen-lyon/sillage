@@ -11,7 +11,8 @@ Sillage est une petite balise (environ 1,2 Ko compressé) et un Worker Cloudflar
 - le site de provenance et la campagne (`utm_source`, `utm_medium`, `utm_campaign`) ;
 - des classements : pages les plus vues, provenances, entreprises, villes, appareils ;
 - plusieurs sites dans un même tableau de bord, avec un accès réservé à chaque site si vous le voulez ;
-- les passages des robots des assistants d'IA (ChatGPT, Claude, Perplexity…), comptés à part.
+- les passages des robots des assistants d'IA (ChatGPT, Claude, Perplexity…), comptés à part ;
+- en option, l'entreprise derrière la visite (SIREN, activité, taille), un score expliqué, des alertes et un export CSV, à partir des seules données publiques.
 
 Les autres robots et les hébergeurs sont repérés et masqués par défaut.
 
@@ -25,7 +26,7 @@ Les autres robots et les hébergeurs sont repérés et masqués par défaut.
 
 En France, la CNIL dispense de consentement les outils de mesure d'audience qui respectent certaines conditions ([CNIL](https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies-solutions-pour-les-outils-de-mesure-daudience)) : finalité limitée à la mesure, données non recoupées, information des visiteurs et droit d'opposition. Un modèle de texte pour votre politique de confidentialité et le bouton d'opposition sont dans [docs/confidentialite.md](docs/confidentialite.md). **Ce n'est pas un avis juridique** : faites valider votre usage, surtout si vous exploitez le nom des entreprises à des fins commerciales.
 
-Sillage n'identifie jamais une personne : pas d'empreinte du navigateur, pas de nom, pas d'e-mail, pas de recoupement avec d'autres services.
+Sillage n'identifie jamais une personne : pas d'empreinte du navigateur, pas de nom, pas d'e-mail, pas de recoupement avec d'autres services. La reconnaissance des entreprises, désactivée par défaut, masque les entreprises individuelles.
 
 ## Installation (environ 15 minutes)
 
@@ -111,7 +112,19 @@ app.use((req, res, next) => {
 
 Le filtre se fait chez vous : les requêtes de vos visiteurs ne sont jamais transmises. Le Worker n'enregistre que les robots qu'il reconnaît (liste dans `worker/classer.ts`).
 
-## Mettre à jour depuis la v0.1
+## Mettre à jour
+
+Appliquez les migrations manquantes dans l'ordre, puis publiez :
+
+```bash
+git pull
+npm install
+npx wrangler d1 execute sillage --remote --file worker/migrations/0002-v0.2.sql   # depuis la v0.1
+npx wrangler d1 execute sillage --remote --file worker/migrations/0003-v0.3.sql   # depuis la v0.2
+npm run deploy
+```
+
+## Mettre à jour depuis la v0.1 (rappel)
 
 ```bash
 git pull
@@ -119,6 +132,45 @@ npm install
 npx wrangler d1 execute sillage --remote --file worker/migrations/0002-v0.2.sql
 npm run deploy
 ```
+
+## Reconnaître les entreprises (désactivé par défaut)
+
+Avec `ENTREPRISES` à `"1"` dans `wrangler.jsonc`, Sillage cherche l'entreprise derrière chaque visite, gratuitement et sans service payant :
+
+1. une table partagée et vérifiée à la main (`worker/organisations.json`, numéro de réseau vers SIREN) ;
+2. le titulaire du bloc d'adresses dans le registre public du RIPE (RDAP) ;
+3. le nom de domaine de la machine (DNS inverse).
+
+Le nom trouvé est rapproché d'un SIREN par l'[API Recherche d'entreprises](https://www.data.gouv.fr/dataservices/api-recherche-dentreprises) de l'État (gratuite, sans clé, 7 appels par seconde au plus, limite respectée par Sillage). Le résultat est gardé 30 jours par bloc d'adresses (/24), sous une empreinte du bloc : jamais l'adresse. La recherche se fait après la réponse à la balise, qui n'attend jamais.
+
+**Ce qui part vers des tiers :** le registre du RIPE reçoit l'adresse du bloc (x.y.z.0), jamais celle du visiteur ; l'API Recherche d'entreprises reçoit un nom d'entreprise ; le DNS inverse est demandé au résolveur de Cloudflare, qui sert déjà la requête.
+
+**Jamais une personne :** une entreprise n'est pas nommée si c'est une entreprise individuelle (donc une personne), si son effectif est nul ou inconnu, si sa diffusion est restreinte, ou si elle s'oppose à l'usage commercial de ses données (champ `opposition_diffusion_commerciale` du registre). Elle s'affiche alors « petite structure (masquée) ».
+
+**Ce qu'il faut savoir avant de l'activer :**
+
+- Seules les organisations qui ont leur propre réseau sont reconnues : grandes entreprises, administrations, universités, certaines ETI. Une PME connectée par Orange, Free ou SFR reste anonyme. Sur un essai de cinq adresses réelles d'organisations publiques, deux ont été nommées correctement et aucune ne l'a été à tort ; ce n'est pas une mesure de couverture.
+- Rattacher une visite à une entreprise pour la prospecter va au-delà de la simple mesure d'audience exemptée de consentement par la CNIL. La base possible est l'intérêt légitime, avec information des visiteurs et droit d'opposition. **Faites valider votre usage par un juriste ou un DPO**, et complétez votre politique de confidentialité ([docs/confidentialite.md](docs/confidentialite.md)).
+
+### Score et cible
+
+Réglez l'entreprise idéale dans `CIBLE` (codes NAF ou leurs débuts, tranches d'effectif INSEE, codes région, pages à fort intérêt, seuil). L'onglet « Entreprises » classe les entreprises par score et détaille chaque point : activité visée, taille, région, pages vues, retour sur plusieurs jours, visite récente.
+
+### Alertes
+
+Déclarez des règles dans `ALERTES` : quand une entreprise reconnue voit la page indiquée avec au moins le score demandé, un message part vers le webhook (Slack, n8n, Make, votre CRM), une seule fois par jour et par règle. Format `slack` (texte) ou `json` :
+
+```json
+{ "regle": "tarifs", "site": "www.example.com", "page": "/tarifs", "date": "…",
+  "entreprise": { "nom": "…", "siren": "…", "naf": "…", "effectif": "…", "commune": "…" },
+  "score": { "total": 7, "max": 10, "detail": ["Activité visée (62)", "A vu /tarifs"] } }
+```
+
+Avec le secret `WEBHOOK_SECRET` (`npx wrangler secret put WEBHOOK_SECRET`), chaque message porte l'en-tête `x-sillage-signature: sha256=<HMAC du corps>`. Seules les adresses `https` publiques sont acceptées (pas de réseau interne).
+
+### Export
+
+Le bouton « Exporter (CSV) » du tableau de bord télécharge les pages vues de la période, avec l'entreprise et son SIREN quand ils sont connus.
 
 ## Limites de l'offre gratuite de Cloudflare
 
@@ -144,8 +196,8 @@ Structure : `tag/` la balise, `worker/` le Worker, le schéma SQL et les migrati
 ## Feuille de route
 
 - **v0.1** : balise, Worker, tableau de bord, plusieurs sites, installation documentée.
-- **v0.2** (cette version) : un accès par site, événements automatiques (clic sortant, téléchargement, formulaire envoyé, téléphone, e-mail, objectifs), temps de lecture actif et défilement, onglet des robots d'IA.
-- **v0.3** : reconnaissance des entreprises (ASN, RDAP, rapprochement SIREN avec l'API publique Recherche d'entreprises), entreprises individuelles toujours masquées, score, alertes, export et webhook.
+- **v0.2** : un accès par site, événements automatiques (clic sortant, téléchargement, formulaire envoyé, téléphone, e-mail, objectifs), temps de lecture actif et défilement, onglet des robots d'IA.
+- **v0.3** (cette version) : reconnaissance des entreprises (table partagée, RDAP, DNS inverse, rapprochement SIREN avec l'API publique Recherche d'entreprises), entreprises individuelles toujours masquées, score expliqué, alertes signées, export CSV.
 - **v1.0** : version Docker auto-hébergée, mode « avec consentement » optionnel, audit d'accessibilité, documentation de conformité.
 
 ## Licence

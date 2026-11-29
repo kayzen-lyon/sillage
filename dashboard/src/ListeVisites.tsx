@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ChevronDown, ExternalLink } from "lucide-react";
+import type { OrganisationVue } from "../../shared/types";
 import { LIBELLE_EVENEMENT, LIBELLE_RESEAU, formaterDuree, nomVisiteur, type Visite } from "./regrouper";
 
 const heure = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" });
@@ -30,9 +31,11 @@ interface Props {
   afficherSite: boolean;
   visiteurFiltre: string | null;
   filtrerVisiteur: (v: string | null) => void;
+  /** Entreprises reconnues, par clé de bloc d'adresses. */
+  organisations?: Map<string, OrganisationVue>;
 }
 
-export function ListeVisites({ visites, plusieursJours, afficherSite, visiteurFiltre, filtrerVisiteur }: Props) {
+export function ListeVisites({ visites, plusieursJours, afficherSite, visiteurFiltre, filtrerVisiteur, organisations }: Props) {
   const [ouverte, setOuverte] = useState<string | null>(null);
   const [nombre, setNombre] = useState(PAR_PAGE);
 
@@ -59,6 +62,7 @@ export function ListeVisites({ visites, plusieursJours, afficherSite, visiteurFi
           const p = v.premiere;
           const ouvert = ouverte === v.cle;
           const lieu = [p.ville, nomPays(p.pays)].filter(Boolean).join(", ") || "Lieu inconnu";
+          const org = p.org ? organisations?.get(p.org) : undefined;
           return (
             <li key={v.cle} className={v.masquee ? "opacity-60" : undefined}>
               <button
@@ -82,6 +86,10 @@ export function ListeVisites({ visites, plusieursJours, afficherSite, visiteurFi
                     {p.systeme && ` (${p.systeme})`}
                     {p.robot && " · robot"}
                   </span>
+                  {org?.statut === "entreprise" && (
+                    <span className="mt-0.5 block truncate text-sm font-semibold text-accent">{org.nom} · SIREN {org.siren}</span>
+                  )}
+                  {org?.statut === "masquee" && <span className="mt-0.5 block text-sm text-muted-foreground">Petite structure (masquée)</span>}
                   <span className="mt-0.5 block truncate text-sm text-foreground">
                     {afficherSite && `${p.site} · `}
                     {v.etapes.length} page{v.etapes.length > 1 ? "s" : ""}

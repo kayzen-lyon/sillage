@@ -4,13 +4,17 @@
 //   POST /api/hit       passage d'un robot d'IA, signalé par le serveur du site (clé HIT_KEY)
 //   POST /api/login     connexion au tableau de bord (cookie de session)
 //   POST /api/logout
-//   GET  /api/data      pages vues, événements et robots d'IA de la période (session requise)
+//   GET  /api/data      pages vues, événements, robots d'IA et entreprises de la période (session)
+//   GET  /api/export    les mêmes pages vues en CSV (session requise)
 // Tout le reste (tableau de bord, balise /s.js) est servi depuis dist/.
 //
 // L'adresse IP n'est jamais enregistrée. Avec le navigateur et le site, elle
 // entre dans l'empreinte du jour : SHA-256(sel du jour | site | IP | User-Agent).
 // Le sel est tiré au hasard chaque jour et effacé le lendemain.
-import { TYPES_EVENEMENT, type Donnees, type Evenement, type PageVue, type PassageRobot, type TypeEvenement } from "../shared/types";
+import { lireCible } from "../shared/score";
+import { TYPES_EVENEMENT, type Donnees, type Evenement, type OrganisationVue, type PageVue, type PassageRobot, type TypeEvenement } from "../shared/types";
+import { declencher, lireRegles } from "./alertes";
+import { cleOrganisation, enCache, memoriser, resoudre } from "./entreprises";
 import { lireAppareil, robotIA, sitesAutorises, typeDeReseau } from "./classer";
 
 export interface Env {
@@ -24,6 +28,14 @@ export interface Env {
   SITE_PASSWORDS?: string;
   /** Secret optionnel : clé du point /api/hit pour les robots d'IA. */
   HIT_KEY?: string;
+  /** « 1 » active la reconnaissance des entreprises (lire le README avant). */
+  ENTREPRISES?: string;
+  /** Cible de l'entreprise idéale, en JSON (shared/score.ts). */
+  CIBLE?: string;
+  /** Règles d'alerte, en JSON (worker/alertes.ts). */
+  ALERTES?: string;
+  /** Secret optionnel : signe les alertes (en-tête x-sillage-signature). */
+  WEBHOOK_SECRET?: string;
 }
 
 const LIGNES_MAX = 20000;
@@ -106,7 +118,19 @@ async function empreinte(request: Request, db: D1Database, site: string): Promis
 
 /* ── POST /api/collect ─────────────────────────────────────────────────── */
 
-async function collecter(request: Request, env: Env): Promise<Response> {
+/** Après la réponse : entreprise du bloc d'adresses (cache, sinon cascade), puis alertes. */
+async function traiterEntreprise(ip: string, cle: string, asn: number | null, reseau: string | null, site: string, page: string, env: Env) {
+  let org = await enCache(cle, env.DB);
+  if (!org) {
+    const trouvee = await resoudre(ip, asn, reseau, env.DB);
+    if (!trouvee) return; // quota de l'API atteint : on réessaiera à la prochaine visite
+    await memoriser(cle, trouvee, env.DB);
+    org = trouvee;
+  }
+  await declencher({ db: env.DB, site, page, cleOrg: cle, org, regles: lireRegles(env.ALERTES), cible: lireCible(env.CIBLE), secret: env.WEBHOOK_SECRET });
+}
+
+async function collecter(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (request.method !== "POST") return new Response(null, { status: 405 });
   const site = hoteOrigine(request);
   if (!site || !sitesAutorises(env.ALLOWED_SITES).includes(site)) return new Response(null, { status: 403 });
@@ -171,17 +195,22 @@ async function collecter(request: Request, env: Env): Promise<Response> {
 
   const cf = (request.cf ?? {}) as Record<string, unknown>;
   const a = lireAppareil(ua);
+  const reseau = texte(cf.asOrganization, 150);
+  const asn = typeof cf.asn === "number" ? cf.asn : null;
+  // Reconnaissance des entreprises (si activée) : seulement la clé du bloc est gardée.
+  const ip = request.headers.get("cf-connecting-ip");
+  const cle = env.ENTREPRISES === "1" && ip && !a.robot ? await cleOrganisation(ip) : null;
   await db
     .prepare(
-      "INSERT INTO visites (site, ville, region, pays, reseau, asn, page, provenance, campagne, visiteur, appareil, navigateur, systeme, robot) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO visites (site, ville, region, pays, reseau, asn, page, provenance, campagne, visiteur, appareil, navigateur, systeme, robot, org) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
     )
     .bind(
       site,
       texte(cf.city, 100),
       texte(cf.region, 100),
       texte(cf.country, 2),
-      texte(cf.asOrganization, 150),
-      typeof cf.asn === "number" ? cf.asn : null,
+      reseau,
+      asn,
       page,
       provenance,
       texte(corps.c, 150),
@@ -190,8 +219,11 @@ async function collecter(request: Request, env: Env): Promise<Response> {
       a.navigateur,
       a.systeme,
       a.robot ? 1 : 0,
+      cle,
     )
     .run();
+  // La recherche se fait après la réponse : la balise n'attend jamais.
+  if (cle && ip) ctx.waitUntil(traiterEntreprise(ip, cle, asn, reseau, site, page, env).catch(() => undefined));
   return new Response(null, { status: 204 });
 }
 
@@ -326,7 +358,7 @@ async function donnees(request: Request, env: Env): Promise<Response> {
   const valeurs = (limite: number): unknown[] => [`-${jours} days`, ...(site ? [site] : []), limite];
   const [pages, evenements, robots] = await Promise.all([
     env.DB.prepare(
-      `SELECT id, date, site, ville, region, pays, reseau, page, provenance, campagne, visiteur, appareil, navigateur, systeme, robot, duree, defilement FROM visites WHERE date >= datetime('now', ?)${filtre} ORDER BY id DESC LIMIT ?`,
+      `SELECT id, date, site, ville, region, pays, reseau, page, provenance, campagne, visiteur, appareil, navigateur, systeme, robot, duree, defilement, org FROM visites WHERE date >= datetime('now', ?)${filtre} ORDER BY id DESC LIMIT ?`,
     )
       .bind(...valeurs(LIGNES_MAX + 1))
       .all<Ligne>(),
@@ -338,17 +370,62 @@ async function donnees(request: Request, env: Env): Promise<Response> {
       .all<PassageRobot>(),
   ]);
 
+  const cles = [...new Set(pages.results.map((p) => p.org).filter((c): c is string => !!c))];
+  const organisations: OrganisationVue[] = [];
+  // Par paquets : D1 limite le nombre de paramètres d'une requête.
+  for (let i = 0; i < cles.length; i += 90) {
+    const paquet = cles.slice(i, i + 90);
+    const { results } = await env.DB.prepare(
+      `SELECT cle, statut, nom, siren, naf, effectif, categorie, commune, region, source, confiance FROM organisations WHERE cle IN (${paquet.map(() => "?").join(", ")})`,
+    )
+      .bind(...paquet)
+      .all<OrganisationVue>();
+    organisations.push(...results);
+  }
+
   const corps: Donnees = {
     jours,
     sites,
     site,
     acces,
+    organisations,
+    entreprisesActives: env.ENTREPRISES === "1",
+    cible: lireCible(env.CIBLE),
     tronque: pages.results.length > LIGNES_MAX,
     pages: pages.results.slice(0, LIGNES_MAX).map((l) => ({ ...l, robot: l.robot === 1, typeReseau: typeDeReseau(l.reseau) })),
     evenements: evenements.results,
     robots: robots.results,
   };
   return json(corps);
+}
+
+/* ── GET /api/export?days=30&site=… : pages vues en CSV ─────────────────── */
+
+const champ = (v: unknown) => {
+  const t = v === null || v === undefined ? "" : String(v);
+  // Neutralise les formules (=, +, -, @) qu'un tableur exécuterait.
+  const sur = /^[=+\-@\t\r]/.test(t) ? `'${t}` : t;
+  return /[",;\n]/.test(sur) ? `"${sur.replace(/"/g, '""')}"` : sur;
+};
+
+async function exporter(request: Request, env: Env): Promise<Response> {
+  const reponse = await donnees(request, env);
+  if (!reponse.ok) return reponse;
+  const d = (await reponse.json()) as Donnees;
+  const orgs = new Map(d.organisations.map((o) => [o.cle, o]));
+  const entete = ["date_utc", "site", "page", "ville", "pays", "reseau", "type_reseau", "appareil", "navigateur", "provenance", "campagne", "visiteur_du_jour", "lecture_s", "defilement_pct", "entreprise", "siren", "naf"];
+  const lignes = d.pages.map((p) => {
+    const o = p.org ? orgs.get(p.org) : undefined;
+    const nom = o?.statut === "entreprise" ? o.nom : o?.statut === "masquee" ? "petite structure (masquée)" : "";
+    return [p.date, p.site, p.page, p.ville, p.pays, p.reseau, p.typeReseau, p.appareil, p.navigateur, p.provenance, p.campagne, p.visiteur, p.duree, p.defilement, nom, o?.statut === "entreprise" ? o.siren : "", o?.statut === "entreprise" ? o.naf : ""].map(champ).join(",");
+  });
+  return new Response("\ufeff" + [entete.join(","), ...lignes].join("\r\n"), {
+    headers: {
+      "content-type": "text/csv; charset=utf-8",
+      "content-disposition": `attachment; filename="sillage-${d.site ?? "tous-les-sites"}-${d.jours}j.csv"`,
+      "cache-control": "no-store",
+    },
+  });
 }
 
 /* ── Purge quotidienne ─────────────────────────────────────────────────── */
@@ -358,19 +435,23 @@ export async function purger(env: Env): Promise<void> {
   await env.DB.prepare("DELETE FROM visites WHERE date < datetime('now', ?)").bind(age).run();
   await env.DB.prepare("DELETE FROM evenements WHERE date < datetime('now', ?)").bind(age).run();
   await env.DB.prepare("DELETE FROM robots_ia WHERE date < datetime('now', ?)").bind(age).run();
+  await env.DB.prepare("DELETE FROM organisations WHERE date < datetime('now', '-30 days')").run();
+  await env.DB.prepare("DELETE FROM quota_api WHERE seconde < ?").bind(new Date(Date.now() - 3600_000).toISOString().slice(0, 19)).run();
+  await env.DB.prepare("DELETE FROM alertes_envoyees WHERE jour < date('now', '-2 days')").run();
   await env.DB.prepare("DELETE FROM sels WHERE jour < ?").bind(new Date().toISOString().slice(0, 10)).run();
   await env.DB.prepare("DELETE FROM echecs WHERE date < datetime('now', '-1 day')").run();
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const { pathname } = new URL(request.url);
     let reponse: Response;
-    if (pathname === "/api/collect") reponse = await collecter(request, env);
+    if (pathname === "/api/collect") reponse = await collecter(request, env, ctx);
     else if (pathname === "/api/hit") reponse = await signalerRobot(request, env);
     else if (pathname === "/api/login") reponse = await connecter(request, env);
     else if (pathname === "/api/logout") reponse = deconnecter(request);
     else if (pathname === "/api/data") reponse = await donnees(request, env);
+    else if (pathname === "/api/export") reponse = await exporter(request, env);
     else return env.ASSETS.fetch(request);
     const sortie = new Response(reponse.body, reponse);
     sortie.headers.set("x-robots-tag", "noindex, nofollow");

@@ -13,7 +13,8 @@ const parcourir = (dossier) => {
     if (statSync(chemin).isDirectory()) parcourir(chemin);
     else if (/^\.env/.test(nom) && nom !== ".env.example") fautes.push(`${chemin} : fichier d'environnement`);
     else {
-      const contenu = readFileSync(chemin, "utf8");
+      // Seule mention admise : l'adresse du dépôt lui-même.
+      const contenu = readFileSync(chemin, "utf8").replaceAll("github.com/kayzen-lyon/sillage", "");
       for (const motif of INTERDITS) if (motif.test(contenu)) fautes.push(`${chemin} : ${motif}`);
     }
   }

@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { LogOut, RefreshCw } from "lucide-react";
+import { Download, LogOut, RefreshCw } from "lucide-react";
 import type { Donnees, TypeReseau } from "../../shared/types";
 import { Connexion } from "./Connexion";
 import { ListeVisites } from "./ListeVisites";
+import { Entreprises } from "./Entreprises";
 import { Evenements, RobotsIA } from "./Onglets";
 import { regrouper } from "./regrouper";
 import { Chiffres, Classements, Courbe } from "./Synthese";
 
-type Onglet = "visites" | "evenements" | "robots";
+type Onglet = "visites" | "entreprises" | "evenements" | "robots";
 
 const PERIODES = [
   { jours: 1, libelle: "24 h" },
@@ -107,6 +108,12 @@ export default function Tableau() {
                 </button>
               ))}
             </div>
+            <a
+              href={`/api/export?days=${jours}${site ? `&site=${encodeURIComponent(site)}` : ""}`}
+              className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-semibold text-foreground hover:bg-secondary"
+            >
+              <Download aria-hidden="true" className="size-4" /> Exporter (CSV)
+            </a>
             <button
               type="button"
               onClick={() => void charger()}
@@ -141,6 +148,7 @@ export default function Tableau() {
             <div role="tablist" aria-label="Vues" className="flex gap-1 border-b border-border">
               {([
                 ["visites", `Visites (${visibles.length})`],
+                ["entreprises", `Entreprises (${new Set(etat.donnees.organisations.filter((o) => o.statut === "entreprise").map((o) => o.cle)).size})`],
                 ["evenements", `Événements (${etat.donnees.evenements.length})`],
                 ["robots", `Robots d'IA (${etat.donnees.robots.length})`],
               ] as [Onglet, string][]).map(([id, libelle]) => (
@@ -162,6 +170,14 @@ export default function Tableau() {
             </div>
 
             <div id="panneau" role="tabpanel" aria-labelledby={`onglet-${onglet}`} className="space-y-6">
+            {onglet === "entreprises" && (
+              <Entreprises
+                actives={etat.donnees.entreprisesActives}
+                organisations={etat.donnees.organisations}
+                pages={etat.donnees.pages}
+                cible={etat.donnees.cible}
+              />
+            )}
             {onglet === "evenements" && <Evenements evenements={etat.donnees.evenements} />}
             {onglet === "robots" && <RobotsIA robots={etat.donnees.robots} />}
             {onglet === "visites" && (
@@ -201,6 +217,7 @@ export default function Tableau() {
                   afficherSite={sites.length > 1 && !site}
                   visiteurFiltre={visiteur}
                   filtrerVisiteur={setVisiteur}
+                  organisations={new Map(etat.donnees.organisations.map((o) => [o.cle, o]))}
                 />
               </section>
               <aside aria-label="Classements">

@@ -175,3 +175,79 @@ describe("purge", () => {
     expect(db.prepare("SELECT COUNT(*) AS n FROM sels WHERE jour = '2000-01-01'").get()).toEqual({ n: 0 });
   });
 });
+
+describe("entreprises (ENTREPRISES=1) et export", () => {
+  it("reconnaît l'entreprise après la réponse, l'affiche et l'exporte", async () => {
+    env.ENTREPRISES = "1";
+    env.CIBLE = JSON.stringify({ naf: ["85"], pages: ["/tarifs"] });
+    const reseau = async (url: string) => {
+      const json = (corps: unknown) => new Response(JSON.stringify(corps));
+      if (url.includes("rdap.db.ripe.net")) return json({ remarks: [{ description: ["Universite de Versailles Saint-Quentin-en-Yvelines"] }] });
+      if (url.includes("recherche-entreprises"))
+        return json({
+          results: [
+            {
+              siren: "197819444",
+              nom_complet: "=UNIVERSITE DE VERSAILLES-SAINT-QUENTIN-EN-YVELINES (UVSQ)",
+              nature_juridique: "7383",
+              activite_principale: "85.42Z",
+              tranche_effectif_salarie: "42",
+              statut_diffusion: "O",
+              siege: { libelle_commune: "VERSAILLES", region: "11" },
+            },
+          ],
+        });
+      return json({});
+    };
+    const fetchReel = globalThis.fetch;
+    globalThis.fetch = reseau as typeof fetch;
+    const enAttente: Promise<unknown>[] = [];
+    const ctx = { waitUntil: (p: Promise<unknown>) => enAttente.push(p), passThroughOnException: () => undefined } as unknown as ExecutionContext;
+    try {
+      const r = await worker.fetch(
+        new Request(BASE + "/api/collect", {
+          method: "POST",
+          headers: { origin: "https://a.test", "user-agent": NAVIGATEUR, "cf-connecting-ip": "193.51.24.77" },
+          body: JSON.stringify({ p: "/tarifs" }),
+        }),
+        env,
+        ctx,
+      );
+      // La réponse part avant la recherche, confiée à waitUntil.
+      expect(r.status).toBe(204);
+      expect(enAttente).toHaveLength(1);
+      expect(db.prepare("SELECT COUNT(*) AS n FROM organisations").get()).toEqual({ n: 0 });
+      await Promise.all(enAttente);
+    } finally {
+      globalThis.fetch = fetchReel;
+    }
+
+    const cookie = await seConnecter("mot-admin-123456");
+    const d = await lire(cookie);
+    expect(d.entreprisesActives).toBe(true);
+    expect(d.organisations).toEqual([expect.objectContaining({ statut: "entreprise", siren: "197819444" })]);
+    expect(d.pages[0].org).toBe(d.organisations[0].cle);
+    expect(JSON.stringify(db.prepare("SELECT * FROM organisations").all())).not.toContain("193.51.24");
+
+    const csv = await (await appel("/api/export?days=1", { headers: { cookie } })).text();
+    expect(csv).toContain("197819444");
+    // Une valeur qui commence par « = » est neutralisée pour les tableurs.
+    expect(csv).toContain("'=UNIVERSITE");
+  });
+
+  it("sans ENTREPRISES, aucune recherche n'est lancée", async () => {
+    const enAttente: unknown[] = [];
+    const ctx = { waitUntil: (p: unknown) => enAttente.push(p) } as unknown as ExecutionContext;
+    await worker.fetch(
+      new Request(BASE + "/api/collect", {
+        method: "POST",
+        headers: { origin: "https://a.test", "user-agent": NAVIGATEUR, "cf-connecting-ip": "193.51.24.77" },
+        body: JSON.stringify({ p: "/" }),
+      }),
+      env,
+      ctx,
+    );
+    expect(enAttente).toHaveLength(0);
+    expect(db.prepare("SELECT org FROM visites").get()).toEqual({ org: null });
+  });
+});

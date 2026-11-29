@@ -1,6 +1,6 @@
 {
   "name": "sillage",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Analyse des visites d'un site sans cookie ni adresse IP stockée, sur l'offre gratuite de Cloudflare Workers et D1.",
   "license": "MIT",
   "private": true,

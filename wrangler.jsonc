@@ -16,7 +16,15 @@
     // Domaines autorisés à envoyer des visites, séparés par des virgules.
     "ALLOWED_SITES": "www.example.com,example.com",
     // Durée de conservation des pages vues, en mois.
-    "RETENTION_MONTHS": "13"
+    "RETENTION_MONTHS": "13",
+    // Reconnaissance des entreprises : « 1 » pour l'activer (lire le README avant).
+    "ENTREPRISES": "0",
+    // Entreprise idéale, pour le score (JSON). Exemple :
+    // {"naf": ["62", "70.22Z"], "effectifs": ["11", "12", "21"], "regions": ["84"], "pages": ["/tarifs", "/contact"], "seuil": 5}
+    "CIBLE": "{}",
+    // Alertes vers un webhook (JSON). Exemple :
+    // [{"nom": "tarifs", "url": "https://hooks.slack.com/services/…", "format": "slack", "page": "/tarifs", "scoreMin": 4}]
+    "ALERTES": "[]"
   },
   "d1_databases": [
     { "binding": "DB", "database_name": "sillage", "database_id": "REMPLACER-PAR-L-ID-DE-VOTRE-BASE" }

@@ -6,6 +6,12 @@ Texte à adapter et à faire valider : il décrit le fonctionnement de Sillage, 
 
 > **Statistiques de fréquentation sans cookie.** Pour mesurer la fréquentation du site, nous enregistrons pour chaque page vue : la ville approximative et le réseau d'accès à Internet (opérateur ou organisation) déduits par notre hébergeur, le type d'appareil et de navigateur, la page consultée, le temps passé, le site de provenance et la campagne d'un lien. Pour relier les pages vues au cours d'une même journée, notre serveur calcule une empreinte à partir de votre adresse IP et de votre navigateur, avec une clé tirée au hasard chaque jour et effacée le lendemain : votre adresse IP n'est pas enregistrée et rien n'est déposé sur votre appareil. Fondement : notre intérêt légitime à mesurer la fréquentation du site. Données conservées 13 mois. Vous pouvez vous y opposer avec le bouton ci-dessous ; le signal Global Privacy Control est aussi respecté.
 
+## Si vous activez la reconnaissance des entreprises
+
+Ajoutez au paragraphe :
+
+> Nous cherchons aussi, à partir du bloc d'adresses de votre connexion, l'organisation qui en est titulaire dans les registres publics (registre des adresses du RIPE, répertoire SIRENE). Seul le nom d'une personne morale employeuse est retenu ; les entrepreneurs individuels et les entreprises qui s'opposent à l'usage commercial de leurs données ne sont jamais nommés. Le registre du RIPE ne reçoit que l'adresse du bloc, pas la vôtre. Fondement : notre intérêt légitime à connaître les organisations qui s'intéressent à nos services. Vous pouvez vous y opposer avec le bouton ci-dessous.
+
 ## Bouton d'opposition
 
 À placer sous ce paragraphe, sur une page qui charge la balise :

@@ -1,3 +1,5 @@
+import type { Cible } from "./score";
+
 /** Une page vue, telle que GET /api/data la renvoie (worker/index.ts). */
 export interface PageVue {
   id: number;
@@ -21,6 +23,8 @@ export interface PageVue {
   duree: number | null;
   /** Part de la page parcourue, en %. */
   defilement: number | null;
+  /** Clé du bloc d'adresses (voir organisations), si la reconnaissance est activée. */
+  org: string | null;
 }
 
 export type TypeReseau = "operateur" | "entreprise" | "hebergeur" | "relais" | "inconnu";
@@ -48,6 +52,21 @@ export interface PassageRobot {
   page: string;
 }
 
+/** Entreprise reconnue derrière un bloc d'adresses (worker/entreprises.ts). */
+export interface OrganisationVue {
+  cle: string;
+  statut: "entreprise" | "masquee" | "aucune";
+  nom: string | null;
+  siren: string | null;
+  naf: string | null;
+  effectif: string | null;
+  categorie: string | null;
+  commune: string | null;
+  region: string | null;
+  source: string | null;
+  confiance: string | null;
+}
+
 export interface Donnees {
   jours: number;
   /** Sites que la session peut voir, pour le sélecteur. */
@@ -59,6 +78,11 @@ export interface Donnees {
   pages: PageVue[];
   evenements: Evenement[];
   robots: PassageRobot[];
+  /** Entreprises des visites de la période (vide si ENTREPRISES n'est pas activé). */
+  organisations: OrganisationVue[];
+  entreprisesActives: boolean;
+  /** Cible réglée dans CIBLE, pour le score. */
+  cible: Cible;
   /** true si la limite de lignes a coupé la période. */
   tronque: boolean;
 }
