@@ -126,3 +126,35 @@ test("mobile : tableau de bord sans débordement ni violation", async ({ page })
   await sansDebordement(page);
   await sansViolation(page, "tableau de bord mobile");
 });
+
+test("lien vers un site privé sans connexion : connexion à la marque de l'installation, puis retour au site", async ({ page }) => {
+  const refus: string[] = [];
+  const csp: string[] = [];
+  page.on("response", (r) => r.url().includes("/api/") && r.status() === 400 && refus.push(r.url()));
+  page.on("console", (m) => m.type() === "error" && m.text().includes("Content Security Policy") && csp.push(m.text()));
+  await page.goto("/app/?site=www.kayzen-lyon.com");
+  await expect(page).toHaveURL(/\/app\/connexion\?site=www\.kayzen-lyon\.com/);
+  await expect(page.getByText("sont privées")).toBeVisible();
+  // Marque blanche : la marque de l'installation, jamais le logo Sillage.
+  await expect(page.locator("header")).toContainText("KAYZEN");
+  await expect(page.locator('header img[src*="sillage-symbole"]')).toHaveCount(0);
+  await page.getByLabel("Mot de passe").fill(MOT_DE_PASSE);
+  await page.getByRole("button", { name: "Se connecter" }).click();
+  await expect(page).toHaveURL(/\/app\/\?site=www\.kayzen-lyon\.com/);
+  // Connecté, le temps réel interroge le serveur en continu : on attend le contenu, pas le silence réseau.
+  await expect(page.getByRole("button", { name: "Déconnexion" })).toBeVisible();
+  await expect(page.getByText("Visiteurs").first()).toBeVisible();
+  await page.waitForTimeout(1500);
+  await expect(page.getByText("Impossible de charger")).toHaveCount(0);
+  expect(refus).toEqual([]);
+  expect(csp).toEqual([]);
+});
+
+test("démonstration publique : logo Sillage, sans erreur de politique de sécurité", async ({ page }) => {
+  const csp: string[] = [];
+  page.on("console", (m) => m.type() === "error" && m.text().includes("Content Security Policy") && csp.push(m.text()));
+  await page.goto("/app/");
+  await expect(page.locator('header img[src*="sillage-symbole"]').first()).toBeAttached();
+  await page.waitForLoadState("networkidle");
+  expect(csp).toEqual([]);
+});

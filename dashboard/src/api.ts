@@ -1,6 +1,6 @@
 // Appels à l'API du Worker, via TanStack Query.
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import type { DimensionTop, LigneTop, ReponseStats, Session } from "../../shared/stats";
+import type { DimensionTop, LigneTop, Marque, ReponseStats, Session } from "../../shared/stats";
 import { parametres, type Recherche } from "./recherche";
 
 export class ErreurApi extends Error {
@@ -30,6 +30,8 @@ const sansNouvelEssai401 = (n: number, e: Error) => !(e instanceof ErreurApi && 
 
 export const useSession = () =>
   useQuery({ queryKey: ["session"], queryFn: () => lireApi<Session>("session"), retry: sansNouvelEssai401, staleTime: 60_000 });
+
+export const useMarque = () => useQuery({ queryKey: ["marque"], queryFn: () => lireApi<Marque>("marque"), staleTime: Infinity, retry: 1 });
 
 const commun = { placeholderData: keepPreviousData, retry: sansNouvelEssai401, staleTime: 30_000 } as const;
 

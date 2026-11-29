@@ -20,7 +20,10 @@
     "ENTREPRISES": "0",
     "CIBLE": "{}",
     "ALERTES": "[]",
-    "INDEXER": "1"
+    "INDEXER": "1",
+    // Marque blanche : le tableau de bord privé porte la marque KAYZEN, pas celle de Sillage.
+    "MARQUE_NOM": "KAYZEN",
+    "MARQUE_LOGO": "/kayzen/logo.webp"
   },
   // Base créée dans l'Union européenne (juridiction « eu »).
   "d1_databases": [{ "binding": "DB", "database_name": "sillage", "database_id": "bd6b95c1-6720-427a-b72f-ac7cfc006e91" }],

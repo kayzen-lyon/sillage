@@ -286,6 +286,7 @@ export function Connexion() {
   const [erreur, setErreur] = useState<string | null>(null);
   const [envoi, setEnvoi] = useState(false);
   const demo = session.data?.acces === "public";
+  const site = useRecherche().site;
   return (
     <div className="mx-auto max-w-sm py-10">
       <div className="rounded-xl border border-border bg-card p-7 shadow-e2">
@@ -296,7 +297,13 @@ export function Connexion() {
           <Trans>Connexion</Trans>
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          <Trans>Saisissez le mot de passe de votre tableau de bord.</Trans>
+          {site ? (
+            <Trans>
+              Les statistiques de <strong className="font-semibold text-foreground">{site}</strong> sont privées. Saisissez le mot de passe de votre tableau de bord.
+            </Trans>
+          ) : (
+            <Trans>Saisissez le mot de passe de votre tableau de bord.</Trans>
+          )}
         </p>
         <form
           className="mt-6 space-y-4"
@@ -307,7 +314,8 @@ export function Connexion() {
             try {
               await connecter(mot);
               await client.invalidateQueries();
-              naviguer({ to: "/" });
+              // Retour au site demandé avant la connexion (ex. ?site=www.kayzen-lyon.com).
+              naviguer({ to: "/", search: (site ? { site } : {}) as never });
             } catch (err) {
               setErreur(err instanceof Error ? err.message : t`Connexion impossible.`);
             } finally {
@@ -343,7 +351,7 @@ export function Connexion() {
         {demo && (
           <p className="mt-5 border-t border-border pt-4 text-sm text-muted-foreground">
             <Trans>
-              Pas de compte ? <button type="button" className="lien" onClick={() => naviguer({ to: "/" })}>Voir la démonstration publique</button>.
+              Pas de compte ? <button type="button" className="lien" onClick={() => naviguer({ to: "/", search: {} as never })}>Voir la démonstration publique</button>.
             </Trans>
           </p>
         )}

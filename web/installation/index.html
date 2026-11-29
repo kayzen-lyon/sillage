@@ -9,7 +9,7 @@
   <body>
 <!--#include header-->
     <main id="contenu" class="pt-20">
-      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
         <h1 class="text-4xl font-bold text-navy sm:text-5xl">Installation</h1>
         <p class="mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">Sillage tourne sur votre propre compte Cloudflare. Il vous faut un compte gratuit, Node.js 20 ou plus récent, et une dizaine de minutes.</p>
 
@@ -58,6 +58,7 @@ npm run deploy</code></pre>
                 <tr><td><code>ENTREPRISES</code></td><td>« 1 » active la reconnaissance des entreprises. Lisez d'abord la page <a href="/confidentialite/">confidentialité</a>.</td></tr>
                 <tr><td><code>HIT_KEY</code></td><td>Secret qui autorise votre serveur à signaler les robots d'IA sur <code>/api/hit</code>.</td></tr>
                 <tr><td><code>RETENTION_MONTHS</code></td><td>Conservation des pages vues brutes, 13 mois par défaut. Les totaux par jour sont gardés 25 mois.</td></tr>
+<tr><td><code>MARQUE_NOM, MARQUE_LOGO</code></td><td>Marque blanche : nom et logo (servi par votre Worker, chemin commençant par <code>/</code>) affichés dans votre tableau de bord à la place de Sillage.</td></tr>
               </tbody>
             </table></div>
 

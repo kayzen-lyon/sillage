@@ -17,7 +17,7 @@
 import { lireCible } from "../shared/score";
 import { Hono, type Context } from "hono";
 import { TYPES_EVENEMENT, type OrganisationVue, type TypeEvenement } from "../shared/types";
-import { DIMENSIONS_TOP, type DimensionTop, type ReponseStats, type Session } from "../shared/stats";
+import { DIMENSIONS_TOP, type DimensionTop, type Marque, type ReponseStats, type Session } from "../shared/stats";
 import { rattraper } from "./agreger";
 import { classement, clausePeriode, lireFiltres, lirePeriode, periodePrecedente, tempsReel, totauxEtSerie, type Requete } from "./stats";
 import { declencher, lireRegles } from "./alertes";
@@ -45,6 +45,10 @@ export interface Env {
   WEBHOOK_SECRET?: string;
   /** Sites lisibles sans connexion, en lecture seule (démonstration), séparés par des virgules. */
   PUBLIC_SITES?: string;
+  /** Marque blanche : nom affiché dans le tableau de bord à la place de Sillage. */
+  MARQUE_NOM?: string;
+  /** Marque blanche : logo servi par ce Worker (chemin commençant par « / », ex. /marque/logo.png). */
+  MARQUE_LOGO?: string;
   /** « 1 » : les moteurs de recherche peuvent indexer le site de présentation (instance officielle seulement). */
   INDEXER?: string;
 }
@@ -421,6 +425,15 @@ app.all("/api/collect", (c) => collecter(c.req.raw, c.env, c.executionCtx as unk
 app.all("/api/hit", (c) => signalerRobot(c.req.raw, c.env));
 app.all("/api/login", (c) => connecter(c.req.raw, c.env));
 app.all("/api/logout", (c) => deconnecter(c.req.raw));
+
+// Marque blanche : publique, car affichée aussi sur l'écran de connexion. Le logo doit
+// être servi par ce Worker (la politique de sécurité n'autorise que la même origine).
+app.get("/api/marque", (c) => {
+  const nom = c.env.MARQUE_NOM?.trim().slice(0, 60) || null;
+  const logo = c.env.MARQUE_LOGO?.trim() ?? "";
+  const corps: Marque = { nom, logo: /^\/[\w./-]{1,200}$/.test(logo) && !logo.includes("..") ? logo : null };
+  return c.json(corps, 200, { "cache-control": "public, max-age=300" });
+});
 
 app.get("/api/session", async (c) => {
   const l = await lecteur(c.req.raw, c.env);

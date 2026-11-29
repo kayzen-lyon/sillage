@@ -1,0 +1,6129 @@
+{
+  "tool": "eu-web-compliance check-a11y",
+  "disclaimer": "Automated check. Not an accessibility audit, not legal advice. Absence of findings does not establish conformity.",
+  "target": "dist",
+  "date": "2026-11-29T21:16:49.924Z",
+  "browser": "playwright-chromium",
+  "axe_tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22a",
+    "wcag22aa"
+  ],
+  "network": "third-party requests aborted",
+  "summary": {
+    "non_conformities": 1,
+    "to_review": 421
+  },
+  "pages": [
+    {
+      "page": "404.html",
+      "findings": [
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(1) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(2) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(3) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(4) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(6) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(2)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(3)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > nav:nth-child(3) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "404.html",
+          "line": 36,
+          "snippet": "<span class=\"font-heading text-xl font-bold tracking-tight text-navy sm:text-2xl\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "404.html",
+          "line": 80,
+          "snippet": "<p class=\"font-heading text-sm font-semibold text-muted-foreground\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "404.html",
+          "line": 110,
+          "snippet": "<p class=\"font-heading text-xl font-bold tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "404.html",
+          "line": 133,
+          "snippet": "<span class=\"font-heading text-lg font-bold uppercase tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "404.html",
+          "line": 159,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "404.html",
+          "line": 169,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "404.html",
+          "line": 180,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "404.html",
+          "line": 203,
+          "snippet": "<p class=\"filigrane -mb-[3vw] text-center font-heading text-[14vw] font-extrabold leading-[0.8] tracking-tighter text-white/[0.06]\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "404.html",
+          "line": 120,
+          "snippet": "<a href=\"https://meteo.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "404.html",
+          "line": 121,
+          "snippet": "<a href=\"https://kortex.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "404.html",
+          "line": 122,
+          "snippet": "<a href=\"https://foncier.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "404.html",
+          "line": 123,
+          "snippet": "<a href=\"https://trust.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "404.html",
+          "line": 124,
+          "snippet": "<a href=\"https://link.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "404.html",
+          "line": 125,
+          "snippet": "<a href=\"https://tableo-sepia.vercel.app/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "404.html",
+          "line": 138,
+          "snippet": "<a href=\"https://www.linkedin.com/in/kayzen-lyon/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "404.html",
+          "line": 141,
+          "snippet": "<a href=\"https://x.com/KayzenLyon\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "404.html",
+          "line": 186,
+          "snippet": "<a class=\"lien-pied gap-1.5\" href=\"https://eu-web-compliance.kayzen-lyon.com/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-03",
+          "verdict": "NT",
+          "wcag": [
+            "2.1.1"
+          ],
+          "rgaa": [
+            "10.14",
+            "12.11"
+          ],
+          "severity": "blocking",
+          "message": "Content revealed on hover only",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": ":hover .vignette-nom{--tw-text-opacity: 1"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-04",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.11"
+          ],
+          "rgaa": [
+            "3.3"
+          ],
+          "severity": "major",
+          "message": "Low-contrast boundary of a form control",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "border-color:#e5e7eb"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{overflow:hidden;text-overflow:ellipsis"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:560px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:720px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:760px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:820px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:11px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:ping 1s cubic-bezier(0,0,.2,1) infinite"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:pulse2 2s ease-in-out infinite"
+        }
+      ],
+      "tab_stops": 45,
+      "tabbable": 46,
+      "script_errors": [],
+      "analysed": true,
+      "third_party_requests": [],
+      "blocked_writes": []
+    },
+    {
+      "page": "accessibilite/index.html",
+      "findings": [
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(1) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(2) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(3) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(4) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(6) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(2)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(3)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > nav:nth-child(3) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "accessibilite/index.html",
+          "line": 49,
+          "snippet": "<span class=\"font-heading text-xl font-bold tracking-tight text-navy sm:text-2xl\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "accessibilite/index.html",
+          "line": 137,
+          "snippet": "<p class=\"font-heading text-xl font-bold tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "accessibilite/index.html",
+          "line": 160,
+          "snippet": "<span class=\"font-heading text-lg font-bold uppercase tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "accessibilite/index.html",
+          "line": 186,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "accessibilite/index.html",
+          "line": 196,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "accessibilite/index.html",
+          "line": 207,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "accessibilite/index.html",
+          "line": 230,
+          "snippet": "<p class=\"filigrane -mb-[3vw] text-center font-heading text-[14vw] font-extrabold leading-[0.8] tracking-tighter text-white/[0.06]\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "accessibilite/index.html",
+          "line": 147,
+          "snippet": "<a href=\"https://meteo.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "accessibilite/index.html",
+          "line": 148,
+          "snippet": "<a href=\"https://kortex.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "accessibilite/index.html",
+          "line": 149,
+          "snippet": "<a href=\"https://foncier.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "accessibilite/index.html",
+          "line": 150,
+          "snippet": "<a href=\"https://trust.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "accessibilite/index.html",
+          "line": 151,
+          "snippet": "<a href=\"https://link.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "accessibilite/index.html",
+          "line": 152,
+          "snippet": "<a href=\"https://tableo-sepia.vercel.app/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "accessibilite/index.html",
+          "line": 165,
+          "snippet": "<a href=\"https://www.linkedin.com/in/kayzen-lyon/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "accessibilite/index.html",
+          "line": 168,
+          "snippet": "<a href=\"https://x.com/KayzenLyon\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "accessibilite/index.html",
+          "line": 213,
+          "snippet": "<a class=\"lien-pied gap-1.5\" href=\"https://eu-web-compliance.kayzen-lyon.com/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-03",
+          "verdict": "NT",
+          "wcag": [
+            "2.1.1"
+          ],
+          "rgaa": [
+            "10.14",
+            "12.11"
+          ],
+          "severity": "blocking",
+          "message": "Content revealed on hover only",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": ":hover .vignette-nom{--tw-text-opacity: 1"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-04",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.11"
+          ],
+          "rgaa": [
+            "3.3"
+          ],
+          "severity": "major",
+          "message": "Low-contrast boundary of a form control",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "border-color:#e5e7eb"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{overflow:hidden;text-overflow:ellipsis"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:560px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:720px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:760px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:820px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:11px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:ping 1s cubic-bezier(0,0,.2,1) infinite"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:pulse2 2s ease-in-out infinite"
+        }
+      ],
+      "tab_stops": 44,
+      "tabbable": 45,
+      "script_errors": [],
+      "analysed": true,
+      "third_party_requests": [],
+      "blocked_writes": []
+    },
+    {
+      "page": "app/index.html",
+      "findings": [
+        {
+          "source": "catalogue",
+          "rule": "AP-ARIA-03",
+          "verdict": "NC",
+          "wcag": [
+            "4.1.2"
+          ],
+          "rgaa": [
+            "10.8"
+          ],
+          "severity": "major",
+          "message": "`aria-hidden=\"true\"` on or around a focusable element",
+          "selector": "#racine > div:nth-child(1) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(3) > label:nth-child(1) > select:nth-child(1)"
+        },
+        {
+          "source": "structure",
+          "rule": "no-h1",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "selector": "#racine > div:nth-child(1) > header:nth-child(2) > div:nth-child(1) > a:nth-child(1) > span:nth-child(2) > span:nth-child(1)",
+          "message": "The page has no level-1 heading; this text is styled like one. Check whether it should be marked up as a heading."
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-03",
+          "verdict": "NT",
+          "wcag": [
+            "2.1.1"
+          ],
+          "rgaa": [
+            "10.14",
+            "12.11"
+          ],
+          "severity": "blocking",
+          "message": "Content revealed on hover only",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": ":hover .vignette-nom{--tw-text-opacity: 1"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-13",
+          "verdict": "NT",
+          "wcag": [
+            "2.5.2"
+          ],
+          "rgaa": [
+            "13.11"
+          ],
+          "severity": "minor",
+          "message": "Action triggered when the pointer goes down",
+          "selector": null,
+          "file": "assets/app/index-Do2OSeEZ.js",
+          "line": 3,
+          "snippet": "onTouchStart="
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-13",
+          "verdict": "NT",
+          "wcag": [
+            "2.5.2"
+          ],
+          "rgaa": [
+            "13.11"
+          ],
+          "severity": "minor",
+          "message": "Action triggered when the pointer goes down",
+          "selector": null,
+          "file": "assets/app/index-Do2OSeEZ.js",
+          "line": 19,
+          "snippet": "addEventListener(\"pointerdown\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-13",
+          "verdict": "NT",
+          "wcag": [
+            "2.5.2"
+          ],
+          "rgaa": [
+            "13.11"
+          ],
+          "severity": "minor",
+          "message": "Action triggered when the pointer goes down",
+          "selector": null,
+          "file": "assets/app/index-Do2OSeEZ.js",
+          "line": 19,
+          "snippet": "onPointerDown="
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-13",
+          "verdict": "NT",
+          "wcag": [
+            "2.5.2"
+          ],
+          "rgaa": [
+            "13.11"
+          ],
+          "severity": "minor",
+          "message": "Action triggered when the pointer goes down",
+          "selector": null,
+          "file": "assets/app/index-Do2OSeEZ.js",
+          "line": 19,
+          "snippet": "onMouseDown="
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-13",
+          "verdict": "NT",
+          "wcag": [
+            "2.5.2"
+          ],
+          "rgaa": [
+            "13.11"
+          ],
+          "severity": "minor",
+          "message": "Action triggered when the pointer goes down",
+          "selector": null,
+          "file": "assets/app/index-Do2OSeEZ.js",
+          "line": 25,
+          "snippet": "onMouseDown="
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-13",
+          "verdict": "NT",
+          "wcag": [
+            "2.5.2"
+          ],
+          "rgaa": [
+            "13.11"
+          ],
+          "severity": "minor",
+          "message": "Action triggered when the pointer goes down",
+          "selector": null,
+          "file": "assets/app/index-Do2OSeEZ.js",
+          "line": 25,
+          "snippet": "onPointerDown="
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-13",
+          "verdict": "NT",
+          "wcag": [
+            "2.5.2"
+          ],
+          "rgaa": [
+            "13.11"
+          ],
+          "severity": "minor",
+          "message": "Action triggered when the pointer goes down",
+          "selector": null,
+          "file": "assets/app/index-Do2OSeEZ.js",
+          "line": 25,
+          "snippet": "onMouseDown="
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-13",
+          "verdict": "NT",
+          "wcag": [
+            "2.5.2"
+          ],
+          "rgaa": [
+            "13.11"
+          ],
+          "severity": "minor",
+          "message": "Action triggered when the pointer goes down",
+          "selector": null,
+          "file": "assets/app/index-Do2OSeEZ.js",
+          "line": 25,
+          "snippet": "addEventListener(\"pointerdown\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-13",
+          "verdict": "NT",
+          "wcag": [
+            "2.5.2"
+          ],
+          "rgaa": [
+            "13.11"
+          ],
+          "severity": "minor",
+          "message": "Action triggered when the pointer goes down",
+          "selector": null,
+          "file": "assets/app/index-Do2OSeEZ.js",
+          "line": 30,
+          "snippet": "addEventListener(\"mousedown\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-04",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.11"
+          ],
+          "rgaa": [
+            "3.3"
+          ],
+          "severity": "major",
+          "message": "Low-contrast boundary of a form control",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "border-color:#e5e7eb"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{overflow:hidden;text-overflow:ellipsis"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:560px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:720px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:760px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:820px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:11px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:ping 1s cubic-bezier(0,0,.2,1) infinite"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:pulse2 2s ease-in-out infinite"
+        }
+      ],
+      "tab_stops": 9,
+      "tabbable": 10,
+      "script_errors": [],
+      "analysed": true,
+      "third_party_requests": [],
+      "blocked_writes": []
+    },
+    {
+      "page": "confidentialite/index.html",
+      "findings": [
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(1) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(2) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(3) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(4) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(6) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(2)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(3)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > nav:nth-child(3) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "confidentialite/index.html",
+          "line": 49,
+          "snippet": "<span class=\"font-heading text-xl font-bold tracking-tight text-navy sm:text-2xl\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "confidentialite/index.html",
+          "line": 162,
+          "snippet": "<p class=\"font-heading text-xl font-bold tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "confidentialite/index.html",
+          "line": 185,
+          "snippet": "<span class=\"font-heading text-lg font-bold uppercase tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "confidentialite/index.html",
+          "line": 211,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "confidentialite/index.html",
+          "line": 221,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "confidentialite/index.html",
+          "line": 232,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "confidentialite/index.html",
+          "line": 255,
+          "snippet": "<p class=\"filigrane -mb-[3vw] text-center font-heading text-[14vw] font-extrabold leading-[0.8] tracking-tighter text-white/[0.06]\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "confidentialite/index.html",
+          "line": 172,
+          "snippet": "<a href=\"https://meteo.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "confidentialite/index.html",
+          "line": 173,
+          "snippet": "<a href=\"https://kortex.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "confidentialite/index.html",
+          "line": 174,
+          "snippet": "<a href=\"https://foncier.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "confidentialite/index.html",
+          "line": 175,
+          "snippet": "<a href=\"https://trust.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "confidentialite/index.html",
+          "line": 176,
+          "snippet": "<a href=\"https://link.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "confidentialite/index.html",
+          "line": 177,
+          "snippet": "<a href=\"https://tableo-sepia.vercel.app/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "confidentialite/index.html",
+          "line": 190,
+          "snippet": "<a href=\"https://www.linkedin.com/in/kayzen-lyon/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "confidentialite/index.html",
+          "line": 193,
+          "snippet": "<a href=\"https://x.com/KayzenLyon\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "confidentialite/index.html",
+          "line": 238,
+          "snippet": "<a class=\"lien-pied gap-1.5\" href=\"https://eu-web-compliance.kayzen-lyon.com/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-03",
+          "verdict": "NT",
+          "wcag": [
+            "2.1.1"
+          ],
+          "rgaa": [
+            "10.14",
+            "12.11"
+          ],
+          "severity": "blocking",
+          "message": "Content revealed on hover only",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": ":hover .vignette-nom{--tw-text-opacity: 1"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-04",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.11"
+          ],
+          "rgaa": [
+            "3.3"
+          ],
+          "severity": "major",
+          "message": "Low-contrast boundary of a form control",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "border-color:#e5e7eb"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{overflow:hidden;text-overflow:ellipsis"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:560px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:720px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:760px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:820px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:11px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:ping 1s cubic-bezier(0,0,.2,1) infinite"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:pulse2 2s ease-in-out infinite"
+        }
+      ],
+      "tab_stops": 48,
+      "tabbable": 49,
+      "script_errors": [],
+      "analysed": true,
+      "third_party_requests": [],
+      "blocked_writes": []
+    },
+    {
+      "page": "fonctionnalites/index.html",
+      "findings": [
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(1) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(2) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(3) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(4) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(6) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(2)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(3)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > nav:nth-child(3) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "fonctionnalites/index.html",
+          "line": 49,
+          "snippet": "<span class=\"font-heading text-xl font-bold tracking-tight text-navy sm:text-2xl\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "fonctionnalites/index.html",
+          "line": 183,
+          "snippet": "<p class=\"font-heading text-xl font-bold tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "fonctionnalites/index.html",
+          "line": 206,
+          "snippet": "<span class=\"font-heading text-lg font-bold uppercase tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "fonctionnalites/index.html",
+          "line": 232,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "fonctionnalites/index.html",
+          "line": 242,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "fonctionnalites/index.html",
+          "line": 253,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "fonctionnalites/index.html",
+          "line": 276,
+          "snippet": "<p class=\"filigrane -mb-[3vw] text-center font-heading text-[14vw] font-extrabold leading-[0.8] tracking-tighter text-white/[0.06]\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "fonctionnalites/index.html",
+          "line": 193,
+          "snippet": "<a href=\"https://meteo.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "fonctionnalites/index.html",
+          "line": 194,
+          "snippet": "<a href=\"https://kortex.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "fonctionnalites/index.html",
+          "line": 195,
+          "snippet": "<a href=\"https://foncier.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "fonctionnalites/index.html",
+          "line": 196,
+          "snippet": "<a href=\"https://trust.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "fonctionnalites/index.html",
+          "line": 197,
+          "snippet": "<a href=\"https://link.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "fonctionnalites/index.html",
+          "line": 198,
+          "snippet": "<a href=\"https://tableo-sepia.vercel.app/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "fonctionnalites/index.html",
+          "line": 211,
+          "snippet": "<a href=\"https://www.linkedin.com/in/kayzen-lyon/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "fonctionnalites/index.html",
+          "line": 214,
+          "snippet": "<a href=\"https://x.com/KayzenLyon\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "fonctionnalites/index.html",
+          "line": 259,
+          "snippet": "<a class=\"lien-pied gap-1.5\" href=\"https://eu-web-compliance.kayzen-lyon.com/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-03",
+          "verdict": "NT",
+          "wcag": [
+            "2.1.1"
+          ],
+          "rgaa": [
+            "10.14",
+            "12.11"
+          ],
+          "severity": "blocking",
+          "message": "Content revealed on hover only",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": ":hover .vignette-nom{--tw-text-opacity: 1"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-04",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.11"
+          ],
+          "rgaa": [
+            "3.3"
+          ],
+          "severity": "major",
+          "message": "Low-contrast boundary of a form control",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "border-color:#e5e7eb"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{overflow:hidden;text-overflow:ellipsis"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:560px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:720px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:760px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:820px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:11px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:ping 1s cubic-bezier(0,0,.2,1) infinite"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:pulse2 2s ease-in-out infinite"
+        }
+      ],
+      "tab_stops": 45,
+      "tabbable": 46,
+      "script_errors": [],
+      "analysed": true,
+      "third_party_requests": [],
+      "blocked_writes": []
+    },
+    {
+      "page": "index.html",
+      "findings": [
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(1) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(2) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(3) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(4) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(6) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(2)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(3)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > nav:nth-child(3) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "index.html",
+          "line": 50,
+          "snippet": "<span class=\"font-heading text-xl font-bold tracking-tight text-navy sm:text-2xl\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "index.html",
+          "line": 184,
+          "snippet": "<span class=\"flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-deep font-heading text-sm font-bold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "index.html",
+          "line": 185,
+          "snippet": "<span class=\"flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-deep font-heading text-sm font-bold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "index.html",
+          "line": 186,
+          "snippet": "<span class=\"flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-deep font-heading text-sm font-bold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "index.html",
+          "line": 234,
+          "snippet": "<p class=\"font-heading text-xl font-bold tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "index.html",
+          "line": 257,
+          "snippet": "<span class=\"font-heading text-lg font-bold uppercase tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "index.html",
+          "line": 283,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "index.html",
+          "line": 293,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "index.html",
+          "line": 304,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "index.html",
+          "line": 327,
+          "snippet": "<p class=\"filigrane -mb-[3vw] text-center font-heading text-[14vw] font-extrabold leading-[0.8] tracking-tighter text-white/[0.06]\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "index.html",
+          "line": 244,
+          "snippet": "<a href=\"https://meteo.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "index.html",
+          "line": 245,
+          "snippet": "<a href=\"https://kortex.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "index.html",
+          "line": 246,
+          "snippet": "<a href=\"https://foncier.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "index.html",
+          "line": 247,
+          "snippet": "<a href=\"https://trust.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "index.html",
+          "line": 248,
+          "snippet": "<a href=\"https://link.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "index.html",
+          "line": 249,
+          "snippet": "<a href=\"https://tableo-sepia.vercel.app/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "index.html",
+          "line": 262,
+          "snippet": "<a href=\"https://www.linkedin.com/in/kayzen-lyon/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "index.html",
+          "line": 265,
+          "snippet": "<a href=\"https://x.com/KayzenLyon\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "index.html",
+          "line": 310,
+          "snippet": "<a class=\"lien-pied gap-1.5\" href=\"https://eu-web-compliance.kayzen-lyon.com/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-03",
+          "verdict": "NT",
+          "wcag": [
+            "2.1.1"
+          ],
+          "rgaa": [
+            "10.14",
+            "12.11"
+          ],
+          "severity": "blocking",
+          "message": "Content revealed on hover only",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": ":hover .vignette-nom{--tw-text-opacity: 1"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-04",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.11"
+          ],
+          "rgaa": [
+            "3.3"
+          ],
+          "severity": "major",
+          "message": "Low-contrast boundary of a form control",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "border-color:#e5e7eb"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{overflow:hidden;text-overflow:ellipsis"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:560px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:720px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:760px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:820px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:11px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:ping 1s cubic-bezier(0,0,.2,1) infinite"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:pulse2 2s ease-in-out infinite"
+        }
+      ],
+      "tab_stops": 54,
+      "tabbable": 57,
+      "script_errors": [],
+      "analysed": true,
+      "third_party_requests": [],
+      "blocked_writes": []
+    },
+    {
+      "page": "installation/index.html",
+      "findings": [
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(1) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(2) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(3) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(4) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(6) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(2)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(3)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > nav:nth-child(3) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "installation/index.html",
+          "line": 49,
+          "snippet": "<span class=\"font-heading text-xl font-bold tracking-tight text-navy sm:text-2xl\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "installation/index.html",
+          "line": 180,
+          "snippet": "<p class=\"font-heading text-xl font-bold tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "installation/index.html",
+          "line": 203,
+          "snippet": "<span class=\"font-heading text-lg font-bold uppercase tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "installation/index.html",
+          "line": 229,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "installation/index.html",
+          "line": 239,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "installation/index.html",
+          "line": 250,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "installation/index.html",
+          "line": 273,
+          "snippet": "<p class=\"filigrane -mb-[3vw] text-center font-heading text-[14vw] font-extrabold leading-[0.8] tracking-tighter text-white/[0.06]\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "installation/index.html",
+          "line": 190,
+          "snippet": "<a href=\"https://meteo.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "installation/index.html",
+          "line": 191,
+          "snippet": "<a href=\"https://kortex.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "installation/index.html",
+          "line": 192,
+          "snippet": "<a href=\"https://foncier.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "installation/index.html",
+          "line": 193,
+          "snippet": "<a href=\"https://trust.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "installation/index.html",
+          "line": 194,
+          "snippet": "<a href=\"https://link.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "installation/index.html",
+          "line": 195,
+          "snippet": "<a href=\"https://tableo-sepia.vercel.app/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "installation/index.html",
+          "line": 208,
+          "snippet": "<a href=\"https://www.linkedin.com/in/kayzen-lyon/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "installation/index.html",
+          "line": 211,
+          "snippet": "<a href=\"https://x.com/KayzenLyon\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "installation/index.html",
+          "line": 256,
+          "snippet": "<a class=\"lien-pied gap-1.5\" href=\"https://eu-web-compliance.kayzen-lyon.com/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-03",
+          "verdict": "NT",
+          "wcag": [
+            "2.1.1"
+          ],
+          "rgaa": [
+            "10.14",
+            "12.11"
+          ],
+          "severity": "blocking",
+          "message": "Content revealed on hover only",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": ":hover .vignette-nom{--tw-text-opacity: 1"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-04",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.11"
+          ],
+          "rgaa": [
+            "3.3"
+          ],
+          "severity": "major",
+          "message": "Low-contrast boundary of a form control",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "border-color:#e5e7eb"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{overflow:hidden;text-overflow:ellipsis"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:560px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:720px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:760px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:820px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:11px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:ping 1s cubic-bezier(0,0,.2,1) infinite"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:pulse2 2s ease-in-out infinite"
+        }
+      ],
+      "tab_stops": 51,
+      "tabbable": 52,
+      "script_errors": [],
+      "analysed": true,
+      "third_party_requests": [],
+      "blocked_writes": []
+    },
+    {
+      "page": "licence/index.html",
+      "findings": [
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(1) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(2) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(3) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(4) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(6) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(2)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(3)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > nav:nth-child(3) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "licence/index.html",
+          "line": 49,
+          "snippet": "<span class=\"font-heading text-xl font-bold tracking-tight text-navy sm:text-2xl\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "licence/index.html",
+          "line": 146,
+          "snippet": "<p class=\"font-heading text-xl font-bold tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "licence/index.html",
+          "line": 169,
+          "snippet": "<span class=\"font-heading text-lg font-bold uppercase tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "licence/index.html",
+          "line": 195,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "licence/index.html",
+          "line": 205,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "licence/index.html",
+          "line": 216,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "licence/index.html",
+          "line": 239,
+          "snippet": "<p class=\"filigrane -mb-[3vw] text-center font-heading text-[14vw] font-extrabold leading-[0.8] tracking-tighter text-white/[0.06]\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "licence/index.html",
+          "line": 156,
+          "snippet": "<a href=\"https://meteo.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "licence/index.html",
+          "line": 157,
+          "snippet": "<a href=\"https://kortex.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "licence/index.html",
+          "line": 158,
+          "snippet": "<a href=\"https://foncier.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "licence/index.html",
+          "line": 159,
+          "snippet": "<a href=\"https://trust.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "licence/index.html",
+          "line": 160,
+          "snippet": "<a href=\"https://link.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "licence/index.html",
+          "line": 161,
+          "snippet": "<a href=\"https://tableo-sepia.vercel.app/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "licence/index.html",
+          "line": 174,
+          "snippet": "<a href=\"https://www.linkedin.com/in/kayzen-lyon/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "licence/index.html",
+          "line": 177,
+          "snippet": "<a href=\"https://x.com/KayzenLyon\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "licence/index.html",
+          "line": 222,
+          "snippet": "<a class=\"lien-pied gap-1.5\" href=\"https://eu-web-compliance.kayzen-lyon.com/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-03",
+          "verdict": "NT",
+          "wcag": [
+            "2.1.1"
+          ],
+          "rgaa": [
+            "10.14",
+            "12.11"
+          ],
+          "severity": "blocking",
+          "message": "Content revealed on hover only",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": ":hover .vignette-nom{--tw-text-opacity: 1"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-04",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.11"
+          ],
+          "rgaa": [
+            "3.3"
+          ],
+          "severity": "major",
+          "message": "Low-contrast boundary of a form control",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "border-color:#e5e7eb"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{overflow:hidden;text-overflow:ellipsis"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:560px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:720px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:760px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:820px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:11px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:ping 1s cubic-bezier(0,0,.2,1) infinite"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:pulse2 2s ease-in-out infinite"
+        }
+      ],
+      "tab_stops": 45,
+      "tabbable": 46,
+      "script_errors": [],
+      "analysed": true,
+      "third_party_requests": [],
+      "blocked_writes": []
+    },
+    {
+      "page": "mentions-legales/index.html",
+      "findings": [
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(1) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(2) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(3) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(4) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(6) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(2)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(3)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > nav:nth-child(3) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "mentions-legales/index.html",
+          "line": 49,
+          "snippet": "<span class=\"font-heading text-xl font-bold tracking-tight text-navy sm:text-2xl\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "mentions-legales/index.html",
+          "line": 129,
+          "snippet": "<p class=\"font-heading text-xl font-bold tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "mentions-legales/index.html",
+          "line": 152,
+          "snippet": "<span class=\"font-heading text-lg font-bold uppercase tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "mentions-legales/index.html",
+          "line": 178,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "mentions-legales/index.html",
+          "line": 188,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "mentions-legales/index.html",
+          "line": 199,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "mentions-legales/index.html",
+          "line": 222,
+          "snippet": "<p class=\"filigrane -mb-[3vw] text-center font-heading text-[14vw] font-extrabold leading-[0.8] tracking-tighter text-white/[0.06]\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "mentions-legales/index.html",
+          "line": 139,
+          "snippet": "<a href=\"https://meteo.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "mentions-legales/index.html",
+          "line": 140,
+          "snippet": "<a href=\"https://kortex.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "mentions-legales/index.html",
+          "line": 141,
+          "snippet": "<a href=\"https://foncier.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "mentions-legales/index.html",
+          "line": 142,
+          "snippet": "<a href=\"https://trust.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "mentions-legales/index.html",
+          "line": 143,
+          "snippet": "<a href=\"https://link.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "mentions-legales/index.html",
+          "line": 144,
+          "snippet": "<a href=\"https://tableo-sepia.vercel.app/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "mentions-legales/index.html",
+          "line": 157,
+          "snippet": "<a href=\"https://www.linkedin.com/in/kayzen-lyon/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "mentions-legales/index.html",
+          "line": 160,
+          "snippet": "<a href=\"https://x.com/KayzenLyon\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "mentions-legales/index.html",
+          "line": 205,
+          "snippet": "<a class=\"lien-pied gap-1.5\" href=\"https://eu-web-compliance.kayzen-lyon.com/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-03",
+          "verdict": "NT",
+          "wcag": [
+            "2.1.1"
+          ],
+          "rgaa": [
+            "10.14",
+            "12.11"
+          ],
+          "severity": "blocking",
+          "message": "Content revealed on hover only",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": ":hover .vignette-nom{--tw-text-opacity: 1"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-04",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.11"
+          ],
+          "rgaa": [
+            "3.3"
+          ],
+          "severity": "major",
+          "message": "Low-contrast boundary of a form control",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "border-color:#e5e7eb"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{overflow:hidden;text-overflow:ellipsis"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:560px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:720px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:760px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:820px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:11px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:ping 1s cubic-bezier(0,0,.2,1) infinite"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:pulse2 2s ease-in-out infinite"
+        }
+      ],
+      "tab_stops": 47,
+      "tabbable": 48,
+      "script_errors": [],
+      "analysed": true,
+      "third_party_requests": [],
+      "blocked_writes": []
+    },
+    {
+      "page": "tarifs/index.html",
+      "findings": [
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(1) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(2) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(3) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(4) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(2) > li:nth-child(6) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(2)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > a:nth-child(3)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": "html > body:nth-child(2) > footer:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > nav:nth-child(3) > ul:nth-child(2) > li:nth-child(5) > a:nth-child(1)"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 49,
+          "snippet": "<span class=\"font-heading text-xl font-bold tracking-tight text-navy sm:text-2xl\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 99,
+          "snippet": "<p class=\"mt-3 font-heading text-5xl font-bold text-foreground tabular\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 111,
+          "snippet": "<p class=\"mt-3 font-heading text-3xl font-bold text-foreground\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 153,
+          "snippet": "<p class=\"font-heading text-xl font-bold tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 176,
+          "snippet": "<span class=\"font-heading text-lg font-bold uppercase tracking-tight text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 202,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 212,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 223,
+          "snippet": "<p class=\"mb-2 font-heading text-sm font-semibold text-white\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-STR-03",
+          "verdict": "NT",
+          "wcag": [
+            "1.3.1"
+          ],
+          "rgaa": [
+            "9.1"
+          ],
+          "severity": "major",
+          "message": "Text styled as a heading without heading markup",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 246,
+          "snippet": "<p class=\"filigrane -mb-[3vw] text-center font-heading text-[14vw] font-extrabold leading-[0.8] tracking-tighter text-white/[0.06]\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 163,
+          "snippet": "<a href=\"https://meteo.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 164,
+          "snippet": "<a href=\"https://kortex.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 165,
+          "snippet": "<a href=\"https://foncier.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 166,
+          "snippet": "<a href=\"https://trust.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 167,
+          "snippet": "<a href=\"https://link.kayzen-lyon.com/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 168,
+          "snippet": "<a href=\"https://tableo-sepia.vercel.app/?ref=sillage\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 181,
+          "snippet": "<a href=\"https://www.linkedin.com/in/kayzen-lyon/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 184,
+          "snippet": "<a href=\"https://x.com/KayzenLyon\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-ALT-10",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Link that opens a new window without saying so",
+          "selector": null,
+          "file": "tarifs/index.html",
+          "line": 229,
+          "snippet": "<a class=\"lien-pied gap-1.5\" href=\"https://eu-web-compliance.kayzen-lyon.com/\" target=\"_blank\""
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-KBD-03",
+          "verdict": "NT",
+          "wcag": [
+            "2.1.1"
+          ],
+          "rgaa": [
+            "10.14",
+            "12.11"
+          ],
+          "severity": "blocking",
+          "message": "Content revealed on hover only",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": ":hover .vignette-nom{--tw-text-opacity: 1"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-04",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.11"
+          ],
+          "rgaa": [
+            "3.3"
+          ],
+          "severity": "major",
+          "message": "Low-contrast boundary of a form control",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "border-color:#e5e7eb"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-05",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.4",
+            "1.4.12"
+          ],
+          "rgaa": [
+            "10.4",
+            "10.12"
+          ],
+          "severity": "major",
+          "message": "Text container that clips its content",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{overflow:hidden;text-overflow:ellipsis"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:560px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:720px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:760px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-06",
+          "verdict": "NT",
+          "wcag": [
+            "1.4.10"
+          ],
+          "rgaa": [
+            "10.11"
+          ],
+          "severity": "major",
+          "message": "Fixed widths that prevent reflow",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "{min-width:820px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:11px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:13px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-VIS-08",
+          "verdict": "NT",
+          "wcag": [],
+          "rgaa": [],
+          "severity": "minor",
+          "message": "Font sizes set in pixels",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "font-size:15px"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:ping 1s cubic-bezier(0,0,.2,1) infinite"
+        },
+        {
+          "source": "catalogue",
+          "rule": "AP-MED-05",
+          "verdict": "NT",
+          "wcag": [
+            "2.2.2"
+          ],
+          "rgaa": [
+            "13.8"
+          ],
+          "severity": "major",
+          "message": "Content that moves by itself with no pause",
+          "selector": null,
+          "file": "assets/styles-B7AfdvXC.css",
+          "line": 1,
+          "snippet": "animation:pulse2 2s ease-in-out infinite"
+        }
+      ],
+      "tab_stops": 46,
+      "tabbable": 47,
+      "script_errors": [],
+      "analysed": true,
+      "third_party_requests": [],
+      "blocked_writes": []
+    }
+  ],
+  "not_tested": [
+    {
+      "wcag": "1.1.1",
+      "label": "Relevance of text alternatives (human judgement)"
+    },
+    {
+      "wcag": "1.2.2",
+      "label": "Accuracy and synchronisation of captions"
+    },
+    {
+      "wcag": "1.3.2",
+      "label": "Meaningful reading order"
+    },
+    {
+      "wcag": "1.4.12",
+      "label": "Text spacing override"
+    },
+    {
+      "wcag": "1.4.13",
+      "label": "Content on hover or focus"
+    },
+    {
+      "wcag": "2.4.3",
+      "label": "Logical focus order"
+    },
+    {
+      "wcag": "2.4.6",
+      "label": "Descriptive headings and labels"
+    },
+    {
+      "wcag": "2.5.7",
+      "label": "Single-pointer alternative to dragging"
+    },
+    {
+      "wcag": "3.2.6",
+      "label": "Consistent help across pages"
+    },
+    {
+      "wcag": "3.3.7",
+      "label": "Redundant entry"
+    },
+    {
+      "wcag": "3.3.8",
+      "label": "Accessible authentication"
+    },
+    {
+      "wcag": "4.1.2",
+      "label": "Behaviour of custom widgets with a screen reader"
+    }
+  ]
+}

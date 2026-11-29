@@ -1,0 +1,27 @@
+{
+  "about": "Mémorisations locales de sillage.kayzen-lyon.com. Aucune ne sert à la mesure : la balise Sillage ne lit ni n'écrit rien sur l'appareil, sauf le refus explicite du visiteur. À justifier par l'éditeur au regard des lignes directrices de la CNIL.",
+  "exempt": [
+    {
+      "name": "sillage-theme",
+      "kind": "localStorage",
+      "match": "exact",
+      "purpose": "user-preference",
+      "justification": "Retient le thème clair ou sombre choisi par le visiteur avec le bouton prévu à cet effet ; aucune donnée d'identification. Personnalisation de l'interface demandée par l'utilisateur (lignes directrices CNIL, traceurs exemptés)."
+    },
+    {
+      "name": "sillage-langue",
+      "kind": "localStorage",
+      "match": "exact",
+      "purpose": "user-preference",
+      "justification": "Retient la langue choisie dans le tableau de bord ; aucune donnée d'identification. Personnalisation de l'interface demandée par l'utilisateur."
+    },
+    {
+      "name": "sillage-refus",
+      "kind": "localStorage",
+      "match": "exact",
+      "purpose": "consent-choice",
+      "justification": "Mémorise le refus de la mesure d'audience exprimé par le visiteur, pour ne plus le mesurer. Ne contient que ce choix."
+    }
+  ],
+  "third_parties": []
+}

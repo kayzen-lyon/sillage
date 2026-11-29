@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "project_name": "Sillage par KAYZEN (sillage.kayzen-lyon.com) : site du produit et tableau de bord de démonstration",
+  "updated": "2026-11-29",
+  "operator": {
+    "type": {
+      "value": "individual",
+      "basis": "inferred",
+      "note": "Mentions légales et mémoire projet : KAYZEN est une entreprise individuelle (EI), SIREN 493 857 262"
+    },
+    "activity_kind": {
+      "value": "commercial",
+      "basis": "inferred",
+      "note": "Agence web ; Sillage propose une licence commerciale sur devis"
+    },
+    "country_of_establishment": {
+      "value": "FR",
+      "basis": "inferred",
+      "note": "Siège à Lyon (mentions légales)"
+    },
+    "regulated_sector": {
+      "value": false,
+      "basis": "inferred",
+      "note": "Logiciel de mesure d'audience, aucun secteur réglementé"
+    }
+  },
+  "market": {
+    "target_countries": {
+      "value": [
+        "FR"
+      ],
+      "basis": "inferred",
+      "note": "Site en français seulement ; le tableau de bord existe aussi en anglais"
+    },
+    "sells_online": {
+      "value": false,
+      "basis": "inferred",
+      "note": "Aucun panier ni paiement : usage gratuit, licence commerciale sur devis par e-mail"
+    },
+    "sells_to_consumers": {
+      "value": false,
+      "basis": "inferred",
+      "note": "Aucune vente sur le site ; la licence commerciale vise les agences et services hébergés"
+    }
+  },
+  "data": {
+    "collects_personal_data": {
+      "value": true,
+      "basis": "inferred",
+      "note": "Mesure d'audience : adresse IP traitée pour une empreinte du jour (sel effacé chaque jour), jamais stockée ; reconnaissance des entreprises désactivée sur ce site"
+    },
+    "special_categories": {
+      "value": false,
+      "basis": "inferred",
+      "note": "Aucun formulaire, aucune donnée sensible"
+    },
+    "health_data": {
+      "value": false,
+      "basis": "inferred"
+    },
+    "non_essential_trackers": {
+      "value": false,
+      "basis": "inferred",
+      "note": "Rien n'est lu ni écrit sur l'appareil pour la mesure (pas de cookie) ; localStorage seulement pour le thème choisi et le refus de mesure, à la demande du visiteur"
+    },
+    "third_party_tool_kinds": {
+      "value": [
+        "analytics",
+        "other"
+      ],
+      "basis": "inferred",
+      "note": "Mesure d'audience propriétaire (Sillage lui-même), hébergement Cloudflare Workers et D1"
+    },
+    "third_party_tools": {
+      "value": [
+        "Sillage (mesure d'audience, première partie)",
+        "Cloudflare Workers et D1 (hébergeur)"
+      ],
+      "basis": "inferred"
+    },
+    "transfers_outside_eu": {
+      "value": true,
+      "basis": "assumed",
+      "note": "Base D1 en juridiction UE, mais Cloudflare, Inc. est une société américaine : lecture protectrice"
+    },
+    "processes_on_behalf_of_clients": {
+      "value": false,
+      "basis": "inferred",
+      "note": "Cette instance ne mesure que les sites de KAYZEN (sillage.kayzen-lyon.com, kayzen-lyon.com)"
+    }
+  },
+  "audience": {
+    "includes_minors": {
+      "value": false,
+      "basis": "inferred",
+      "note": "Outil professionnel pour propriétaires de sites"
+    }
+  },
+  "ai": {
+    "conversational_assistant": {
+      "value": false,
+      "basis": "inferred",
+      "note": "Aucun assistant ni appel à une API d'IA dans le code"
+    },
+    "content_generation_feature": {
+      "value": false,
+      "basis": "inferred"
+    },
+    "generated_content_published": {
+      "value": false,
+      "basis": "assumed",
+      "note": "Textes rédigés avec l'aide d'une IA puis relus ; à confirmer par l'éditeur"
+    },
+    "emotion_or_biometric": {
+      "value": false,
+      "basis": "inferred"
+    },
+    "decisions_about_people": {
+      "value": false,
+      "basis": "inferred"
+    }
+  },
+  "content": {
+    "hosts_user_content": {
+      "value": false,
+      "basis": "inferred",
+      "note": "Aucun commentaire, avis ni dépôt"
+    }
+  },
+  "site": {
+    "user_accounts": {
+      "value": true,
+      "basis": "inferred",
+      "note": "Connexion par mot de passe au tableau de bord, réservée au propriétaire"
+    },
+    "languages": {
+      "value": [
+        "fr",
+        "en"
+      ],
+      "basis": "inferred",
+      "note": "Site fr ; tableau de bord fr et en"
+    },
+    "stack": {
+      "value": [
+        "Vite",
+        "React",
+        "Hono",
+        "Cloudflare Workers",
+        "Cloudflare D1"
+      ],
+      "basis": "inferred",
+      "note": "package.json, wrangler.jsonc"
+    }
+  },
+  "eaa": {
+    "sectors": {
+      "value": [],
+      "basis": "inferred",
+      "note": "Aucun service visé par l acte européen d accessibilité : ni vente en ligne, ni banque, ni transport, ni communications électroniques"
+    }
+  }
+}

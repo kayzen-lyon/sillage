@@ -2,19 +2,53 @@
 // onglets, filtres actifs, bandeau de démonstration, pied de page.
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQueryClient } from "@tanstack/react-query";
-import { Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
-import { LogIn, LogOut, X } from "lucide-react";
+import { Link, Outlet, useLocation, useNavigate, useRouterState } from "@tanstack/react-router";
+import { BarChart3, LogIn, LogOut, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import type { DimensionFiltre } from "../../shared/stats";
-import { deconnecter, ErreurApi, useSession } from "./api";
+import type { DimensionFiltre, Marque } from "../../shared/stats";
+import { deconnecter, ErreurApi, useMarque, useSession } from "./api";
 import { BasculeTheme, ChoixLangue, ChoixPeriode, ChoixSite, Comparer } from "./composants/Commandes";
 import { Erreur } from "./composants/Etats";
 import { useMaj, useRecherche } from "./etat";
 import { nomPays } from "./format";
 import { i18n, type Langue } from "./i18n";
 
-function Logo() {
-  return <img src="/kayzen/logo.webp" width={40} height={40} alt="" className="h-10 w-10 shrink-0" />;
+/** En-tête de marque. Sillage est une marque blanche : seule la démonstration publique
+ *  porte le logo Sillage ; une installation affiche la marque de son propriétaire
+ *  (MARQUE_NOM, MARQUE_LOGO), ou un en-tête neutre si elle n'en déclare pas. */
+function Enseigne({ demo, marque }: { demo: boolean; marque: Marque | undefined }) {
+  const { t } = useLingui();
+  if (demo) {
+    return (
+      <>
+        <img src="/logo/sillage-symbole.webp" width={38} height={46} alt="" className="h-10 w-auto shrink-0 dark:hidden" />
+        <img src="/logo/sillage-symbole-sombre.webp" width={38} height={46} alt="" className="hidden h-10 w-auto shrink-0 dark:block" />
+        <span className="sr-only flex-col leading-none sm:not-sr-only sm:flex">
+          <span className="font-heading text-xl font-bold tracking-tight text-navy">Sillage</span>
+          <span className="mt-1 text-xs font-medium text-muted-foreground">
+            <Trans>par KAYZEN</Trans>
+          </span>
+        </span>
+      </>
+    );
+  }
+  return (
+    <>
+      {marque?.logo ? (
+        <img src={marque.logo} height={40} alt="" className="h-10 w-auto max-w-[120px] shrink-0 object-contain" />
+      ) : (
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-deep text-white" aria-hidden="true">
+          <BarChart3 className="h-5 w-5" />
+        </span>
+      )}
+      <span className="sr-only flex-col leading-none sm:not-sr-only sm:flex">
+        <span className="font-heading text-xl font-bold tracking-tight text-navy">{marque?.nom ?? t`Statistiques`}</span>
+        <span className="mt-1 text-xs font-medium text-muted-foreground">
+          <Trans>Fréquentation du site</Trans>
+        </span>
+      </span>
+    </>
+  );
 }
 
 export function useLibellesDimensions(): Record<DimensionFiltre, string> {
@@ -78,6 +112,9 @@ export default function Coque() {
   const client = useQueryClient();
   const [langue, setLangue] = useState<Langue>(i18n.locale as Langue);
   const surConnexion = location.pathname.endsWith("/connexion");
+  // Pendant le passage vers /connexion, l'Outlet montre encore l'écran précédent, qui
+  // lançait ses requêtes sur un site refusé : on attend que la transition soit terminée.
+  const connexionAffichee = useRouterState({ select: (st) => st.resolvedLocation?.pathname ?? "" }).endsWith("/connexion");
 
   // Sans session ni démonstration : écran de connexion.
   useEffect(() => {
@@ -86,6 +123,24 @@ export default function Coque() {
 
   const s = session.data;
   const connecte = !!s && s.acces !== "public";
+  const marque = useMarque().data;
+  const recherche = useRecherche();
+  const maj = useMaj();
+  // Un lien vers un site privé (ex. /visites de kayzen-lyon.com → ?site=www.kayzen-lyon.com)
+  // ouvert sans connexion : la démonstration ne lit que ses propres sites, et chaque
+  // requête répondait « Période ou site invalide ». On demande la connexion en gardant
+  // le site dans l'adresse, pour y revenir ensuite ; connecté, un site non autorisé est retiré.
+  const siteRefuse = !!s && !!recherche.site && !s.sites.includes(recherche.site);
+  useEffect(() => {
+    if (!siteRefuse || surConnexion) return;
+    if (connecte) maj((r) => ({ ...r, site: undefined }));
+    else naviguer({ to: "/connexion", search: { site: recherche.site } as never });
+  }, [siteRefuse, surConnexion, connecte, maj, naviguer, recherche.site]);
+  const demo = !!s && s.acces === "public" && !surConnexion && !siteRefuse;
+
+  useEffect(() => {
+    document.title = demo ? t`Sillage · Démonstration` : marque?.nom ? t`${marque.nom} · Statistiques` : t`Statistiques`;
+  }, [demo, marque?.nom, t]);
   const onglets = [
     { to: "/", libelle: t`Vue d'ensemble` },
     { to: "/temps-reel", libelle: t`Temps réel` },
@@ -99,15 +154,9 @@ export default function Coque() {
         <Trans>Aller au contenu</Trans>
       </a>
       <header className="sticky top-0 z-header border-b border-border bg-background/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <a href="/" className="flex shrink-0 items-center gap-2.5 rounded-lg">
-            <Logo />
-            <span className="sr-only flex-col leading-none sm:not-sr-only sm:flex">
-              <span className="font-heading text-lg font-bold uppercase tracking-tight text-navy">Sillage</span>
-              <span className="mt-1 text-xs font-medium text-muted-foreground">
-                <Trans>par KAYZEN</Trans>
-              </span>
-            </span>
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+          <a href={demo ? "/" : "/app/"} className="flex shrink-0 items-center gap-2.5 rounded-lg">
+            <Enseigne demo={demo} marque={marque} />
           </a>
           <div className="flex items-center gap-1">
             <ChoixLangue langue={langue} changer={setLangue} />
@@ -140,7 +189,7 @@ export default function Coque() {
           </div>
         </div>
         {!surConnexion && s && (
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <nav aria-label={t`Sections du tableau de bord`} className="-mb-px flex gap-1 overflow-x-auto">
               {onglets.map((o) => (
                 <Link
@@ -158,9 +207,9 @@ export default function Coque() {
         )}
       </header>
 
-      <main id="contenu" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+      <main id="contenu" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
         {session.isError && !(session.error instanceof ErreurApi && session.error.statut === 401) && <Erreur message={session.error.message} reessayer={() => session.refetch()} />}
-        {s && !surConnexion && (
+        {s && !surConnexion && !siteRefuse && (
           <>
             {s.acces === "public" && (
               <p className="mb-5 rounded-lg border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
@@ -179,11 +228,11 @@ export default function Coque() {
             </div>
           </>
         )}
-        {(s || surConnexion) && <Outlet />}
+        {(surConnexion ? connexionAffichee : s && !siteRefuse) && <Outlet />}
       </main>
 
       <footer className="border-t border-border bg-background">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-muted-foreground sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-muted-foreground sm:px-6">
           <p>
             <a href="/" className="font-semibold text-foreground hover:underline">
               Powered by Sillage, by KAYZEN

@@ -48,6 +48,12 @@ export interface Session {
   publics: string[];
 }
 
+/** Marque blanche de l'installation (MARQUE_NOM, MARQUE_LOGO) ; null : en-tête neutre. */
+export interface Marque {
+  nom: string | null;
+  logo: string | null;
+}
+
 export const DIMENSIONS_TOP = ["page", "entree", "provenance", "pays", "ville", "appareil", "navigateur", "systeme", "campagne"] as const;
 export type DimensionTop = (typeof DIMENSIONS_TOP)[number];
 
