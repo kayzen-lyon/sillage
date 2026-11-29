@@ -14,10 +14,39 @@ import { nomPays } from "./format";
 import { i18n, type Langue } from "./i18n";
 
 /** En-tête de marque. Sillage est une marque blanche : seule la démonstration publique
- *  porte le logo Sillage ; une installation affiche la marque de son propriétaire
- *  (MARQUE_NOM, MARQUE_LOGO), ou un en-tête neutre si elle n'en déclare pas. */
-function Enseigne({ demo, marque }: { demo: boolean; marque: Marque | undefined }) {
+ *  porte le logo Sillage. Chez un client, le tableau de bord d'un site prend l'icône et
+ *  le nom de CE site (lus sur le site lui-même, /api/icone) ; pour « tous les sites »,
+ *  la marque de l'installation (MARQUE_NOM, MARQUE_LOGO), sinon un en-tête neutre. */
+function Enseigne({ demo, marque, site }: { demo: boolean; marque: Marque | undefined; site: string | undefined }) {
   const { t } = useLingui();
+  const [iconeKo, setIconeKo] = useState(false);
+  useEffect(() => setIconeKo(false), [site]);
+  if (!demo && site) {
+    return (
+      <>
+        {iconeKo ? (
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-deep font-heading text-lg font-bold uppercase text-white" aria-hidden="true">
+            {site.replace(/^www\./, "").charAt(0)}
+          </span>
+        ) : (
+          <img
+            src={`/api/icone?site=${encodeURIComponent(site)}`}
+            width={40}
+            height={40}
+            alt=""
+            onError={() => setIconeKo(true)}
+            className="h-10 w-10 shrink-0 rounded-xl object-contain"
+          />
+        )}
+        <span className="sr-only flex-col leading-none sm:not-sr-only sm:flex">
+          <span className="font-heading text-xl font-bold tracking-tight text-navy">{site.replace(/^www\./, "")}</span>
+          <span className="mt-1 text-xs font-medium text-muted-foreground">
+            <Trans>Fréquentation du site</Trans>
+          </span>
+        </span>
+      </>
+    );
+  }
   if (demo) {
     return (
       <>
@@ -137,10 +166,13 @@ export default function Coque() {
     else naviguer({ to: "/connexion", search: { site: recherche.site } as never });
   }, [siteRefuse, surConnexion, connecte, maj, naviguer, recherche.site]);
   const demo = !!s && s.acces === "public" && !surConnexion && !siteRefuse;
+  // Le site dont on lit les chiffres : celui de l'adresse, ou le seul site accessible.
+  const siteAffiche = demo ? undefined : (recherche.site ?? (connecte && s && s.sites.length === 1 ? s.sites[0] : undefined));
 
   useEffect(() => {
-    document.title = demo ? t`Sillage · Démonstration` : marque?.nom ? t`${marque.nom} · Statistiques` : t`Statistiques`;
-  }, [demo, marque?.nom, t]);
+    const nom = siteAffiche?.replace(/^www\./, "") ?? marque?.nom;
+    document.title = demo ? t`Sillage · Démonstration` : nom ? t`${nom} · Statistiques` : t`Statistiques`;
+  }, [demo, marque?.nom, siteAffiche, t]);
   const onglets = [
     { to: "/", libelle: t`Vue d'ensemble` },
     { to: "/temps-reel", libelle: t`Temps réel` },
@@ -156,7 +188,7 @@ export default function Coque() {
       <header className="sticky top-0 z-header border-b border-border bg-background/95 backdrop-blur-sm">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
           <a href={demo ? "/" : "/app/"} className="flex shrink-0 items-center gap-2.5 rounded-lg">
-            <Enseigne demo={demo} marque={marque} />
+            <Enseigne demo={demo} marque={marque} site={siteAffiche} />
           </a>
           <div className="flex items-center gap-1">
             <ChoixLangue langue={langue} changer={setLangue} />
@@ -211,7 +243,14 @@ export default function Coque() {
         {session.isError && !(session.error instanceof ErreurApi && session.error.statut === 401) && <Erreur message={session.error.message} reessayer={() => session.refetch()} />}
         {s && !surConnexion && !siteRefuse && (
           <>
-            {s.acces === "public" && (
+            {s.acces === "public" && s.fictif && (
+              <p className="mb-5 rounded-lg border border-primary/30 bg-primary-soft px-4 py-3 text-sm text-foreground">
+                <Trans>
+                  Démonstration : <strong className="font-semibold">{s.sites.join(", ")}</strong> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres.
+                </Trans>
+              </p>
+            )}
+            {s.acces === "public" && !s.fictif && (
               <p className="mb-5 rounded-lg border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
                 <Trans>
                   Démonstration publique : vous voyez les vraies visites de <strong className="font-semibold text-foreground">{s.sites.join(", ")}</strong>. Les entreprises et le journal des visites ne sont jamais publics.

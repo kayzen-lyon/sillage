@@ -9,7 +9,7 @@ test.beforeAll(async ({ request }) => {
 
 test("démonstration publique : chiffres, courbe et panneaux sans connexion", async ({ page }) => {
   await page.goto("/app/");
-  await expect(page.getByText("Démonstration publique")).toBeVisible();
+  await expect(page.getByText("visites sont fictives")).toBeVisible();
   await expect(page.getByRole("button", { name: /Visiteurs/ }).first()).toBeVisible();
   await expect(page.getByRole("img", { name: /Courbe des visiteurs/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Sources" })).toBeVisible();
@@ -135,9 +135,10 @@ test("lien vers un site privé sans connexion : connexion à la marque de l'inst
   await page.goto("/app/?site=www.kayzen-lyon.com");
   await expect(page).toHaveURL(/\/app\/connexion\?site=www\.kayzen-lyon\.com/);
   await expect(page.getByText("sont privées")).toBeVisible();
-  // Marque blanche : la marque de l'installation, jamais le logo Sillage.
-  await expect(page.locator("header")).toContainText("KAYZEN");
+  // Marque blanche : le nom et l'icône du site du client, jamais le logo Sillage.
+  await expect(page.locator("header")).toContainText("kayzen-lyon.com");
   await expect(page.locator('header img[src*="sillage-symbole"]')).toHaveCount(0);
+  await expect(page.locator('header img[src^="/api/icone?site=www.kayzen-lyon.com"], header [aria-hidden="true"]').first()).toBeAttached();
   await page.getByLabel("Mot de passe").fill(MOT_DE_PASSE);
   await page.getByRole("button", { name: "Se connecter" }).click();
   await expect(page).toHaveURL(/\/app\/\?site=www\.kayzen-lyon\.com/);

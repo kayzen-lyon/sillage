@@ -58,7 +58,8 @@ npm run deploy</code></pre>
                 <tr><td><code>ENTREPRISES</code></td><td>« 1 » active la reconnaissance des entreprises. Lisez d'abord la page <a href="/confidentialite/">confidentialité</a>.</td></tr>
                 <tr><td><code>HIT_KEY</code></td><td>Secret qui autorise votre serveur à signaler les robots d'IA sur <code>/api/hit</code>.</td></tr>
                 <tr><td><code>RETENTION_MONTHS</code></td><td>Conservation des pages vues brutes, 13 mois par défaut. Les totaux par jour sont gardés 25 mois.</td></tr>
-<tr><td><code>MARQUE_NOM, MARQUE_LOGO</code></td><td>Marque blanche : nom et logo (servi par votre Worker, chemin commençant par <code>/</code>) affichés dans votre tableau de bord à la place de Sillage.</td></tr>
+<tr><td><code>MARQUE_NOM, MARQUE_LOGO</code></td><td>Marque blanche. Le tableau de bord d'un site affiche déjà l'icône et le nom de ce site, lus sur le site lui-même. Ces deux réglages fixent la marque de la vue « Tous les sites » (logo servi par votre Worker, chemin commençant par <code>/</code>).</td></tr>
+<tr><td><code>DEMO_SITE</code></td><td>Nom d'un site de démonstration (à mettre aussi dans <code>ALLOWED_SITES</code> et <code>PUBLIC_SITES</code>) alimenté en visites fictives toutes les 15 minutes, pour montrer le tableau de bord sans exposer de vraies données.</td></tr>
               </tbody>
             </table></div>
 

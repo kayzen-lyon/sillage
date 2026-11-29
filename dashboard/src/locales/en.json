@@ -166,9 +166,10 @@
   "Vitesse par page": "Speed by page",
   "par KAYZEN": "by KAYZEN",
   "Saisissez le mot de passe de votre tableau de bord.": "Enter your dashboard password.",
-  "{0} · Statistiques": "{0} · Analytics",
   "Fréquentation du site": "Website traffic",
   "Les statistiques de <0>{site}</0> sont privées. Saisissez le mot de passe de votre tableau de bord.": "Statistics for <0>{site}</0> are private. Enter your dashboard password.",
   "Sillage · Démonstration": "Sillage · Demo",
-  "Statistiques": "Analytics"
+  "Statistiques": "Analytics",
+  "{nom} · Statistiques": "{nom} · Analytics",
+  "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres.": "Demo: <0>{0}</0> is a sample website and its visits are fictitious, generated throughout the day. Sign in to see your own figures."
 }

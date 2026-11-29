@@ -79,12 +79,12 @@ export async function agregerJour(db: D1Database, site: string, jour: string): P
 }
 
 /** Agrège les jours clos en retard, du plus ancien au plus récent. Renvoie les jours traités. */
-export async function rattraper(db: D1Database, sites: string[], maintenant = Date.now()): Promise<string[]> {
+export async function rattraper(db: D1Database, sites: string[], maintenant = Date.now(), budget = BUDGET): Promise<string[]> {
   const fait: string[] = [];
   let utilisees = 0;
   const hier = new Date(Date.parse(`${aujourdhui(maintenant)}T00:00:00Z`) - 86400_000).toISOString().slice(0, 10);
   for (const site of sites) {
-    if (utilisees + 2 + PAR_JOUR > BUDGET) break;
+    if (utilisees + 2 + PAR_JOUR > budget) break;
     let dernier = await dernierAgrege(db, site);
     utilisees += 2;
     if (!dernier) {
@@ -92,7 +92,7 @@ export async function rattraper(db: D1Database, sites: string[], maintenant = Da
       if (!premier) continue;
       dernier = new Date(Date.parse(`${premier.date.slice(0, 10)}T00:00:00Z`) - 86400_000).toISOString().slice(0, 10);
     }
-    while (dernier < hier && utilisees + PAR_JOUR <= BUDGET) {
+    while (dernier < hier && utilisees + PAR_JOUR <= budget) {
       utilisees += PAR_JOUR;
       dernier = jourSuivant(dernier);
       await agregerJour(db, site, dernier);

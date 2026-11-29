@@ -248,7 +248,7 @@ button:hover .link-grow::after, button:focus-visible .link-grow::after { transfo
 }
 
 /* Filigrane du pied de page, porté par un pseudo-élément (décor, hors contraste). */
-.filigrane::after { content: "KAYZEN"; }
+.filigrane::after { content: "Sillage"; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

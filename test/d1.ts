@@ -12,7 +12,13 @@ export function d1(db: DatabaseSync): D1Database {
     all: async () => ({ results: db.prepare(sql).all(...(args as never[])) }),
     first: async () => db.prepare(sql).get(...(args as never[])) ?? null,
   });
-  return { prepare: (sql: string) => instruction(sql) } as unknown as D1Database;
+  return {
+    prepare: (sql: string) => instruction(sql),
+    batch: async (lots: { run: () => Promise<unknown> }[]) => {
+      for (const l of lots) await l.run();
+      return [];
+    },
+  } as unknown as D1Database;
 }
 
 export function nouvelleBase() {

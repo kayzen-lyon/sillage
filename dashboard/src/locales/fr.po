@@ -9,12 +9,16 @@ msgstr ""
 
 #. placeholder {0}: marque.nom
 #: dashboard/src/Coque.tsx:142
-msgid "{0} · Statistiques"
-msgstr "{0} · Statistiques"
+#~ msgid "{0} · Statistiques"
+#~ msgstr "{0} · Statistiques"
 
 #: dashboard/src/composants/Courbe.tsx:159
 msgid "{libelle} par jour"
 msgstr "{libelle} par jour"
+
+#: dashboard/src/Coque.tsx:174
+msgid "{nom} · Statistiques"
+msgstr "{nom} · Statistiques"
 
 #: dashboard/src/composants/Commandes.tsx:122
 msgid "12 derniers mois"
@@ -41,7 +45,7 @@ msgstr "90 derniers jours"
 msgid "à améliorer"
 msgstr "à améliorer"
 
-#: dashboard/src/Coque.tsx:75
+#: dashboard/src/Coque.tsx:104
 msgid "Accès direct"
 msgstr "Accès direct"
 
@@ -49,7 +53,7 @@ msgstr "Accès direct"
 msgid "Accès direct ou inconnu"
 msgstr "Accès direct ou inconnu"
 
-#: dashboard/src/Coque.tsx:246
+#: dashboard/src/Coque.tsx:285
 msgid "Accessibilité"
 msgstr "Accessibilité"
 
@@ -81,7 +85,7 @@ msgstr "Ajoutez le module facultatif v.js à côté de la balise pour mesurer LC
 msgid "Ajoutez utm_source, utm_medium et utm_campaign à vos liens."
 msgstr "Ajoutez utm_source, utm_medium et utm_campaign à vos liens."
 
-#: dashboard/src/Coque.tsx:154
+#: dashboard/src/Coque.tsx:186
 msgid "Aller au contenu"
 msgstr "Aller au contenu"
 
@@ -89,7 +93,7 @@ msgstr "Aller au contenu"
 msgid "Annuler"
 msgstr "Annuler"
 
-#: dashboard/src/Coque.tsx:61
+#: dashboard/src/Coque.tsx:90
 #: dashboard/src/ecrans/Autres.tsx:201
 #: dashboard/src/ecrans/Synthese.tsx:258
 msgid "Appareil"
@@ -172,7 +176,7 @@ msgstr "Aujourd'hui"
 msgid "bon"
 msgstr "bon"
 
-#: dashboard/src/Coque.tsx:64
+#: dashboard/src/Coque.tsx:93
 msgid "Campagne"
 msgstr "Campagne"
 
@@ -212,11 +216,11 @@ msgstr "Clic sur un téléphone"
 msgid "Comparer"
 msgstr "Comparer"
 
-#: dashboard/src/Coque.tsx:243
+#: dashboard/src/Coque.tsx:282
 msgid "Confidentialité"
 msgstr "Confidentialité"
 
-#: dashboard/src/Coque.tsx:184
+#: dashboard/src/Coque.tsx:216
 #: dashboard/src/ecrans/Autres.tsx:297
 msgid "Connexion"
 msgstr "Connexion"
@@ -251,12 +255,17 @@ msgstr "Date"
 msgid "Dates libres…"
 msgstr "Dates libres…"
 
-#: dashboard/src/Coque.tsx:176
+#: dashboard/src/Coque.tsx:208
 msgid "Déconnexion"
 msgstr "Déconnexion"
 
 #. placeholder {0}: s.sites.join(", ")
-#: dashboard/src/Coque.tsx:216
+#: dashboard/src/Coque.tsx:248
+msgid "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
+msgstr "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
+
+#. placeholder {0}: s.sites.join(", ")
+#: dashboard/src/Coque.tsx:255
 msgid "Démonstration publique : vous voyez les vraies visites de <0>{0}</0>. Les entreprises et le journal des visites ne sont jamais publics."
 msgstr "Démonstration publique : vous voyez les vraies visites de <0>{0}</0>. Les entreprises et le journal des visites ne sont jamais publics."
 
@@ -305,7 +314,7 @@ msgstr "Entrées"
 msgid "Entreprise"
 msgstr "Entreprise"
 
-#: dashboard/src/Coque.tsx:147
+#: dashboard/src/Coque.tsx:179
 #: dashboard/src/ecrans/Autres.tsx:79
 #: dashboard/src/ecrans/Autres.tsx:91
 msgid "Entreprises"
@@ -336,7 +345,7 @@ msgstr "Fermer"
 msgid "Filtrer sur cette valeur"
 msgstr "Filtrer sur cette valeur"
 
-#: dashboard/src/Coque.tsx:77
+#: dashboard/src/Coque.tsx:106
 msgid "Filtres actifs"
 msgstr "Filtres actifs"
 
@@ -344,7 +353,8 @@ msgstr "Filtres actifs"
 msgid "Formulaire envoyé"
 msgstr "Formulaire envoyé"
 
-#: dashboard/src/Coque.tsx:47
+#: dashboard/src/Coque.tsx:44
+#: dashboard/src/Coque.tsx:76
 msgid "Fréquentation du site"
 msgstr "Fréquentation du site"
 
@@ -360,16 +370,16 @@ msgstr "Hier"
 msgid "Impossible de charger ces données."
 msgstr "Impossible de charger ces données."
 
-#: dashboard/src/Coque.tsx:75
+#: dashboard/src/Coque.tsx:104
 #: dashboard/src/ecrans/Synthese.tsx:241
 msgid "Inconnu"
 msgstr "Inconnu"
 
-#: dashboard/src/Coque.tsx:75
+#: dashboard/src/Coque.tsx:104
 msgid "Inconnue"
 msgstr "Inconnue"
 
-#: dashboard/src/Coque.tsx:148
+#: dashboard/src/Coque.tsx:180
 msgid "Installer"
 msgstr "Installer"
 
@@ -381,7 +391,7 @@ msgstr "Installer la balise"
 msgid "Jour"
 msgstr "Jour"
 
-#: dashboard/src/Coque.tsx:147
+#: dashboard/src/Coque.tsx:179
 msgid "Journal"
 msgstr "Journal"
 
@@ -465,7 +475,7 @@ msgstr "Masquer le tableau"
 msgid "mauvais"
 msgstr "mauvais"
 
-#: dashboard/src/Coque.tsx:249
+#: dashboard/src/Coque.tsx:288
 msgid "Mentions légales"
 msgstr "Mentions légales"
 
@@ -486,7 +496,7 @@ msgstr "Moins de 2 Ko compressée, aucun cookie, Global Privacy Control respect�
 msgid "Mot de passe"
 msgstr "Mot de passe"
 
-#: dashboard/src/Coque.tsx:62
+#: dashboard/src/Coque.tsx:91
 #: dashboard/src/ecrans/Synthese.tsx:259
 msgid "Navigateur"
 msgstr "Navigateur"
@@ -508,7 +518,7 @@ msgstr "Objectifs et vitesse"
 msgid "Ordinateur"
 msgstr "Ordinateur"
 
-#: dashboard/src/Coque.tsx:57
+#: dashboard/src/Coque.tsx:86
 #: dashboard/src/ecrans/Autres.tsx:198
 #: dashboard/src/ecrans/Synthese.tsx:206
 #: dashboard/src/ecrans/Synthese.tsx:249
@@ -535,7 +545,7 @@ msgstr "Pages lues en ce moment"
 msgid "Pages vues"
 msgstr "Pages vues"
 
-#: dashboard/src/Coque.tsx:29
+#: dashboard/src/Coque.tsx:58
 msgid "par KAYZEN"
 msgstr "par KAYZEN"
 
@@ -551,7 +561,7 @@ msgstr "Passer en mode clair"
 msgid "Passer en mode sombre"
 msgstr "Passer en mode sombre"
 
-#: dashboard/src/Coque.tsx:59
+#: dashboard/src/Coque.tsx:88
 #: dashboard/src/ecrans/Synthese.tsx:254
 msgid "Pays"
 msgstr "Pays"
@@ -573,7 +583,7 @@ msgstr "Personne en ce moment"
 msgid "Petite structure, masquée"
 msgstr "Petite structure, masquée"
 
-#: dashboard/src/Coque.tsx:58
+#: dashboard/src/Coque.tsx:87
 #: dashboard/src/ecrans/Autres.tsx:199
 msgid "Provenance"
 msgstr "Provenance"
@@ -599,7 +609,7 @@ msgid "Réessayer"
 msgstr "Réessayer"
 
 #. placeholder {0}: libelles[d]
-#: dashboard/src/Coque.tsx:92
+#: dashboard/src/Coque.tsx:121
 msgid "Retirer le filtre {0}"
 msgstr "Retirer le filtre {0}"
 
@@ -619,7 +629,7 @@ msgstr "Sans campagne"
 msgid "Se connecter"
 msgstr "Se connecter"
 
-#: dashboard/src/Coque.tsx:193
+#: dashboard/src/Coque.tsx:225
 msgid "Sections du tableau de bord"
 msgstr "Sections du tableau de bord"
 
@@ -627,7 +637,7 @@ msgstr "Sections du tableau de bord"
 msgid "Si vous venez d'installer Sillage, vérifiez que la balise est bien sur vos pages : <0>voir comment l'installer</0>."
 msgstr "Si vous venez d'installer Sillage, vérifiez que la balise est bien sur vos pages : <0>voir comment l'installer</0>."
 
-#: dashboard/src/Coque.tsx:142
+#: dashboard/src/Coque.tsx:174
 msgid "Sillage · Démonstration"
 msgstr "Sillage · Démonstration"
 
@@ -647,12 +657,12 @@ msgstr "Site"
 msgid "Sources"
 msgstr "Sources"
 
-#: dashboard/src/Coque.tsx:45
-#: dashboard/src/Coque.tsx:142
+#: dashboard/src/Coque.tsx:74
+#: dashboard/src/Coque.tsx:174
 msgid "Statistiques"
 msgstr "Statistiques"
 
-#: dashboard/src/Coque.tsx:63
+#: dashboard/src/Coque.tsx:92
 #: dashboard/src/ecrans/Synthese.tsx:260
 msgid "Système"
 msgstr "Système"
@@ -670,7 +680,7 @@ msgstr "Tablette"
 msgid "Téléchargement"
 msgstr "Téléchargement"
 
-#: dashboard/src/Coque.tsx:146
+#: dashboard/src/Coque.tsx:178
 #: dashboard/src/ecrans/Autres.tsx:21
 msgid "Temps réel"
 msgstr "Temps réel"
@@ -683,7 +693,7 @@ msgstr "Tous les sites"
 msgid "Tout afficher"
 msgstr "Tout afficher"
 
-#: dashboard/src/Coque.tsx:100
+#: dashboard/src/Coque.tsx:129
 msgid "Tout effacer"
 msgstr "Tout effacer"
 
@@ -699,7 +709,7 @@ msgstr "Un attribut data-sillage=\"devis\" sur un bouton compte un objectif à c
 msgid "Une ligne dans l'en-tête de vos pages"
 msgstr "Une ligne dans l'en-tête de vos pages"
 
-#: dashboard/src/Coque.tsx:60
+#: dashboard/src/Coque.tsx:89
 msgid "Ville"
 msgstr "Ville"
 
@@ -735,7 +745,7 @@ msgstr "Vitesse des pages (Web Vitals, 75e centile)"
 msgid "Vitesse par page"
 msgstr "Vitesse par page"
 
-#: dashboard/src/Coque.tsx:145
+#: dashboard/src/Coque.tsx:177
 msgid "Vue d'ensemble"
 msgstr "Vue d'ensemble"
 

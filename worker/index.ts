@@ -19,6 +19,7 @@ import { Hono, type Context } from "hono";
 import { TYPES_EVENEMENT, type OrganisationVue, type TypeEvenement } from "../shared/types";
 import { DIMENSIONS_TOP, type DimensionTop, type Marque, type ReponseStats, type Session } from "../shared/stats";
 import { rattraper } from "./agreger";
+import { alimenterDemo } from "./demo";
 import { classement, clausePeriode, lireFiltres, lirePeriode, periodePrecedente, tempsReel, totauxEtSerie, type Requete } from "./stats";
 import { declencher, lireRegles } from "./alertes";
 import { cleOrganisation, enCache, memoriser, resoudre } from "./entreprises";
@@ -45,6 +46,8 @@ export interface Env {
   WEBHOOK_SECRET?: string;
   /** Sites lisibles sans connexion, en lecture seule (démonstration), séparés par des virgules. */
   PUBLIC_SITES?: string;
+  /** Site de démonstration alimenté en visites FICTIVES par la tâche planifiée (doit figurer dans ALLOWED_SITES). */
+  DEMO_SITE?: string;
   /** Marque blanche : nom affiché dans le tableau de bord à la place de Sillage. */
   MARQUE_NOM?: string;
   /** Marque blanche : logo servi par ce Worker (chemin commençant par « / », ex. /marque/logo.png). */
@@ -435,10 +438,86 @@ app.get("/api/marque", (c) => {
   return c.json(corps, 200, { "cache-control": "public, max-age=300" });
 });
 
+// Marque blanche automatique : l'icône du site mesuré, lue sur ce site (balises
+// <link rel="apple-touch-icon"> ou "icon", puis /apple-touch-icon.png et /favicon.ico)
+// et servie depuis ce Worker, car la politique de sécurité n'autorise que la même
+// origine. Réservé aux sites de ALLOWED_SITES (pas de requête vers une adresse
+// arbitraire) ; SVG refusé (il pourrait porter du script), 300 Ko au plus.
+const ICONE_MAX = 300_000;
+async function chercherIcone(site: string, ici: string, assets: Fetcher): Promise<Response | null> {
+  const base = `https://${site}/`;
+  const candidats: string[] = [];
+  // Un Worker ne peut pas s'appeler lui-même par son domaine : ses propres fichiers
+  // sont lus directement.
+  const fetch = (url: string, init?: RequestInit) =>
+    new URL(url).hostname === ici ? assets.fetch(new Request(new URL(new URL(url).pathname, "https://assets.local"), init)) : globalThis.fetch(url, init);
+  try {
+    const page = await fetch(base, { headers: { accept: "text/html" }, redirect: "follow", cf: { cacheTtl: 86400 } } as RequestInit);
+    if (page.ok && (page.headers.get("content-type") ?? "").includes("text/html")) {
+      const html = (await page.text()).slice(0, 200_000);
+      const liens = [...html.matchAll(/<link\b[^>]*>/gi)].map((m) => m[0]);
+      const href = (l: string) => /\bhref\s*=\s*["']([^"']+)["']/i.exec(l)?.[1];
+      const taille = (l: string) => Number(/\bsizes\s*=\s*["'](\d+)x\d+/i.exec(l)?.[1] ?? 0);
+      const apple = liens.filter((l) => /rel\s*=\s*["'][^"']*apple-touch-icon/i.test(l));
+      const icones = liens.filter((l) => /rel\s*=\s*["'](?:shortcut )?icon["']/i.test(l) && !/\.svg(\?|$)/i.test(href(l) ?? "")).sort((a, b) => taille(b) - taille(a));
+      for (const l of [...apple, ...icones]) {
+        const h = href(l);
+        if (h) candidats.push(new URL(h, page.url || base).toString());
+      }
+    }
+  } catch {
+    /* page illisible : on tente les emplacements habituels */
+  }
+  candidats.push(`${base}apple-touch-icon.png`, `${base}favicon.ico`);
+  for (const url of candidats) {
+    if (!url.startsWith("https://")) continue;
+    try {
+      const r = await fetch(url, { redirect: "follow", cf: { cacheTtl: 86400 } } as RequestInit);
+      const type = (r.headers.get("content-type") ?? "").split(";")[0].trim();
+      if (!r.ok || !/^image\/(png|x-icon|vnd\.microsoft\.icon|webp|jpeg|gif|avif)$/.test(type)) continue;
+      const corps = await r.arrayBuffer();
+      if (corps.byteLength === 0 || corps.byteLength > ICONE_MAX) continue;
+      return new Response(corps, {
+        headers: {
+          "content-type": type,
+          "cache-control": "public, max-age=86400",
+          "x-content-type-options": "nosniff",
+          "content-security-policy": "default-src 'none'",
+        },
+      });
+    } catch {
+      /* suivant */
+    }
+  }
+  return null;
+}
+
+app.get("/api/icone", async (c) => {
+  const site = (c.req.query("site") ?? "").toLowerCase();
+  if (!sitesAutorises(c.env.ALLOWED_SITES).includes(site)) return c.json({ erreur: "Site inconnu." }, 404);
+  const cache = (caches as unknown as { default: Cache }).default;
+  const cle = new Request(`https://icone.sillage.invalid/${encodeURIComponent(site)}`);
+  const enCache = await cache.match(cle);
+  // Copie : les en-têtes d'une réponse sortie du cache sont figés, et le traitement
+  // commun des /api/* doit pouvoir en ajouter.
+  if (enCache) return new Response(enCache.body, enCache);
+  const icone = await chercherIcone(site, new URL(c.req.url).hostname, c.env.ASSETS);
+  if (!icone) return c.json({ erreur: "Aucune icône trouvée." }, 404, { "cache-control": "public, max-age=3600" });
+  c.executionCtx.waitUntil(cache.put(cle, icone.clone()));
+  return icone;
+});
+
 app.get("/api/session", async (c) => {
   const l = await lecteur(c.req.raw, c.env);
   if (!l) return refus(c);
-  const corps: Session = { acces: l.acces, sites: l.sites, entreprisesActives: l.connecte && c.env.ENTREPRISES === "1", publics: sitesPublics(c.env) };
+  const demo = c.env.DEMO_SITE?.trim();
+  const corps: Session = {
+    acces: l.acces,
+    sites: l.sites,
+    entreprisesActives: l.connecte && c.env.ENTREPRISES === "1",
+    publics: sitesPublics(c.env),
+    fictif: !l.connecte && !!demo && l.sites.includes(demo),
+  };
   return c.json(corps);
 });
 
@@ -702,6 +781,12 @@ export default {
 
   async scheduled(evenement: ScheduledController, env: Env): Promise<void> {
     if (evenement.cron === CRON_PURGE) await purger(env);
-    else await rattraper(env.DB, sitesAutorises(env.ALLOWED_SITES));
+    else {
+      // Démonstration : d'abord les visites fictives écoulées, puis l'agrégation avec
+      // le budget de requêtes restant (50 requêtes D1 au plus par appel).
+      const demo = env.DEMO_SITE?.trim();
+      const faites = demo && sitesAutorises(env.ALLOWED_SITES).includes(demo) ? await alimenterDemo(env.DB, demo) : 0;
+      await rattraper(env.DB, sitesAutorises(env.ALLOWED_SITES), Date.now(), 45 - faites);
+    }
   },
 } satisfies ExportedHandler<Env>;

@@ -46,6 +46,8 @@ export interface Session {
   entreprisesActives: boolean;
   /** Sites lisibles sans connexion (démonstration). */
   publics: string[];
+  /** Démonstration alimentée en visites fictives (DEMO_SITE). */
+  fictif?: boolean;
 }
 
 /** Marque blanche de l'installation (MARQUE_NOM, MARQUE_LOGO) ; null : en-tête neutre. */
