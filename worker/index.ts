@@ -23,9 +23,9 @@ import { DIMENSIONS_TOP, type DimensionTop, type Marque, type ReponseStats, type
 import { rattraper } from "./agreger";
 import { enregistrer, lireMessage } from "./contact";
 import { verifierTotp } from "./totp";
-import { composerVue, quota, resumer as resumerIA, type Langue } from "./ia";
+import { composerVue, contributions, expliquer, quota, resumer as resumerIA, type Langue } from "./ia";
 import { alimenterDemo } from "./demo";
-import { classement, clausePeriode, lireFiltres, lirePeriode, periodePrecedente, tempsReel, totauxEtSerie, type Requete } from "./stats";
+import { classement, clausePeriode, decaler, lireFiltres, lirePeriode, periodePrecedente, tempsReel, totauxEtSerie, type Requete } from "./stats";
 import { declencher, lireRegles } from "./alertes";
 import { cleOrganisation, enCache, memoriser, resoudre } from "./entreprises";
 import { lireAppareil, robotIA, sitesAutorises, typeDeReseau } from "./classer";
@@ -784,6 +784,27 @@ app.post("/api/ia/resume", async (c) => {
   const donnees = { de: r.de, a: r.a, totaux: actuel.totaux, precedent: precedent.totaux, provenances, pages };
   const { texte, source } = await resumerIA(c.env, l.acces, donnees, langueDe(c.req.query("langue")));
   return c.json({ texte, source, quota: await quota(c.env) });
+});
+
+// Explication d'un jour : écarts à la moyenne des 14 jours précédents, calculés ici ; l'IA ne fait que rédiger.
+app.post("/api/ia/expliquer", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  if (!memeOrigine(c.req.raw)) return new Response(null, { status: 403 });
+  const r = requete(c, l);
+  if (!r || r.de !== r.a) return invalide(c);
+  const avant = { ...r, de: decaler(r.de, -14), a: decaler(r.de, -1) };
+  const dims = ["provenance", "page", "pays"] as const;
+  const [ici, base, totJour, totAvant] = await Promise.all([
+    Promise.all(dims.map((d) => classement(c.env.DB, r, d, 40))),
+    Promise.all(dims.map((d) => classement(c.env.DB, avant, d, 40))),
+    totauxEtSerie(c.env.DB, r),
+    totauxEtSerie(c.env.DB, avant),
+  ]);
+  const parDim = (t: typeof ici) => ({ provenance: t[0], page: t[1], pays: t[2] });
+  const donnees = { jour: r.de, visiteurs: totJour.totaux.visiteurs, habituel: Math.round(totAvant.totaux.visiteurs / 14), contributions: contributions(parDim(ici), parDim(base)) };
+  const { texte, source } = await expliquer(c.env, l.acces, donnees, langueDe(c.req.query("langue")));
+  return c.json({ ...donnees, texte, source, quota: await quota(c.env) });
 });
 
 // Journal des questions posées (accès à tous les sites seulement) : aucune donnée de visiteur.

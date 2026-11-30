@@ -121,12 +121,12 @@
   "Pages lues en ce moment": "Pages being read now",
   "Pages vues": "Pageviews",
   "Pas de compte ? <0>Voir la démonstration publique</0>.": "No account? <0>See the public demo</0>.",
-  "Pays": "Countries",
+  "Pays": "Country",
   "Période": "Period",
   "Période précédente": "Previous period",
   "Personne en ce moment": "Nobody right now",
   "Petite structure, masquée": "Small business, hidden",
-  "Provenance": "Referrer",
+  "Provenance": "Source",
   "Provenances": "Referrers",
   "Rechercher": "Search",
   "Rechercher dans la liste": "Search the list",
@@ -253,5 +253,10 @@
   "Vues enregistrées": "Saved views",
   "Code de vérification": "Verification code",
   "Les 6 chiffres affichés par votre application d'authentification.": "The 6 digits shown by your authenticator app.",
-  "Vérifier le code": "Verify code"
+  "Vérifier le code": "Verify code",
+  "Expliquer un jour": "Explain a day",
+  "Pourquoi un jour a-t-il eu plus, ou moins, de visiteurs que d'habitude ? Le jour est comparé à la moyenne des 14 jours précédents.": "Why did a day get more, or fewer, visitors than usual? The day is compared with the average of the previous 14 days.",
+  "Expliquer": "Explain",
+  "Jour le plus fréquenté de la période : {0}": "Busiest day of the period: {0}",
+  "(habituel : {0})": "(usual: {0})"
 }

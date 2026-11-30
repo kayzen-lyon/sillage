@@ -161,3 +161,74 @@ export async function resumer(env: EnvIA, acces: string, d: DonneesResume, langu
   await noter(env, acces, "resume", `${d.de}..${d.a}`, texte ? "ia" : "repli");
   return valide ? { texte: propre, source: "ia" } : { texte: resumeDeRepli(d, langue), source: "repli" };
 }
+
+/* ── Explication d'un jour (pic ou creux) ─────────────────────────────── */
+
+export interface Contribution {
+  dimension: "provenance" | "page" | "pays";
+  valeur: string;
+  jour: number;
+  habituel: number;
+}
+
+export interface DonneesJour {
+  jour: string;
+  visiteurs: number;
+  habituel: number;
+  contributions: Contribution[];
+}
+
+const ecartJour = (c: { jour: number; habituel: number }) => c.jour - c.habituel;
+
+/** Lignes qui s'écartent le plus de leur moyenne des 14 jours précédents (calcul déterministe). */
+export function contributions(jour: Record<Contribution["dimension"], LigneTop[]>, avant: Record<Contribution["dimension"], LigneTop[]>, jours = 14): Contribution[] {
+  const liste: Contribution[] = [];
+  for (const dimension of ["provenance", "page", "pays"] as const) {
+    const base = new Map(avant[dimension].map((l) => [l.valeur, l.visiteurs]));
+    const valeurs = new Set([...jour[dimension].map((l) => l.valeur), ...avant[dimension].map((l) => l.valeur)]);
+    const ici = new Map(jour[dimension].map((l) => [l.valeur, l.visiteurs]));
+    for (const valeur of valeurs) liste.push({ dimension, valeur, jour: ici.get(valeur) ?? 0, habituel: Math.round((base.get(valeur) ?? 0) / jours) });
+  }
+  return liste
+    .filter((c) => Math.abs(ecartJour(c)) >= 2)
+    .sort((a, b) => Math.abs(ecartJour(b)) - Math.abs(ecartJour(a)))
+    .slice(0, 6);
+}
+
+const NOMS: Record<Langue, Record<Contribution["dimension"], string>> = {
+  fr: { provenance: "la provenance", page: "la page", pays: "le pays" },
+  en: { provenance: "the source", page: "the page", pays: "the country" },
+};
+
+export function explicationDeRepli(d: DonneesJour, langue: Langue): string {
+  const en = langue === "en";
+  const sens = d.visiteurs >= d.habituel;
+  const tete = en
+    ? `${fmt(d.visiteurs, langue)} visitors on this day, against ${fmt(d.habituel, langue)} on a usual day.`
+    : `${fmt(d.visiteurs, langue)} visiteurs ce jour-là, contre ${fmt(d.habituel, langue)} un jour habituel.`;
+  const c = d.contributions.find((x) => (ecartJour(x) >= 0) === sens);
+  if (!c) return tete;
+  const n = Math.abs(ecartJour(c));
+  return `${tete} ${en ? `The biggest change comes from ${NOMS.en[c.dimension]} ${c.valeur}: ${n} visitors ${sens ? "more" : "fewer"} than usual.` : `Le plus gros écart vient de ${NOMS.fr[c.dimension]} ${c.valeur} : ${n} visiteurs de ${sens ? "plus" : "moins"} que d'habitude.`}`;
+}
+
+export function explicationVerifiee(texte: string, d: DonneesJour): boolean {
+  const permis = new Set<number>([d.visiteurs, d.habituel, Math.abs(d.visiteurs - d.habituel), 14]);
+  if (d.habituel) permis.add(Math.abs(Math.round(((d.visiteurs - d.habituel) / d.habituel) * 100)));
+  for (const c of d.contributions) permis.add(c.jour).add(c.habituel).add(Math.abs(ecartJour(c)));
+  for (const p of d.jour.split("-")) permis.add(Number(p));
+  return texte.length > 20 && texte.length < 700 && nombresCites(texte).every((n) => permis.has(n));
+}
+
+export async function expliquer(env: EnvIA, acces: string, d: DonneesJour, langue: Langue): Promise<{ texte: string; source: Source }> {
+  const texte = await appeler(env, [
+    {
+      role: "system",
+      content: `Tu expliques en deux phrases au plus, en ${langue === "en" ? "anglais" : "français"}, pourquoi un jour a eu plus ou moins de visiteurs que d'habitude, à partir des écarts fournis (jour comparé à la moyenne des 14 jours précédents). Ton factuel, aucune hypothèse invérifiable, aucun conseil. Tu ne cites QUE des nombres présents dans les données.`,
+    },
+    { role: "user", content: JSON.stringify(d) },
+  ]);
+  const propre = texte?.replace(/\s+/g, " ").trim() ?? "";
+  await noter(env, acces, "explication", d.jour, texte ? "ia" : "repli");
+  return propre && explicationVerifiee(propre, d) ? { texte: propre, source: "ia" } : { texte: explicationDeRepli(d, langue), source: "repli" };
+}

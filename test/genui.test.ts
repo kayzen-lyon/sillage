@@ -76,3 +76,20 @@ describe("résumé vérifié", () => {
     expect(resumeVerifie(resumeDeRepli(d, "en"), d)).toBe(true);
   });
 });
+
+describe("explication d'un jour", () => {
+  it("classe les écarts à la moyenne des 14 jours et produit un texte vérifié", async () => {
+    const { contributions, explicationDeRepli, explicationVerifiee } = await import("../worker/ia");
+    const ligne = (valeur: string, visiteurs: number) => ({ valeur, visiteurs, pv: visiteurs });
+    const c = contributions(
+      { provenance: [ligne("news.ycombinator.com", 120), ligne("www.google.com", 30)], page: [ligne("/blog/lancement", 110)], pays: [ligne("US", 90)] },
+      { provenance: [ligne("www.google.com", 420)], page: [ligne("/blog/lancement", 14)], pays: [ligne("US", 70)] },
+    );
+    expect(c[0]).toEqual({ dimension: "provenance", valeur: "news.ycombinator.com", jour: 120, habituel: 0 });
+    const d = { jour: "2026-11-12", visiteurs: 180, habituel: 60, contributions: c };
+    const texte = explicationDeRepli(d, "fr");
+    expect(texte).toContain("news.ycombinator.com");
+    expect(explicationVerifiee(texte, d)).toBe(true);
+    expect(explicationVerifiee("Le site a reçu 999 visiteurs grâce à un article.", d)).toBe(false);
+  });
+});

@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: fr\n"
 
+#. placeholder {0}: nombre(c.habituel)
+#: dashboard/src/ecrans/Assistant.tsx:353
+msgid "(habituel : {0})"
+msgstr "(habituel : {0})"
+
 #. placeholder {0}: marque.nom
 #: dashboard/src/Coque.tsx:142
 #~ msgid "{0} · Statistiques"
@@ -60,7 +65,7 @@ msgstr "Accès direct ou inconnu"
 
 #: dashboard/src/composants/Accessibilite.tsx:96
 #: dashboard/src/composants/Accessibilite.tsx:99
-#: dashboard/src/Coque.tsx:289
+#: dashboard/src/Coque.tsx:290
 msgid "Accessibilité"
 msgstr "Accessibilité"
 
@@ -113,7 +118,7 @@ msgid "Appareils"
 msgstr "Appareils"
 
 #: dashboard/src/Coque.tsx:181
-#: dashboard/src/ecrans/Assistant.tsx:373
+#: dashboard/src/ecrans/Assistant.tsx:451
 msgid "Assistant"
 msgstr "Assistant"
 
@@ -185,7 +190,7 @@ msgstr "Aucune page vue sur la période"
 msgid "Aucune provenance"
 msgstr "Aucune provenance"
 
-#: dashboard/src/ecrans/Assistant.tsx:481
+#: dashboard/src/ecrans/Assistant.tsx:561
 msgid "Aucune question pour le moment"
 msgstr "Aucune question pour le moment"
 
@@ -266,11 +271,11 @@ msgstr "Clic sur un téléphone"
 msgid "Code de vérification"
 msgstr "Code de vérification"
 
-#: dashboard/src/ecrans/Assistant.tsx:301
+#: dashboard/src/ecrans/Assistant.tsx:379
 msgid "Combien rapporterait un taux de conversion de 3 % ?"
 msgstr "Combien rapporterait un taux de conversion de 3 % ?"
 
-#: dashboard/src/ecrans/Assistant.tsx:298
+#: dashboard/src/ecrans/Assistant.tsx:376
 msgid "Comment évolue {premiere} sur 90 jours ?"
 msgstr "Comment évolue {premiere} sur 90 jours ?"
 
@@ -278,7 +283,7 @@ msgstr "Comment évolue {premiere} sur 90 jours ?"
 msgid "Comparer"
 msgstr "Comparer"
 
-#: dashboard/src/ecrans/Assistant.tsx:396
+#: dashboard/src/ecrans/Assistant.tsx:474
 msgid "Composer la vue"
 msgstr "Composer la vue"
 
@@ -286,7 +291,7 @@ msgstr "Composer la vue"
 msgid "Comprendre ce bloc"
 msgstr "Comprendre ce bloc"
 
-#: dashboard/src/Coque.tsx:286
+#: dashboard/src/Coque.tsx:287
 msgid "Confidentialité"
 msgstr "Confidentialité"
 
@@ -315,7 +320,7 @@ msgstr "Copié"
 msgid "Copier"
 msgstr "Copier"
 
-#: dashboard/src/ecrans/Assistant.tsx:464
+#: dashboard/src/ecrans/Assistant.tsx:542
 msgid "Copier le lien"
 msgstr "Copier le lien"
 
@@ -325,11 +330,11 @@ msgstr "Copier le lien"
 msgid "Courbe des {0} par jour : {1} sur la période. Flèches gauche et droite pour lire chaque jour."
 msgstr "Courbe des {0} par jour : {1} sur la période. Flèches gauche et droite pour lire chaque jour."
 
-#: dashboard/src/ecrans/Assistant.tsx:297
+#: dashboard/src/ecrans/Assistant.tsx:375
 msgid "D'où viennent mes visiteurs cette semaine ?"
 msgstr "D'où viennent mes visiteurs cette semaine ?"
 
-#: dashboard/src/ecrans/Assistant.tsx:300
+#: dashboard/src/ecrans/Assistant.tsx:378
 msgid "Dans quels pays sont mes visiteurs ?"
 msgstr "Dans quels pays sont mes visiteurs ?"
 
@@ -345,7 +350,7 @@ msgstr "Dates libres…"
 msgid "Déconnexion"
 msgstr "Déconnexion"
 
-#: dashboard/src/ecrans/Assistant.tsx:488
+#: dashboard/src/ecrans/Assistant.tsx:568
 msgid "démonstration"
 msgstr "démonstration"
 
@@ -404,7 +409,7 @@ msgstr "En ce moment"
 msgid "en hausse de"
 msgstr "en hausse de"
 
-#: dashboard/src/ecrans/Assistant.tsx:452
+#: dashboard/src/ecrans/Assistant.tsx:530
 msgid "Enregistrer"
 msgstr "Enregistrer"
 
@@ -439,9 +444,17 @@ msgstr "Erreur JavaScript"
 msgid "Estimation : visiteurs de la période × taux de conversion × valeur d'une conversion. Ce n'est pas une mesure."
 msgstr "Estimation : visiteurs de la période × taux de conversion × valeur d'une conversion. Ce n'est pas une mesure."
 
-#: dashboard/src/ecrans/Assistant.tsx:390
+#: dashboard/src/ecrans/Assistant.tsx:468
 msgid "Ex. : d'où viennent les visiteurs de /tarifs/ cette semaine ?"
 msgstr "Ex. : d'où viennent les visiteurs de /tarifs/ cette semaine ?"
+
+#: dashboard/src/ecrans/Assistant.tsx:331
+msgid "Expliquer"
+msgstr "Expliquer"
+
+#: dashboard/src/ecrans/Assistant.tsx:320
+msgid "Expliquer un jour"
+msgstr "Expliquer un jour"
 
 #: dashboard/src/ecrans/Autres.tsx:231
 msgid "Exporter en CSV"
@@ -480,7 +493,7 @@ msgstr "Guide complet d'installation"
 msgid "Hier"
 msgstr "Hier"
 
-#: dashboard/src/ecrans/Assistant.tsx:488
+#: dashboard/src/ecrans/Assistant.tsx:568
 msgid "IA"
 msgstr "IA"
 
@@ -506,14 +519,20 @@ msgid "Installer la balise"
 msgstr "Installer la balise"
 
 #: dashboard/src/composants/Courbe.tsx:163
+#: dashboard/src/ecrans/Assistant.tsx:326
 msgid "Jour"
 msgstr "Jour"
+
+#. placeholder {0}: jourLong(pic.jour)
+#: dashboard/src/ecrans/Assistant.tsx:333
+msgid "Jour le plus fréquenté de la période : {0}"
+msgstr "Jour le plus fréquenté de la période : {0}"
 
 #: dashboard/src/Coque.tsx:182
 msgid "Journal"
 msgstr "Journal"
 
-#: dashboard/src/ecrans/Assistant.tsx:475
+#: dashboard/src/ecrans/Assistant.tsx:555
 msgid "Journal des questions"
 msgstr "Journal des questions"
 
@@ -603,7 +622,7 @@ msgstr "Les statistiques de <0>{site}</0> sont privées. Saisissez le mot de pas
 msgid "Licence commerciale"
 msgstr "Licence commerciale"
 
-#: dashboard/src/ecrans/Assistant.tsx:464
+#: dashboard/src/ecrans/Assistant.tsx:542
 msgid "Lien copié"
 msgstr "Lien copié"
 
@@ -623,7 +642,7 @@ msgstr "Masquer le tableau"
 msgid "mauvais"
 msgstr "mauvais"
 
-#: dashboard/src/Coque.tsx:292
+#: dashboard/src/Coque.tsx:293
 msgid "Mentions légales"
 msgstr "Mentions légales"
 
@@ -659,7 +678,7 @@ msgstr "Moins de 2 Ko compressée, aucun cookie, Global Privacy Control respect�
 msgid "Mot de passe"
 msgstr "Mot de passe"
 
-#: dashboard/src/ecrans/Assistant.tsx:488
+#: dashboard/src/ecrans/Assistant.tsx:568
 msgid "mots-clés"
 msgstr "mots-clés"
 
@@ -700,6 +719,7 @@ msgid "Ordinateur"
 msgstr "Ordinateur"
 
 #: dashboard/src/Coque.tsx:88
+#: dashboard/src/ecrans/Assistant.tsx:304
 #: dashboard/src/ecrans/Autres.tsx:252
 #: dashboard/src/ecrans/Synthese.tsx:206
 #: dashboard/src/ecrans/Synthese.tsx:249
@@ -769,6 +789,7 @@ msgstr "Pas de compte ? <0>Voir la démonstration publique</0>."
 
 #: dashboard/src/Coque.tsx:90
 #: dashboard/src/ecrans/Assistant.tsx:44
+#: dashboard/src/ecrans/Assistant.tsx:304
 #: dashboard/src/ecrans/Synthese.tsx:254
 msgid "Pays"
 msgstr "Pays"
@@ -798,11 +819,16 @@ msgstr "Plus un pays est foncé, plus il a envoyé de visiteurs. La liste des pa
 msgid "Police lisible"
 msgstr "Police lisible"
 
-#: dashboard/src/ecrans/Assistant.tsx:376
+#: dashboard/src/ecrans/Assistant.tsx:454
 msgid "Posez une question sur votre audience : l'assistant assemble la vue qui y répond, à partir des composants du tableau de bord. Les chiffres viennent toujours de vos données."
 msgstr "Posez une question sur votre audience : l'assistant assemble la vue qui y répond, à partir des composants du tableau de bord. Les chiffres viennent toujours de vos données."
 
+#: dashboard/src/ecrans/Assistant.tsx:322
+msgid "Pourquoi un jour a-t-il eu plus, ou moins, de visiteurs que d'habitude ? Le jour est comparé à la moyenne des 14 jours précédents."
+msgstr "Pourquoi un jour a-t-il eu plus, ou moins, de visiteurs que d'habitude ? Le jour est comparé à la moyenne des 14 jours précédents."
+
 #: dashboard/src/Coque.tsx:89
+#: dashboard/src/ecrans/Assistant.tsx:304
 #: dashboard/src/ecrans/Autres.tsx:253
 msgid "Provenance"
 msgstr "Provenance"
@@ -812,11 +838,11 @@ msgstr "Provenance"
 msgid "Provenances"
 msgstr "Provenances"
 
-#: dashboard/src/ecrans/Assistant.tsx:299
+#: dashboard/src/ecrans/Assistant.tsx:377
 msgid "Quelles pages perdent des visiteurs ?"
 msgstr "Quelles pages perdent des visiteurs ?"
 
-#: dashboard/src/ecrans/Assistant.tsx:298
+#: dashboard/src/ecrans/Assistant.tsx:376
 msgid "Quelles pages sont les plus lues ce mois-ci ?"
 msgstr "Quelles pages sont les plus lues ce mois-ci ?"
 
@@ -824,13 +850,13 @@ msgstr "Quelles pages sont les plus lues ce mois-ci ?"
 msgid "Question sur Sillage"
 msgstr "Question sur Sillage"
 
-#: dashboard/src/ecrans/Assistant.tsx:304
+#: dashboard/src/ecrans/Assistant.tsx:382
 msgid "Questions suggérées"
 msgstr "Questions suggérées"
 
 #. placeholder {0}: quota.data.restant
 #. placeholder {1}: quota.data.total
-#: dashboard/src/ecrans/Assistant.tsx:401
+#: dashboard/src/ecrans/Assistant.tsx:479
 msgid "Questions traitées par l'IA restantes aujourd'hui : {0} sur {1}. Au-delà, les vues sont composées par mots-clés."
 msgstr "Questions traitées par l'IA restantes aujourd'hui : {0} sur {1}. Au-delà, les vues sont composées par mots-clés."
 
@@ -851,10 +877,12 @@ msgid "Reconnaissance désactivée"
 msgstr "Reconnaissance désactivée"
 
 #: dashboard/src/ecrans/Assistant.tsx:283
+#: dashboard/src/ecrans/Assistant.tsx:361
 msgid "Rédigé automatiquement à partir de vos données, sans IA."
 msgstr "Rédigé automatiquement à partir de vos données, sans IA."
 
 #: dashboard/src/ecrans/Assistant.tsx:283
+#: dashboard/src/ecrans/Assistant.tsx:361
 msgid "Rédigé par l'IA ; chaque nombre a été vérifié dans vos données."
 msgstr "Rédigé par l'IA ; chaque nombre a été vérifié dans vos données."
 
@@ -875,7 +903,7 @@ msgstr "Réinitialiser les options"
 msgid "Répondre à {0}"
 msgstr "Répondre à {0}"
 
-#: dashboard/src/ecrans/Assistant.tsx:488
+#: dashboard/src/ecrans/Assistant.tsx:568
 msgid "résumé"
 msgstr "résumé"
 
@@ -888,7 +916,7 @@ msgid "Résumer la période affichée"
 msgstr "Résumer la période affichée"
 
 #. placeholder {0}: v.vue.titre
-#: dashboard/src/ecrans/Assistant.tsx:420
+#: dashboard/src/ecrans/Assistant.tsx:498
 msgid "Retirer la vue {0}"
 msgstr "Retirer la vue {0}"
 
@@ -959,7 +987,7 @@ msgstr "Statistiques"
 msgid "Sur {0} visiteurs"
 msgstr "Sur {0} visiteurs"
 
-#: dashboard/src/ecrans/Assistant.tsx:402
+#: dashboard/src/ecrans/Assistant.tsx:480
 msgid "Sur cette installation, les vues sont composées par mots-clés, sans IA."
 msgstr "Sur cette installation, les vues sont composées par mots-clés, sans IA."
 
@@ -1090,19 +1118,19 @@ msgstr "Vitesse des pages (Web Vitals, 75e centile)"
 msgid "Vitesse par page"
 msgstr "Vitesse par page"
 
-#: dashboard/src/ecrans/Assistant.tsx:382
+#: dashboard/src/ecrans/Assistant.tsx:460
 msgid "Votre question"
 msgstr "Votre question"
 
-#: dashboard/src/ecrans/Assistant.tsx:488
+#: dashboard/src/ecrans/Assistant.tsx:568
 msgid "vue"
 msgstr "vue"
 
-#: dashboard/src/ecrans/Assistant.tsx:442
+#: dashboard/src/ecrans/Assistant.tsx:520
 msgid "Vue composée par l'IA à partir du catalogue de composants."
 msgstr "Vue composée par l'IA à partir du catalogue de composants."
 
-#: dashboard/src/ecrans/Assistant.tsx:442
+#: dashboard/src/ecrans/Assistant.tsx:520
 msgid "Vue composée par mots-clés."
 msgstr "Vue composée par mots-clés."
 
@@ -1114,6 +1142,6 @@ msgstr "Vue d'ensemble"
 msgid "Vue d'ensemble de l'audience"
 msgstr "Vue d'ensemble de l'audience"
 
-#: dashboard/src/ecrans/Assistant.tsx:412
+#: dashboard/src/ecrans/Assistant.tsx:490
 msgid "Vues enregistrées"
 msgstr "Vues enregistrées"

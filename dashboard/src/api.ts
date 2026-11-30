@@ -181,3 +181,16 @@ export interface LigneJournalIA {
 
 export const useJournalIA = (actif: boolean) =>
   useQuery({ queryKey: ["ia-journal"], queryFn: () => lireApi<{ lignes: LigneJournalIA[] }>("ia/journal"), enabled: actif, ...commun });
+
+export interface ExplicationJour {
+  jour: string;
+  visiteurs: number;
+  habituel: number;
+  contributions: { dimension: "provenance" | "page" | "pays"; valeur: string; jour: number; habituel: number }[];
+  texte: string;
+  source: "ia" | "repli";
+  quota: QuotaIA;
+}
+
+export const expliquerJour = (r: Recherche, jour: string, langue: string) =>
+  envoyerIA<ExplicationJour>("ia/expliquer", parametres({ site: r.site, filtres: r.filtres, periode: "perso", de: jour, a: jour }, { langue }), {});

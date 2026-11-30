@@ -200,6 +200,8 @@ test("assistant (interface générative) : question, vue composée, résumé vé
   await expect(page.getByRole("heading", { name: "Vues enregistrées" })).toBeVisible();
   await page.getByRole("button", { name: "Résumer la période affichée" }).click();
   await expect(page.getByText("Rédigé automatiquement à partir de vos données")).toBeVisible();
+  await page.getByRole("button", { name: "Expliquer", exact: true }).click();
+  await expect(page.getByText(/un jour habituel/)).toBeVisible();
   await sansViolation(page, "assistant");
   // Une vue partagée par lien est revalidée puis affichée.
   const code = Buffer.from(JSON.stringify({ titre: "Vue partagée", periode: "30j", comparer: false, filtres: {}, blocs: [{ type: "carte" }] })).toString("base64url");

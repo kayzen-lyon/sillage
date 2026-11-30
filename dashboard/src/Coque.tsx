@@ -1,7 +1,7 @@
 // Mise en page commune : barre du haut (bascules au même endroit que sur Nexus),
 // onglets, filtres actifs, bandeau de démonstration, pied de page.
 import { Trans, useLingui } from "@lingui/react/macro";
-import { BASE_APP, chemin } from "./base";
+import { BASE_APP, chemin, PREFIXE } from "./base";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, Outlet, useLocation, useNavigate, useRouterState } from "@tanstack/react-router";
 import { BarChart3, LogIn, LogOut, X } from "lucide-react";
@@ -277,7 +277,8 @@ export default function Coque() {
       <footer className="border-t border-border bg-background">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-muted-foreground sm:px-6">
           <p>
-            <a href="/" className="font-semibold text-foreground hover:underline">
+            {/* Installé sous le site d'un client, « / » mènerait à son accueil : on vise le site de Sillage. */}
+            <a href={PREFIXE ? "https://sillage.kayzen-lyon.com/" : "/"} className="font-semibold text-foreground hover:underline">
               Powered by Sillage, by KAYZEN
             </a>
           </p>

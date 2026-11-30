@@ -147,6 +147,24 @@ const partage = (): Plugin => ({
   },
 });
 
+/** Marque blanche de l'installation /visites : onglet et icônes de KAYZEN, servies à la racine
+ *  de kayzen-lyon.com, jamais celles de Sillage. Passe après Vite (chemins déjà préfixés). */
+const marqueVisites = (): Plugin => ({
+  name: "sillage-marque-visites",
+  transformIndexHtml: {
+    order: "post",
+    handler: (html) =>
+      html
+        .replace(/\s*<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>/g, "")
+        .replace(/\s*<meta name="(?:application-name|apple-mobile-web-app-title)"[^>]*>/g, "")
+        .replace(/<title>[^<]*<\/title>/, "<title>Statistiques · KAYZEN</title>")
+        .replace(
+          "</head>",
+          `    <link rel="icon" href="/favicon.ico" sizes="32x32" />\n    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />\n    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />\n    <meta name="application-name" content="KAYZEN" />\n  </head>`,
+        ),
+  },
+});
+
 // Mode « visites » : installation sous www.kayzen-lyon.com/visites (wrangler.kayzen-visites.jsonc).
 // Seul le tableau de bord est construit, avec ses fichiers sous /visites/.
 export default defineConfig(({ mode }) => {
@@ -155,7 +173,7 @@ export default defineConfig(({ mode }) => {
     root: RACINE,
     base: prefixe ? `${prefixe}/` : "/",
     define: { "import.meta.env.VITE_PREFIXE": JSON.stringify(prefixe) },
-    plugins: [morceaux(), langues(), partage(), mots(), faq(), react({ babel: { plugins: ["@lingui/babel-plugin-lingui-macro"] } }), lingui()],
+    plugins: [morceaux(), langues(), partage(), mots(), faq(), ...(prefixe ? [marqueVisites()] : []), react({ babel: { plugins: ["@lingui/babel-plugin-lingui-macro"] } }), lingui()],
     server: { fs: { allow: [".."] } },
     build: prefixe
       ? { outDir: "../dist-visites", emptyOutDir: true, rollupOptions: { input: { app: join(RACINE, "app", "index.html") } } }

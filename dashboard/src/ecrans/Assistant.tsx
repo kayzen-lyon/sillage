@@ -8,12 +8,12 @@ import { Bookmark, Check, Link2, Sparkles, Trash2, Wand2 } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { decoderVue, encoderVue, type Bloc, type Vue } from "../../../shared/genui";
 import type { DimensionTop } from "../../../shared/stats";
-import { composerVue, resumerPeriode, useJournalIA, useQuotaIA, useSession, useStats, useTop } from "../api";
+import { composerVue, expliquerJour, resumerPeriode, useJournalIA, useQuotaIA, useSession, useStats, useTop, type ExplicationJour } from "../api";
 import Courbe from "../composants/Courbe";
 import { Erreur, Squelette, Vide } from "../composants/Etats";
 import { Cadre } from "../composants/Panneau";
 import { useRecherche } from "../etat";
-import { dateHeure, duree, ecart, nombre, nomPays, pourcent } from "../format";
+import { dateHeure, duree, ecart, jourLong, nombre, nomPays, pourcent } from "../format";
 import { BASE_APP } from "../base";
 import { bornes, decaler, type Recherche } from "../recherche";
 
@@ -289,6 +289,84 @@ function Resume({ r }: { r: Recherche }) {
   );
 }
 
+/** Explication d'un jour : écarts calculés par le serveur, phrase rédigée par l'IA et vérifiée. */
+function ExpliquerJour({ r }: { r: Recherche }) {
+  const { t, i18n } = useLingui();
+  const client = useQueryClient();
+  const stats = useStats({ ...r, comparer: false });
+  const serie = stats.data?.serie ?? [];
+  const pic = serie.reduce<(typeof serie)[number] | null>((m, p) => (!m || p.visiteurs > m.visiteurs ? p : m), null);
+  const [jour, setJour] = useState("");
+  const [rep, setRep] = useState<ExplicationJour | null>(null);
+  const [erreur, setErreur] = useState<string | null>(null);
+  const [encours, setEncours] = useState(false);
+  const choisi = jour || pic?.jour || "";
+  const noms = { provenance: t`Provenance`, page: t`Page`, pays: t`Pays` };
+  const lancer = async () => {
+    if (!choisi) return;
+    setEncours(true);
+    setErreur(null);
+    try {
+      const r2 = await expliquerJour(r, choisi, i18n.locale);
+      setRep(r2);
+      client.setQueryData(["ia-quota"], r2.quota);
+    } catch (e) {
+      setErreur((e as Error).message);
+    } finally {
+      setEncours(false);
+    }
+  };
+  return (
+    <Cadre titre={<Trans>Expliquer un jour</Trans>}>
+      <p className="max-w-prose text-sm text-muted-foreground">
+        <Trans>Pourquoi un jour a-t-il eu plus, ou moins, de visiteurs que d'habitude ? Le jour est comparé à la moyenne des 14 jours précédents.</Trans>
+      </p>
+      <div className="mt-3 flex flex-wrap items-end gap-3">
+        <label className="text-sm">
+          <span className="mb-1 block font-semibold text-foreground">{t`Jour`}</span>
+          <input type="date" value={choisi} max={new Date().toISOString().slice(0, 10)} onChange={(e) => setJour(e.target.value)} className="min-h-11 rounded-lg border border-muted-foreground bg-background px-3" />
+        </label>
+        <button type="button" className="bouton-bord" onClick={lancer} disabled={encours || !choisi}>
+          <Wand2 className="h-4 w-4" aria-hidden="true" />
+          <Trans>Expliquer</Trans>
+        </button>
+        {pic && !jour && <span className="pb-3 text-xs text-muted-foreground">{t`Jour le plus fréquenté de la période : ${jourLong(pic.jour)}`}</span>}
+      </div>
+      <div aria-live="polite" className="mt-4">
+        {encours && <Squelette lignes={3} />}
+        {erreur && <Erreur message={erreur} />}
+        {rep && !encours && (
+          <>
+            <p className="max-w-prose text-[15px] leading-7 text-foreground">{rep.texte}</p>
+            {rep.contributions.length > 0 && (
+              <ul className="mt-3 space-y-1 text-sm">
+                {rep.contributions.map((c) => {
+                  const e = c.jour - c.habituel;
+                  return (
+                    <li key={`${c.dimension}-${c.valeur}`} className="flex flex-wrap justify-between gap-2 border-b border-border py-1.5">
+                      <span className="text-foreground">
+                        <span className="text-muted-foreground">{noms[c.dimension]} · </span>
+                        {c.dimension === "pays" ? nomPays(c.valeur) : c.valeur || "-"}
+                      </span>
+                      <span className={`font-semibold tabular ${e >= 0 ? "text-success" : "text-destructive"}`}>
+                        {e >= 0 ? "+" : "−"}
+                        {nombre(Math.abs(e))} <span className="font-normal text-muted-foreground">{t`(habituel : ${nombre(c.habituel)})`}</span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            <p className="mt-2 text-xs text-muted-foreground">
+              {rep.source === "ia" ? t`Rédigé par l'IA ; chaque nombre a été vérifié dans vos données.` : t`Rédigé automatiquement à partir de vos données, sans IA.`}
+            </p>
+          </>
+        )}
+      </div>
+    </Cadre>
+  );
+}
+
 function Suggestions({ r, choisir }: { r: Recherche; choisir: (q: string) => void }) {
   const { t } = useLingui();
   const pages = useTop({ ...r, filtres: undefined }, "page", 3);
@@ -470,6 +548,8 @@ export default function Assistant() {
       )}
 
       <Resume r={r} />
+
+      <ExpliquerJour r={r} />
 
       {admin && (
         <Cadre titre={<Trans>Journal des questions</Trans>}>
