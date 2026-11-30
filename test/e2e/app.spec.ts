@@ -344,3 +344,14 @@ test("palette de commandes (Ctrl+K) et mode simplifié pour un client", async ({
   await page.getByRole("button", { name: "Afficher tous les détails" }).click();
   await expect(page.getByRole("link", { name: "Parcours" })).toBeVisible();
 });
+
+test("qualité du site : disponibilité, pages, vitesse par appareil et erreurs, sans violation", async ({ page }) => {
+  await page.goto("/app/qualite");
+  await expect(page.getByRole("heading", { name: "Qualité du site", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Disponibilité" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Pages analysées" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Par appareil" })).toBeVisible();
+  await expect(page.getByText("Mobile").first()).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  await sansViolation(page, "qualité");
+});

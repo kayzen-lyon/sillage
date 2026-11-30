@@ -21,6 +21,8 @@
     "DEMO_SITE": "demo.sillage.kayzen-lyon.com",
     // Compteur public (image SVG des visiteurs des 30 derniers jours) : la démo seulement.
     "COMPTEUR_SITES": "demo.sillage.kayzen-lyon.com",
+    // La démo n'a pas d'adresse réelle : sa qualité (disponibilité, pages) est celle de ce site.
+    "DEMO_HOTE": "sillage.kayzen-lyon.com",
     "RETENTION_MONTHS": "13",
     "ENTREPRISES": "0",
     "CIBLE": "{}",

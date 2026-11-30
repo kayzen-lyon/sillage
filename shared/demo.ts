@@ -21,7 +21,7 @@ export interface VisiteDemo {
 }
 export interface EvenementDemo { date: string; visiteur: string; page: string; type: string; cible: string; montant?: number }
 export interface RobotDemo { date: string; robot: string; editeur: string; page: string }
-export interface PerformanceDemo { date: string; page: string; lcp: number; inp: number; cls: number }
+export interface PerformanceDemo { date: string; page: string; lcp: number; inp: number; cls: number; appareil: string; pays: string }
 export interface JourDemo { visites: VisiteDemo[]; evenements: EvenementDemo[]; robots: RobotDemo[]; performances: PerformanceDemo[] }
 
 type Poids<T> = [T, number][];
@@ -165,9 +165,12 @@ export function jourDemo(jour: string): JourDemo {
     for (let k = 0; k < n; k++) r.robots.push({ date: iso(debutJour + Math.floor(h() * 86400_000)), robot, editeur, page: choisir(PAGES, h) });
   }
   for (let k = 0; k < 14; k++) {
+    // Le mobile est plus lent : c'est ce que la vue par appareil doit montrer.
+    const mobile = h() < 0.4;
     r.performances.push({
       date: iso(debutJour + Math.floor((8 + h() * 12) * 3600_000)), page: choisir(PAGES, h),
-      lcp: Math.round(1100 + h() * 1900), inp: Math.round(50 + h() * 200), cls: Math.round(h() * 150) / 1000,
+      lcp: Math.round((mobile ? 1700 : 1100) + h() * (mobile ? 2600 : 1600)), inp: Math.round(50 + h() * 200), cls: Math.round(h() * 150) / 1000,
+      appareil: mobile ? "mobile" : "ordinateur", pays: choisir(LIEUX, h)[2],
     });
   }
   return r;

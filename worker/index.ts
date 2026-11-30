@@ -16,6 +16,7 @@
 //   GET  /api/comportement[?page=&ecran=o|m]   clics, liens, vidéos (module c.js)
 //   GET  /api/tendances   aujourd'hui contre la semaine dernière, anomalies, prévision
 //   GET  /api/compteur?site=   compteur public SVG (COMPTEUR_SITES)
+//   GET  /api/qualite?site=   disponibilité, domaine, pages analysées, vitesse, erreurs
 //   GET  /api/flux?site=&cle=, /api/flux/lien   flux RSS des faits marquants
 //   POST /api/ia/vue, /api/ia/resume, GET /api/ia/quota, /api/ia/journal   interface générative
 // Tout le reste (site, tableau de bord, balise /s.js) est servi depuis dist/.
@@ -36,6 +37,7 @@ import { adresseExclue, masquerPage, masquerTerme, pageExclue } from "./protecti
 import { comportementPage, lireClic, pagesAFriction } from "./comportement";
 import { tendances } from "./tendances";
 import { badge, faits, rss } from "./diffusion";
+import { analyserSites, hoteDe, lireQualite, verifierDisponibilite } from "./qualite";
 import { lireObjectif, origines, resultat, revenus, type Objectif } from "./objectifs";
 import { composerVue, contributions, expliquer, quota, resumer as resumerIA, type Langue } from "./ia";
 import { alimenterDemo } from "./demo";
@@ -75,6 +77,8 @@ export interface Env {
   INDEXER?: string;
   /** « 1 » : formulaire de contact du site de présentation (/api/contact), messages lus dans le tableau de bord. */
   CONTACT?: string;
+  /** Hôte réel vérifié pour le site de démonstration (disponibilité, analyse des pages). */
+  DEMO_HOTE?: string;
   /** Sites dont le compteur public de visiteurs (/api/compteur, image SVG) peut être affiché ailleurs. */
   COMPTEUR_SITES?: string;
   /** Workers AI (binding « ai » de wrangler) : interface générative. */
@@ -228,8 +232,8 @@ async function collecter(request: Request, env: Env, ctx: ExecutionContext): Pro
     const v = (corps.v ?? {}) as Record<string, unknown>;
     const borne = (x: unknown, max: number) => (typeof x === "number" && Number.isFinite(x) && x >= 0 ? Math.min(x, max) : null);
     await db
-      .prepare("INSERT INTO performances (site, page, lcp, inp, cls) VALUES (?, ?, ?, ?, ?)")
-      .bind(site, page, borne(v.lcp, 120000), borne(v.inp, 60000), borne(v.cls, 100))
+      .prepare("INSERT INTO performances (site, page, lcp, inp, cls, appareil, pays) VALUES (?, ?, ?, ?, ?, ?, ?)")
+      .bind(site, page, borne(v.lcp, 120000), borne(v.inp, 60000), borne(v.cls, 100), lireAppareil(ua).appareil, texte(((request.cf ?? {}) as Record<string, unknown>).country, 2))
       .run();
     return new Response(null, { status: 204 });
   }
@@ -849,6 +853,32 @@ app.get("/api/flux", async (c) => {
   return new Response(rss(site, faits(site, serie, hier, lien), lien), { headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "private, max-age=3600", "x-robots-tag": "noindex" } });
 });
 
+// Qualité du site : disponibilité, échéance du domaine, pages analysées, vitesse, erreurs.
+app.get("/api/qualite", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const site = (c.req.query("site") ?? (l.sites.length === 1 ? l.sites[0] : ""))?.toLowerCase();
+  if (!site || !l.sites.includes(site)) return c.json({ erreur: "Choisissez un site." }, 400);
+  return c.json({ site, hote: hoteDe(site, c.env.DEMO_SITE?.trim(), c.env.DEMO_HOTE), ...(await lireQualite(c.env.DB, site)) });
+});
+
+// Analyse immédiate d'un site (administrateur), au plus une fois toutes les 10 minutes.
+app.post("/api/qualite/analyser", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l?.connecte || l.acces !== TOUS) return refus(c);
+  if (!memeOrigine(c.req.raw)) return new Response(null, { status: 403 });
+  const site = c.req.query("site")?.toLowerCase() ?? "";
+  const cible = sitesQualite(c.env).find((s) => s.site === site);
+  if (!cible || !l.sites.includes(site)) return invalide(c);
+  const cle = `qualite:analyse:${site}`;
+  const derniere = await c.env.DB.prepare("SELECT valeur FROM etat WHERE cle = ?").bind(cle).first<{ valeur: string }>();
+  if (derniere && Date.now() - Number(derniere.valeur) < 600_000) return c.json({ erreur: "Analyse déjà faite il y a moins de 10 minutes." }, 429);
+  await c.env.DB.prepare("INSERT INTO etat (cle, valeur) VALUES (?, ?) ON CONFLICT (cle) DO UPDATE SET valeur = excluded.valeur").bind(cle, String(Date.now())).run();
+  await verifierDisponibilite(c.env.DB, [cible]);
+  await analyserSites(c.env.DB, [cible]);
+  return c.json({ ok: true });
+});
+
 // Tendances : aujourd'hui contre la semaine dernière, jours anormaux, prévision à 30 jours.
 app.get("/api/tendances", async (c) => {
   const l = await lecteur(c.req.raw, c.env);
@@ -1154,7 +1184,14 @@ export async function purger(env: Env): Promise<void> {
   // Messages de contact : 3 ans après leur réception (prospection, recommandation CNIL).
   await env.DB.prepare("DELETE FROM ia_journal WHERE date < datetime('now', '-90 days')").run();
   await env.DB.prepare("DELETE FROM messages WHERE date < datetime('now', '-3 years')").run();
+  await env.DB.prepare("DELETE FROM disponibilite WHERE date < datetime('now', '-90 days')").run();
 }
+
+/** Sites vérifiés par la surveillance de qualité, avec l'hôte réellement interrogé. */
+const sitesQualite = (env: Env) =>
+  sitesAutorises(env.ALLOWED_SITES)
+    .map((site) => ({ site, hote: hoteDe(site, env.DEMO_SITE?.trim(), env.DEMO_HOTE) }))
+    .filter((s): s is { site: string; hote: string } => !!s.hote);
 
 const sansContexte = { waitUntil: (p: Promise<unknown>) => void p.catch(() => undefined), passThroughOnException: () => undefined, props: {} } as unknown as ExecutionContext;
 
@@ -1188,13 +1225,15 @@ export default {
       await purger(env);
       const demo = env.DEMO_SITE?.trim();
       await surveiller(env, sitesAutorises(env.ALLOWED_SITES).filter((s) => s !== demo));
+      await analyserSites(env.DB, sitesQualite(env));
     }
     else {
       // Démonstration : d'abord les visites fictives écoulées, puis l'agrégation avec
       // le budget de requêtes restant (50 requêtes D1 au plus par appel).
       const demo = env.DEMO_SITE?.trim();
       const faites = demo && sitesAutorises(env.ALLOWED_SITES).includes(demo) ? await alimenterDemo(env.DB, demo) : 0;
-      await rattraper(env.DB, sitesAutorises(env.ALLOWED_SITES), Date.now(), 45 - faites);
+      await verifierDisponibilite(env.DB, sitesQualite(env));
+      await rattraper(env.DB, sitesAutorises(env.ALLOWED_SITES), Date.now(), 44 - faites);
     }
   },
 } satisfies ExportedHandler<Env>;

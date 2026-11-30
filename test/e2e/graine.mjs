@@ -18,7 +18,7 @@ for (let j = 69; j >= 0; j--) {
     );
   for (const e of evenements.filter(passe)) lignes.push(`INSERT INTO evenements (date, site, visiteur, page, type, cible, montant) VALUES (${[e.date, SITE, e.visiteur, e.page, e.type, e.cible].map(q).join(", ")}, ${e.montant ?? "NULL"});`);
   for (const r of robots.filter(passe)) lignes.push(`INSERT INTO robots_ia (date, site, robot, editeur, page) VALUES (${[r.date, SITE, r.robot, r.editeur, r.page].map(q).join(", ")});`);
-  for (const p of performances.filter(passe)) lignes.push(`INSERT INTO performances (date, site, page, lcp, inp, cls) VALUES (${[p.date, SITE, p.page, p.lcp, p.inp, p.cls].map(q).join(", ")});`);
+  for (const p of performances.filter(passe)) lignes.push(`INSERT INTO performances (date, site, page, lcp, inp, cls, appareil, pays) VALUES (${[p.date, SITE, p.page, p.lcp, p.inp, p.cls, p.appareil, p.pays].map(q).join(", ")});`);
 }
 // Un site « réel » : une session connectée ne voit jamais le site de démonstration, il lui
 // faut donc des visites à elle (journal, entreprises, export). Trois jours suffisent.

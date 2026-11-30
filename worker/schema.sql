@@ -89,7 +89,9 @@ CREATE TABLE IF NOT EXISTS performances (
   page TEXT NOT NULL,
   lcp INTEGER,               -- millisecondes
   inp INTEGER,               -- millisecondes
-  cls REAL
+  cls REAL,
+  appareil TEXT,
+  pays TEXT
 );
 CREATE INDEX IF NOT EXISTS performances_site_date ON performances (site, date);
 
@@ -177,3 +179,33 @@ CREATE TABLE IF NOT EXISTS annotations (
   date TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS annotations_site_jour ON annotations (site, jour);
+
+-- Vérification de la page d'accueil toutes les 15 minutes ; gardée 90 jours.
+CREATE TABLE IF NOT EXISTS disponibilite (
+  id INTEGER PRIMARY KEY,
+  date TEXT NOT NULL DEFAULT (datetime('now')),
+  site TEXT NOT NULL,
+  statut INTEGER NOT NULL,   -- code HTTP, 0 si injoignable
+  duree INTEGER              -- millisecondes
+);
+CREATE INDEX IF NOT EXISTS disponibilite_site_date ON disponibilite (site, date);
+
+-- Dernière analyse de chaque page (une ligne par page, remplacée chaque jour).
+CREATE TABLE IF NOT EXISTS qualite_pages (
+  site TEXT NOT NULL,
+  page TEXT NOT NULL,
+  date TEXT NOT NULL DEFAULT (datetime('now')),
+  statut INTEGER NOT NULL,
+  octets INTEGER,            -- poids du HTML seul
+  duree INTEGER,             -- temps de réponse du HTML, millisecondes
+  scripts INTEGER,
+  styles INTEGER,
+  images INTEGER,
+  sans_alt INTEGER,          -- images sans attribut alt
+  titre TEXT,
+  description TEXT,
+  canonical TEXT,
+  h1 INTEGER,
+  langue TEXT,
+  PRIMARY KEY (site, page)
+);

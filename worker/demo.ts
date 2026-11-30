@@ -52,7 +52,7 @@ export async function alimenterDemo(db: D1Database, site: string, maintenant = D
     if (performances.length)
       lots.push(
         db
-          .prepare(`INSERT INTO performances (date, site, page, lcp, inp, cls) SELECT ${j("date")}, ?1, ${j("page")}, ${j("lcp")}, ${j("inp")}, ${j("cls")} FROM json_each(?2)`)
+          .prepare(`INSERT INTO performances (date, site, page, lcp, inp, cls, appareil, pays) SELECT ${j("date")}, ?1, ${j("page")}, ${j("lcp")}, ${j("inp")}, ${j("cls")}, ${j("appareil")}, ${j("pays")} FROM json_each(?2)`)
           .bind(site, JSON.stringify(performances)),
       );
     jusqua = fin;
