@@ -10,6 +10,7 @@
 //   GET  /api/evenements, /api/robots, /api/performances
 //   GET  /api/entreprises, /api/journal, /api/export   (session requise, jamais en démonstration)
 //   POST /api/contact, GET /api/messages   formulaire de contact (CONTACT=1)
+//   POST /api/ia/vue, /api/ia/resume, GET /api/ia/quota, /api/ia/journal   interface générative
 // Tout le reste (site, tableau de bord, balise /s.js) est servi depuis dist/.
 //
 // L'adresse IP n'est jamais enregistrée. Avec le navigateur et le site, elle
@@ -21,6 +22,7 @@ import { TYPES_EVENEMENT, type OrganisationVue, type TypeEvenement } from "../sh
 import { DIMENSIONS_TOP, type DimensionTop, type Marque, type ReponseStats, type Session } from "../shared/stats";
 import { rattraper } from "./agreger";
 import { enregistrer, lireMessage } from "./contact";
+import { composerVue, quota, resumer as resumerIA, type Langue } from "./ia";
 import { alimenterDemo } from "./demo";
 import { classement, clausePeriode, lireFiltres, lirePeriode, periodePrecedente, tempsReel, totauxEtSerie, type Requete } from "./stats";
 import { declencher, lireRegles } from "./alertes";
@@ -58,6 +60,14 @@ export interface Env {
   INDEXER?: string;
   /** « 1 » : formulaire de contact du site de présentation (/api/contact), messages lus dans le tableau de bord. */
   CONTACT?: string;
+  /** Workers AI (binding « ai » de wrangler) : interface générative. */
+  AI?: { run: (modele: string, entree: unknown) => Promise<unknown> };
+  /** « 1 » active les appels au modèle ; sinon la vue de repli, déterministe, répond seule. */
+  IA?: string;
+  /** Plafond quotidien d'appels au modèle (150 par défaut) : reste dans l'offre gratuite. */
+  IA_QUOTA?: string;
+  /** Modèle Workers AI (par défaut @cf/meta/llama-3.1-8b-instruct-fast). */
+  IA_MODELE?: string;
 }
 
 const EXPORT_MAX = 50000;
@@ -708,6 +718,59 @@ app.get("/api/messages", async (c) => {
   return c.json({ messages: results });
 });
 
+/* ── Interface générative ─────────────────────────────────────────────── */
+
+const langueDe = (v: unknown): Langue => (v === "en" ? "en" : "fr");
+
+app.get("/api/ia/quota", async (c) => {
+  if (!(await lecteur(c.req.raw, c.env))) return refus(c);
+  return c.json(await quota(c.env));
+});
+
+// Question en langage naturel → vue assemblée (catalogue validé, repli sans IA).
+app.post("/api/ia/vue", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  if (!memeOrigine(c.req.raw)) return new Response(null, { status: 403 });
+  const corps = (await c.req.json().catch(() => ({}))) as { question?: unknown; langue?: unknown };
+  const question = typeof corps.question === "string" ? corps.question.trim() : "";
+  if (question.length < 3 || question.length > 500) return c.json({ erreur: "Question de 3 à 500 caractères." }, 400);
+  const r = requete(c, l);
+  if (!r) return invalide(c);
+  // Contexte donné au modèle : les pages les plus lues, pour qu'il puisse filtrer sur une vraie adresse.
+  const pages = await classement(c.env.DB, r, "page", 15);
+  const contexte = `pages les plus lues : ${pages.map((p) => p.valeur).join(", ") || "aucune"}`;
+  const { vue, source } = await composerVue(c.env, l.acces, question, langueDe(corps.langue), contexte);
+  return c.json({ vue, source, quota: await quota(c.env) });
+});
+
+// Résumé rédigé de la période ; chaque nombre cité est vérifié contre les données.
+app.post("/api/ia/resume", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  if (!memeOrigine(c.req.raw)) return new Response(null, { status: 403 });
+  const r = requete(c, l);
+  if (!r) return invalide(c);
+  const avant = periodePrecedente(r);
+  const [actuel, precedent, provenances, pages] = await Promise.all([
+    totauxEtSerie(c.env.DB, r),
+    totauxEtSerie(c.env.DB, { ...r, ...avant }),
+    classement(c.env.DB, r, "provenance", 5),
+    classement(c.env.DB, r, "page", 5),
+  ]);
+  const donnees = { de: r.de, a: r.a, totaux: actuel.totaux, precedent: precedent.totaux, provenances, pages };
+  const { texte, source } = await resumerIA(c.env, l.acces, donnees, langueDe(c.req.query("langue")));
+  return c.json({ texte, source, quota: await quota(c.env) });
+});
+
+// Journal des questions posées (accès à tous les sites seulement) : aucune donnée de visiteur.
+app.get("/api/ia/journal", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l?.connecte || l.acces !== TOUS) return refus(c);
+  const { results } = await c.env.DB.prepare("SELECT id, date, acces, genre, question, source FROM ia_journal ORDER BY id DESC LIMIT 100").all();
+  return c.json({ lignes: results });
+});
+
 app.get("/api/journal", async (c) => {
   const l = await lecteur(c.req.raw, c.env);
   if (!l?.connecte) return refus(c);
@@ -805,6 +868,7 @@ export async function purger(env: Env): Promise<void> {
   await env.DB.prepare("DELETE FROM sels WHERE jour < ?").bind(new Date().toISOString().slice(0, 10)).run();
   await env.DB.prepare("DELETE FROM echecs WHERE date < datetime('now', '-1 day')").run();
   // Messages de contact : 3 ans après leur réception (prospection, recommandation CNIL).
+  await env.DB.prepare("DELETE FROM ia_journal WHERE date < datetime('now', '-90 days')").run();
   await env.DB.prepare("DELETE FROM messages WHERE date < datetime('now', '-3 years')").run();
 }
 

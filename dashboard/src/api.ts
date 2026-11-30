@@ -1,6 +1,7 @@
 // Appels à l'API du Worker, via TanStack Query.
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { DimensionTop, LigneTop, Marque, ReponseStats, Session } from "../../shared/stats";
+import type { Vue } from "../../shared/genui";
 import { parametres, type Recherche } from "./recherche";
 
 export class ErreurApi extends Error {
@@ -137,3 +138,39 @@ declare module "@tanstack/react-query" {
     defaultError: Error;
   }
 }
+
+/* ── Interface générative ─────────────────────────────────────────────── */
+
+export interface QuotaIA {
+  restant: number;
+  total: number;
+  /** Faux : pas d'IA sur cette installation, les vues sont composées par mots-clés. */
+  actif: boolean;
+}
+
+export const useQuotaIA = () => useQuery({ queryKey: ["ia-quota"], queryFn: () => lireApi<QuotaIA>("ia/quota"), retry: sansNouvelEssai401, staleTime: 30_000 });
+
+async function envoyerIA<T>(chemin: string, params: URLSearchParams, corps: unknown): Promise<T> {
+  const r = await fetch(`/api/${chemin}?${params}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(corps), credentials: "same-origin" });
+  const json = (await r.json().catch(() => ({}))) as T & { erreur?: string };
+  if (!r.ok) throw new ErreurApi(r.status, json.erreur ?? `Erreur ${r.status}`);
+  return json;
+}
+
+export const composerVue = (question: string, r: Recherche, langue: string) =>
+  envoyerIA<{ vue: Vue; source: "ia" | "repli"; quota: QuotaIA }>("ia/vue", parametres({ site: r.site }), { question, langue });
+
+export const resumerPeriode = (r: Recherche, langue: string) =>
+  envoyerIA<{ texte: string; source: "ia" | "repli"; quota: QuotaIA }>("ia/resume", parametres(r, { langue }), {});
+
+export interface LigneJournalIA {
+  id: number;
+  date: string;
+  acces: string;
+  genre: "vue" | "resume";
+  question: string;
+  source: "ia" | "repli";
+}
+
+export const useJournalIA = (actif: boolean) =>
+  useQuery({ queryKey: ["ia-journal"], queryFn: () => lireApi<{ lignes: LigneJournalIA[] }>("ia/journal"), enabled: actif, ...commun });

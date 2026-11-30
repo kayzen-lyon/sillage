@@ -12,6 +12,11 @@ msgstr ""
 #~ msgid "{0} · Statistiques"
 #~ msgstr "{0} · Analytics"
 
+#. placeholder {0}: nombre(conversions)
+#: dashboard/src/ecrans/Assistant.tsx:211
+msgid "{0} conversions"
+msgstr "{0} conversions"
+
 #: dashboard/src/composants/Courbe.tsx:159
 msgid "{libelle} par jour"
 msgstr "{libelle} per day"
@@ -55,7 +60,7 @@ msgstr "Direct or unknown"
 
 #: dashboard/src/composants/Accessibilite.tsx:96
 #: dashboard/src/composants/Accessibilite.tsx:99
-#: dashboard/src/Coque.tsx:287
+#: dashboard/src/Coque.tsx:288
 msgid "Accessibilité"
 msgstr "Accessibility"
 
@@ -87,7 +92,7 @@ msgstr "Add the optional v.js module next to the tag to measure LCP, INP and CLS
 msgid "Ajoutez utm_source, utm_medium et utm_campaign à vos liens."
 msgstr "Add utm_source, utm_medium and utm_campaign to your links."
 
-#: dashboard/src/Coque.tsx:188
+#: dashboard/src/Coque.tsx:189
 msgid "Aller au contenu"
 msgstr "Skip to content"
 
@@ -101,10 +106,16 @@ msgstr "Cancel"
 msgid "Appareil"
 msgstr "Device"
 
+#: dashboard/src/ecrans/Assistant.tsx:45
 #: dashboard/src/ecrans/Synthese.tsx:258
 #: dashboard/src/ecrans/Synthese.tsx:316
 msgid "Appareils"
 msgstr "Devices"
+
+#: dashboard/src/Coque.tsx:180
+#: dashboard/src/ecrans/Assistant.tsx:372
+msgid "Assistant"
+msgstr "Assistant"
 
 #: dashboard/src/composants/Commandes.tsx:93
 msgid "Au"
@@ -142,6 +153,10 @@ msgstr "No action in this period"
 msgid "Aucune campagne"
 msgstr "No campaign"
 
+#: dashboard/src/ecrans/Assistant.tsx:142
+msgid "Aucune donnée sur la période"
+msgstr "No data for this period"
+
 #: dashboard/src/ecrans/Autres.tsx:92
 msgid "Aucune entreprise reconnue sur la période"
 msgstr "No company identified in this period"
@@ -154,6 +169,10 @@ msgstr "No speed measurement"
 msgid "Aucune page d'entrée"
 msgstr "No entry page"
 
+#: dashboard/src/ecrans/Assistant.tsx:186
+msgid "Aucune page en baisse sur la période"
+msgstr "No page is losing visitors this period"
+
 #: dashboard/src/ecrans/Synthese.tsx:249
 msgid "Aucune page vue"
 msgstr "No pageview"
@@ -165,6 +184,10 @@ msgstr "No pageview in this period"
 #: dashboard/src/ecrans/Synthese.tsx:245
 msgid "Aucune provenance"
 msgstr "No referrer"
+
+#: dashboard/src/ecrans/Assistant.tsx:480
+msgid "Aucune question pour le moment"
+msgstr "No questions yet"
 
 #: dashboard/src/ecrans/Synthese.tsx:255
 msgid "Aucune ville"
@@ -194,6 +217,7 @@ msgstr "good"
 msgid "Campagne"
 msgstr "Campaign"
 
+#: dashboard/src/ecrans/Assistant.tsx:48
 #: dashboard/src/ecrans/Synthese.tsx:246
 msgid "Campagnes"
 msgstr "Campaigns"
@@ -205,6 +229,14 @@ msgstr "Map"
 #: dashboard/src/composants/Carte.tsx:34
 msgid "Carte des visiteurs par pays. Les mêmes chiffres sont dans l'onglet Pays."
 msgstr "Map of visitors by country. The same figures are in the Countries tab."
+
+#: dashboard/src/ecrans/Assistant.tsx:52
+msgid "Chaque point est un jour. En pointillés, la période précédente de même durée quand la comparaison est demandée."
+msgstr "Each point is a day. Dotted: the previous period of the same length, when comparison is requested."
+
+#: dashboard/src/ecrans/Assistant.tsx:91
+msgid "Chiffres clés"
+msgstr "Key figures"
 
 #: dashboard/src/ecrans/Synthese.tsx:270
 msgid "Chiffres clés et courbe"
@@ -230,15 +262,31 @@ msgstr "Email click"
 msgid "Clic sur un téléphone"
 msgstr "Phone click"
 
+#: dashboard/src/ecrans/Assistant.tsx:300
+msgid "Combien rapporterait un taux de conversion de 3 % ?"
+msgstr "How much would a 3% conversion rate bring in?"
+
+#: dashboard/src/ecrans/Assistant.tsx:297
+msgid "Comment évolue {premiere} sur 90 jours ?"
+msgstr "How has {premiere} evolved over 90 days?"
+
 #: dashboard/src/composants/Commandes.tsx:165
 msgid "Comparer"
 msgstr "Compare"
 
-#: dashboard/src/Coque.tsx:284
+#: dashboard/src/ecrans/Assistant.tsx:395
+msgid "Composer la vue"
+msgstr "Build the view"
+
+#: dashboard/src/ecrans/Assistant.tsx:70
+msgid "Comprendre ce bloc"
+msgstr "Understand this block"
+
+#: dashboard/src/Coque.tsx:285
 msgid "Confidentialité"
 msgstr "Privacy"
 
-#: dashboard/src/Coque.tsx:218
+#: dashboard/src/Coque.tsx:219
 #: dashboard/src/ecrans/Autres.tsx:350
 msgid "Connexion"
 msgstr "Sign in"
@@ -263,11 +311,23 @@ msgstr "Copied"
 msgid "Copier"
 msgstr "Copy"
 
+#: dashboard/src/ecrans/Assistant.tsx:463
+msgid "Copier le lien"
+msgstr "Copy link"
+
 #. placeholder {0}: libelle.toLowerCase()
 #. placeholder {1}: nombre(total)
 #: dashboard/src/composants/Courbe.tsx:83
 msgid "Courbe des {0} par jour : {1} sur la période. Flèches gauche et droite pour lire chaque jour."
 msgstr "Chart of {0} per day: {1} over the period. Use the left and right arrows to read each day."
+
+#: dashboard/src/ecrans/Assistant.tsx:296
+msgid "D'où viennent mes visiteurs cette semaine ?"
+msgstr "Where do my visitors come from this week?"
+
+#: dashboard/src/ecrans/Assistant.tsx:299
+msgid "Dans quels pays sont mes visiteurs ?"
+msgstr "Which countries are my visitors in?"
 
 #: dashboard/src/ecrans/Autres.tsx:250
 msgid "Date"
@@ -277,21 +337,25 @@ msgstr "Date"
 msgid "Dates libres…"
 msgstr "Custom dates…"
 
-#: dashboard/src/Coque.tsx:210
+#: dashboard/src/Coque.tsx:211
 msgid "Déconnexion"
 msgstr "Sign out"
+
+#: dashboard/src/ecrans/Assistant.tsx:487
+msgid "démonstration"
+msgstr "demo"
 
 #. placeholder {0}: s.sites.join(", ")
 #: dashboard/src/Coque.tsx:250
 #~ msgid "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 #~ msgstr "Demo: <0>{0}</0> is a sample website and its visits are fictitious, generated throughout the day. Sign in to see your own figures."
 
-#: dashboard/src/Coque.tsx:250
+#: dashboard/src/Coque.tsx:251
 msgid "Démonstration : vous explorez un <0>site d'exemple</0> dont toutes les visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 msgstr "Demo: you are exploring a <0>sample site</0> whose visits are all fictitious, generated throughout the day. Sign in to see your own figures."
 
 #. placeholder {0}: s.sites.join(", ")
-#: dashboard/src/Coque.tsx:257
+#: dashboard/src/Coque.tsx:258
 msgid "Démonstration publique : vous voyez les vraies visites de <0>{0}</0>. Les entreprises et le journal des visites ne sont jamais publics."
 msgstr "Public demo: you are seeing the real visits of <0>{0}</0>. Companies and the visit log are never public."
 
@@ -336,6 +400,10 @@ msgstr "Right now"
 msgid "en hausse de"
 msgstr "up"
 
+#: dashboard/src/ecrans/Assistant.tsx:451
+msgid "Enregistrer"
+msgstr "Save"
+
 #: dashboard/src/ecrans/Synthese.tsx:250
 msgid "Entrées"
 msgstr "Entry pages"
@@ -344,7 +412,7 @@ msgstr "Entry pages"
 msgid "Entreprise"
 msgstr "Company"
 
-#: dashboard/src/Coque.tsx:180
+#: dashboard/src/Coque.tsx:181
 #: dashboard/src/ecrans/Autres.tsx:79
 #: dashboard/src/ecrans/Autres.tsx:91
 msgid "Entreprises"
@@ -362,6 +430,14 @@ msgstr "Companies identified in this period"
 #: dashboard/src/ecrans/Synthese.tsx:97
 msgid "Erreur JavaScript"
 msgstr "JavaScript error"
+
+#: dashboard/src/ecrans/Assistant.tsx:56
+msgid "Estimation : visiteurs de la période × taux de conversion × valeur d'une conversion. Ce n'est pas une mesure."
+msgstr "Estimate: visitors in the period × conversion rate × value of a conversion. This is not a measurement."
+
+#: dashboard/src/ecrans/Assistant.tsx:389
+msgid "Ex. : d'où viennent les visiteurs de /tarifs/ cette semaine ?"
+msgstr "E.g. where do visitors to /pricing/ come from this week?"
 
 #: dashboard/src/ecrans/Autres.tsx:230
 msgid "Exporter en CSV"
@@ -400,6 +476,10 @@ msgstr "Full installation guide"
 msgid "Hier"
 msgstr "Yesterday"
 
+#: dashboard/src/ecrans/Assistant.tsx:487
+msgid "IA"
+msgstr "AI"
+
 #: dashboard/src/composants/Etats.tsx:37
 msgid "Impossible de charger ces données."
 msgstr "These figures could not be loaded."
@@ -413,7 +493,7 @@ msgstr "Unknown"
 msgid "Inconnue"
 msgstr "Unknown"
 
-#: dashboard/src/Coque.tsx:182
+#: dashboard/src/Coque.tsx:183
 msgid "Installer"
 msgstr "Install"
 
@@ -425,9 +505,13 @@ msgstr "Install the tag"
 msgid "Jour"
 msgstr "Day"
 
-#: dashboard/src/Coque.tsx:180
+#: dashboard/src/Coque.tsx:181
 msgid "Journal"
 msgstr "Log"
+
+#: dashboard/src/ecrans/Assistant.tsx:474
+msgid "Journal des questions"
+msgstr "Question log"
 
 #: dashboard/src/ecrans/Autres.tsx:226
 msgid "Journal des visites"
@@ -470,6 +554,7 @@ msgstr "The contact form is not enabled on this installation"
 msgid "Lecture"
 msgstr "Reading"
 
+#: dashboard/src/ecrans/Assistant.tsx:88
 #: dashboard/src/ecrans/Synthese.tsx:38
 msgid "Lecture moyenne"
 msgstr "Avg. reading time"
@@ -485,6 +570,10 @@ msgstr "Outbound clicks, downloads, forms and goals marked with data-sillage wil
 #: dashboard/src/ecrans/Autres.tsx:154
 msgid "Les entreprises individuelles et celles dont l'effectif est inconnu ne sont jamais nommées."
 msgstr "Sole proprietorships and companies with an unknown headcount are never named."
+
+#: dashboard/src/ecrans/Assistant.tsx:53
+msgid "Les lignes sont classées par visiteurs. La barre montre la part de chaque ligne par rapport à la première."
+msgstr "Rows are ranked by visitors. The bar shows each row's share relative to the first."
 
 #: dashboard/src/ecrans/Autres.tsx:48
 msgid "Les pages ouvertes ces 30 dernières minutes apparaîtront ici."
@@ -506,6 +595,10 @@ msgstr "Statistics for <0>{site}</0> are private. Enter your dashboard password.
 msgid "Licence commerciale"
 msgstr "Commercial license"
 
+#: dashboard/src/ecrans/Assistant.tsx:463
+msgid "Lien copié"
+msgstr "Link copied"
+
 #: dashboard/src/ecrans/Autres.tsx:253
 msgid "Lieu"
 msgstr "Location"
@@ -522,11 +615,11 @@ msgstr "Hide the table"
 msgid "mauvais"
 msgstr "poor"
 
-#: dashboard/src/Coque.tsx:290
+#: dashboard/src/Coque.tsx:291
 msgid "Mentions légales"
 msgstr "Legal notice"
 
-#: dashboard/src/Coque.tsx:181
+#: dashboard/src/Coque.tsx:182
 #: dashboard/src/ecrans/Autres.tsx:177
 #: dashboard/src/ecrans/Autres.tsx:181
 #: dashboard/src/ecrans/Autres.tsx:187
@@ -558,11 +651,16 @@ msgstr "Under 2 KB compressed, no cookie, Global Privacy Control honoured."
 msgid "Mot de passe"
 msgstr "Password"
 
+#: dashboard/src/ecrans/Assistant.tsx:487
+msgid "mots-clés"
+msgstr "keywords"
+
 #: dashboard/src/Coque.tsx:92
 #: dashboard/src/ecrans/Synthese.tsx:259
 msgid "Navigateur"
 msgstr "Browser"
 
+#: dashboard/src/ecrans/Assistant.tsx:46
 #: dashboard/src/ecrans/Synthese.tsx:259
 msgid "Navigateurs"
 msgstr "Browsers"
@@ -608,6 +706,22 @@ msgstr "Entry page"
 msgid "Pages"
 msgstr "Pages"
 
+#: dashboard/src/ecrans/Assistant.tsx:41
+msgid "Pages d'entrée"
+msgstr "Entry pages"
+
+#: dashboard/src/ecrans/Assistant.tsx:55
+msgid "Pages dont le nombre de visiteurs a le plus baissé par rapport à la période précédente de même durée."
+msgstr "Pages whose visitors dropped the most compared with the previous period of the same length."
+
+#: dashboard/src/ecrans/Assistant.tsx:185
+msgid "Pages en baisse"
+msgstr "Pages losing visitors"
+
+#: dashboard/src/ecrans/Assistant.tsx:40
+msgid "Pages les plus lues"
+msgstr "Most-read pages"
+
 #: dashboard/src/ecrans/Autres.tsx:43
 msgid "Pages lues en ce moment"
 msgstr "Pages being read now"
@@ -615,10 +729,15 @@ msgstr "Pages being read now"
 #: dashboard/src/composants/Courbe.tsx:70
 #: dashboard/src/composants/Courbe.tsx:169
 #: dashboard/src/composants/Panneau.tsx:147
+#: dashboard/src/ecrans/Assistant.tsx:86
 #: dashboard/src/ecrans/Autres.tsx:111
 #: dashboard/src/ecrans/Synthese.tsx:36
 msgid "Pages vues"
 msgstr "Pageviews"
+
+#: dashboard/src/ecrans/Assistant.tsx:113
+msgid "Pages vues par jour"
+msgstr "Page views per day"
 
 #: dashboard/src/Coque.tsx:59
 msgid "par KAYZEN"
@@ -641,6 +760,7 @@ msgstr "No account? <0>See the public demo</0>."
 #~ msgstr "Switch to dark mode"
 
 #: dashboard/src/Coque.tsx:89
+#: dashboard/src/ecrans/Assistant.tsx:43
 #: dashboard/src/ecrans/Synthese.tsx:254
 msgid "Pays"
 msgstr "Countries"
@@ -662,22 +782,53 @@ msgstr "Nobody right now"
 msgid "Petite structure, masquée"
 msgstr "Small business, hidden"
 
+#: dashboard/src/ecrans/Assistant.tsx:54
+msgid "Plus un pays est foncé, plus il a envoyé de visiteurs. La liste des pays donne les mêmes chiffres."
+msgstr "The darker a country, the more visitors it sent. The country list gives the same figures."
+
 #: dashboard/src/composants/Accessibilite.tsx:145
 msgid "Police lisible"
 msgstr "Readable font"
+
+#: dashboard/src/ecrans/Assistant.tsx:375
+msgid "Posez une question sur votre audience : l'assistant assemble la vue qui y répond, à partir des composants du tableau de bord. Les chiffres viennent toujours de vos données."
+msgstr "Ask a question about your audience: the assistant builds the view that answers it from the dashboard's components. The figures always come from your data."
 
 #: dashboard/src/Coque.tsx:88
 #: dashboard/src/ecrans/Autres.tsx:252
 msgid "Provenance"
 msgstr "Referrer"
 
+#: dashboard/src/ecrans/Assistant.tsx:42
 #: dashboard/src/ecrans/Synthese.tsx:245
 msgid "Provenances"
 msgstr "Referrers"
 
+#: dashboard/src/ecrans/Assistant.tsx:298
+msgid "Quelles pages perdent des visiteurs ?"
+msgstr "Which pages are losing visitors?"
+
+#: dashboard/src/ecrans/Assistant.tsx:297
+msgid "Quelles pages sont les plus lues ce mois-ci ?"
+msgstr "Which pages are most read this month?"
+
 #: dashboard/src/ecrans/Autres.tsx:167
 msgid "Question sur Sillage"
 msgstr "Question about Sillage"
+
+#: dashboard/src/ecrans/Assistant.tsx:303
+msgid "Questions suggérées"
+msgstr "Suggested questions"
+
+#. placeholder {0}: quota.data.restant
+#. placeholder {1}: quota.data.total
+#: dashboard/src/ecrans/Assistant.tsx:400
+msgid "Questions traitées par l'IA restantes aujourd'hui : {0} sur {1}. Au-delà, les vues sont composées par mots-clés."
+msgstr "AI questions left today: {0} of {1}. Beyond that, views are built from keywords."
+
+#: dashboard/src/ecrans/Assistant.tsx:272
+msgid "Rapport de la semaine"
+msgstr "Weekly report"
 
 #: dashboard/src/composants/Panneau.tsx:126
 msgid "Rechercher"
@@ -690,6 +841,14 @@ msgstr "Search the list"
 #: dashboard/src/ecrans/Autres.tsx:85
 msgid "Reconnaissance désactivée"
 msgstr "Identification turned off"
+
+#: dashboard/src/ecrans/Assistant.tsx:282
+msgid "Rédigé automatiquement à partir de vos données, sans IA."
+msgstr "Written automatically from your data, without AI."
+
+#: dashboard/src/ecrans/Assistant.tsx:282
+msgid "Rédigé par l'IA ; chaque nombre a été vérifié dans vos données."
+msgstr "Written by AI; every number was checked against your data."
 
 #: dashboard/src/composants/Accessibilite.tsx:111
 msgid "Réduire la taille du texte"
@@ -707,6 +866,23 @@ msgstr "Reset options"
 #: dashboard/src/ecrans/Autres.tsx:205
 msgid "Répondre à {0}"
 msgstr "Reply to {0}"
+
+#: dashboard/src/ecrans/Assistant.tsx:487
+msgid "résumé"
+msgstr "summary"
+
+#: dashboard/src/ecrans/Assistant.tsx:265
+msgid "Résumé rédigé"
+msgstr "Written summary"
+
+#: dashboard/src/ecrans/Assistant.tsx:269
+msgid "Résumer la période affichée"
+msgstr "Summarise the period shown"
+
+#. placeholder {0}: v.vue.titre
+#: dashboard/src/ecrans/Assistant.tsx:419
+msgid "Retirer la vue {0}"
+msgstr "Remove the view {0}"
 
 #. placeholder {0}: libelles[d]
 #: dashboard/src/Coque.tsx:122
@@ -729,7 +905,7 @@ msgstr "No campaign"
 msgid "Se connecter"
 msgstr "Sign in"
 
-#: dashboard/src/Coque.tsx:227
+#: dashboard/src/Coque.tsx:228
 msgid "Sections du tableau de bord"
 msgstr "Dashboard sections"
 
@@ -749,6 +925,10 @@ msgstr "Sillage · Demo"
 #~ msgid "Sillage, retour au site"
 #~ msgstr "Sillage, back to the website"
 
+#: dashboard/src/ecrans/Assistant.tsx:199
+msgid "Simulateur de conversions"
+msgstr "Conversion simulator"
+
 #: dashboard/src/composants/Commandes.tsx:44
 msgid "Site"
 msgstr "Site"
@@ -766,11 +946,25 @@ msgstr "Sources"
 msgid "Statistiques"
 msgstr "Analytics"
 
+#. placeholder {0}: nombre(visiteurs)
+#: dashboard/src/ecrans/Assistant.tsx:210
+msgid "Sur {0} visiteurs"
+msgstr "Out of {0} visitors"
+
+#: dashboard/src/ecrans/Assistant.tsx:401
+msgid "Sur cette installation, les vues sont composées par mots-clés, sans IA."
+msgstr "On this installation, views are built from keywords, without AI."
+
+#: dashboard/src/ecrans/Assistant.tsx:100
+msgid "sur la période précédente"
+msgstr "on the previous period"
+
 #: dashboard/src/Coque.tsx:93
 #: dashboard/src/ecrans/Synthese.tsx:260
 msgid "Système"
 msgstr "Operating system"
 
+#: dashboard/src/ecrans/Assistant.tsx:47
 #: dashboard/src/ecrans/Synthese.tsx:260
 msgid "Systèmes"
 msgstr "Systems"
@@ -783,6 +977,10 @@ msgstr "Tablet"
 #: dashboard/src/composants/Accessibilite.tsx:103
 msgid "Taille du texte"
 msgstr "Text size"
+
+#: dashboard/src/ecrans/Assistant.tsx:202
+msgid "Taux de conversion (%)"
+msgstr "Conversion rate (%)"
 
 #: dashboard/src/ecrans/Synthese.tsx:92
 msgid "Téléchargement"
@@ -825,14 +1023,20 @@ msgstr "A data-sillage=\"quote\" attribute on a button counts a goal on every cl
 msgid "Une ligne dans l'en-tête de vos pages"
 msgstr "One line in the head of your pages"
 
+#: dashboard/src/ecrans/Assistant.tsx:206
+msgid "Valeur d'une conversion (€)"
+msgstr "Value of a conversion (€)"
+
 #: dashboard/src/Coque.tsx:90
 msgid "Ville"
 msgstr "City"
 
+#: dashboard/src/ecrans/Assistant.tsx:44
 #: dashboard/src/ecrans/Synthese.tsx:255
 msgid "Villes"
 msgstr "Cities"
 
+#: dashboard/src/ecrans/Assistant.tsx:87
 #: dashboard/src/ecrans/Synthese.tsx:37
 msgid "Visites d'une page"
 msgstr "Single-page visits"
@@ -845,13 +1049,26 @@ msgstr "Daily visitor"
 #: dashboard/src/composants/Courbe.tsx:166
 #: dashboard/src/composants/Panneau.tsx:87
 #: dashboard/src/composants/Panneau.tsx:144
+#: dashboard/src/ecrans/Assistant.tsx:85
 #: dashboard/src/ecrans/Synthese.tsx:35
 msgid "Visiteurs"
 msgstr "Visitors"
 
+#: dashboard/src/ecrans/Assistant.tsx:51
+msgid "Visiteurs : personnes distinctes chaque jour, additionnées sur la période. Pages vues : chaque page affichée. Visites d'une page : part des visiteurs repartis après une seule page. Lecture moyenne : temps où l'onglet était visible."
+msgstr "Visitors: distinct people each day, added up over the period. Page views: every page displayed. Single-page visits: share of visitors who left after one page. Average reading: time the tab was visible."
+
 #: dashboard/src/ecrans/Autres.tsx:38
 msgid "visiteurs ces 30 dernières minutes. Mise à jour toutes les 30 secondes."
 msgstr "visitors in the last 30 minutes. Refreshed every 30 seconds."
+
+#: dashboard/src/ecrans/Assistant.tsx:113
+msgid "Visiteurs par jour"
+msgstr "Visitors per day"
+
+#: dashboard/src/ecrans/Assistant.tsx:150
+msgid "Visiteurs par pays"
+msgstr "Visitors by country"
 
 #: dashboard/src/ecrans/Synthese.tsx:191
 msgid "Vitesse des pages (Web Vitals, 75e centile)"
@@ -861,6 +1078,22 @@ msgstr "Page speed (Web Vitals, 75th percentile)"
 msgid "Vitesse par page"
 msgstr "Speed by page"
 
+#: dashboard/src/ecrans/Assistant.tsx:381
+msgid "Votre question"
+msgstr "Your question"
+
+#: dashboard/src/ecrans/Assistant.tsx:487
+msgid "vue"
+msgstr "view"
+
+#: dashboard/src/ecrans/Assistant.tsx:441
+msgid "Vue composée par l'IA à partir du catalogue de composants."
+msgstr "View built by AI from the component catalogue."
+
+#: dashboard/src/ecrans/Assistant.tsx:441
+msgid "Vue composée par mots-clés."
+msgstr "View built from keywords."
+
 #: dashboard/src/Coque.tsx:178
 msgid "Vue d'ensemble"
 msgstr "Overview"
@@ -868,3 +1101,7 @@ msgstr "Overview"
 #: dashboard/src/ecrans/Synthese.tsx:268
 msgid "Vue d'ensemble de l'audience"
 msgstr "Audience overview"
+
+#: dashboard/src/ecrans/Assistant.tsx:411
+msgid "Vues enregistrées"
+msgstr "Saved views"

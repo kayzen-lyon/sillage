@@ -28,6 +28,13 @@
       "match": "exact",
       "purpose": "consent-choice",
       "justification": "Mémorise le refus de la mesure d'audience exprimé par le visiteur, pour ne plus le mesurer. Ne contient que ce choix."
+    },
+    {
+      "name": "sillage-vues",
+      "kind": "localStorage",
+      "match": "exact",
+      "purpose": "user-preference",
+      "justification": "Vues de l’assistant que l’utilisateur a choisi d’enregistrer avec le bouton « Enregistrer » du tableau de bord ; aucune donnée d’identification."
     }
   ],
   "third_parties": []

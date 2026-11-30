@@ -18,7 +18,7 @@
     "db:init:local": "wrangler d1 execute sillage --local --file worker/schema.sql",
     "local": "wrangler dev",
     "deploy": "npm run build && wrangler deploy",
-    "local:essai": "wrangler dev -c wrangler.kayzen.jsonc --port 8790 --test-scheduled --var DASHBOARD_PASSWORD:essai-local-sillage",
+    "local:essai": "wrangler dev -c wrangler.kayzen.jsonc --port 8790 --test-scheduled --var DASHBOARD_PASSWORD:essai-local-sillage --var IA:0",
     "e2e:preparer": "node test/e2e/graine.mjs > .wrangler/graine.sql && wrangler d1 execute sillage --local -c wrangler.kayzen.jsonc --file worker/schema.sql && wrangler d1 execute sillage --local -c wrangler.kayzen.jsonc --file .wrangler/graine.sql",
     "images": "python scripts/logo.py && python scripts/images.py && node scripts/og.mjs"
   },

@@ -2,6 +2,7 @@
 import { createRootRoute, createRoute, createRouter } from "@tanstack/react-router";
 import Coque from "./Coque";
 import { Connexion, Entreprises, Installer, Journal, Messages, TempsReel } from "./ecrans/Autres";
+import Assistant from "./ecrans/Assistant";
 import Synthese from "./ecrans/Synthese";
 import { validerRecherche } from "./recherche";
 
@@ -12,6 +13,7 @@ const ecran = (path: string, component: () => React.ReactNode) => createRoute({ 
 const arbre = racine.addChildren([
   ecran("/", Synthese),
   ecran("/temps-reel", TempsReel),
+  ecran("/assistant", Assistant),
   ecran("/entreprises", Entreprises),
   ecran("/journal", Journal),
   ecran("/messages", Messages),

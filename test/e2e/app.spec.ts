@@ -184,3 +184,26 @@ test("options d'accessibilité de KAYZEN : taille, contraste, police lisible, no
   await expect(page.locator("html")).not.toHaveClass(/high-contrast|oled/);
   await page.getByRole("button", { name: "Thème sombre", exact: true }).click();
 });
+
+test("assistant (interface générative) : question, vue composée, résumé vérifié, enregistrement, lien partagé", async ({ page }) => {
+  await page.goto("/app/assistant");
+  await expect(page.getByRole("heading", { name: "Assistant", level: 1 })).toBeVisible();
+  // En local, l'IA est coupée (IA=0) : la vue est composée par mots-clés.
+  await expect(page.getByText("composées par mots-clés, sans IA")).toBeVisible();
+  await page.getByRole("button", { name: "Quelles pages perdent des visiteurs ?" }).click();
+  await expect(page.getByRole("heading", { name: "Quelles pages perdent des visiteurs ?", level: 2 })).toBeVisible();
+  await expect(page.getByText("Pages en baisse")).toBeVisible();
+  await page.getByLabel("Votre question").fill("D'où viennent les visiteurs cette semaine ?");
+  await page.getByRole("button", { name: "Composer la vue" }).click();
+  await expect(page.getByText("Provenances").first()).toBeVisible();
+  await page.getByRole("button", { name: "Enregistrer" }).click();
+  await expect(page.getByRole("heading", { name: "Vues enregistrées" })).toBeVisible();
+  await page.getByRole("button", { name: "Résumer la période affichée" }).click();
+  await expect(page.getByText("Rédigé automatiquement à partir de vos données")).toBeVisible();
+  await sansViolation(page, "assistant");
+  // Une vue partagée par lien est revalidée puis affichée.
+  const code = Buffer.from(JSON.stringify({ titre: "Vue partagée", periode: "30j", comparer: false, filtres: {}, blocs: [{ type: "carte" }] })).toString("base64url");
+  await page.goto(`/app/assistant?vue=${code}`);
+  await expect(page.getByRole("heading", { name: "Vue partagée", level: 2 })).toBeVisible();
+  await expect(page.getByText("Visiteurs par pays")).toBeVisible();
+});
