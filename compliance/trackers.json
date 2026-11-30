@@ -9,11 +9,18 @@
       "justification": "Retient le thème clair ou sombre choisi par le visiteur avec le bouton prévu à cet effet ; aucune donnée d'identification. Personnalisation de l'interface demandée par l'utilisateur (lignes directrices CNIL, traceurs exemptés)."
     },
     {
+      "name": "sillage-a11y",
+      "kind": "localStorage",
+      "match": "exact",
+      "purpose": "user-preference",
+      "justification": "Retient les options d’accessibilité choisies par le visiteur dans le panneau prévu à cet effet (taille du texte, contraste, police, noir OLED) ; aucune donnée d’identification."
+    },
+    {
       "name": "sillage-langue",
       "kind": "localStorage",
       "match": "exact",
       "purpose": "user-preference",
-      "justification": "Retient la langue choisie dans le tableau de bord ; aucune donnée d'identification. Personnalisation de l'interface demandée par l'utilisateur."
+      "justification": "Retient la langue choisie par le visiteur avec le sélecteur de langue du site ou du tableau de bord ; aucune donnée d’identification. Personnalisation de l’interface demandée par l’utilisateur."
     },
     {
       "name": "sillage-refus",

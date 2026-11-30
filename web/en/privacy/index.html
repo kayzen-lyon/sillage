@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<!--#include head-->
+    <title>Privacy and GDPR: how Sillage measures without cookies</title>
+    <meta name="description" content="What Sillage records, what it never records, the legal basis, retention periods and your rights. Privacy policy of this site." />
+    <link rel="canonical" href="https://sillage.kayzen-lyon.com/en/privacy/" />
+  </head>
+  <body>
+<!--#include header-en-->
+    <main id="contenu" class="pt-20">
+      <div class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:py-20">
+        <h1 class="text-4xl font-bold text-navy">Privacy</h1>
+        <div class="prose-sillage mt-6">
+          <p>This page describes how Sillage works and serves as the privacy policy of sillage.kayzen-lyon.com. It describes a tool; it does not replace a lawyer's advice on your own processing. This English version is a translation: the <a href="/confidentialite/" hreflang="fr" lang="fr">French version</a> prevails.</p>
+
+          <h2>What Sillage records</h2>
+          <p>For each page view: the page viewed, the domain of the referring site if it is external, a link's campaign (utm parameters), the approximate country, region and city and the access network as determined by Cloudflare, the type of device, browser and operating system, the active reading time and how much of the page was scrolled.</p>
+          <p>To link the page views of a single day, the server computes a <strong>daily hash</strong>: SHA-256 of a key drawn at random every day, the site, the IP address and the browser, truncated. The key is erased the next day: the hash can no longer be recomputed from an address, nor linked to another day.</p>
+
+          <h2>What Sillage never records</h2>
+          <ul>
+            <li>The IP address, or the full browser string (User-Agent).</li>
+            <li>A cookie, or any other identifier on the visitor's device. The only possible write is the visitor's own opt-out, at their request.</li>
+            <li>A browser fingerprint (fonts, screen, graphics cards): Sillage computes none.</li>
+            <li>What the visitor types into a form.</li>
+            <li>The name of a sole trader, or of a company whose headcount is unknown.</li>
+          </ul>
+
+          <h2>Legal basis and consent</h2>
+          <p>Sillage reads and writes nothing on the visitor's device, so the prior-consent rule for trackers (ePrivacy Directive, article 82 of the French Data Protection Act) does not apply. Processing relies on the publisher's <strong>legitimate interest</strong> in measuring visits to its site (article 6(1)(f) GDPR). Visitors can object at any time, and their browser's Global Privacy Control signal is respected.</p>
+          <p>Company recognition is off by default. If you turn it on, the address block of the connection is matched against public registers (RIPE, the French SIRENE register); only a hash of the block is kept, and only employing legal entities are named. You must then mention it in your privacy policy.</p>
+
+          <h2>Retention periods</h2>
+          <table>
+            <thead><tr><th scope="col">Data</th><th scope="col">Period</th></tr></thead>
+            <tbody>
+              <tr><td>Daily hash key</td><td>Erased the next day</td></tr>
+              <tr><td>Page views and events</td><td>13 months (adjustable)</td></tr>
+              <tr><td>Daily totals, without hash</td><td>25 months</td></tr>
+              <tr><td>Recognised companies</td><td>30 days, then looked up again</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Hosting</h2>
+          <p>Each Sillage installation runs on the Cloudflare account of whoever installs it: the data stays with them. For this site, the database is hosted by Cloudflare in the European Union. Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, United States.</p>
+
+          <h2>On this site</h2>
+          <p>This site measures its own audience with Sillage, without company recognition. Its statistics stay private. The <a href="/app/?lang=en">live demo</a> shows a sample site whose visits are all fictitious: no real visitor data appears in it. The dashboard sets a strictly necessary session cookie, only if you sign in.</p>
+          <p>Data controller: KAYZEN, 6 rue Pierre Termier, 69009 Lyon, France. To exercise your rights of access, erasure or objection: <a href="mailto:contact@kayzen-lyon.fr">contact@kayzen-lyon.fr</a>. You may also lodge a complaint with the CNIL, the French data protection authority (cnil.fr).</p>
+          <div id="opposition" class="not-prose mt-6 scroll-mt-28 rounded-xl border border-border bg-card p-5">
+            <p class="text-sm text-foreground" id="sillage-etat" aria-live="polite">Audience statistics are active on this browser.</p>
+            <button type="button" class="bouton-bord mt-3" id="sillage-bouton">Opt out of audience statistics</button>
+          </div>
+
+          <h2>For your own site</h2>
+          <p>The repository contains a <a href="https://github.com/kayzen-lyon/sillage/blob/main/docs/confidentialite.md">template paragraph</a> for your privacy policy, and a <a href="https://github.com/kayzen-lyon/sillage/blob/main/docs/conformite.md">compliance sheet</a> for your record of processing activities (both in French).</p>
+        </div>
+      </div>
+    </main>
+<!--#include footer-en-->
+  </body>
+</html>

@@ -21,7 +21,7 @@ function pages(dossier = RACINE) {
   return liste;
 }
 
-const gabarit = (titre) => `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+const gabarit = (titre, en = false) => `<!doctype html><html lang="${en ? "en" : "fr"}"><head><meta charset="utf-8"><style>
 @font-face { font-family: Outfit; src: url("${fichier("web/public/fonts/outfit-latin-wght-normal.woff2")}") format("woff2"); font-weight: 100 900; }
 @font-face { font-family: Jakarta; src: url("${fichier("web/public/fonts/plus-jakarta-sans-latin-wght-normal.woff2")}") format("woff2"); font-weight: 200 800; }
 * { margin: 0; box-sizing: border-box; }
@@ -41,9 +41,9 @@ h1 em { font-style: normal; color: #b7481f; }
 </style></head><body>
 <div class="panneau"><img src="${fichier("design/logo/sillage-symbole-sombre.png")}" alt=""></div>
 <div class="texte">
-  <div class="marque"><img src="${fichier("design/logo/sillage-symbole.png")}" alt=""><div><b>Sillage</b><span>par KAYZEN</span></div></div>
+  <div class="marque"><img src="${fichier("design/logo/sillage-symbole.png")}" alt=""><div><b>Sillage</b><span>${en ? "by KAYZEN" : "par KAYZEN"}</span></div></div>
   <h1>${titre}</h1>
-  <div class="pied"><b>sillage.kayzen-lyon.com</b><i></i>Sans cookie<i></i>Gratuit sur Cloudflare</div>
+  <div class="pied"><b>sillage.kayzen-lyon.com</b><i></i>${en ? "No cookies" : "Sans cookie"}<i></i>${en ? "Free on Cloudflare" : "Gratuit sur Cloudflare"}</div>
 </div></body></html>`;
 
 mkdirSync("web/public/og", { recursive: true });
@@ -66,8 +66,9 @@ for (const chemin of pages()) {
       return couleur ? "<em>" : "";
     })
     .trim();
-  const nom = new URL(canon).pathname.replace(/^\/|\/$/g, "") || "accueil";
-  await page.setContent(gabarit(titre), { waitUntil: "load" });
+  // Même nom que vite.config.ts (imagePartage) : /en/features/ → en-features.
+  const nom = new URL(canon).pathname.replace(/^\/|\/$/g, "").replace(/\//g, "-").replace(/^en$/, "en-accueil") || "accueil";
+  await page.setContent(gabarit(titre, /<html lang="en"/.test(html)), { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: `web/public/og/${nom}.png` });
   console.log(`og/${nom}.png`);

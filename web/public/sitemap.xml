@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sillage.kayzen-lyon.com/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://sillage.kayzen-lyon.com/fonctionnalites/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://sillage.kayzen-lyon.com/tarifs/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://sillage.kayzen-lyon.com/installation/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://sillage.kayzen-lyon.com/confidentialite/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://sillage.kayzen-lyon.com/licence/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://sillage.kayzen-lyon.com/accessibilite/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://sillage.kayzen-lyon.com/mentions-legales/</loc><lastmod>2026-11-29</lastmod></url>
+<!-- Chaque page française a son équivalent anglais (vite.config.ts, PAIRES). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://sillage.kayzen-lyon.com/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://sillage.kayzen-lyon.com/" /><xhtml:link rel="alternate" hreflang="en" href="https://sillage.kayzen-lyon.com/en/" /></url>
+  <url><loc>https://sillage.kayzen-lyon.com/fonctionnalites/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://sillage.kayzen-lyon.com/fonctionnalites/" /><xhtml:link rel="alternate" hreflang="en" href="https://sillage.kayzen-lyon.com/en/features/" /></url>
+  <url><loc>https://sillage.kayzen-lyon.com/tarifs/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://sillage.kayzen-lyon.com/tarifs/" /><xhtml:link rel="alternate" hreflang="en" href="https://sillage.kayzen-lyon.com/en/pricing/" /></url>
+  <url><loc>https://sillage.kayzen-lyon.com/installation/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://sillage.kayzen-lyon.com/installation/" /><xhtml:link rel="alternate" hreflang="en" href="https://sillage.kayzen-lyon.com/en/installation/" /></url>
+  <url><loc>https://sillage.kayzen-lyon.com/confidentialite/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://sillage.kayzen-lyon.com/confidentialite/" /><xhtml:link rel="alternate" hreflang="en" href="https://sillage.kayzen-lyon.com/en/privacy/" /></url>
+  <url><loc>https://sillage.kayzen-lyon.com/licence/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://sillage.kayzen-lyon.com/licence/" /><xhtml:link rel="alternate" hreflang="en" href="https://sillage.kayzen-lyon.com/en/license/" /></url>
+  <url><loc>https://sillage.kayzen-lyon.com/accessibilite/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://sillage.kayzen-lyon.com/accessibilite/" /><xhtml:link rel="alternate" hreflang="en" href="https://sillage.kayzen-lyon.com/en/accessibility/" /></url>
+  <url><loc>https://sillage.kayzen-lyon.com/mentions-legales/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://sillage.kayzen-lyon.com/mentions-legales/" /><xhtml:link rel="alternate" hreflang="en" href="https://sillage.kayzen-lyon.com/en/legal-notice/" /></url>
+  <url><loc>https://sillage.kayzen-lyon.com/en/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://sillage.kayzen-lyon.com/" /><xhtml:link rel="alternate" hreflang="en" href="https://sillage.kayzen-lyon.com/en/" /></url>
+  <url><loc>https://sillage.kayzen-lyon.com/en/features/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://sillage.kayzen-lyon.com/fonctionnalites/" /><xhtml:link rel="alternate" hreflang="en" href="https://sillage.kayzen-lyon.com/en/features/" /></url>
+  <url><loc>https://sillage.kayzen-lyon.com/en/pricing/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://sillage.kayzen-lyon.com/tarifs/" /><xhtml:link rel="alternate" hreflang="en" href="https://sillage.kayzen-lyon.com/en/pricing/" /></url>
+  <url><loc>https://sillage.kayzen-lyon.com/en/installation/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://sillage.kayzen-lyon.com/installation/" /><xhtml:link rel="alternate" hreflang="en" href="https://sillage.kayzen-lyon.com/en/installation/" /></url>
+  <url><loc>https://sillage.kayzen-lyon.com/en/privacy/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://sillage.kayzen-lyon.com/confidentialite/" /><xhtml:link rel="alternate" hreflang="en" href="https://sillage.kayzen-lyon.com/en/privacy/" /></url>
+  <url><loc>https://sillage.kayzen-lyon.com/en/license/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://sillage.kayzen-lyon.com/licence/" /><xhtml:link rel="alternate" hreflang="en" href="https://sillage.kayzen-lyon.com/en/license/" /></url>
+  <url><loc>https://sillage.kayzen-lyon.com/en/accessibility/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://sillage.kayzen-lyon.com/accessibilite/" /><xhtml:link rel="alternate" hreflang="en" href="https://sillage.kayzen-lyon.com/en/accessibility/" /></url>
+  <url><loc>https://sillage.kayzen-lyon.com/en/legal-notice/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://sillage.kayzen-lyon.com/mentions-legales/" /><xhtml:link rel="alternate" hreflang="en" href="https://sillage.kayzen-lyon.com/en/legal-notice/" /></url>
 </urlset>

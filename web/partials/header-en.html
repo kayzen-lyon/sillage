@@ -1,0 +1,65 @@
+<!-- English header: same markup as header.html, translated. Keep both in step. -->
+<a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-toast focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">Skip to content</a>
+<header class="fixed inset-x-0 top-0 z-header border-b border-transparent bg-background/95 backdrop-blur-sm transition-colors duration-200" data-entete>
+  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
+    <a href="/en/" class="flex shrink-0 items-center gap-2.5 rounded-lg" aria-label="Sillage by KAYZEN, back to the home page">
+      <img src="/logo/sillage-symbole.webp" width="38" height="46" alt="" class="h-11 w-auto shrink-0 dark:hidden" />
+      <img src="/logo/sillage-symbole-sombre.webp" width="38" height="46" alt="" class="hidden h-11 w-auto shrink-0 dark:block" />
+      <span class="flex flex-col leading-none">
+        <span class="font-heading text-xl font-bold tracking-tight text-navy sm:text-2xl">Sillage</span>
+        <span class="mt-1 text-xs font-medium text-muted-foreground">by KAYZEN</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-4 lg:flex xl:gap-6" aria-label="Main navigation">
+      <a href="/en/features/" data-nav class="whitespace-nowrap border-b-2 border-transparent py-2 font-heading text-sm font-semibold text-foreground transition-colors duration-150 hover:text-primary">Features</a>
+      <a href="/app/?lang=en" class="whitespace-nowrap border-b-2 border-transparent py-2 font-heading text-sm font-semibold text-foreground transition-colors duration-150 hover:text-primary">Live demo</a>
+      <a href="/en/pricing/" data-nav class="whitespace-nowrap border-b-2 border-transparent py-2 font-heading text-sm font-semibold text-foreground transition-colors duration-150 hover:text-primary">Pricing</a>
+      <a href="/en/installation/" data-nav class="whitespace-nowrap border-b-2 border-transparent py-2 font-heading text-sm font-semibold text-foreground transition-colors duration-150 hover:text-primary">Installation</a>
+      <a href="/en/privacy/" data-nav class="whitespace-nowrap border-b-2 border-transparent py-2 font-heading text-sm font-semibold text-foreground transition-colors duration-150 hover:text-primary">Privacy</a>
+      <a href="/app/connexion?lang=en" class="hidden whitespace-nowrap border-b-2 xl:inline-block border-transparent py-2 font-heading text-sm font-semibold text-foreground transition-colors duration-150 hover:text-primary">Sign in</a>
+      <a href="/en/installation/" class="group flex h-11 items-center justify-center gap-1.5 rounded-full bg-primary px-5 font-heading text-sm font-bold text-primary-foreground transition-colors duration-150 hover:bg-primary/90">
+        Install for free
+        <svg class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <div class="relative" data-langue>
+        <button type="button" class="bouton-icone" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-langue" aria-label="Language: English">
+          <img src="/flags/gb.svg" alt="" width="22" height="16" class="h-4 w-[22px] rounded-[2px] object-cover shadow-[0_0_0_1px_hsl(var(--border))]" />
+        </button>
+        <div id="menu-langue" role="menu" aria-label="Choose a language" hidden class="absolute end-0 top-full z-dropdown mt-2 min-w-[13rem] rounded-2xl border border-border bg-card py-2 shadow-e3">
+          <a role="menuitem" href="%LIEN_FR%" lang="fr" hreflang="fr" data-langue-choix="fr" class="flex w-full items-center gap-3 px-4 py-2.5 text-start font-heading text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-muted">
+            <img src="/flags/fr.svg" alt="" width="22" height="16" class="h-4 w-[22px] shrink-0 rounded-[2px] object-cover shadow-[0_0_0_1px_hsl(var(--border))]" />
+            <span class="flex-1">Français</span>
+          </a>
+          <a role="menuitem" href="%LIEN_EN%" lang="en" hreflang="en" aria-current="true" data-langue-choix="en" class="flex w-full items-center gap-3 bg-muted/60 px-4 py-2.5 text-start font-heading text-sm font-semibold text-primary transition-colors duration-150">
+            <img src="/flags/gb.svg" alt="" width="22" height="16" class="h-4 w-[22px] shrink-0 rounded-[2px] object-cover shadow-[0_0_0_1px_hsl(var(--border))]" />
+            <span class="flex-1">English</span>
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+          </a>
+        </div>
+      </div>
+      <button type="button" class="bouton-icone" data-theme-bascule aria-label="Dark theme" aria-pressed="false">
+        <svg data-icone-lune width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+        <svg data-icone-soleil class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+      </button>
+      <button type="button" class="bouton-icone text-foreground lg:hidden" data-menu-bascule aria-expanded="false" aria-controls="menu-mobile" aria-label="Open the navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="menu-mobile" class="hidden space-y-1 border-t border-border bg-background px-4 py-4 shadow-e3 lg:hidden" aria-label="Mobile navigation">
+    <a href="/en/features/" class="flex min-h-[44px] items-center rounded-lg px-4 font-heading text-base font-semibold text-foreground hover:bg-muted">Features</a>
+    <a href="/app/?lang=en" class="flex min-h-[44px] items-center rounded-lg px-4 font-heading text-base font-semibold text-foreground hover:bg-muted">Live demo</a>
+    <a href="/en/pricing/" class="flex min-h-[44px] items-center rounded-lg px-4 font-heading text-base font-semibold text-foreground hover:bg-muted">Pricing</a>
+    <a href="/en/installation/" class="flex min-h-[44px] items-center rounded-lg px-4 font-heading text-base font-semibold text-foreground hover:bg-muted">Installation</a>
+    <a href="/en/privacy/" class="flex min-h-[44px] items-center rounded-lg px-4 font-heading text-base font-semibold text-foreground hover:bg-muted">Privacy</a>
+    <div class="flex gap-3 border-t border-border pt-4">
+      <a href="/app/connexion?lang=en" class="bouton-bord flex-1">Sign in</a>
+      <a href="/en/installation/" class="bouton-plein flex-1">Install</a>
+    </div>
+  </nav>
+</header>

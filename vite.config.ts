@@ -23,7 +23,7 @@ const morceaux = (): Plugin => ({
   name: "sillage-morceaux",
   transformIndexHtml: {
     order: "pre",
-    handler: (html) => html.replace(/<!--#include (\w+)-->/g, (_, nom) => readFileSync(join(RACINE, "partials", `${nom}.html`), "utf8")),
+    handler: (html) => html.replace(/<!--#include ([\w-]+)-->/g, (_, nom) => readFileSync(join(RACINE, "partials", `${nom}.html`), "utf8")),
   },
 });
 
@@ -69,8 +69,47 @@ const faq = (): Plugin => ({
 
 const SITE = "https://sillage.kayzen-lyon.com";
 
+
+/** Paires de pages français ↔ anglais : source unique des liens hreflang et du sélecteur de langue. */
+export const PAIRES: [string, string][] = [
+  ["/", "/en/"],
+  ["/fonctionnalites/", "/en/features/"],
+  ["/tarifs/", "/en/pricing/"],
+  ["/installation/", "/en/installation/"],
+  ["/confidentialite/", "/en/privacy/"],
+  ["/accessibilite/", "/en/accessibility/"],
+  ["/mentions-legales/", "/en/legal-notice/"],
+  ["/licence/", "/en/license/"],
+];
+
+/** Liens hreflang de chaque page et adresses du sélecteur de langue (%LIEN_FR%, %LIEN_EN%).
+ *  Une page sans équivalent (404) renvoie vers l'accueil de l'autre langue. */
+const langues = (): Plugin => ({
+  name: "sillage-langues",
+  transformIndexHtml: {
+    order: "pre",
+    handler: (html) => {
+      const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+      const chemin = canon ? new URL(canon).pathname : null;
+      const paire = PAIRES.find(([fr, en]) => fr === chemin || en === chemin);
+      const [fr, en] = paire ?? ["/", "/en/"];
+      let sortie = html.replace(/%LIEN_FR%/g, fr).replace(/%LIEN_EN%/g, en);
+      if (paire) {
+        const liens = [
+          `<link rel="alternate" hreflang="fr" href="${SITE}${fr}" />`,
+          `<link rel="alternate" hreflang="en" href="${SITE}${en}" />`,
+          `<link rel="alternate" hreflang="x-default" href="${SITE}${fr}" />`,
+        ];
+        sortie = sortie.replace("</head>", `    ${liens.join("\n    ")}\n  </head>`);
+      }
+      return sortie;
+    },
+  },
+});
+
 /** Nom de l'image de partage d'une page, d'après son adresse canonique (/tarifs/ → tarifs). */
-export const imagePartage = (chemin: string) => chemin.replace(/^\/|\/$/g, "") || "accueil";
+export const imagePartage = (chemin: string) =>
+  chemin.replace(/^\/|\/$/g, "").replace(/\//g, "-").replace(/^en$/, "en-accueil") || "accueil";
 
 /** Balises de partage (Open Graph, X) déduites du titre, de la description et
  *  de l'adresse canonique de chaque page : une seule source, rien à recopier. */
@@ -82,19 +121,21 @@ const partage = (): Plugin => ({
       const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
       if (!canon || html.includes('property="og:title"')) return html;
       const titre = html.match(/<title>([^<]+)<\/title>/)?.[1] ?? "Sillage";
+      const anglais = /<html lang="en"/.test(html);
       const desc = html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? "";
       const image = `${SITE}/og/${imagePartage(new URL(canon).pathname)}.png`;
       const balises = [
         `<meta property="og:type" content="website" />`,
-        `<meta property="og:site_name" content="Sillage par KAYZEN" />`,
-        `<meta property="og:locale" content="fr_FR" />`,
+        `<meta property="og:site_name" content="${anglais ? "Sillage by KAYZEN" : "Sillage par KAYZEN"}" />`,
+        `<meta property="og:locale" content="${anglais ? "en_GB" : "fr_FR"}" />`,
+        `<meta property="og:locale:alternate" content="${anglais ? "fr_FR" : "en_GB"}" />`,
         `<meta property="og:title" content="${titre}" />`,
         `<meta property="og:description" content="${desc}" />`,
         `<meta property="og:url" content="${canon}" />`,
         `<meta property="og:image" content="${image}" />`,
         `<meta property="og:image:width" content="1200" />`,
         `<meta property="og:image:height" content="630" />`,
-        `<meta property="og:image:alt" content="Sillage par KAYZEN : ${titre}" />`,
+        `<meta property="og:image:alt" content="${anglais ? "Sillage by KAYZEN" : "Sillage par KAYZEN"} : ${titre}" />`,
         `<meta name="twitter:card" content="summary_large_image" />`,
         `<meta name="twitter:site" content="@KayzenLyon" />`,
       ];
@@ -105,7 +146,7 @@ const partage = (): Plugin => ({
 
 export default defineConfig({
   root: RACINE,
-  plugins: [morceaux(), partage(), mots(), faq(), react({ babel: { plugins: ["@lingui/babel-plugin-lingui-macro"] } }), lingui()],
+  plugins: [morceaux(), langues(), partage(), mots(), faq(), react({ babel: { plugins: ["@lingui/babel-plugin-lingui-macro"] } }), lingui()],
   server: { fs: { allow: [".."] } },
   build: { outDir: "../dist", emptyOutDir: true, rollupOptions: { input: pages() } },
 });

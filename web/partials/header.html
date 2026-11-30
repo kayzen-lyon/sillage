@@ -25,6 +25,24 @@
     </nav>
 
     <div class="flex items-center gap-2">
+      <!-- Sélecteur de langue de kayzen-lyon.com (LanguageSwitcher) : drapeau, liste en endonymes, coche sur la langue active.
+           Les adresses viennent de vite.config.ts (PAIRES) ; ouverture et clavier : site.ts. -->
+      <div class="relative" data-langue>
+        <button type="button" class="bouton-icone" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-langue" aria-label="Langue : Français">
+          <img src="/flags/fr.svg" alt="" width="22" height="16" class="h-4 w-[22px] rounded-[2px] object-cover shadow-[0_0_0_1px_hsl(var(--border))]" />
+        </button>
+        <div id="menu-langue" role="menu" aria-label="Choisir la langue" hidden class="absolute end-0 top-full z-dropdown mt-2 min-w-[13rem] rounded-2xl border border-border bg-card py-2 shadow-e3">
+          <a role="menuitem" href="%LIEN_FR%" lang="fr" hreflang="fr" aria-current="true" data-langue-choix="fr" class="flex w-full items-center gap-3 bg-muted/60 px-4 py-2.5 text-start font-heading text-sm font-semibold text-primary transition-colors duration-150">
+            <img src="/flags/fr.svg" alt="" width="22" height="16" class="h-4 w-[22px] shrink-0 rounded-[2px] object-cover shadow-[0_0_0_1px_hsl(var(--border))]" />
+            <span class="flex-1">Français</span>
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+          </a>
+          <a role="menuitem" href="%LIEN_EN%" lang="en" hreflang="en" data-langue-choix="en" class="flex w-full items-center gap-3 px-4 py-2.5 text-start font-heading text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-muted">
+            <img src="/flags/gb.svg" alt="" width="22" height="16" class="h-4 w-[22px] shrink-0 rounded-[2px] object-cover shadow-[0_0_0_1px_hsl(var(--border))]" />
+            <span class="flex-1">English</span>
+          </a>
+        </div>
+      </div>
       <!-- Comme kayzen-lyon.com : libellé FIXE et aria-pressed ; seule l'icône change. -->
       <button type="button" class="bouton-icone" data-theme-bascule aria-label="Thème sombre" aria-pressed="false">
         <svg data-icone-lune width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<!--#include head-->
+    <title>Sillage features: audience, companies, AI crawlers</title>
+    <meta name="description" content="Everything Sillage measures: visitors, pages, sources, campaigns, countries, devices, goals, visiting companies, AI crawlers and Web Vitals." />
+    <link rel="canonical" href="https://sillage.kayzen-lyon.com/en/features/" />
+  </head>
+  <body>
+<!--#include header-en-->
+    <main id="contenu" class="pt-20">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+        <h1 class="max-w-3xl text-4xl font-bold text-navy sm:text-5xl">What Sillage measures</h1>
+        <p class="mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">The questions people really ask about a website, and how Sillage answers them. Nothing is computed in your browser: the totals are prepared by the server and stay accurate over two years of data.</p>
+
+        <div class="mt-14 space-y-16">
+          <section class="grid gap-8 lg:grid-cols-[320px_1fr]" aria-labelledby="f-audience">
+            <div>
+              <h2 id="f-audience" class="text-2xl font-bold text-navy">Audience</h2>
+              <p class="mt-2 text-sm leading-6 text-muted-foreground">How many people, and is it growing?</p>
+            </div>
+            <ul class="grid gap-x-10 gap-y-4 text-[15px] leading-7 text-muted-foreground sm:grid-cols-2">
+              <li><strong class="text-foreground">Visitors and page views</strong>, with the change on the previous period of the same length.</li>
+              <li><strong class="text-foreground">Single-page visits</strong> and <strong class="text-foreground">active reading time</strong> (visible tab only).</li>
+              <li><strong class="text-foreground">Daily curve</strong>, the previous period dotted, backed by a table that screen readers can read.</li>
+              <li><strong class="text-foreground">Real time</strong>: visitors in the last 30 minutes and pages being read.</li>
+              <li><strong class="text-foreground">Flexible periods</strong>: today, 7, 30 or 90 days, 12 months, or any two dates.</li>
+              <li><strong class="text-foreground">Several sites</strong> in one dashboard, or one site at a time.</li>
+            </ul>
+          </section>
+
+          <section class="grid gap-8 border-t border-border pt-16 lg:grid-cols-[320px_1fr]" aria-labelledby="f-contenu">
+            <div>
+              <h2 id="f-contenu" class="text-2xl font-bold text-navy">Content and sources</h2>
+              <p class="mt-2 text-sm leading-6 text-muted-foreground">What gets read, and where do readers come from?</p>
+            </div>
+            <ul class="grid gap-x-10 gap-y-4 text-[15px] leading-7 text-muted-foreground sm:grid-cols-2">
+              <li><strong class="text-foreground">Most-read pages</strong> and <strong class="text-foreground">entry pages</strong>.</li>
+              <li><strong class="text-foreground">Referring sites</strong>: search engines, social networks, sites that link to you.</li>
+              <li><strong class="text-foreground">Campaigns</strong>: utm_source, utm_medium and utm_campaign.</li>
+              <li><strong class="text-foreground">Countries and cities</strong>, on a map and as a list.</li>
+              <li><strong class="text-foreground">Devices, browsers and operating systems</strong>.</li>
+              <li><strong class="text-foreground">Combinable filters</strong>: click a row and the whole dashboard recalculates for it.</li>
+            </ul>
+          </section>
+
+          <section class="grid gap-8 border-t border-border pt-16 lg:grid-cols-[320px_1fr]" aria-labelledby="f-actions">
+            <div>
+              <h2 id="f-actions" class="text-2xl font-bold text-navy">Visitor actions</h2>
+              <p class="mt-2 text-sm leading-6 text-muted-foreground">Is the site doing what it exists for?</p>
+            </div>
+            <ul class="grid gap-x-10 gap-y-4 text-[15px] leading-7 text-muted-foreground sm:grid-cols-2">
+              <li><strong class="text-foreground">Outbound clicks, downloads</strong> and <strong class="text-foreground">submitted forms</strong>, without ever reading what is typed.</li>
+              <li><strong class="text-foreground">Clicks on a phone number or an email address</strong>.</li>
+              <li><strong class="text-foreground">Custom goals</strong> with a simple <code class="rounded bg-muted px-1 font-mono text-[13px]">data-sillage</code> attribute.</li>
+              <li><strong class="text-foreground">JavaScript errors</strong> your visitors run into.</li>
+              <li><strong class="text-foreground">Web Vitals</strong> (LCP, INP, CLS) at the 75th percentile, page by page.</li>
+            </ul>
+          </section>
+
+          <section class="grid gap-8 border-t border-border pt-16 lg:grid-cols-[320px_1fr]" aria-labelledby="f-b2b">
+            <div>
+              <h2 id="f-b2b" class="text-2xl font-bold text-navy">Companies and crawlers</h2>
+              <p class="mt-2 text-sm leading-6 text-muted-foreground">Which of your prospects are interested in you?</p>
+            </div>
+            <ul class="grid gap-x-10 gap-y-4 text-[15px] leading-7 text-muted-foreground sm:grid-cols-2">
+              <li><strong class="text-foreground">Companies recognised</strong> by their network: name, SIREN number, industry, headcount, page views and visit days.</li>
+              <li><strong class="text-foreground">Sole traders always hidden</strong>, as are companies whose headcount is unknown.</li>
+              <li><strong class="text-foreground">Alerts</strong> to Slack or a signed webhook when a target company reads a chosen page.</li>
+              <li><strong class="text-foreground">AI assistant crawlers</strong> (OpenAI, Anthropic, Perplexity, Google, Mistral…), counted separately.</li>
+              <li><strong class="text-foreground">CSV export</strong> of the period, protected against formula injection in spreadsheets.</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="mt-20 flex flex-wrap gap-3 border-t border-border pt-10">
+          <a href="/app/?lang=en" class="bouton-plein">Try it on the demo</a>
+          <a href="/en/installation/" class="bouton-bord">Install Sillage</a>
+        </div>
+      </div>
+    </main>
+<!--#include footer-en-->
+  </body>
+</html>

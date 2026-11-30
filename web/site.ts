@@ -2,6 +2,11 @@
 import "./styles.css";
 
 const racine = document.documentElement;
+// Textes produits par ce script, dans la langue de la page (<html lang>).
+const EN = racine.lang === "en";
+const T = EN
+  ? { ouvrirMenu: "Open the navigation menu", fermerMenu: "Close the menu", tailles: ["Normal", "Large", "Extra large"], copie: "Copied", refuse: "You have opted out of audience statistics on this browser.", actif: "Audience statistics are active on this browser.", accepter: "Accept statistics again", refuser: "Opt out of audience statistics" }
+  : { ouvrirMenu: "Ouvrir le menu de navigation", fermerMenu: "Fermer le menu", tailles: ["Normal", "Grand", "Très grand"], copie: "Copié", refuse: "Vous avez refusé les statistiques de fréquentation sur ce navigateur.", actif: "Les statistiques de fréquentation sont actives sur ce navigateur.", accepter: "Accepter de nouveau les statistiques", refuser: "Refuser les statistiques de fréquentation" };
 const bascule = document.querySelector<HTMLButtonElement>("[data-theme-bascule]");
 
 function afficherTheme() {
@@ -28,16 +33,60 @@ const boutonMenu = document.querySelector<HTMLButtonElement>("[data-menu-bascule
 const fermerMenu = () => {
   menu?.classList.add("hidden");
   boutonMenu?.setAttribute("aria-expanded", "false");
-  boutonMenu?.setAttribute("aria-label", "Ouvrir le menu de navigation");
+  boutonMenu?.setAttribute("aria-label", T.ouvrirMenu);
 };
 boutonMenu?.addEventListener("click", () => {
   const ouvert = menu?.classList.toggle("hidden") === false;
   boutonMenu.setAttribute("aria-expanded", String(ouvert));
-  boutonMenu.setAttribute("aria-label", ouvert ? "Fermer le menu" : "Ouvrir le menu de navigation");
+  boutonMenu.setAttribute("aria-label", ouvert ? T.fermerMenu : T.ouvrirMenu);
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") fermerMenu();
 });
+
+// ── Sélecteur de langue (LanguageSwitcher de kayzen-lyon.com) ──────────────────
+// Flèches haut et bas dans la liste, Échap ferme et rend le focus, clic dehors ferme.
+const zoneLangue = document.querySelector<HTMLElement>("[data-langue]");
+const boutonLangue = zoneLangue?.querySelector<HTMLButtonElement>("button");
+const menuLangue = document.getElementById("menu-langue");
+const choixLangue = () => Array.from(menuLangue?.querySelectorAll<HTMLAnchorElement>("[role='menuitem']") ?? []);
+function ouvrirLangue(ouvert: boolean, rendreFocus = false) {
+  if (!menuLangue || !boutonLangue) return;
+  menuLangue.hidden = !ouvert;
+  boutonLangue.setAttribute("aria-expanded", String(ouvert));
+  if (ouvert) choixLangue()[0]?.focus();
+  else if (rendreFocus) boutonLangue.focus();
+}
+boutonLangue?.addEventListener("click", () => ouvrirLangue(menuLangue?.hidden ?? false));
+zoneLangue?.addEventListener("keydown", (e) => {
+  if (!menuLangue || menuLangue.hidden) return;
+  if (e.key === "Escape") {
+    ouvrirLangue(false, true);
+    return;
+  }
+  if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+  e.preventDefault();
+  const items = choixLangue();
+  const i = items.indexOf(document.activeElement as HTMLAnchorElement);
+  items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length]?.focus();
+});
+zoneLangue?.addEventListener("focusout", (e) => {
+  const suivant = e.relatedTarget as Node | null;
+  if (suivant && !zoneLangue.contains(suivant)) ouvrirLangue(false);
+});
+document.addEventListener("mousedown", (e) => {
+  if (zoneLangue && !zoneLangue.contains(e.target as Node)) ouvrirLangue(false);
+});
+// Le choix fait ici vaut aussi pour le tableau de bord (même clé que dashboard/src/i18n.ts).
+for (const a of choixLangue()) {
+  a.addEventListener("click", () => {
+    try {
+      localStorage.setItem("sillage-langue", a.dataset.langueChoix ?? "fr");
+    } catch {
+      /* stockage indisponible : le lien suffit */
+    }
+  });
+}
 
 for (const lien of document.querySelectorAll<HTMLAnchorElement>("[data-nav]")) {
   if (location.pathname.startsWith(new URL(lien.href).pathname)) {
@@ -65,7 +114,7 @@ type A11y = { fontSize: number; highContrast: boolean; dyslexicFont: boolean; ol
 const CLE_A11Y = "sillage-a11y";
 const A11Y_DEFAUT: A11y = { fontSize: 0, highContrast: false, dyslexicFont: false, oled: false };
 const TAILLES = ["100%", "112%", "125%"];
-const LIBELLES_TAILLE = ["Normal", "Grand", "Très grand"];
+const LIBELLES_TAILLE = T.tailles;
 function lireA11y(): A11y {
   try {
     return { ...A11Y_DEFAUT, ...JSON.parse(localStorage.getItem(CLE_A11Y) ?? "{}") };
@@ -169,7 +218,7 @@ for (const b of document.querySelectorAll<HTMLButtonElement>("[data-copier]")) {
     if (!cible) return;
     await navigator.clipboard.writeText(cible.textContent ?? "");
     const avant = b.textContent;
-    b.textContent = "Copié";
+    b.textContent = T.copie;
     setTimeout(() => (b.textContent = avant), 1600);
   });
 }
@@ -181,8 +230,8 @@ type Balise = { refuse: boolean; refuser: () => void; accepter: () => void };
 const balise = () => (window as unknown as { sillage?: Balise }).sillage;
 function afficherRefus() {
   const refuse = !!balise()?.refuse;
-  if (etat) etat.textContent = refuse ? "Vous avez refusé les statistiques de fréquentation sur ce navigateur." : "Les statistiques de fréquentation sont actives sur ce navigateur.";
-  if (boutonRefus) boutonRefus.textContent = refuse ? "Accepter de nouveau les statistiques" : "Refuser les statistiques de fréquentation";
+  if (etat) etat.textContent = refuse ? T.refuse : T.actif;
+  if (boutonRefus) boutonRefus.textContent = refuse ? T.accepter : T.refuser;
 }
 boutonRefus?.addEventListener("click", () => {
   const b = balise();

@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { sansDebordement, sansViolation, theme } from "./outils";
 
 const PAGES = ["/", "/fonctionnalites/", "/tarifs/", "/installation/", "/confidentialite/", "/mentions-legales/", "/accessibilite/", "/licence/"];
+const PAGES_EN = ["/en/", "/en/features/", "/en/pricing/", "/en/installation/", "/en/privacy/", "/en/legal-notice/", "/en/accessibility/", "/en/license/"];
 
 for (const chemin of PAGES) {
   test(`page ${chemin} : métadonnées, un seul h1, aucune violation axe (clair et sombre)`, async ({ page }) => {
@@ -17,6 +18,44 @@ for (const chemin of PAGES) {
     await sansViolation(page, `${chemin} sombre`);
   });
 }
+
+for (const [i, chemin] of PAGES_EN.entries()) {
+  test(`page anglaise ${chemin} : langue, hreflang réciproques, aucune violation axe`, async ({ page }) => {
+    await page.goto(chemin);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("h1")).toHaveCount(1);
+    const base = "https://sillage.kayzen-lyon.com";
+    expect(await page.locator('link[rel="alternate"][hreflang="fr"]').getAttribute("href")).toBe(base + PAGES[i]);
+    expect(await page.locator('link[rel="alternate"][hreflang="en"]').getAttribute("href")).toBe(base + chemin);
+    expect(await page.locator('meta[property="og:locale"]').getAttribute("content")).toBe("en_GB");
+    await expect(page.getByRole("link", { name: "Legal notice" })).toBeVisible();
+    // Aucun texte français oublié dans les morceaux communs.
+    expect(await page.locator("body").innerText()).not.toMatch(/Fonctionnalités|Mentions légales|Confidentialité/);
+    await sansViolation(page, `${chemin} clair`);
+    await theme(page, true);
+    await sansViolation(page, `${chemin} sombre`);
+  });
+}
+
+test("sélecteur de langue de KAYZEN : drapeau, endonymes, clavier, page équivalente", async ({ page }) => {
+  await page.goto("/tarifs/");
+  await page.getByRole("button", { name: "Langue : Français" }).click();
+  const menu = page.getByRole("menu", { name: "Choisir la langue" });
+  await expect(menu.getByRole("menuitem", { name: "Français" })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(menu.getByRole("menuitem", { name: "English" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(page.getByRole("button", { name: "Langue : Français" })).toBeFocused();
+  await page.getByRole("button", { name: "Langue : Français" }).click();
+  await menu.getByRole("menuitem", { name: "English" }).click();
+  await expect(page).toHaveURL(/\/en\/pricing\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Pricing");
+  expect(await page.evaluate(() => localStorage.getItem("sillage-langue"))).toBe("en");
+  await page.getByRole("button", { name: "Language: English" }).click();
+  await page.getByRole("menu", { name: "Choose a language" }).getByRole("menuitem", { name: "Français" }).click();
+  await expect(page).toHaveURL(/\/tarifs\/$/);
+});
 
 test("aucun cookie n'est déposé par le site", async ({ page, context }) => {
   await page.goto("/");

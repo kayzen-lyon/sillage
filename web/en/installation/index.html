@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<!--#include head-->
+    <title>Install Sillage on Cloudflare: step-by-step guide</title>
+    <meta name="description" content="Deploy Sillage on your free Cloudflare account in ten minutes: D1 database, Worker, password and tracking script." />
+    <link rel="canonical" href="https://sillage.kayzen-lyon.com/en/installation/" />
+  </head>
+  <body>
+<!--#include header-en-->
+    <main id="contenu" class="pt-20">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+        <h1 class="text-4xl font-bold text-navy sm:text-5xl">Installation</h1>
+        <p class="mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">Sillage runs on your own Cloudflare account. You need a free account, Node.js 20 or later, and about ten minutes.</p>
+
+        <div class="mt-12 grid gap-12 lg:grid-cols-[220px_1fr]">
+          <nav aria-label="Contents" class="hidden lg:block">
+            <ul class="sticky top-24 space-y-2 text-sm">
+              <li><a class="text-muted-foreground hover:text-foreground" href="#deployer">Deploy</a></li>
+              <li><a class="text-muted-foreground hover:text-foreground" href="#balise">Add the script</a></li>
+              <li><a class="text-muted-foreground hover:text-foreground" href="#options">Options</a></li>
+              <li><a class="text-muted-foreground hover:text-foreground" href="#mise-a-jour">Upgrade from 1.0</a></li>
+              <li><a class="text-muted-foreground hover:text-foreground" href="#limites">Free plan limits</a></li>
+            </ul>
+          </nav>
+          <div class="prose-sillage min-w-0">
+            <h2 id="deployer">Deploy</h2>
+            <p>Get the code and install its dependencies:</p>
+            <pre><code>git clone https://github.com/kayzen-lyon/sillage.git
+cd sillage
+npm install
+npx wrangler login</code></pre>
+            <p>Create the database, then copy the identifier it prints (<code>database_id</code>) into <code>wrangler.jsonc</code>:</p>
+            <pre><code>npx wrangler d1 create sillage</code></pre>
+            <p>Still in <code>wrangler.jsonc</code>, replace <code>ALLOWED_SITES</code> with your domains, separated by commas (for example <code>www.my-site.com,my-site.com</code>). Only these sites can send visits.</p>
+            <p>Create the tables, choose the dashboard password, then deploy:</p>
+            <pre><code>npm run db:init
+npx wrangler secret put DASHBOARD_PASSWORD
+npm run deploy</code></pre>
+            <p>Wrangler prints the Worker's address, such as <code>https://sillage.your-account.workers.dev</code>. The dashboard is at <code>/app/</code> on that Worker. You can also give it a subdomain of your own in <code>wrangler.jsonc</code> (the <code>routes</code> section, with <code>custom_domain</code>).</p>
+
+            <h2 id="balise">Add the script</h2>
+            <p>Paste this line in the head (<code>&lt;head&gt;</code>) of every page, replacing the address with your Worker's:</p>
+            <div class="relative">
+              <pre><code id="extrait-balise">&lt;script defer src="https://sillage.your-account.workers.dev/s.js"&gt;&lt;/script&gt;</code></pre>
+              <button type="button" class="bouton-bord absolute right-2 top-2 min-h-[36px] px-3 text-xs" data-copier="extrait-balise">Copy</button>
+            </div>
+            <p>The script weighs under 2 KB compressed. It sends nothing if the browser sends the Global Privacy Control signal, or if the visitor has opted out (<code>sillage.refuser()</code>). Adding <code>?sillage=exclure</code> to an address on your site excludes your own device.</p>
+
+            <h2 id="options">Options</h2>
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Options, scrollable table"><table>
+              <thead><tr><th scope="col">Setting</th><th scope="col">Effect</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-sillage="name"</code></td><td>On a button or link: counts a goal on every click. In JavaScript: <code>sillage.objectif("name")</code>.</td></tr>
+                <tr><td><code>/v.js</code></td><td>Optional second script: measures LCP, INP and CLS (Web Vitals), with no link to the visitor.</td></tr>
+                <tr><td><code>PUBLIC_SITES</code></td><td>Sites whose statistics can be read without signing in, like a demo. Never the companies, the log or the export.</td></tr>
+                <tr><td><code>SITE_PASSWORDS</code></td><td>JSON secret <code>{"www.a.com": "password"}</code>: access limited to a single site, for a client.</td></tr>
+                <tr><td><code>ENTREPRISES</code></td><td>"1" turns on company recognition. Read the <a href="/en/privacy/">privacy</a> page first.</td></tr>
+                <tr><td><code>HIT_KEY</code></td><td>Secret that lets your server report AI crawlers on <code>/api/hit</code>.</td></tr>
+                <tr><td><code>RETENTION_MONTHS</code></td><td>Retention of raw page views, 13 months by default. Daily totals are kept for 25 months.</td></tr>
+                <tr><td><code>MARQUE_NOM, MARQUE_LOGO</code></td><td>White label. A site's dashboard already shows that site's icon and name, read from the site itself. These two settings set the branding of the "All sites" view (logo served by your Worker, path starting with <code>/</code>).</td></tr>
+                <tr><td><code>DEMO_SITE</code></td><td>Name of a demo site (also add it to <code>ALLOWED_SITES</code> and <code>PUBLIC_SITES</code>) fed with fictitious visits every 15 minutes, to show the dashboard without exposing real data.</td></tr>
+              </tbody>
+            </table></div>
+
+            <h2 id="mise-a-jour">Upgrade from 1.0</h2>
+            <p>Get the new version, add the aggregate tables, then redeploy:</p>
+            <pre><code>git pull
+npm install
+npx wrangler d1 execute sillage --remote --file worker/migrations/0005-v2.0.sql
+npm run deploy</code></pre>
+            <p>In <code>wrangler.jsonc</code>, the <code>triggers</code> section must contain both scheduled tasks: <code>"*/15 * * * *"</code> (totals) and <code>"17 4 * * *"</code> (purge). Past days are caught up automatically, a few days on each run.</p>
+
+            <h2 id="limites">Free plan limits</h2>
+            <p>Cloudflare's free plan allows 100,000 Worker requests a day, and 100,000 rows written and 5 million rows read a day on D1. In practice, Sillage handles about <strong>20,000 page views a day</strong> across all your sites. Beyond that, Cloudflare's paid plan (Workers Paid) takes over; Sillage itself stays free.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+<!--#include footer-en-->
+  </body>
+</html>

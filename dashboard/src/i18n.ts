@@ -10,6 +10,9 @@ const CLE = "sillage-langue";
 i18n.load({ fr, en });
 
 export function langueInitiale(): Langue {
+  // Lien venu des pages anglaises du site (/app/?lang=en) : la langue de la page lue l'emporte.
+  const demande = new URLSearchParams(location.search).get("lang");
+  if (demande === "fr" || demande === "en") return demande;
   try {
     const choix = localStorage.getItem(CLE);
     if (choix === "fr" || choix === "en") return choix;
