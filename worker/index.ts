@@ -28,6 +28,7 @@ import { enregistrer, lireMessage } from "./contact";
 import { verifierTotp } from "./totp";
 import { autourDe, entonnoir, heures, lecture, lireEtapes, sorties } from "./parcours";
 import { surveiller } from "./surveillance";
+import { adresseExclue, masquerPage, pageExclue } from "./protection";
 import { lireObjectif, origines, resultat, revenus, type Objectif } from "./objectifs";
 import { composerVue, contributions, expliquer, quota, resumer as resumerIA, type Langue } from "./ia";
 import { alimenterDemo } from "./demo";
@@ -82,6 +83,10 @@ export interface Env {
   TOTP_SECRET?: string;
   /** Webhook HTTPS (Slack, Discord, Teams…) des alertes de chute, de pic, de site muet et du rapport du lundi. */
   SURVEILLANCE_WEBHOOK?: string;
+  /** Pages jamais mesurées, séparées par des virgules (« * » final pour un préfixe). */
+  EXCLURE_PAGES?: string;
+  /** Adresses IP (ou débuts d'adresse « 203.0.113. ») jamais mesurées : vos propres appareils. */
+  EXCLURE_IP?: string;
 }
 
 /** Préfixe normalisé (« /visites ») ou chaîne vide. */
@@ -191,8 +196,11 @@ async function collecter(request: Request, env: Env, ctx: ExecutionContext): Pro
   } catch {
     return new Response(null, { status: 400 });
   }
-  const page = texte(corps.p, 200);
-  if (!page || !page.startsWith("/")) return new Response(null, { status: 400 });
+  const brute = texte(corps.p, 200);
+  if (!brute || !brute.startsWith("/")) return new Response(null, { status: 400 });
+  // Pages exclues et appareils de l'éditeur : rien n'est enregistré.
+  if (pageExclue(brute, env.EXCLURE_PAGES) || adresseExclue(request.headers.get("cf-connecting-ip"), env.EXCLURE_IP)) return new Response(null, { status: 204 });
+  const page = masquerPage(brute);
 
   const db = env.DB;
   const ua = request.headers.get("user-agent") ?? "";
