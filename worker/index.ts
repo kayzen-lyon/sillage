@@ -17,6 +17,7 @@
 //   GET  /api/tendances   aujourd'hui contre la semaine dernière, anomalies, prévision
 //   GET  /api/compteur?site=   compteur public SVG (COMPTEUR_SITES)
 //   GET  /api/qualite?site=   disponibilité, domaine, pages analysées, vitesse, erreurs
+//   GET  /api/conformite, POST /api/conformite/conservation, POST /api/donnees/supprimer, GET /api/verifier?url=
 //   GET  /api/flux?site=&cle=, /api/flux/lien   flux RSS des faits marquants
 //   POST /api/ia/vue, /api/ia/resume, GET /api/ia/quota, /api/ia/journal   interface générative
 // Tout le reste (site, tableau de bord, balise /s.js) est servi depuis dist/.
@@ -38,6 +39,8 @@ import { comportementPage, lireClic, pagesAFriction } from "./comportement";
 import { tendances } from "./tendances";
 import { badge, faits, rss } from "./diffusion";
 import { analyserSites, hoteDe, lireQualite, verifierDisponibilite } from "./qualite";
+import { conservationEffective, journaliser, lireAudit, lireSuppression, paragraphe, registre, supprimer, type Configuration } from "./conformite";
+import { verifierPage } from "./verifier";
 import { lireObjectif, origines, resultat, revenus, type Objectif } from "./objectifs";
 import { composerVue, contributions, expliquer, quota, resumer as resumerIA, type Langue } from "./ia";
 import { alimenterDemo } from "./demo";
@@ -414,6 +417,7 @@ async function connecter(request: Request, env: Env): Promise<Response> {
   for (const [site, mot] of sites) if (!acces && (await egaux(motDePasse, mot.trim()))) acces = site;
   if (!motDePasse || !acces) {
     await env.DB.prepare("INSERT INTO echecs DEFAULT VALUES").run();
+    await journaliser(env.DB, "connexion refusée", "mot de passe incorrect");
     return json({ erreur: "Mot de passe incorrect." }, 401);
   }
   // Double vérification de l'administrateur (accès à tous les sites) quand TOTP_SECRET est posé.
@@ -424,10 +428,12 @@ async function connecter(request: Request, env: Env): Promise<Response> {
     const dernier = await env.DB.prepare("SELECT valeur FROM etat WHERE cle = 'totp:dernier'").first<{ valeur: string }>();
     if (pas === null || (dernier && Number(dernier.valeur) >= pas)) {
       await env.DB.prepare("INSERT INTO echecs DEFAULT VALUES").run();
+      await journaliser(env.DB, "connexion refusée", "code de double vérification incorrect");
       return json({ erreur: "Code de vérification incorrect ou déjà utilisé.", deuxiemeEtape: true }, 401);
     }
     await env.DB.prepare("INSERT INTO etat (cle, valeur) VALUES ('totp:dernier', ?) ON CONFLICT(cle) DO UPDATE SET valeur = excluded.valeur").bind(String(pas)).run();
   }
+  await journaliser(env.DB, "connexion", acces === TOUS ? "administrateur (tous les sites)" : `accès au site ${acces}`);
   const expiration = String(Date.now() + SESSION_JOURS * 86400_000);
   const code = b64url(acces);
   const jeton = `${expiration}.${code}.${await signer(`${expiration}.${code}`, env)}`;
@@ -853,6 +859,80 @@ app.get("/api/flux", async (c) => {
   return new Response(rss(site, faits(site, serie, hier, lien), lien), { headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "private, max-age=3600", "x-robots-tag": "noindex" } });
 });
 
+/** Configuration réelle, pour le registre et le paragraphe de confidentialité. */
+async function configuration(env: Env, sites: string[]): Promise<Configuration> {
+  const marques = sites.map(() => "?").join(", ");
+  const types = async (sql: string) => !!(await env.DB.prepare(sql.replace("%s", marques)).bind(...sites).first());
+  return {
+    conservation: await conservationEffective(env.DB, conservation(env)),
+    entreprises: env.ENTREPRISES === "1",
+    contact: env.CONTACT === "1",
+    ia: env.IA === "1",
+    vitesse: sites.length > 0 && (await types("SELECT 1 FROM performances WHERE site IN (%s) LIMIT 1")),
+    comportement: sites.length > 0 && (await types("SELECT 1 FROM evenements WHERE site IN (%s) AND type = 'clic' LIMIT 1")),
+    exclusions: true,
+  };
+}
+
+// Conformité : registre, paragraphe de confidentialité (fr, en), réglages ; journal pour l'administrateur.
+app.get("/api/conformite", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const cfg = await configuration(c.env, l.sites);
+  const admin = l.connecte && l.acces === TOUS;
+  return c.json({
+    configuration: cfg,
+    registre: { fr: registre(cfg, "fr"), en: registre(cfg, "en") },
+    paragraphe: { fr: paragraphe(cfg, "fr"), en: paragraphe(cfg, "en") },
+    modifiable: admin,
+    audit: admin ? await lireAudit(c.env.DB) : [],
+  });
+});
+
+app.post("/api/conformite/conservation", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l?.connecte || l.acces !== TOUS) return refus(c);
+  if (!memeOrigine(c.req.raw)) return new Response(null, { status: 403 });
+  const mois = Number(((await c.req.json().catch(() => ({}))) as { mois?: unknown }).mois);
+  if (!Number.isInteger(mois) || mois < 1 || mois > 25) return c.json({ erreur: "De 1 à 25 mois." }, 400);
+  await c.env.DB.prepare("INSERT INTO etat (cle, valeur) VALUES ('conservation', ?) ON CONFLICT (cle) DO UPDATE SET valeur = excluded.valeur").bind(String(mois)).run();
+  await journaliser(c.env.DB, "réglage", `durée de conservation : ${mois} mois`);
+  return c.json({ ok: true });
+});
+
+app.post("/api/donnees/supprimer", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l?.connecte || l.acces !== TOUS) return refus(c);
+  if (!memeOrigine(c.req.raw)) return new Response(null, { status: 403 });
+  const d = lireSuppression(await c.req.json().catch(() => null), l.sites);
+  if (typeof d === "string") return c.json({ erreur: d }, 400);
+  const lignes = await supprimer(c.env.DB, d);
+  await journaliser(c.env.DB, "suppression", `${d.site}, du ${d.de} au ${d.a}${d.page ? `, page ${d.page}` : ""} : ${lignes} lignes`);
+  return c.json({ lignes });
+});
+
+// Vérificateur d'installation : la balise est-elle bien posée sur cette page du site ?
+app.get("/api/verifier", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l?.connecte) return refus(c);
+  let url: URL;
+  try {
+    url = new URL(c.req.query("url") ?? "");
+  } catch {
+    return c.json({ erreur: "Adresse invalide." }, 400);
+  }
+  if (url.protocol !== "https:" || !l.sites.includes(url.host.toLowerCase())) return c.json({ erreur: "Adresse en https d'un de vos sites seulement." }, 400);
+  let rep: Response;
+  try {
+    rep = await fetch(url.href, { headers: { "user-agent": "Sillage-verification (+https://sillage.kayzen-lyon.com)" }, redirect: "follow", signal: AbortSignal.timeout(8000) });
+  } catch {
+    return c.json({ erreur: "Page injoignable." }, 502);
+  }
+  const html = (await rep.text()).slice(0, 2_000_000);
+  const cookies = (rep.headers as Headers & { getSetCookie?: () => string[] }).getSetCookie?.() ?? [];
+  return c.json(verifierPage(html, rep.status, cookies, rep.url || url.href, new URL(c.req.url).host, prefixe(c.env)));
+});
+
 // Qualité du site : disponibilité, échéance du domaine, pages analysées, vitesse, erreurs.
 app.get("/api/qualite", async (c) => {
   const l = await lecteur(c.req.raw, c.env);
@@ -1118,6 +1198,7 @@ app.get("/api/export", async (c) => {
   )
     .bind(...w.valeurs)
     .all<Record<string, unknown>>();
+  await journaliser(c.env.DB, "export", `${r.sites.join(", ")}, du ${r.de} au ${r.a} : ${results.length} lignes`);
   const entete = ["date_utc", "site", "page", "ville", "pays", "reseau", "type_reseau", "appareil", "navigateur", "provenance", "campagne", "visiteur_du_jour", "lecture_s", "defilement_pct", "entreprise", "siren", "naf"];
   const lignes = results.map((p) => {
     const ok = p.statut === "entreprise";
@@ -1168,7 +1249,7 @@ app.all("*", (c) => c.env.ASSETS.fetch(c.req.raw));
 /* ── Purge quotidienne ─────────────────────────────────────────────────── */
 
 export async function purger(env: Env): Promise<void> {
-  const age = `-${conservation(env)} months`;
+  const age = `-${await conservationEffective(env.DB, conservation(env))} months`;
   await env.DB.prepare("DELETE FROM visites WHERE date < datetime('now', ?)").bind(age).run();
   await env.DB.prepare("DELETE FROM evenements WHERE date < datetime('now', ?)").bind(age).run();
   await env.DB.prepare("DELETE FROM robots_ia WHERE date < datetime('now', ?)").bind(age).run();
@@ -1185,6 +1266,7 @@ export async function purger(env: Env): Promise<void> {
   await env.DB.prepare("DELETE FROM ia_journal WHERE date < datetime('now', '-90 days')").run();
   await env.DB.prepare("DELETE FROM messages WHERE date < datetime('now', '-3 years')").run();
   await env.DB.prepare("DELETE FROM disponibilite WHERE date < datetime('now', '-90 days')").run();
+  await env.DB.prepare("DELETE FROM audit WHERE date < datetime('now', '-1 year')").run();
 }
 
 /** Sites vérifiés par la surveillance de qualité, avec l'hôte réellement interrogé. */

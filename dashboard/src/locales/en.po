@@ -87,6 +87,11 @@ msgstr "{0} images without alternative text"
 msgid "{0} Ko de HTML"
 msgstr "{0} KB of HTML"
 
+#. placeholder {0}: String(r.lignes)
+#: dashboard/src/ecrans/Conformite.tsx:153
+msgid "{0} lignes effacées."
+msgstr "{0} rows erased."
+
 #. placeholder {0}: pourcent(1 - e.visiteurs / avant)
 #: dashboard/src/ecrans/Parcours.tsx:96
 msgid "{0} perdus depuis l'étape précédente"
@@ -202,6 +207,10 @@ msgstr "{largeur} across, around {hauteur} px (first screen)"
 msgid "à améliorer"
 msgstr "needs improvement"
 
+#: dashboard/src/ecrans/Conformite.tsx:90
+msgid "À corriger :"
+msgstr "To fix:"
+
 #. placeholder {0}: libelles[c.id] ?? c.id
 #: dashboard/src/ecrans/Qualite.tsx:153
 msgid "À corriger : {0}"
@@ -235,7 +244,7 @@ msgstr "Direct or unknown"
 
 #: dashboard/src/composants/Accessibilite.tsx:96
 #: dashboard/src/composants/Accessibilite.tsx:99
-#: dashboard/src/Coque.tsx:253
+#: dashboard/src/Coque.tsx:254
 msgid "Accessibilité"
 msgstr "Accessibility"
 
@@ -248,6 +257,10 @@ msgstr "Purchase"
 #: dashboard/src/ecrans/Objectifs.tsx:309
 msgid "Achats"
 msgstr "Purchases"
+
+#: dashboard/src/ecrans/Conformite.tsx:305
+msgid "Action"
+msgstr "Action"
 
 #: dashboard/src/ecrans/Synthese.tsx:110
 msgid "Actions des visiteurs"
@@ -266,6 +279,7 @@ msgstr "Industry"
 msgid "Adresse canonique déclarée"
 msgstr "Canonical address declared"
 
+#: dashboard/src/ecrans/Conformite.tsx:101
 #: dashboard/src/ecrans/Objectifs.tsx:218
 msgid "Adresse de la page"
 msgstr "Page address"
@@ -312,6 +326,10 @@ msgstr "Add a note"
 msgid "Ajoutez ?sillage=exclure à une adresse de votre site pour ne pas compter vos propres visites."
 msgstr "Add ?sillage=exclure to any URL of your site to stop counting your own visits."
 
+#: dashboard/src/ecrans/Conformite.tsx:115
+msgid "Ajoutez defer à la balise pour ne pas ralentir la page"
+msgstr "Add defer to the tag so it does not slow the page down"
+
 #: dashboard/src/composants/Filtres.tsx:184
 msgid "Ajoutez des filtres pour pouvoir les enregistrer en segment."
 msgstr "Add filters to be able to save them as a segment."
@@ -329,7 +347,7 @@ msgstr "Add utm_source, utm_medium and utm_campaign to your links."
 msgid "Aller à"
 msgstr "Go to"
 
-#: dashboard/src/Coque.tsx:148
+#: dashboard/src/Coque.tsx:149
 msgid "Aller au contenu"
 msgstr "Skip to content"
 
@@ -348,6 +366,7 @@ msgstr "Check now"
 
 #: dashboard/src/composants/Commandes.tsx:101
 #: dashboard/src/composants/Filtres.tsx:111
+#: dashboard/src/ecrans/Conformite.tsx:234
 msgid "Annuler"
 msgstr "Cancel"
 
@@ -377,6 +396,7 @@ msgid "Atteint quand le visiteur…"
 msgstr "Reached when the visitor…"
 
 #: dashboard/src/composants/Commandes.tsx:94
+#: dashboard/src/ecrans/Conformite.tsx:204
 msgid "Au"
 msgstr "To"
 
@@ -420,6 +440,10 @@ msgstr "No internal link followed."
 msgid "Aucun message pour le moment"
 msgstr "No messages yet"
 
+#: dashboard/src/ecrans/Conformite.tsx:117
+msgid "Aucun module facultatif (c.js, v.js)"
+msgstr "No optional module (c.js, v.js)"
+
 #: dashboard/src/ecrans/Synthese.tsx:346
 msgid "Aucun navigateur"
 msgstr "No browser"
@@ -439,6 +463,10 @@ msgstr "No AI crawler in this period"
 #: dashboard/src/ecrans/Synthese.tsx:347
 msgid "Aucun système"
 msgstr "No operating system"
+
+#: dashboard/src/ecrans/Conformite.tsx:297
+msgid "Aucune action enregistrée pour le moment."
+msgstr "No action recorded yet."
 
 #: dashboard/src/ecrans/Synthese.tsx:116
 msgid "Aucune action sur la période"
@@ -534,9 +562,22 @@ msgstr "Today"
 msgid "Autre"
 msgstr "Other"
 
+#. placeholder {0}: res.traceurs.join(", ")
+#: dashboard/src/ecrans/Conformite.tsx:121
+msgid "Autres traceurs chargés, qui demandent en général un consentement : {0}"
+msgstr "Other trackers loaded, which usually require consent: {0}"
+
 #: dashboard/src/ecrans/Parcours.tsx:131
 msgid "Avant et après une page"
 msgstr "Before and after a page"
+
+#: dashboard/src/ecrans/Conformite.tsx:113
+msgid "Balise Sillage absente de cette page"
+msgstr "Sillage tag missing from this page"
+
+#: dashboard/src/ecrans/Conformite.tsx:113
+msgid "Balise Sillage trouvée"
+msgstr "Sillage tag found"
 
 #: dashboard/src/ecrans/Synthese.tsx:234
 msgid "bon"
@@ -605,6 +646,10 @@ msgstr "Every day, up to six pages from the sitemap are checked: SEO, image acce
 #: dashboard/src/ecrans/Assistant.tsx:53
 msgid "Chaque point est un jour. En pointillés, la période précédente de même durée quand la comparaison est demandée."
 msgstr "Each point is a day. Dotted: the previous period of the same length, when comparison is requested."
+
+#: dashboard/src/ecrans/Conformite.tsx:115
+msgid "Chargement différé (defer) : la page n'est pas ralentie"
+msgstr "Deferred loading (defer): the page is not slowed down"
 
 #: dashboard/src/ecrans/Objectifs.tsx:281
 #: dashboard/src/ecrans/Objectifs.tsx:310
@@ -761,11 +806,16 @@ msgstr "Public counter"
 msgid "Condition"
 msgstr "Condition"
 
-#: dashboard/src/Coque.tsx:250
+#: dashboard/src/Coque.tsx:251
 msgid "Confidentialité"
 msgstr "Privacy"
 
-#: dashboard/src/Coque.tsx:178
+#: dashboard/src/Coque.tsx:138
+#: dashboard/src/ecrans/Conformite.tsx:258
+msgid "Conformité"
+msgstr "Compliance"
+
+#: dashboard/src/Coque.tsx:179
 #: dashboard/src/ecrans/Autres.tsx:354
 msgid "Connexion"
 msgstr "Sign in"
@@ -795,7 +845,13 @@ msgstr "against {0} last {jourSemaine} at the same time"
 msgid "Conversions"
 msgstr "Conversions"
 
+#. placeholder {0}: res.cookies.join(", ")
+#: dashboard/src/ecrans/Conformite.tsx:120
+msgid "Cookies déposés par la page elle-même (pas par Sillage) : {0}"
+msgstr "Cookies set by the page itself (not by Sillage): {0}"
+
 #: dashboard/src/ecrans/Autres.tsx:308
+#: dashboard/src/ecrans/Conformite.tsx:65
 #: dashboard/src/ecrans/Rapport.tsx:74
 msgid "Copié"
 msgstr "Copied"
@@ -821,6 +877,14 @@ msgstr "Copy the counter code"
 #: dashboard/src/ecrans/Assistant.tsx:542
 msgid "Copier le lien"
 msgstr "Copy link"
+
+#: dashboard/src/ecrans/Conformite.tsx:65
+msgid "Copier le paragraphe"
+msgstr "Copy the paragraph"
+
+#: dashboard/src/ecrans/Conformite.tsx:90
+msgid "Correct :"
+msgstr "Correct:"
 
 #. placeholder {0}: libelle.toLowerCase()
 #. placeholder {1}: nombre(total)
@@ -864,6 +928,7 @@ msgstr "Which countries are my visitors in?"
 
 #: dashboard/src/composants/Notes.tsx:87
 #: dashboard/src/ecrans/Autres.tsx:251
+#: dashboard/src/ecrans/Conformite.tsx:304
 msgid "Date"
 msgstr "Date"
 
@@ -875,7 +940,7 @@ msgstr "Custom dates…"
 msgid "déclenche un événement"
 msgstr "triggers an event"
 
-#: dashboard/src/Coque.tsx:170
+#: dashboard/src/Coque.tsx:171
 msgid "Déconnexion"
 msgstr "Sign out"
 
@@ -888,12 +953,12 @@ msgstr "demo"
 #~ msgid "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 #~ msgstr "Demo: <0>{0}</0> is a sample website and its visits are fictitious, generated throughout the day. Sign in to see your own figures."
 
-#: dashboard/src/Coque.tsx:214
+#: dashboard/src/Coque.tsx:215
 msgid "Démonstration : vous explorez un <0>site d'exemple</0> dont toutes les visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 msgstr "Demo: you are exploring a <0>sample site</0> whose visits are all fictitious, generated throughout the day. Sign in to see your own figures."
 
 #. placeholder {0}: s.sites.join(", ")
-#: dashboard/src/Coque.tsx:221
+#: dashboard/src/Coque.tsx:222
 msgid "Démonstration publique : vous voyez les vraies visites de <0>{0}</0>. Les entreprises et le journal des visites ne sont jamais publics."
 msgstr "Public demo: you are seeing the real visits of <0>{0}</0>. Companies and the visit log are never public."
 
@@ -933,6 +998,10 @@ msgstr "Disabled for this site. Add it to the installation's COMPTEUR_SITES sett
 msgid "Description de 50 à 160 caractères"
 msgstr "Description of 50 to 160 characters"
 
+#: dashboard/src/ecrans/Conformite.tsx:306
+msgid "Détail"
+msgstr "Detail"
+
 #: dashboard/src/ecrans/Rapport.tsx:85
 msgid "Diffuser les chiffres"
 msgstr "Share the figures"
@@ -953,7 +1022,12 @@ msgstr "Uptime"
 msgid "Disponible en thème sombre"
 msgstr "Available in dark theme"
 
+#: dashboard/src/ecrans/Conformite.tsx:261
+msgid "Documents générés à partir de la configuration réelle de cette installation. Ils décrivent l'outil et ne remplacent pas l'avis d'un juriste ou de votre DPO."
+msgstr "Documents generated from this installation's actual configuration. They describe the tool and do not replace advice from a lawyer or your DPO."
+
 #: dashboard/src/composants/Commandes.tsx:90
+#: dashboard/src/ecrans/Conformite.tsx:200
 msgid "Du"
 msgstr "From"
 
@@ -962,6 +1036,14 @@ msgstr "From"
 #: dashboard/src/composants/ResumeSimple.tsx:35
 msgid "Du {0} au {1},"
 msgstr "From {0} to {1},"
+
+#: dashboard/src/ecrans/Conformite.tsx:162
+msgid "Durée de conservation"
+msgstr "Retention period"
+
+#: dashboard/src/ecrans/Conformite.tsx:143
+msgid "Durée enregistrée : elle s'applique à la prochaine purge, cette nuit."
+msgstr "Period saved: it applies at the next purge, tonight."
 
 #: dashboard/src/ecrans/Qualite.tsx:99
 msgid "Échéance pas encore lue dans le registre public."
@@ -988,6 +1070,14 @@ msgstr "Element clicked three times in a row."
 #: dashboard/src/ecrans/Comportement.tsx:252
 msgid "Élément d'apparence cliquable qui ne réagit pas."
 msgstr "Element that looks clickable but does not respond."
+
+#: dashboard/src/ecrans/Conformite.tsx:114
+msgid "Elle pointe vers cette installation"
+msgstr "It points to this installation"
+
+#: dashboard/src/ecrans/Conformite.tsx:114
+msgid "Elle pointe vers une autre adresse que cette installation"
+msgstr "It points to an address other than this installation"
 
 #: dashboard/src/ecrans/Autres.tsx:88
 msgid "Elle s'active avec la variable ENTREPRISES=1 du Worker. Lisez d'abord la page confidentialité : elle doit être mentionnée dans votre politique."
@@ -1024,8 +1114,13 @@ msgstr "up"
 msgid "En ligne"
 msgstr "Online"
 
+#: dashboard/src/ecrans/Conformite.tsx:146
+msgid "Enregistrement impossible."
+msgstr "Could not save."
+
 #: dashboard/src/composants/Filtres.tsx:179
 #: dashboard/src/ecrans/Assistant.tsx:530
+#: dashboard/src/ecrans/Conformite.tsx:169
 msgid "Enregistrer"
 msgstr "Save"
 
@@ -1045,7 +1140,7 @@ msgstr "Entry pages"
 msgid "Entreprise"
 msgstr "Company"
 
-#: dashboard/src/Coque.tsx:138
+#: dashboard/src/Coque.tsx:139
 #: dashboard/src/ecrans/Autres.tsx:80
 #: dashboard/src/ecrans/Autres.tsx:92
 msgid "Entreprises"
@@ -1137,6 +1232,10 @@ msgstr "Export as CSV"
 #: dashboard/src/composants/Panneau.tsx:113
 msgid "Fermer"
 msgstr "Close"
+
+#: dashboard/src/ecrans/Conformite.tsx:275
+msgid "Fiche du registre des traitements (article 30 du RGPD)"
+msgstr "Record of processing activities (GDPR article 30)"
 
 #: dashboard/src/composants/Filtres.tsx:108
 msgid "Filtrer"
@@ -1236,6 +1335,10 @@ msgstr "Print"
 msgid "Imprimer cette vue"
 msgstr "Print this view"
 
+#: dashboard/src/ecrans/Conformite.tsx:266
+msgid "Imprimer le dossier pour le DPO"
+msgstr "Print the file for the DPO"
+
 #: dashboard/src/ecrans/Rapport.tsx:160
 msgid "Imprimer ou enregistrer en PDF"
 msgstr "Print or save as PDF"
@@ -1260,7 +1363,7 @@ msgstr "Unknown"
 msgid "Injoignable"
 msgstr "Unreachable"
 
-#: dashboard/src/Coque.tsx:140
+#: dashboard/src/Coque.tsx:141
 msgid "Installer"
 msgstr "Install"
 
@@ -1278,9 +1381,14 @@ msgstr "Day"
 msgid "Jour le plus fréquenté de la période : {0}"
 msgstr "Busiest day of the period: {0}"
 
-#: dashboard/src/Coque.tsx:138
+#: dashboard/src/Coque.tsx:139
 msgid "Journal"
 msgstr "Log"
+
+#: dashboard/src/ecrans/Conformite.tsx:294
+#: dashboard/src/ecrans/Conformite.tsx:300
+msgid "Journal d'audit"
+msgstr "Audit log"
 
 #: dashboard/src/ecrans/Assistant.tsx:555
 msgid "Journal des questions"
@@ -1306,6 +1414,10 @@ msgstr "Unusual days"
 msgid "Jours inhabituels et bilan de chaque semaine, à suivre dans un lecteur de flux, sans connexion. L'adresse contient une clé : ne la publiez pas."
 msgstr "Unusual days and each week's summary, to follow in a feed reader without signing in. The address contains a key: do not publish it."
 
+#: dashboard/src/ecrans/Conformite.tsx:173
+msgid "La CNIL recommande 13 mois au plus pour les données brutes et 25 mois pour les statistiques. Les totaux par jour, sans empreinte, restent gardés 25 mois."
+msgstr "The CNIL recommends at most 13 months for raw data and 25 months for statistics. Daily totals, without hashes, are kept for 25 months."
+
 #: dashboard/src/composants/Commandes.tsx:98
 msgid "La date de début doit précéder la date de fin, et ni l'une ni l'autre ne peut être future."
 msgstr "The start date must come before the end date, and neither can be in the future."
@@ -1313,6 +1425,15 @@ msgstr "The start date must come before the end date, and neither can be in the 
 #: dashboard/src/composants/ResumeSimple.tsx:39
 msgid "La page la plus consultée est {premierePage}."
 msgstr "The most viewed page is {premierePage}."
+
+#: dashboard/src/ecrans/Conformite.tsx:120
+msgid "La page ne dépose aucun cookie à l'affichage."
+msgstr "The page sets no cookie when displayed."
+
+#. placeholder {0}: res.statut
+#: dashboard/src/ecrans/Conformite.tsx:112
+msgid "La page répond (code {0})"
+msgstr "The page responds (code {0})"
 
 #: dashboard/src/ecrans/Qualite.tsx:49
 msgid "La page répond (code 2xx)"
@@ -1405,6 +1526,14 @@ msgstr "Rows are ranked by visitors. The bar shows each row's share relative to 
 msgid "Les pages ouvertes ces 30 dernières minutes apparaîtront ici."
 msgstr "Pages opened in the last 30 minutes will appear here."
 
+#. placeholder {0}: sup.page
+#. placeholder {1}: sup.site
+#. placeholder {2}: sup.de
+#. placeholder {3}: sup.a
+#: dashboard/src/ecrans/Conformite.tsx:229
+msgid "Les pages vues, événements et mesures de {0} sur {1}, du {2} au {3}, seront effacés. Cette action ne peut pas être annulée."
+msgstr "Page views, events and measurements of {0} on {1}, from {2} to {3}, will be erased. This cannot be undone."
+
 #: dashboard/src/ecrans/Synthese.tsx:210
 msgid "Les passages de GPTBot, ClaudeBot, PerplexityBot et des autres sont comptés ici, jamais comme des visites."
 msgstr "Visits from GPTBot, ClaudeBot, PerplexityBot and others are counted here, never as visits."
@@ -1457,7 +1586,7 @@ msgstr "poor"
 msgid "Même période l'an dernier"
 msgstr "Same period last year"
 
-#: dashboard/src/Coque.tsx:256
+#: dashboard/src/Coque.tsx:257
 msgid "Mentions légales"
 msgstr "Legal notice"
 
@@ -1465,7 +1594,7 @@ msgstr "Legal notice"
 msgid "Message"
 msgstr "Message"
 
-#: dashboard/src/Coque.tsx:139
+#: dashboard/src/Coque.tsx:140
 #: dashboard/src/ecrans/Autres.tsx:178
 #: dashboard/src/ecrans/Autres.tsx:182
 #: dashboard/src/ecrans/Autres.tsx:188
@@ -1495,9 +1624,18 @@ msgstr "Mobile"
 msgid "Mobile en France"
 msgstr "Mobile in France"
 
+#: dashboard/src/ecrans/Conformite.tsx:118
+msgid "mode « avec consentement » actif"
+msgstr "“with consent” mode on"
+
 #: dashboard/src/composants/Outils.tsx:74
 msgid "Mode simplifié"
 msgstr "Simplified mode"
+
+#. placeholder {0}: res.modules.join(", ")
+#: dashboard/src/ecrans/Conformite.tsx:117
+msgid "Modules facultatifs présents : {0}"
+msgstr "Optional modules present: {0}"
 
 #: dashboard/src/ecrans/Autres.tsx:313
 msgid "Moins de 2 Ko compressée, aucun cookie, Global Privacy Control respecté."
@@ -1646,6 +1784,10 @@ msgstr "Page studied"
 msgid "Page introuvable"
 msgstr "Page not found"
 
+#: dashboard/src/ecrans/Conformite.tsx:208
+msgid "Page seulement (facultatif)"
+msgstr "Page only (optional)"
+
 #: dashboard/src/ecrans/Parcours.tsx:151
 msgid "Page vue juste après"
 msgstr "Page viewed right after"
@@ -1718,6 +1860,10 @@ msgstr "Pages being read now"
 msgid "Pages vues"
 msgstr "Pageviews"
 
+#: dashboard/src/ecrans/Conformite.tsx:165
+msgid "Pages vues et événements, en mois"
+msgstr "Page views and events, in months"
+
 #: dashboard/src/ecrans/Assistant.tsx:114
 msgid "Pages vues par jour"
 msgstr "Page views per day"
@@ -1754,6 +1900,10 @@ msgstr "By country"
 #: dashboard/src/ecrans/Synthese.tsx:384
 msgid "par semaine"
 msgstr "by week"
+
+#: dashboard/src/ecrans/Conformite.tsx:285
+msgid "Paragraphe pour votre politique de confidentialité"
+msgstr "Paragraph for your privacy policy"
 
 #: dashboard/src/Coque.tsx:132
 msgid "Parcours"
@@ -1818,6 +1968,15 @@ msgstr "Small business, hidden"
 #: dashboard/src/ecrans/Synthese.tsx:322
 msgid "Pic inhabituel : {0} visiteurs (habituellement {1})"
 msgstr "Unusual spike: {0} visitors (usually {1})"
+
+#: dashboard/src/ecrans/Conformite.tsx:288
+msgid "Placez-le avec le bouton d'opposition décrit dans la documentation (docs/confidentialite.md). L'autre langue s'obtient en changeant la langue de l'interface."
+msgstr "Place it with the opt-out button described in the documentation (docs/confidentialite.md). Switch the interface language to get the other language."
+
+#. placeholder {0}: langue === "fr" ? "anglaise" : "française"
+#: dashboard/src/ecrans/Conformite.tsx:284
+#~ msgid "Placez-le avec le bouton d'opposition décrit dans la documentation (docs/confidentialite.md). La version {0} s'obtient en changeant la langue de l'interface."
+#~ msgstr ""
 
 #: dashboard/src/ecrans/Assistant.tsx:55
 msgid "Plus un pays est foncé, plus il a envoyé de visiteurs. La liste des pays donne les mêmes chiffres."
@@ -2048,7 +2207,7 @@ msgstr "Unnamed"
 msgid "Se connecter"
 msgstr "Sign in"
 
-#: dashboard/src/Coque.tsx:188
+#: dashboard/src/Coque.tsx:189
 msgid "Sections du tableau de bord"
 msgstr "Dashboard sections"
 
@@ -2068,6 +2227,10 @@ msgstr "Sillage · Demo"
 #~ msgid "Sillage par KAYZEN, retour au site"
 #~ msgstr "Sillage by KAYZEN, back to the website"
 
+#: dashboard/src/ecrans/Conformite.tsx:98
+msgid "Sillage relit une page de votre site et dit si la balise est bien posée, quels cookies la page dépose elle-même et quels autres traceurs elle charge."
+msgstr "Sillage reads a page of your site and tells you whether the tag is correctly installed, which cookies the page itself sets and which other trackers it loads."
+
 #: dashboard/src/Coque.tsx:103
 #~ msgid "Sillage, retour au site"
 #~ msgstr "Sillage, back to the website"
@@ -2078,6 +2241,7 @@ msgstr "Conversion simulator"
 
 #: dashboard/src/composants/Commandes.tsx:45
 #: dashboard/src/composants/Notes.tsx:78
+#: dashboard/src/ecrans/Conformite.tsx:190
 #: dashboard/src/ecrans/Objectifs.tsx:191
 msgid "Site"
 msgstr "Site"
@@ -2109,6 +2273,26 @@ msgstr "Analytics"
 #: dashboard/src/ecrans/Rapport.tsx:166
 msgid "Statistiques de fréquentation"
 msgstr "Website statistics"
+
+#: dashboard/src/ecrans/Conformite.tsx:156
+msgid "Suppression impossible."
+msgstr "Could not delete."
+
+#: dashboard/src/ecrans/Conformite.tsx:237
+msgid "Supprimer"
+msgstr "Delete"
+
+#: dashboard/src/ecrans/Conformite.tsx:214
+msgid "Supprimer ces données"
+msgstr "Delete this data"
+
+#: dashboard/src/ecrans/Conformite.tsx:225
+msgid "Supprimer définitivement ?"
+msgstr "Delete permanently?"
+
+#: dashboard/src/ecrans/Conformite.tsx:181
+msgid "Supprimer des données"
+msgstr "Delete data"
 
 #. placeholder {0}: o.nom
 #: dashboard/src/ecrans/Objectifs.tsx:84
@@ -2242,6 +2426,13 @@ msgstr "Clear all"
 msgid "Tout le site"
 msgstr "Whole site"
 
+#. placeholder {0}: sup.site
+#. placeholder {1}: sup.de
+#. placeholder {2}: sup.a
+#: dashboard/src/ecrans/Conformite.tsx:230
+msgid "Toutes les données de {0} du {1} au {2} seront effacées, totaux par jour compris. Cette action ne peut pas être annulée."
+msgstr "All data of {0} from {1} to {2} will be erased, daily totals included. This cannot be undone."
+
 #: dashboard/src/ecrans/Qualite.tsx:55
 msgid "Toutes les images ont un texte alternatif"
 msgstr "All images have alternative text"
@@ -2300,9 +2491,25 @@ msgstr "Invalid value or monthly target."
 msgid "Ventes par produit"
 msgstr "Sales by product"
 
+#: dashboard/src/ecrans/Conformite.tsx:81
+msgid "Vérification impossible."
+msgstr "Check unavailable."
+
+#: dashboard/src/ecrans/Conformite.tsx:105
+msgid "Vérification…"
+msgstr "Checking…"
+
 #: dashboard/src/ecrans/Qualite.tsx:285
 msgid "Vérifications faites par Sillage lui-même, sans service tiers : le site répond-il, ses pages sont-elles bien construites, rapides et sans erreur ?"
 msgstr "Checks made by Sillage itself, with no third-party service: is the site up, are its pages well built, fast and error-free?"
+
+#: dashboard/src/ecrans/Conformite.tsx:105
+msgid "Vérifier"
+msgstr "Check"
+
+#: dashboard/src/ecrans/Conformite.tsx:96
+msgid "Vérifier l'installation"
+msgstr "Check the installation"
 
 #: dashboard/src/ecrans/Autres.tsx:437
 msgid "Vérifier le code"

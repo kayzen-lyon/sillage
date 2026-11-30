@@ -209,3 +209,10 @@ CREATE TABLE IF NOT EXISTS qualite_pages (
   langue TEXT,
   PRIMARY KEY (site, page)
 );
+
+CREATE TABLE IF NOT EXISTS audit (
+  id INTEGER PRIMARY KEY,
+  date TEXT NOT NULL DEFAULT (datetime('now')),
+  action TEXT NOT NULL,
+  detail TEXT NOT NULL
+);

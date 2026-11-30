@@ -355,3 +355,30 @@ test("qualité du site : disponibilité, pages, vitesse par appareil et erreurs,
   await page.waitForLoadState("networkidle");
   await sansViolation(page, "qualité");
 });
+
+test("conformité : registre et paragraphe en démonstration, réglages, suppression et journal une fois connecté", async ({ page }) => {
+  await page.goto("/app/conformite");
+  await expect(page.getByRole("heading", { name: "Conformité", level: 1 })).toBeVisible();
+  await expect(page.getByText("Fiche du registre des traitements (article 30 du RGPD)")).toBeVisible();
+  await expect(page.getByText("Statistiques de fréquentation sans cookie.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Journal d'audit" })).toHaveCount(0);
+  await sansViolation(page, "conformité (démonstration)");
+  await seConnecter(page);
+  await page.goto("/app/conformite");
+  await page.getByLabel("Pages vues et événements, en mois").fill("12");
+  await page.getByRole("button", { name: "Enregistrer" }).click();
+  await expect(page.getByRole("status").first()).toContainText("Durée enregistrée");
+  await page.getByLabel("Du", { exact: true }).fill("2020-01-01");
+  await page.getByLabel("Au", { exact: true }).fill("2020-01-02");
+  await page.getByRole("button", { name: "Supprimer ces données" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Supprimer", exact: true }).click();
+  await expect(page.getByText("0 lignes effacées.")).toBeVisible();
+  await page.reload();
+  const journal = page.getByRole("region", { name: "Journal d'audit" });
+  await expect(journal).toContainText("suppression");
+  await expect(journal).toContainText("réglage");
+  await expect(journal).toContainText("connexion");
+  await page.getByLabel("Pages vues et événements, en mois").fill("13");
+  await page.getByRole("button", { name: "Enregistrer" }).click();
+  await sansViolation(page, "conformité (administrateur)");
+});
