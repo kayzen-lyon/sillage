@@ -32,11 +32,13 @@ function Option({ id, children }: { id: string; children: ReactNode }) {
   );
 }
 
-export function ChoixSite({ sites }: { sites: string[] }) {
+export function ChoixSite({ sites, demo }: { sites: string[]; demo?: string }) {
   const { t } = useLingui();
   const r = useRecherche();
   const maj = useMaj();
-  if (sites.length <= 1) return <p className="truncate px-1 text-sm font-semibold text-foreground">{sites[0]}</p>;
+  // Le site de démonstration n'a pas d'adresse réelle : jamais affiché par son nom technique.
+  const nom = (s: string) => (s === demo ? t`Site d'exemple` : s);
+  if (sites.length <= 1) return <p className="truncate px-1 text-sm font-semibold text-foreground">{sites[0] ? nom(sites[0]) : null}</p>;
   return (
     <Select selectedKey={r.site ?? "*"} onSelectionChange={(k) => maj((s) => ({ ...s, site: k === "*" ? undefined : String(k) }))} className="min-w-0">
       <Label className="sr-only">{t`Site`}</Label>
@@ -49,7 +51,7 @@ export function ChoixSite({ sites }: { sites: string[] }) {
         <Option id="*">{t`Tous les sites`}</Option>
         {sites.map((s) => (
           <Option key={s} id={s}>
-            {s}
+            {nom(s)}
           </Option>
         ))}
       </Liste>

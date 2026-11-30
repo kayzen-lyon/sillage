@@ -20,7 +20,7 @@ msgstr "{libelle} per day"
 msgid "{nom} · Statistiques"
 msgstr "{nom} · Analytics"
 
-#: dashboard/src/composants/Commandes.tsx:122
+#: dashboard/src/composants/Commandes.tsx:124
 msgid "12 derniers mois"
 msgstr "Last 12 months"
 
@@ -29,15 +29,15 @@ msgstr "Last 12 months"
 msgid "200 dernières pages vues de la période"
 msgstr "Last 200 pageviews of the period"
 
-#: dashboard/src/composants/Commandes.tsx:120
+#: dashboard/src/composants/Commandes.tsx:122
 msgid "30 derniers jours"
 msgstr "Last 30 days"
 
-#: dashboard/src/composants/Commandes.tsx:119
+#: dashboard/src/composants/Commandes.tsx:121
 msgid "7 derniers jours"
 msgstr "Last 7 days"
 
-#: dashboard/src/composants/Commandes.tsx:121
+#: dashboard/src/composants/Commandes.tsx:123
 msgid "90 derniers jours"
 msgstr "Last 90 days"
 
@@ -67,7 +67,7 @@ msgstr "Visitor actions"
 msgid "Activité"
 msgstr "Industry"
 
-#: dashboard/src/composants/Commandes.tsx:101
+#: dashboard/src/composants/Commandes.tsx:103
 msgid "Afficher cette période"
 msgstr "Show this period"
 
@@ -91,7 +91,7 @@ msgstr "Add utm_source, utm_medium and utm_campaign to your links."
 msgid "Aller au contenu"
 msgstr "Skip to content"
 
-#: dashboard/src/composants/Commandes.tsx:98
+#: dashboard/src/composants/Commandes.tsx:100
 msgid "Annuler"
 msgstr "Cancel"
 
@@ -106,7 +106,7 @@ msgstr "Device"
 msgid "Appareils"
 msgstr "Devices"
 
-#: dashboard/src/composants/Commandes.tsx:91
+#: dashboard/src/composants/Commandes.tsx:93
 msgid "Au"
 msgstr "To"
 
@@ -178,7 +178,7 @@ msgstr "No visit in this period"
 msgid "Augmenter la taille du texte"
 msgstr "Increase text size"
 
-#: dashboard/src/composants/Commandes.tsx:117
+#: dashboard/src/composants/Commandes.tsx:119
 msgid "Aujourd'hui"
 msgstr "Today"
 
@@ -210,11 +210,11 @@ msgstr "Map of visitors by country. The same figures are in the Countries tab."
 msgid "Chiffres clés et courbe"
 msgstr "Key figures and chart"
 
-#: dashboard/src/composants/Commandes.tsx:74
+#: dashboard/src/composants/Commandes.tsx:76
 msgid "Choisir deux dates"
 msgstr "Pick two dates"
 
-#: dashboard/src/composants/Commandes.tsx:260
+#: dashboard/src/composants/Commandes.tsx:262
 msgid "Choisir la langue"
 msgstr "Choose language"
 
@@ -230,7 +230,7 @@ msgstr "Email click"
 msgid "Clic sur un téléphone"
 msgstr "Phone click"
 
-#: dashboard/src/composants/Commandes.tsx:163
+#: dashboard/src/composants/Commandes.tsx:165
 msgid "Comparer"
 msgstr "Compare"
 
@@ -273,7 +273,7 @@ msgstr "Chart of {0} per day: {1} over the period. Use the left and right arrows
 msgid "Date"
 msgstr "Date"
 
-#: dashboard/src/composants/Commandes.tsx:123
+#: dashboard/src/composants/Commandes.tsx:125
 msgid "Dates libres…"
 msgstr "Custom dates…"
 
@@ -283,8 +283,12 @@ msgstr "Sign out"
 
 #. placeholder {0}: s.sites.join(", ")
 #: dashboard/src/Coque.tsx:250
-msgid "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
-msgstr "Demo: <0>{0}</0> is a sample website and its visits are fictitious, generated throughout the day. Sign in to see your own figures."
+#~ msgid "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
+#~ msgstr "Demo: <0>{0}</0> is a sample website and its visits are fictitious, generated throughout the day. Sign in to see your own figures."
+
+#: dashboard/src/Coque.tsx:250
+msgid "Démonstration : vous explorez un <0>site d'exemple</0> dont toutes les visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
+msgstr "Demo: you are exploring a <0>sample site</0> whose visits are all fictitious, generated throughout the day. Sign in to see your own figures."
 
 #. placeholder {0}: s.sites.join(", ")
 #: dashboard/src/Coque.tsx:257
@@ -308,7 +312,7 @@ msgstr "Direct"
 msgid "Disponible en thème sombre"
 msgstr "Available in dark theme"
 
-#: dashboard/src/composants/Commandes.tsx:87
+#: dashboard/src/composants/Commandes.tsx:89
 msgid "Du"
 msgstr "From"
 
@@ -392,7 +396,7 @@ msgstr "Large"
 msgid "Guide complet d'installation"
 msgstr "Full installation guide"
 
-#: dashboard/src/composants/Commandes.tsx:118
+#: dashboard/src/composants/Commandes.tsx:120
 msgid "Hier"
 msgstr "Yesterday"
 
@@ -433,7 +437,7 @@ msgstr "Visit log"
 msgid "Jours"
 msgstr "Days"
 
-#: dashboard/src/composants/Commandes.tsx:95
+#: dashboard/src/composants/Commandes.tsx:97
 msgid "La date de début doit précéder la date de fin, et ni l'une ni l'autre ne peut être future."
 msgstr "The start date must come before the end date, and neither can be in the future."
 
@@ -446,7 +450,7 @@ msgstr "Company identification is turned off"
 #~ msgstr "Language"
 
 #. placeholder {0}: LANGUES[langue]
-#: dashboard/src/composants/Commandes.tsx:254
+#: dashboard/src/composants/Commandes.tsx:256
 msgid "Langue : {0}"
 msgstr "Language: {0}"
 
@@ -641,7 +645,7 @@ msgstr "No account? <0>See the public demo</0>."
 msgid "Pays"
 msgstr "Countries"
 
-#: dashboard/src/composants/Commandes.tsx:136
+#: dashboard/src/composants/Commandes.tsx:138
 msgid "Période"
 msgstr "Period"
 
@@ -745,9 +749,13 @@ msgstr "Sillage · Demo"
 #~ msgid "Sillage, retour au site"
 #~ msgstr "Sillage, back to the website"
 
-#: dashboard/src/composants/Commandes.tsx:42
+#: dashboard/src/composants/Commandes.tsx:44
 msgid "Site"
 msgstr "Site"
+
+#: dashboard/src/composants/Commandes.tsx:40
+msgid "Site d'exemple"
+msgstr "Sample site"
 
 #: dashboard/src/ecrans/Synthese.tsx:313
 msgid "Sources"
@@ -785,11 +793,11 @@ msgstr "Download"
 msgid "Temps réel"
 msgstr "Realtime"
 
-#: dashboard/src/composants/Commandes.tsx:187
+#: dashboard/src/composants/Commandes.tsx:189
 msgid "Thème sombre"
 msgstr "Dark theme"
 
-#: dashboard/src/composants/Commandes.tsx:49
+#: dashboard/src/composants/Commandes.tsx:51
 msgid "Tous les sites"
 msgstr "All sites"
 

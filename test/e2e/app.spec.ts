@@ -10,6 +10,9 @@ test.beforeAll(async ({ request }) => {
 test("démonstration publique : chiffres, courbe et panneaux sans connexion", async ({ page }) => {
   await page.goto("/app/");
   await expect(page.getByText("visites sont fictives")).toBeVisible();
+  // Le site de démonstration n'a pas d'adresse réelle : son nom technique n'apparaît jamais.
+  await expect(page.getByText("Site d'exemple").first()).toBeVisible();
+  await expect(page.locator("body")).not.toContainText("demo.sillage");
   await expect(page.getByRole("button", { name: /Visiteurs/ }).first()).toBeVisible();
   await expect(page.getByRole("img", { name: /Courbe des visiteurs/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Sources" })).toBeVisible();

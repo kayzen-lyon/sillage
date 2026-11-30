@@ -353,3 +353,20 @@ button:hover .link-grow::after, button:focus-visible .link-grow::after { transfo
 @media (prefers-reduced-motion: reduce) {
   .vcard-dialogue[open] .qr-card-enter { animation: none; }
 }
+
+/* ── Images : apparition douce et survols ─────────────────────────────────────
+   Apparition : site.ts pose .en-charge sur une image paresseuse pas encore reçue, puis
+   la retire au chargement. Sans JavaScript, l'image s'affiche normalement. */
+.vignette-cadre picture { display: contents; }
+.fondu { transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.fondu.en-charge { opacity: 0; filter: blur(12px) saturate(0.6); }
+/* Capture d'accueil : soulèvement de 4 px et ombre qui s'allonge, sans changer la mise en page. */
+.capture-cadre { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (hover: hover) {
+  .capture-cadre:hover { transform: translateY(-4px); box-shadow: 0 32px 64px -24px hsl(214 45% 18% / 0.32), 0 2px 6px hsl(214 45% 18% / 0.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fondu, .capture-cadre { transition: none; }
+  .fondu.en-charge { opacity: 1; filter: none; }
+  .capture-cadre:hover { transform: none; }
+}

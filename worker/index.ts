@@ -521,6 +521,7 @@ app.get("/api/session", async (c) => {
     entreprisesActives: l.connecte && c.env.ENTREPRISES === "1",
     publics: sitesPublics(c.env),
     fictif: !l.connecte && !!demo && l.sites.includes(demo),
+    ...(demo && l.sites.includes(demo) ? { demo } : {}),
     messages: l.connecte && l.acces === TOUS && c.env.CONTACT === "1",
   };
   return c.json(corps);

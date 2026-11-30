@@ -322,3 +322,13 @@ if (formulaire) {
     }
   });
 }
+
+// Apparition douce des images paresseuses (vignettes du pied de page) : floues et
+// transparentes tant qu'elles ne sont pas arrivées, nettes dès leur chargement.
+for (const image of document.querySelectorAll<HTMLImageElement>("img.fondu")) {
+  if (image.complete && image.naturalWidth) continue;
+  image.classList.add("en-charge");
+  const fin = () => image.classList.remove("en-charge");
+  image.addEventListener("load", fin, { once: true });
+  image.addEventListener("error", fin, { once: true });
+}

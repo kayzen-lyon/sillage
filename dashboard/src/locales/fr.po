@@ -20,7 +20,7 @@ msgstr "{libelle} par jour"
 msgid "{nom} · Statistiques"
 msgstr "{nom} · Statistiques"
 
-#: dashboard/src/composants/Commandes.tsx:122
+#: dashboard/src/composants/Commandes.tsx:124
 msgid "12 derniers mois"
 msgstr "12 derniers mois"
 
@@ -29,15 +29,15 @@ msgstr "12 derniers mois"
 msgid "200 dernières pages vues de la période"
 msgstr "200 dernières pages vues de la période"
 
-#: dashboard/src/composants/Commandes.tsx:120
+#: dashboard/src/composants/Commandes.tsx:122
 msgid "30 derniers jours"
 msgstr "30 derniers jours"
 
-#: dashboard/src/composants/Commandes.tsx:119
+#: dashboard/src/composants/Commandes.tsx:121
 msgid "7 derniers jours"
 msgstr "7 derniers jours"
 
-#: dashboard/src/composants/Commandes.tsx:121
+#: dashboard/src/composants/Commandes.tsx:123
 msgid "90 derniers jours"
 msgstr "90 derniers jours"
 
@@ -67,7 +67,7 @@ msgstr "Actions des visiteurs"
 msgid "Activité"
 msgstr "Activité"
 
-#: dashboard/src/composants/Commandes.tsx:101
+#: dashboard/src/composants/Commandes.tsx:103
 msgid "Afficher cette période"
 msgstr "Afficher cette période"
 
@@ -91,7 +91,7 @@ msgstr "Ajoutez utm_source, utm_medium et utm_campaign à vos liens."
 msgid "Aller au contenu"
 msgstr "Aller au contenu"
 
-#: dashboard/src/composants/Commandes.tsx:98
+#: dashboard/src/composants/Commandes.tsx:100
 msgid "Annuler"
 msgstr "Annuler"
 
@@ -106,7 +106,7 @@ msgstr "Appareil"
 msgid "Appareils"
 msgstr "Appareils"
 
-#: dashboard/src/composants/Commandes.tsx:91
+#: dashboard/src/composants/Commandes.tsx:93
 msgid "Au"
 msgstr "Au"
 
@@ -178,7 +178,7 @@ msgstr "Aucune visite sur cette période"
 msgid "Augmenter la taille du texte"
 msgstr "Augmenter la taille du texte"
 
-#: dashboard/src/composants/Commandes.tsx:117
+#: dashboard/src/composants/Commandes.tsx:119
 msgid "Aujourd'hui"
 msgstr "Aujourd'hui"
 
@@ -210,11 +210,11 @@ msgstr "Carte des visiteurs par pays. Les mêmes chiffres sont dans l'onglet Pay
 msgid "Chiffres clés et courbe"
 msgstr "Chiffres clés et courbe"
 
-#: dashboard/src/composants/Commandes.tsx:74
+#: dashboard/src/composants/Commandes.tsx:76
 msgid "Choisir deux dates"
 msgstr "Choisir deux dates"
 
-#: dashboard/src/composants/Commandes.tsx:260
+#: dashboard/src/composants/Commandes.tsx:262
 msgid "Choisir la langue"
 msgstr "Choisir la langue"
 
@@ -230,7 +230,7 @@ msgstr "Clic sur un e-mail"
 msgid "Clic sur un téléphone"
 msgstr "Clic sur un téléphone"
 
-#: dashboard/src/composants/Commandes.tsx:163
+#: dashboard/src/composants/Commandes.tsx:165
 msgid "Comparer"
 msgstr "Comparer"
 
@@ -273,7 +273,7 @@ msgstr "Courbe des {0} par jour : {1} sur la période. Flèches gauche et droite
 msgid "Date"
 msgstr "Date"
 
-#: dashboard/src/composants/Commandes.tsx:123
+#: dashboard/src/composants/Commandes.tsx:125
 msgid "Dates libres…"
 msgstr "Dates libres…"
 
@@ -283,8 +283,12 @@ msgstr "Déconnexion"
 
 #. placeholder {0}: s.sites.join(", ")
 #: dashboard/src/Coque.tsx:250
-msgid "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
-msgstr "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
+#~ msgid "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
+#~ msgstr "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
+
+#: dashboard/src/Coque.tsx:250
+msgid "Démonstration : vous explorez un <0>site d'exemple</0> dont toutes les visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
+msgstr "Démonstration : vous explorez un <0>site d'exemple</0> dont toutes les visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 
 #. placeholder {0}: s.sites.join(", ")
 #: dashboard/src/Coque.tsx:257
@@ -308,7 +312,7 @@ msgstr "Direct"
 msgid "Disponible en thème sombre"
 msgstr "Disponible en thème sombre"
 
-#: dashboard/src/composants/Commandes.tsx:87
+#: dashboard/src/composants/Commandes.tsx:89
 msgid "Du"
 msgstr "Du"
 
@@ -392,7 +396,7 @@ msgstr "Grand"
 msgid "Guide complet d'installation"
 msgstr "Guide complet d'installation"
 
-#: dashboard/src/composants/Commandes.tsx:118
+#: dashboard/src/composants/Commandes.tsx:120
 msgid "Hier"
 msgstr "Hier"
 
@@ -433,7 +437,7 @@ msgstr "Journal des visites"
 msgid "Jours"
 msgstr "Jours"
 
-#: dashboard/src/composants/Commandes.tsx:95
+#: dashboard/src/composants/Commandes.tsx:97
 msgid "La date de début doit précéder la date de fin, et ni l'une ni l'autre ne peut être future."
 msgstr "La date de début doit précéder la date de fin, et ni l'une ni l'autre ne peut être future."
 
@@ -446,7 +450,7 @@ msgstr "La reconnaissance des entreprises n'est pas activée"
 #~ msgstr "Langue"
 
 #. placeholder {0}: LANGUES[langue]
-#: dashboard/src/composants/Commandes.tsx:254
+#: dashboard/src/composants/Commandes.tsx:256
 msgid "Langue : {0}"
 msgstr "Langue : {0}"
 
@@ -641,7 +645,7 @@ msgstr "Pas de compte ? <0>Voir la démonstration publique</0>."
 msgid "Pays"
 msgstr "Pays"
 
-#: dashboard/src/composants/Commandes.tsx:136
+#: dashboard/src/composants/Commandes.tsx:138
 msgid "Période"
 msgstr "Période"
 
@@ -745,9 +749,13 @@ msgstr "Sillage · Démonstration"
 #~ msgid "Sillage, retour au site"
 #~ msgstr "Sillage, retour au site"
 
-#: dashboard/src/composants/Commandes.tsx:42
+#: dashboard/src/composants/Commandes.tsx:44
 msgid "Site"
 msgstr "Site"
+
+#: dashboard/src/composants/Commandes.tsx:40
+msgid "Site d'exemple"
+msgstr "Site d'exemple"
 
 #: dashboard/src/ecrans/Synthese.tsx:313
 msgid "Sources"
@@ -785,11 +793,11 @@ msgstr "Téléchargement"
 msgid "Temps réel"
 msgstr "Temps réel"
 
-#: dashboard/src/composants/Commandes.tsx:187
+#: dashboard/src/composants/Commandes.tsx:189
 msgid "Thème sombre"
 msgstr "Thème sombre"
 
-#: dashboard/src/composants/Commandes.tsx:49
+#: dashboard/src/composants/Commandes.tsx:51
 msgid "Tous les sites"
 msgstr "Tous les sites"
 

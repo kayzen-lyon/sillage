@@ -26,10 +26,15 @@ for (const cas of CAS) {
 }
 
 // L'image du haut de l'accueil est toujours sur fond clair, quel que soit le thème du visiteur.
-test("image d'accueil claire", async ({ page }) => {
+// Capturée en densité 2 (2880 × 1800) : scripts/images.py en tire les versions AVIF, WebP
+// et PNG servies par le site (npm run images), nettes sur écran Retina.
+test("image d'accueil claire", async ({ browser }) => {
+  const contexte = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+  const page = await contexte.newPage();
   await page.goto("/app/");
   await theme(page, false);
   await page.waitForLoadState("networkidle");
   await page.waitForTimeout(400);
-  await page.screenshot({ path: "web/public/captures/tableau-clair.png", clip: { x: 0, y: 0, width: 1440, height: 900 } });
+  await page.screenshot({ path: "design/captures/tableau-clair.png", clip: { x: 0, y: 0, width: 1440, height: 900 } });
+  await contexte.close();
 });

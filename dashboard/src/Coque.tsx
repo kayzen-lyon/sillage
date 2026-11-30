@@ -248,7 +248,7 @@ export default function Coque() {
             {s.acces === "public" && s.fictif && (
               <p className="mb-5 rounded-lg border border-primary/30 bg-primary-soft px-4 py-3 text-sm text-foreground">
                 <Trans>
-                  Démonstration : <strong className="font-semibold">{s.sites.join(", ")}</strong> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres.
+                  Démonstration : vous explorez un <strong className="font-semibold">site d'exemple</strong> dont toutes les visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres.
                 </Trans>
               </p>
             )}
@@ -260,7 +260,7 @@ export default function Coque() {
               </p>
             )}
             <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
-              <ChoixSite sites={s.sites} />
+              <ChoixSite sites={s.sites} demo={s.demo} />
               <ChoixPeriode />
               <Comparer />
             </div>

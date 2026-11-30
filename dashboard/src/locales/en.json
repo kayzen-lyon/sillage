@@ -193,5 +193,7 @@
   "Messages envoyés depuis le formulaire du site, conservés trois ans puis effacés automatiquement. Répondez par e-mail depuis votre messagerie.": "Messages sent from the site form, kept for three years then erased automatically. Reply by email from your mail app.",
   "Partenariat": "Partnership",
   "Question sur Sillage": "Question about Sillage",
-  "Répondre à {0}": "Reply to {0}"
+  "Répondre à {0}": "Reply to {0}",
+  "Site d'exemple": "Sample site",
+  "Démonstration : vous explorez un <0>site d'exemple</0> dont toutes les visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres.": "Demo: you are exploring a <0>sample site</0> whose visits are all fictitious, generated throughout the day. Sign in to see your own figures."
 }

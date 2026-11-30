@@ -48,6 +48,8 @@ export interface Session {
   publics: string[];
   /** Démonstration alimentée en visites fictives (DEMO_SITE). */
   fictif?: boolean;
+  /** Nom technique du site de démonstration (DEMO_SITE), affiché « Site d'exemple ». */
+  demo?: string;
   /** Messages du formulaire de contact lisibles (instance officielle, accès à tous les sites). */
   messages?: boolean;
 }
