@@ -80,6 +80,9 @@ export const PAIRES: [string, string][] = [
   ["/accessibilite/", "/en/accessibility/"],
   ["/mentions-legales/", "/en/legal-notice/"],
   ["/licence/", "/en/license/"],
+  ["/contact/", "/en/contact/"],
+  ["/cgu/", "/en/terms-of-use/"],
+  ["/cgv/", "/en/terms-of-sale/"],
 ];
 
 /** Liens hreflang de chaque page et adresses du sélecteur de langue (%LIEN_FR%, %LIEN_EN%).
