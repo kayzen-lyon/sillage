@@ -7,6 +7,7 @@ import Assistant from "./ecrans/Assistant";
 import Comportement from "./ecrans/Comportement";
 import Objectifs from "./ecrans/Objectifs";
 import Parcours from "./ecrans/Parcours";
+import Rapport from "./ecrans/Rapport";
 import Synthese from "./ecrans/Synthese";
 import { validerRecherche } from "./recherche";
 
@@ -20,6 +21,7 @@ const arbre = racine.addChildren([
   ecran("/parcours", Parcours),
   ecran("/clics", Comportement),
   ecran("/objectifs", Objectifs),
+  ecran("/rapport", Rapport),
   ecran("/assistant", Assistant),
   ecran("/entreprises", Entreprises),
   ecran("/journal", Journal),

@@ -130,6 +130,7 @@ export default function Coque() {
     { to: "/clics", libelle: t`Clics` },
     { to: "/objectifs", libelle: t`Objectifs` },
     { to: "/assistant", libelle: t`Assistant` },
+    { to: "/rapport", libelle: t`Rapport` },
     ...(connecte ? [{ to: "/entreprises", libelle: t`Entreprises` }, { to: "/journal", libelle: t`Journal` }] : []),
     ...(s?.messages ? [{ to: "/messages", libelle: t`Messages` }] : []),
     { to: "/installer", libelle: t`Installer` },

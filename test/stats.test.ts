@@ -118,7 +118,7 @@ describe("démonstration publique (PUBLIC_SITES)", () => {
 
   it("lit les statistiques du site public sans connexion", async () => {
     const session = await (await appel("/api/session")).json();
-    expect(session).toEqual({ acces: "public", sites: ["a.test"], entreprisesActives: false, publics: ["a.test"], fictif: false, messages: false });
+    expect(session).toEqual({ acces: "public", sites: ["a.test"], entreprisesActives: false, publics: ["a.test"], fictif: false, messages: false, compteurs: [] });
     const stats = await (await appel("/api/stats?de=2026-11-01&a=2026-11-02&comparer=1")).json();
     expect(stats.totaux.pv).toBe(4);
     expect(stats.precedent).toEqual({ visiteurs: 0, pv: 0, rebond: null, duree: null });

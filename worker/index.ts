@@ -15,6 +15,8 @@
 //   GET  /api/parcours/{entonnoir,page,sorties,lecture,heures}   parcours des visiteurs
 //   GET  /api/comportement[?page=&ecran=o|m]   clics, liens, vidéos (module c.js)
 //   GET  /api/tendances   aujourd'hui contre la semaine dernière, anomalies, prévision
+//   GET  /api/compteur?site=   compteur public SVG (COMPTEUR_SITES)
+//   GET  /api/flux?site=&cle=, /api/flux/lien   flux RSS des faits marquants
 //   POST /api/ia/vue, /api/ia/resume, GET /api/ia/quota, /api/ia/journal   interface générative
 // Tout le reste (site, tableau de bord, balise /s.js) est servi depuis dist/.
 //
@@ -33,6 +35,7 @@ import { surveiller } from "./surveillance";
 import { adresseExclue, masquerPage, masquerTerme, pageExclue } from "./protection";
 import { comportementPage, lireClic, pagesAFriction } from "./comportement";
 import { tendances } from "./tendances";
+import { badge, faits, rss } from "./diffusion";
 import { lireObjectif, origines, resultat, revenus, type Objectif } from "./objectifs";
 import { composerVue, contributions, expliquer, quota, resumer as resumerIA, type Langue } from "./ia";
 import { alimenterDemo } from "./demo";
@@ -72,6 +75,8 @@ export interface Env {
   INDEXER?: string;
   /** « 1 » : formulaire de contact du site de présentation (/api/contact), messages lus dans le tableau de bord. */
   CONTACT?: string;
+  /** Sites dont le compteur public de visiteurs (/api/compteur, image SVG) peut être affiché ailleurs. */
+  COMPTEUR_SITES?: string;
   /** Workers AI (binding « ai » de wrangler) : interface générative. */
   AI?: { run: (modele: string, entree: unknown) => Promise<unknown> };
   /** « 1 » active les appels au modèle ; sinon la vue de repli, déterministe, répond seule. */
@@ -581,6 +586,7 @@ app.get("/api/session", async (c) => {
     fictif: !l.connecte && !!demo && l.sites.includes(demo),
     ...(demo && l.sites.includes(demo) ? { demo } : {}),
     messages: l.connecte && l.acces === TOUS && c.env.CONTACT === "1",
+    compteurs: listeSites(c.env.COMPTEUR_SITES).filter((s) => l.sites.includes(s)),
   };
   return c.json(corps);
 });
@@ -806,6 +812,42 @@ const annotationsDemo = (site: string) => {
     { id: -2, site, jour: decaler(auj, -23), texte: "Campagne LinkedIn lancée" },
   ];
 };
+
+// Compteur public : image SVG des visiteurs des 30 derniers jours, pour les sites listés
+// dans COMPTEUR_SITES seulement. Mise en cache une heure.
+app.get("/api/compteur", async (c) => {
+  const site = c.req.query("site")?.toLowerCase() ?? "";
+  if (!listeSites(c.env.COMPTEUR_SITES).includes(site) || !sitesAutorises(c.env.ALLOWED_SITES).includes(site)) return c.json({ erreur: "Compteur non activé pour ce site." }, 404);
+  const a = new Date().toISOString().slice(0, 10);
+  const { totaux } = await totauxEtSerie(c.env.DB, { sites: [site], de: decaler(a, -29), a, filtres: {} });
+  return new Response(badge(totaux.visiteurs, c.req.query("langue") === "en" ? "en" : "fr"), {
+    headers: { "content-type": "image/svg+xml; charset=utf-8", "cache-control": "public, max-age=3600", "cross-origin-resource-policy": "cross-origin", "x-content-type-options": "nosniff" },
+  });
+});
+
+/** Clé du flux RSS d'un site : signée avec les secrets de l'installation (comme les sessions). */
+const cleFlux = async (site: string, env: Env) => (await signer(`flux|${site}`, env)).slice(0, 32);
+const lienTableau = (c: C) => `${new URL(c.req.url).origin}${prefixe(c.env) || "/app"}/`;
+
+// Adresse du flux RSS d'un site lisible par la session (ou par la démonstration).
+app.get("/api/flux/lien", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const site = c.req.query("site")?.toLowerCase() ?? "";
+  if (!l.sites.includes(site)) return invalide(c);
+  return c.json({ url: `${new URL(c.req.url).origin}${prefixe(c.env)}/api/flux?site=${encodeURIComponent(site)}&cle=${await cleFlux(site, c.env)}` });
+});
+
+// Flux RSS des faits marquants : jours inhabituels des 60 derniers jours, bilans hebdomadaires.
+app.get("/api/flux", async (c) => {
+  const site = c.req.query("site")?.toLowerCase() ?? "";
+  const cle = c.req.query("cle") ?? "";
+  if (!sitesAutorises(c.env.ALLOWED_SITES).includes(site) || !(await egaux(cle, await cleFlux(site, c.env)))) return c.json({ erreur: "Flux introuvable." }, 404);
+  const hier = decaler(new Date().toISOString().slice(0, 10), -1);
+  const { serie } = await totauxEtSerie(c.env.DB, { sites: [site], de: decaler(hier, -59 - 56), a: hier, filtres: {} });
+  const lien = lienTableau(c);
+  return new Response(rss(site, faits(site, serie, hier, lien), lien), { headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "private, max-age=3600", "x-robots-tag": "noindex" } });
+});
 
 // Tendances : aujourd'hui contre la semaine dernière, jours anormaux, prévision à 30 jours.
 app.get("/api/tendances", async (c) => {

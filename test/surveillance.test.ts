@@ -1,6 +1,6 @@
 // Surveillance quotidienne : seuils, messages, envoi au webhook, rapport du lundi.
 import { describe, expect, it } from "vitest";
-import { constater, surveiller } from "../worker/surveillance";
+import { centile75, constater, constaterErreurs, constaterVitesse, message, surveiller } from "../worker/surveillance";
 import { nouvelleBase } from "./d1";
 
 describe("constater", () => {
@@ -10,6 +10,21 @@ describe("constater", () => {
     expect(constater("a.test", 90, 280)?.genre).toBe("pic");
     expect(constater("a.test", 22, 280)).toBeNull();
     expect(constater("a.test", 0, 20)).toBeNull();
+  });
+
+  it("repère des pages devenues lentes, avec assez de mesures", () => {
+    expect(centile75([1000, 2000, 3000, 4000])).toBe(3000);
+    const lent = constaterVitesse("a.test", [3200, 3400, 3600, 3800, 4000], [2000, 2100, 2200, 2300]);
+    expect(lent).toEqual({ site: "a.test", genre: "lent", hier: 3800, habituel: 2200 });
+    expect(message(lent!)).toContain("3,8 s");
+    expect(constaterVitesse("a.test", [3200, 3400], [2000])).toBeNull();
+    expect(constaterVitesse("a.test", [2000, 2100, 2200, 2300, 2400], [1000])).toBeNull();
+  });
+
+  it("repère une hausse nette des erreurs JavaScript", () => {
+    expect(constaterErreurs("a.test", 30, 42)?.genre).toBe("erreurs");
+    expect(constaterErreurs("a.test", 8, 0)).toBeNull();
+    expect(constaterErreurs("a.test", 12, 140)).toBeNull();
   });
 });
 

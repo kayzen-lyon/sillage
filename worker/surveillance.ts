@@ -1,11 +1,12 @@
 // Surveillance quotidienne (tâche de purge, 4 h 17 UTC) : pour chaque site, la veille est
 // comparée à la moyenne des 14 jours précédents. Chute, pic ou site muet (balise retirée
-// par erreur) déclenchent un message ; le lundi, un rapport de la semaine écoulée est envoyé.
+// par erreur), pages devenues lentes (LCP) et erreurs JavaScript en hausse déclenchent un
+// message ; le lundi, un rapport de la semaine écoulée, le 1er du mois, celui du mois.
 // Destination : SURVEILLANCE_WEBHOOK (Slack, Discord, Teams ou tout webhook HTTPS),
 // signée par WEBHOOK_SECRET si présent. Sans webhook, rien n'est envoyé.
 import { adressePublique, signer } from "./alertes";
 
-export type Genre = "chute" | "pic" | "muet";
+export type Genre = "chute" | "pic" | "muet" | "lent" | "erreurs";
 
 export interface Constat {
   site: string;
@@ -23,6 +24,28 @@ export function constater(site: string, hier: number, quatorzeJours: number): Co
   return null;
 }
 
+/** 75e centile, comme les Web Vitals. */
+export function centile75(valeurs: number[]): number | null {
+  if (!valeurs.length) return null;
+  const s = [...valeurs].sort((a, b) => a - b);
+  return s[Math.min(s.length - 1, Math.ceil(s.length * 0.75) - 1)];
+}
+
+/** Pages devenues lentes : LCP de la veille au-dessus du seuil « bon » (2,5 s) et en
+ *  hausse de plus de 30 % sur les 14 jours précédents, avec au moins 5 mesures. */
+export function constaterVitesse(site: string, hier: number[], avant: number[]): Constat | null {
+  const h = centile75(hier);
+  const a = centile75(avant);
+  if (hier.length < 5 || h === null || a === null || h <= 2500 || h <= a * 1.3) return null;
+  return { site, genre: "lent", hier: h, habituel: a };
+}
+
+/** Erreurs JavaScript en hausse : au moins 10 la veille, et plus du triple d'un jour habituel. */
+export function constaterErreurs(site: string, hier: number, quatorzeJours: number): Constat | null {
+  const habituel = Math.round(quatorzeJours / 14);
+  return hier >= 10 && hier > Math.max(1, habituel) * 3 ? { site, genre: "erreurs", hier, habituel } : null;
+}
+
 export function message(c: Constat): string {
   const nb = (n: number) => new Intl.NumberFormat("fr-FR").format(n);
   switch (c.genre) {
@@ -32,6 +55,10 @@ export function message(c: Constat): string {
       return `📉 ${c.site} : ${nb(c.hier)} visiteurs hier, contre ${nb(c.habituel)} un jour habituel.`;
     case "pic":
       return `📈 ${c.site} : ${nb(c.hier)} visiteurs hier, contre ${nb(c.habituel)} un jour habituel.`;
+    case "lent":
+      return `🐢 ${c.site} : les pages ont mis ${(c.hier / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} s à s'afficher hier (LCP, 75e centile), contre ${(c.habituel / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} s d'habitude.`;
+    case "erreurs":
+      return `🐞 ${c.site} : ${nb(c.hier)} erreurs JavaScript hier, contre ${nb(c.habituel)} un jour habituel.`;
   }
 }
 
@@ -60,6 +87,14 @@ export async function surveiller(env: { DB: D1Database; SURVEILLANCE_WEBHOOK?: s
   for (const site of sites) {
     const c = constater(site, await visiteurs(db(env), site, hier, auj), await visiteursParJour(db(env), site, jour(-15, maintenant), hier));
     if (c) lignes.push(message(c));
+    const lcp = async (de: string, a: string) =>
+      (await db(env).prepare("SELECT lcp FROM performances WHERE site = ? AND date >= ? AND date < ? AND lcp IS NOT NULL LIMIT 5000").bind(site, `${de} 00:00:00`, `${a} 00:00:00`).all<{ lcp: number }>()).results.map((l) => l.lcp);
+    const v = constaterVitesse(site, await lcp(hier, auj), await lcp(jour(-15, maintenant), hier));
+    if (v) lignes.push(message(v));
+    const erreurs = async (de: string, a: string) =>
+      (await db(env).prepare("SELECT COUNT(*) AS n FROM evenements WHERE site = ? AND type = 'erreur' AND date >= ? AND date < ?").bind(site, `${de} 00:00:00`, `${a} 00:00:00`).first<{ n: number }>())?.n ?? 0;
+    const e = constaterErreurs(site, await erreurs(hier, auj), await erreurs(jour(-15, maintenant), hier));
+    if (e) lignes.push(message(e));
   }
   // Lundi : rapport de la semaine écoulée (lundi à dimanche), comparée à la précédente.
   if (new Date(maintenant).getUTCDay() === 1) {
@@ -69,6 +104,19 @@ export async function surveiller(env: { DB: D1Database; SURVEILLANCE_WEBHOOK?: s
       if (!semaine && !avant) continue;
       const e = avant ? Math.round(((semaine - avant) / avant) * 100) : null;
       lignes.push(`🗓️ ${site} : ${new Intl.NumberFormat("fr-FR").format(semaine)} visiteurs la semaine dernière${e === null ? "" : ` (${e >= 0 ? "+" : ""}${e} % sur la semaine précédente)`}.`);
+    }
+  }
+  // 1er du mois : rapport du mois écoulé, comparé au mois d'avant.
+  const date = new Date(maintenant);
+  if (date.getUTCDate() === 1) {
+    const debutMois = (decalage: number) => new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + decalage, 1)).toISOString().slice(0, 10);
+    const nomMois = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${debutMois(-1)}T00:00:00Z`));
+    for (const site of sites) {
+      const mois = await visiteursParJour(db(env), site, debutMois(-1), debutMois(0));
+      const avant = await visiteursParJour(db(env), site, debutMois(-2), debutMois(-1));
+      if (!mois && !avant) continue;
+      const e = avant ? Math.round(((mois - avant) / avant) * 100) : null;
+      lignes.push(`📊 ${site} : ${new Intl.NumberFormat("fr-FR").format(mois)} visiteurs en ${nomMois}${e === null ? "" : ` (${e >= 0 ? "+" : ""}${e} % sur le mois précédent)`}. Rapport détaillé dans le tableau de bord, onglet Rapport.`);
     }
   }
   if (!lignes.length) return [];

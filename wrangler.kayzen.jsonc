@@ -19,6 +19,8 @@
     // visites de sillage.kayzen-lyon.com restent privées.
     "PUBLIC_SITES": "demo.sillage.kayzen-lyon.com",
     "DEMO_SITE": "demo.sillage.kayzen-lyon.com",
+    // Compteur public (image SVG des visiteurs des 30 derniers jours) : la démo seulement.
+    "COMPTEUR_SITES": "demo.sillage.kayzen-lyon.com",
     "RETENTION_MONTHS": "13",
     "ENTREPRISES": "0",
     "CIBLE": "{}",

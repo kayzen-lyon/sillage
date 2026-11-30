@@ -303,3 +303,21 @@ test("clics : pages à surveiller, carte des clics par écran, liens suivis et v
   await page.waitForLoadState("networkidle");
   await sansViolation(page, "clics");
 });
+
+test("rapport mensuel : chiffres, classements, flux RSS et compteur public, sans violation", async ({ page, request }) => {
+  await page.goto("/app/rapport");
+  await expect(page.getByRole("heading", { name: /Rapport de/, level: 1 })).toBeVisible();
+  await expect(page.getByText("Pages les plus vues")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Flux RSS des faits marquants" })).toBeVisible();
+  const flux = await page.locator("code").filter({ hasText: "/api/flux?site=" }).innerText();
+  const rss = await request.get(flux.replace(/^https?:\/\/[^/]+/, ""));
+  expect(rss.headers()["content-type"]).toContain("application/rss+xml");
+  expect(await rss.text()).toContain("<rss");
+  expect((await request.get("/api/flux?site=demo.sillage.kayzen-lyon.com&cle=fausse")).status()).toBe(404);
+  await expect(page.getByRole("img", { name: "Visiteurs des 30 derniers jours" })).toBeVisible();
+  const svg = await request.get("/api/compteur?site=demo.sillage.kayzen-lyon.com");
+  expect(svg.headers()["content-type"]).toContain("image/svg+xml");
+  expect((await request.get("/api/compteur?site=sillage.kayzen-lyon.com")).status()).toBe(404);
+  await page.waitForLoadState("networkidle");
+  await sansViolation(page, "rapport");
+});

@@ -232,6 +232,9 @@ export const useLecture = (r: Recherche) => useQuery({ queryKey: ["lecture", r],
 export const useHeures = (r: Recherche) =>
   useQuery({ queryKey: ["heures", r], queryFn: () => lireApi<{ cases: { jour: number; heure: number; visiteurs: number }[] }>("parcours/heures", parametres(r)), ...commun });
 
+export const useLienFlux = (site: string | undefined) =>
+  useQuery({ queryKey: ["flux", site], queryFn: () => lireApi<{ url: string }>("flux/lien", new URLSearchParams({ site: site ?? "" })), enabled: !!site, staleTime: Infinity });
+
 /* ── Tendances ─────────────────────────────────────────────────────── */
 
 export interface Tendances {
