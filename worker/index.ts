@@ -10,6 +10,7 @@
 //   GET  /api/evenements, /api/robots, /api/performances
 //   GET  /api/entreprises, /api/journal, /api/export   (session requise, jamais en démonstration)
 //   POST /api/contact, GET /api/messages   formulaire de contact (CONTACT=1)
+//   GET, POST, DELETE /api/objectifs   objectifs et conversions
 //   GET  /api/parcours/{entonnoir,page,sorties,lecture,heures}   parcours des visiteurs
 //   POST /api/ia/vue, /api/ia/resume, GET /api/ia/quota, /api/ia/journal   interface générative
 // Tout le reste (site, tableau de bord, balise /s.js) est servi depuis dist/.
@@ -25,6 +26,7 @@ import { rattraper } from "./agreger";
 import { enregistrer, lireMessage } from "./contact";
 import { verifierTotp } from "./totp";
 import { autourDe, entonnoir, heures, lecture, lireEtapes, sorties } from "./parcours";
+import { lireObjectif, origines, resultat, type Objectif } from "./objectifs";
 import { composerVue, contributions, expliquer, quota, resumer as resumerIA, type Langue } from "./ia";
 import { alimenterDemo } from "./demo";
 import { classement, clausePeriode, decaler, lireFiltres, lirePeriode, periodePrecedente, tempsReel, totauxEtSerie, type Requete } from "./stats";
@@ -770,6 +772,72 @@ app.get("/api/parcours/:vue", async (c) => {
     default:
       return c.json({ erreur: "Introuvable." }, 404);
   }
+});
+
+/* ── Objectifs (définis dans le tableau de bord) ────────────────────────── */
+
+const OBJECTIFS_MAX = 50;
+
+/** Objectifs d'exemple du site de démonstration : jamais stockés, toujours en lecture seule. */
+const objectifsDemo = (site: string): Objectif[] => [
+  { id: -1, site, nom: "Demande de devis", type: "evenement", cible: "formulaire:devis", valeur: 15000, cible_mois: 40 },
+  { id: -2, site, nom: "Appel téléphonique", type: "evenement", cible: "telephone", valeur: 8000, cible_mois: null },
+  { id: -3, site, nom: "Visite des tarifs", type: "page", cible: "/tarifs/", valeur: null, cible_mois: 300 },
+  { id: -4, site, nom: "Lecture du blog", type: "page", cible: "/blog/*", valeur: null, cible_mois: null },
+];
+
+async function objectifsDe(env: Env, sites: string[]): Promise<Objectif[]> {
+  const demo = env.DEMO_SITE?.trim();
+  const { results } = await env.DB.prepare(`SELECT id, site, nom, type, cible, valeur, cible_mois FROM objectifs WHERE site IN (${sites.map(() => "?").join(", ")}) ORDER BY id`)
+    .bind(...sites)
+    .all<Objectif>();
+  return [...(demo && sites.includes(demo) ? objectifsDemo(demo) : []), ...results];
+}
+
+app.get("/api/objectifs", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const r = requete(c, l);
+  if (!r) return invalide(c);
+  const auj = new Date().toISOString().slice(0, 10);
+  const liste = await objectifsDe(c.env, r.sites);
+  const resultats = await Promise.all(liste.map(async (o) => ({ ...o, ...(await resultat(c.env.DB, o, r, `${auj.slice(0, 8)}01`, auj)) })));
+  return c.json({ objectifs: resultats, modifiable: l.connecte });
+});
+
+app.get("/api/objectifs/:id/origines", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const r = requete(c, l);
+  if (!r) return invalide(c);
+  const o = (await objectifsDe(c.env, r.sites)).find((x) => x.id === Number(c.req.param("id")));
+  if (!o) return c.json({ erreur: "Objectif introuvable." }, 404);
+  return c.json(await origines(c.env.DB, o, r));
+});
+
+app.post("/api/objectifs", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l?.connecte) return refus(c);
+  if (!memeOrigine(c.req.raw)) return new Response(null, { status: 403 });
+  const o = lireObjectif((await c.req.json().catch(() => ({}))) as Record<string, unknown>, l.sites);
+  if (typeof o === "string") return c.json({ erreur: o }, 400);
+  const n = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM objectifs WHERE site = ?").bind(o.site).first<{ n: number }>();
+  if ((n?.n ?? 0) >= OBJECTIFS_MAX) return c.json({ erreur: `${OBJECTIFS_MAX} objectifs au plus par site.` }, 400);
+  const ligne = await c.env.DB.prepare("INSERT INTO objectifs (site, nom, type, cible, valeur, cible_mois) VALUES (?, ?, ?, ?, ?, ?) RETURNING id")
+    .bind(o.site, o.nom, o.type, o.cible, o.valeur, o.cible_mois)
+    .first<{ id: number }>();
+  return c.json({ id: ligne?.id });
+});
+
+app.delete("/api/objectifs/:id", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l?.connecte) return refus(c);
+  if (!memeOrigine(c.req.raw)) return new Response(null, { status: 403 });
+  const id = Number(c.req.param("id"));
+  const res = await c.env.DB.prepare(`DELETE FROM objectifs WHERE id = ? AND site IN (${l.sites.map(() => "?").join(", ")})`)
+    .bind(id, ...l.sites)
+    .run();
+  return res.meta.changes ? c.json({ ok: true }) : c.json({ erreur: "Objectif introuvable." }, 404);
 });
 
 /* ── Interface générative ─────────────────────────────────────────────── */

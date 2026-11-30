@@ -231,3 +231,42 @@ export const useLecture = (r: Recherche) => useQuery({ queryKey: ["lecture", r],
 
 export const useHeures = (r: Recherche) =>
   useQuery({ queryKey: ["heures", r], queryFn: () => lireApi<{ cases: { jour: number; heure: number; visiteurs: number }[] }>("parcours/heures", parametres(r)), ...commun });
+
+/* ── Objectifs ───────────────────────────────────────────────────────── */
+
+export interface ObjectifVu {
+  id: number;
+  site: string;
+  nom: string;
+  type: "page" | "evenement";
+  cible: string;
+  valeur: number | null;
+  cible_mois: number | null;
+  conversions: number;
+  visiteurs: number;
+  mois: number;
+}
+
+export const useObjectifs = (r: Recherche) =>
+  useQuery({ queryKey: ["objectifs", r], queryFn: () => lireApi<{ objectifs: ObjectifVu[]; modifiable: boolean }>("objectifs", parametres(r)), ...commun });
+
+export const useOrigines = (r: Recherche, id: number, actif: boolean) =>
+  useQuery({
+    queryKey: ["origines", r, id],
+    queryFn: () => lireApi<{ provenances: { valeur: string; conversions: number }[]; entrees: { valeur: string; conversions: number }[] }>(`objectifs/${id}/origines`, parametres(r)),
+    enabled: actif,
+    ...commun,
+  });
+
+async function ecrire(methode: "POST" | "DELETE", chemin: string, corps?: unknown): Promise<void> {
+  const r = await fetch(adresse(`/api/${chemin}`), {
+    method: methode,
+    headers: corps ? { "content-type": "application/json" } : undefined,
+    body: corps ? JSON.stringify(corps) : undefined,
+    credentials: "same-origin",
+  });
+  if (!r.ok) throw new ErreurApi(r.status, ((await r.json().catch(() => ({}))) as { erreur?: string }).erreur ?? `Erreur ${r.status}`);
+}
+
+export const creerObjectif = (o: { site: string; nom: string; type: "page" | "evenement"; cible: string; valeur: number | null; cible_mois: number | null }) => ecrire("POST", "objectifs", o);
+export const supprimerObjectif = (id: number) => ecrire("DELETE", `objectifs/${id}`);

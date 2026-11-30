@@ -4,6 +4,7 @@ import { BASE_APP } from "./base";
 import Coque from "./Coque";
 import { Connexion, Entreprises, Installer, Journal, Messages, TempsReel } from "./ecrans/Autres";
 import Assistant from "./ecrans/Assistant";
+import Objectifs from "./ecrans/Objectifs";
 import Parcours from "./ecrans/Parcours";
 import Synthese from "./ecrans/Synthese";
 import { validerRecherche } from "./recherche";
@@ -16,6 +17,7 @@ const arbre = racine.addChildren([
   ecran("/", Synthese),
   ecran("/temps-reel", TempsReel),
   ecran("/parcours", Parcours),
+  ecran("/objectifs", Objectifs),
   ecran("/assistant", Assistant),
   ecran("/entreprises", Entreprises),
   ecran("/journal", Journal),

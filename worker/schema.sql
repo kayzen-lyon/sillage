@@ -151,3 +151,18 @@ CREATE TABLE IF NOT EXISTS ia_journal (
   source TEXT NOT NULL      -- ia (appel au modèle) ou repli
 );
 CREATE INDEX IF NOT EXISTS ia_journal_date ON ia_journal (date);
+
+-- Objectifs définis dans le tableau de bord : page atteinte ou événement mesuré.
+-- valeur : centimes par conversion ; cible_mois : conversions visées par mois civil.
+CREATE TABLE IF NOT EXISTS objectifs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  site TEXT NOT NULL,
+  nom TEXT NOT NULL,
+  type TEXT NOT NULL CHECK (type IN ('page', 'evenement')),
+  cible TEXT NOT NULL,
+  valeur INTEGER,
+  cible_mois INTEGER,
+  date TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS objectifs_site ON objectifs (site);
+CREATE INDEX IF NOT EXISTS evenements_site_date_type ON evenements (site, date, type);

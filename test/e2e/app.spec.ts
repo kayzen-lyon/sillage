@@ -225,3 +225,24 @@ test("parcours : entonnoir, pages voisines, sorties, lecture et carte horaire, s
   await page.waitForLoadState("networkidle");
   await sansViolation(page, "parcours");
 });
+
+test("objectifs : exemples en démonstration, puis création, conversions et suppression une fois connecté", async ({ page }) => {
+  await page.goto("/app/objectifs");
+  await expect(page.getByText("Objectifs d'exemple de la démonstration")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Demande de devis" })).toBeVisible();
+  await page.getByRole("button", { name: "D'où viennent les conversions" }).first().click();
+  await expect(page.getByText("Provenance des visiteurs convertis").first()).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  await sansViolation(page, "objectifs (démonstration)");
+  await seConnecter(page);
+  await page.goto("/app/objectifs?site=demo.sillage.kayzen-lyon.com");
+  await page.getByLabel("Nom de l'objectif").fill("Brochure téléchargée");
+  await page.getByLabel("déclenche un événement").check();
+  await page.getByRole("combobox", { name: /^Événement/ }).selectOption("telechargement");
+  await page.getByLabel("Valeur d'une conversion en € (facultatif)").fill("12,50");
+  await page.getByRole("button", { name: "Créer l'objectif" }).click();
+  await expect(page.getByRole("heading", { name: "Brochure téléchargée" })).toBeVisible();
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Supprimer l'objectif Brochure téléchargée" }).click();
+  await expect(page.getByRole("heading", { name: "Brochure téléchargée" })).toHaveCount(0);
+});

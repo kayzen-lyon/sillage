@@ -27,6 +27,12 @@ msgstr "{0} conversions"
 msgid "{0} perdus depuis l'étape précédente"
 msgstr "{0} lost since the previous step"
 
+#. placeholder {0}: nombre(o.mois)
+#. placeholder {1}: nombre(o.cible_mois)
+#: dashboard/src/ecrans/Objectifs.tsx:114
+msgid "{0} sur {1}"
+msgstr "{0} of {1}"
+
 #. placeholder {0}: nombre(n)
 #: dashboard/src/ecrans/Parcours.tsx:285
 msgid "{0} visiteurs"
@@ -69,13 +75,14 @@ msgstr "needs improvement"
 msgid "Accès direct"
 msgstr "Direct"
 
+#: dashboard/src/ecrans/Objectifs.tsx:55
 #: dashboard/src/ecrans/Synthese.tsx:245
 msgid "Accès direct ou inconnu"
 msgstr "Direct or unknown"
 
 #: dashboard/src/composants/Accessibilite.tsx:96
 #: dashboard/src/composants/Accessibilite.tsx:99
-#: dashboard/src/Coque.tsx:291
+#: dashboard/src/Coque.tsx:292
 msgid "Accessibilité"
 msgstr "Accessibility"
 
@@ -86,6 +93,10 @@ msgstr "Visitor actions"
 #: dashboard/src/ecrans/Autres.tsx:106
 msgid "Activité"
 msgstr "Industry"
+
+#: dashboard/src/ecrans/Objectifs.tsx:206
+msgid "Adresse de la page"
+msgstr "Page address"
 
 #: dashboard/src/composants/Commandes.tsx:104
 msgid "Afficher cette période"
@@ -111,7 +122,7 @@ msgstr "Add the optional v.js module next to the tag to measure LCP, INP and CLS
 msgid "Ajoutez utm_source, utm_medium et utm_campaign à vos liens."
 msgstr "Add utm_source, utm_medium and utm_campaign to your links."
 
-#: dashboard/src/Coque.tsx:191
+#: dashboard/src/Coque.tsx:192
 msgid "Aller au contenu"
 msgstr "Skip to content"
 
@@ -135,10 +146,14 @@ msgstr "Devices"
 msgid "Arrivée sur le site"
 msgstr "Arrived on the site"
 
-#: dashboard/src/Coque.tsx:182
+#: dashboard/src/Coque.tsx:183
 #: dashboard/src/ecrans/Assistant.tsx:451
 msgid "Assistant"
 msgstr "Assistant"
+
+#: dashboard/src/ecrans/Objectifs.tsx:192
+msgid "Atteint quand le visiteur…"
+msgstr "Reached when the visitor…"
 
 #: dashboard/src/composants/Commandes.tsx:94
 msgid "Au"
@@ -155,6 +170,10 @@ msgstr "No messages yet"
 #: dashboard/src/ecrans/Synthese.tsx:259
 msgid "Aucun navigateur"
 msgstr "No browser"
+
+#: dashboard/src/ecrans/Objectifs.tsx:278
+msgid "Aucun objectif pour le moment"
+msgstr "No goals yet"
 
 #: dashboard/src/ecrans/Synthese.tsx:254
 msgid "Aucun pays"
@@ -175,6 +194,10 @@ msgstr "No action in this period"
 #: dashboard/src/ecrans/Synthese.tsx:246
 msgid "Aucune campagne"
 msgstr "No campaign"
+
+#: dashboard/src/ecrans/Objectifs.tsx:49
+msgid "Aucune conversion sur la période"
+msgstr "No conversions this period"
 
 #: dashboard/src/ecrans/Assistant.tsx:143
 #: dashboard/src/ecrans/Parcours.tsx:169
@@ -283,6 +306,14 @@ msgstr "Pick two dates"
 msgid "Choisir la langue"
 msgstr "Choose language"
 
+#: dashboard/src/ecrans/Objectifs.tsx:113
+msgid "Cible du mois"
+msgstr "Monthly target"
+
+#: dashboard/src/ecrans/Objectifs.tsx:233
+msgid "Cible par mois (facultatif)"
+msgstr "Target per month (optional)"
+
 #: dashboard/src/ecrans/Synthese.tsx:91
 msgid "Clic sortant"
 msgstr "Outbound click"
@@ -291,9 +322,18 @@ msgstr "Outbound click"
 msgid "Clic sur un e-mail"
 msgstr "Email click"
 
+#: dashboard/src/ecrans/Objectifs.tsx:24
 #: dashboard/src/ecrans/Synthese.tsx:94
 msgid "Clic sur un téléphone"
 msgstr "Phone click"
+
+#: dashboard/src/ecrans/Objectifs.tsx:25
+msgid "Clic sur une adresse e-mail"
+msgstr "Click on an email address"
+
+#: dashboard/src/ecrans/Objectifs.tsx:21
+msgid "Clic vers un autre site"
+msgstr "Click to another site"
 
 #: dashboard/src/ecrans/Autres.tsx:409
 msgid "Code de vérification"
@@ -327,11 +367,11 @@ msgstr "Build the view"
 msgid "Comprendre ce bloc"
 msgstr "Understand this block"
 
-#: dashboard/src/Coque.tsx:288
+#: dashboard/src/Coque.tsx:289
 msgid "Confidentialité"
 msgstr "Privacy"
 
-#: dashboard/src/Coque.tsx:221
+#: dashboard/src/Coque.tsx:222
 #: dashboard/src/ecrans/Autres.tsx:354
 msgid "Connexion"
 msgstr "Sign in"
@@ -347,6 +387,10 @@ msgstr "Signing in…"
 #: dashboard/src/composants/Accessibilite.tsx:136
 msgid "Contraste renforcé"
 msgstr "High contrast"
+
+#: dashboard/src/ecrans/Objectifs.tsx:98
+msgid "Conversions"
+msgstr "Conversions"
 
 #: dashboard/src/ecrans/Autres.tsx:308
 msgid "Copié"
@@ -366,6 +410,14 @@ msgstr "Copy link"
 msgid "Courbe des {0} par jour : {1} sur la période. Flèches gauche et droite pour lire chaque jour."
 msgstr "Chart of {0} per day: {1} over the period. Use the left and right arrows to read each day."
 
+#: dashboard/src/ecrans/Objectifs.tsx:244
+msgid "Créer l'objectif"
+msgstr "Create the goal"
+
+#: dashboard/src/ecrans/Objectifs.tsx:123
+msgid "D'où viennent les conversions"
+msgstr "Where conversions come from"
+
 #: dashboard/src/ecrans/Assistant.tsx:375
 msgid "D'où viennent mes visiteurs cette semaine ?"
 msgstr "Where do my visitors come from this week?"
@@ -382,7 +434,11 @@ msgstr "Date"
 msgid "Dates libres…"
 msgstr "Custom dates…"
 
-#: dashboard/src/Coque.tsx:213
+#: dashboard/src/ecrans/Objectifs.tsx:200
+msgid "déclenche un événement"
+msgstr "triggers an event"
+
+#: dashboard/src/Coque.tsx:214
 msgid "Déconnexion"
 msgstr "Sign out"
 
@@ -395,12 +451,12 @@ msgstr "demo"
 #~ msgid "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 #~ msgstr "Demo: <0>{0}</0> is a sample website and its visits are fictitious, generated throughout the day. Sign in to see your own figures."
 
-#: dashboard/src/Coque.tsx:253
+#: dashboard/src/Coque.tsx:254
 msgid "Démonstration : vous explorez un <0>site d'exemple</0> dont toutes les visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 msgstr "Demo: you are exploring a <0>sample site</0> whose visits are all fictitious, generated throughout the day. Sign in to see your own figures."
 
 #. placeholder {0}: s.sites.join(", ")
-#: dashboard/src/Coque.tsx:260
+#: dashboard/src/Coque.tsx:261
 msgid "Démonstration publique : vous voyez les vraies visites de <0>{0}</0>. Les entreprises et le journal des visites ne sont jamais publics."
 msgstr "Public demo: you are seeing the real visits of <0>{0}</0>. Companies and the visit log are never public."
 
@@ -465,7 +521,7 @@ msgstr "Entry pages"
 msgid "Entreprise"
 msgstr "Company"
 
-#: dashboard/src/Coque.tsx:183
+#: dashboard/src/Coque.tsx:184
 #: dashboard/src/ecrans/Autres.tsx:80
 #: dashboard/src/ecrans/Autres.tsx:92
 msgid "Entreprises"
@@ -480,6 +536,7 @@ msgstr "Companies visiting you"
 msgid "Entreprises reconnues sur la période"
 msgstr "Companies identified in this period"
 
+#: dashboard/src/ecrans/Objectifs.tsx:27
 #: dashboard/src/ecrans/Synthese.tsx:97
 msgid "Erreur JavaScript"
 msgstr "JavaScript error"
@@ -493,9 +550,17 @@ msgstr "Estimate: visitors in the period × conversion rate × value of a conver
 msgid "Étape {0}"
 msgstr "Step {0}"
 
+#: dashboard/src/ecrans/Objectifs.tsx:213
+msgid "Événement"
+msgstr "Event"
+
 #: dashboard/src/ecrans/Assistant.tsx:468
 msgid "Ex. : d'où viennent les visiteurs de /tarifs/ cette semaine ?"
 msgstr "E.g. where do visitors to /pricing/ come from this week?"
+
+#: dashboard/src/ecrans/Objectifs.tsx:189
+msgid "Ex. : demande de devis"
+msgstr "E.g. quote request"
 
 #: dashboard/src/ecrans/Assistant.tsx:331
 msgid "Expliquer"
@@ -521,6 +586,7 @@ msgstr "Filter on this value"
 msgid "Filtres actifs"
 msgstr "Active filters"
 
+#: dashboard/src/ecrans/Objectifs.tsx:23
 #: dashboard/src/ecrans/Synthese.tsx:93
 msgid "Formulaire envoyé"
 msgstr "Form submitted"
@@ -564,7 +630,7 @@ msgstr "Unknown"
 msgid "Inconnue"
 msgstr "Unknown"
 
-#: dashboard/src/Coque.tsx:185
+#: dashboard/src/Coque.tsx:186
 msgid "Installer"
 msgstr "Install"
 
@@ -582,7 +648,7 @@ msgstr "Day"
 msgid "Jour le plus fréquenté de la période : {0}"
 msgstr "Busiest day of the period: {0}"
 
-#: dashboard/src/Coque.tsx:183
+#: dashboard/src/Coque.tsx:184
 msgid "Journal"
 msgstr "Log"
 
@@ -709,11 +775,11 @@ msgstr "Hide the table"
 msgid "mauvais"
 msgstr "poor"
 
-#: dashboard/src/Coque.tsx:294
+#: dashboard/src/Coque.tsx:295
 msgid "Mentions légales"
 msgstr "Legal notice"
 
-#: dashboard/src/Coque.tsx:184
+#: dashboard/src/Coque.tsx:185
 #: dashboard/src/ecrans/Autres.tsx:178
 #: dashboard/src/ecrans/Autres.tsx:182
 #: dashboard/src/ecrans/Autres.tsx:188
@@ -763,13 +829,39 @@ msgstr "Browsers"
 msgid "Noir pur (OLED)"
 msgstr "Pure black (OLED)"
 
+#: dashboard/src/ecrans/Objectifs.tsx:188
+msgid "Nom de l'objectif"
+msgstr "Goal name"
+
+#: dashboard/src/ecrans/Objectifs.tsx:224
+msgid "nom du formulaire, du fichier…"
+msgstr "form name, file name…"
+
 #: dashboard/src/composants/Accessibilite.tsx:41
 msgid "Normal"
 msgstr "Normal"
 
+#: dashboard/src/ecrans/Objectifs.tsx:175
+msgid "Nouvel objectif"
+msgstr "New goal"
+
 #: dashboard/src/ecrans/Synthese.tsx:96
 msgid "Objectif"
 msgstr "Goal"
+
+#: dashboard/src/ecrans/Objectifs.tsx:26
+msgid "Objectif data-sillage"
+msgstr "data-sillage goal"
+
+#: dashboard/src/Coque.tsx:182
+#: dashboard/src/ecrans/Objectifs.tsx:261
+#: dashboard/src/ecrans/Objectifs.tsx:277
+msgid "Objectifs"
+msgstr "Goals"
+
+#: dashboard/src/ecrans/Objectifs.tsx:269
+msgid "Objectifs d'exemple de la démonstration. Connectez-vous pour créer les vôtres."
+msgstr "Sample goals of the demo. Sign in to create your own."
 
 #: dashboard/src/ecrans/Autres.tsx:317
 msgid "Objectifs et vitesse"
@@ -796,9 +888,18 @@ msgstr "Desktop"
 msgid "Page"
 msgstr "Page"
 
+#. placeholder {0}: o.cible
+#: dashboard/src/ecrans/Objectifs.tsx:69
+msgid "Page {0}"
+msgstr "Page {0}"
+
 #: dashboard/src/ecrans/Synthese.tsx:250
 msgid "Page d'entrée"
 msgstr "Entry page"
+
+#: dashboard/src/ecrans/Objectifs.tsx:56
+msgid "Page d'entrée des visiteurs convertis"
+msgstr "Entry page of converted visitors"
 
 #: dashboard/src/ecrans/Parcours.tsx:151
 msgid "Page vue juste après"
@@ -918,11 +1019,19 @@ msgstr "Ask a question about your audience: the assistant builds the view that a
 msgid "Pourquoi un jour a-t-il eu plus, ou moins, de visiteurs que d'habitude ? Le jour est comparé à la moyenne des 14 jours précédents."
 msgstr "Why did a day get more, or fewer, visitors than usual? The day is compared with the average of the previous 14 days."
 
+#: dashboard/src/ecrans/Objectifs.tsx:223
+msgid "Précision (facultatif)"
+msgstr "Detail (optional)"
+
 #: dashboard/src/Coque.tsx:89
 #: dashboard/src/ecrans/Assistant.tsx:304
 #: dashboard/src/ecrans/Autres.tsx:253
 msgid "Provenance"
 msgstr "Source"
+
+#: dashboard/src/ecrans/Objectifs.tsx:55
+msgid "Provenance des visiteurs convertis"
+msgstr "Source of converted visitors"
 
 #: dashboard/src/ecrans/Assistant.tsx:43
 #: dashboard/src/ecrans/Synthese.tsx:245
@@ -1037,7 +1146,7 @@ msgstr "No campaign"
 msgid "Se connecter"
 msgstr "Sign in"
 
-#: dashboard/src/Coque.tsx:230
+#: dashboard/src/Coque.tsx:231
 msgid "Sections du tableau de bord"
 msgstr "Dashboard sections"
 
@@ -1062,6 +1171,7 @@ msgid "Simulateur de conversions"
 msgstr "Conversion simulator"
 
 #: dashboard/src/composants/Commandes.tsx:45
+#: dashboard/src/ecrans/Objectifs.tsx:179
 msgid "Site"
 msgstr "Site"
 
@@ -1081,6 +1191,16 @@ msgstr "Sources"
 #: dashboard/src/Coque.tsx:176
 msgid "Statistiques"
 msgstr "Analytics"
+
+#. placeholder {0}: o.nom
+#: dashboard/src/ecrans/Objectifs.tsx:72
+msgid "Supprimer l'objectif « {0} » ? Les visites ne sont pas effacées."
+msgstr "Delete the goal \"{0}\"? Visits are not erased."
+
+#. placeholder {0}: o.nom
+#: dashboard/src/ecrans/Objectifs.tsx:91
+msgid "Supprimer l'objectif {0}"
+msgstr "Delete the goal {0}"
 
 #. placeholder {0}: nombre(visiteurs)
 #: dashboard/src/ecrans/Assistant.tsx:211
@@ -1114,6 +1234,10 @@ msgstr "Tablet"
 msgid "Taille du texte"
 msgstr "Text size"
 
+#: dashboard/src/ecrans/Objectifs.tsx:102
+msgid "Taux de conversion"
+msgstr "Conversion rate"
+
 #: dashboard/src/ecrans/Assistant.tsx:203
 msgid "Taux de conversion (%)"
 msgstr "Conversion rate (%)"
@@ -1122,6 +1246,7 @@ msgstr "Conversion rate (%)"
 msgid "Taux de sortie"
 msgstr "Exit rate"
 
+#: dashboard/src/ecrans/Objectifs.tsx:22
 #: dashboard/src/ecrans/Synthese.tsx:92
 msgid "Téléchargement"
 msgstr "Download"
@@ -1130,6 +1255,10 @@ msgstr "Download"
 #: dashboard/src/ecrans/Autres.tsx:22
 msgid "Temps réel"
 msgstr "Realtime"
+
+#: dashboard/src/ecrans/Objectifs.tsx:208
+msgid "Terminez par * pour toutes les pages qui commencent ainsi, ex. /blog/*."
+msgstr "End with * for every page that starts that way, e.g. /blog/*."
 
 #: dashboard/src/composants/Commandes.tsx:190
 msgid "Thème sombre"
@@ -1159,13 +1288,29 @@ msgstr "Extra large"
 msgid "Un attribut data-sillage=\"devis\" sur un bouton compte un objectif à chaque clic. Le module facultatif v.js mesure la vitesse des pages :"
 msgstr "A data-sillage=\"quote\" attribute on a button counts a goal on every click. The optional v.js module measures page speed:"
 
+#: dashboard/src/ecrans/Objectifs.tsx:264
+msgid "Une conversion est un visiteur qui, dans la journée, voit une page ou déclenche un événement choisi. Les objectifs se créent ici, sans modifier le site."
+msgstr "A conversion is a visitor who, within the day, sees a chosen page or triggers a chosen event. Goals are created here, without changing the site."
+
 #: dashboard/src/ecrans/Autres.tsx:294
 msgid "Une ligne dans l'en-tête de vos pages"
 msgstr "One line in the head of your pages"
 
+#: dashboard/src/ecrans/Objectifs.tsx:106
+msgid "Valeur"
+msgstr "Value"
+
 #: dashboard/src/ecrans/Assistant.tsx:207
 msgid "Valeur d'une conversion (€)"
 msgstr "Value of a conversion (€)"
+
+#: dashboard/src/ecrans/Objectifs.tsx:229
+msgid "Valeur d'une conversion en € (facultatif)"
+msgstr "Value of a conversion in € (optional)"
+
+#: dashboard/src/ecrans/Objectifs.tsx:156
+msgid "Valeur ou cible mensuelle invalide."
+msgstr "Invalid value or monthly target."
 
 #: dashboard/src/ecrans/Autres.tsx:437
 msgid "Vérifier le code"
@@ -1229,6 +1374,10 @@ msgstr "Page speed (Web Vitals, 75th percentile)"
 #: dashboard/src/ecrans/Synthese.tsx:201
 msgid "Vitesse par page"
 msgstr "Speed by page"
+
+#: dashboard/src/ecrans/Objectifs.tsx:196
+msgid "voit une page"
+msgstr "sees a page"
 
 #: dashboard/src/ecrans/Assistant.tsx:460
 msgid "Votre question"
