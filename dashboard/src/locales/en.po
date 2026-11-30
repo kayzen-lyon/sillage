@@ -264,7 +264,7 @@ msgstr "Add utm_source, utm_medium and utm_campaign to your links."
 msgid "Aller au contenu"
 msgstr "Skip to content"
 
-#: dashboard/src/composants/Tendances.tsx:76
+#: dashboard/src/composants/Tendances.tsx:77
 msgid "Analyse en cours…"
 msgstr "Analysing…"
 
@@ -877,7 +877,7 @@ msgstr "Companies visiting you"
 msgid "Entreprises reconnues sur la période"
 msgstr "Companies identified in this period"
 
-#: dashboard/src/composants/Tendances.tsx:124
+#: dashboard/src/composants/Tendances.tsx:125
 msgid "Environ"
 msgstr "About"
 
@@ -890,7 +890,7 @@ msgstr "JavaScript error"
 msgid "est"
 msgstr "is"
 
-#: dashboard/src/composants/Tendances.tsx:133
+#: dashboard/src/composants/Tendances.tsx:134
 msgid "Estimation : habitude de chaque jour de la semaine sur huit semaines, corrigée de la tendance récente."
 msgstr "Estimate: each weekday's usual level over eight weeks, adjusted for the recent trend."
 
@@ -976,7 +976,7 @@ msgstr "Abandoned forms"
 
 #. placeholder {0}: nombre(bas)
 #. placeholder {1}: nombre(haut)
-#: dashboard/src/composants/Tendances.tsx:126
+#: dashboard/src/composants/Tendances.tsx:127
 msgid "fourchette habituelle : {0} à {1}"
 msgstr "usual range: {0} to {1}"
 
@@ -1007,7 +1007,7 @@ msgstr "Yesterday"
 msgid "IA"
 msgstr "AI"
 
-#: dashboard/src/composants/Tendances.tsx:106
+#: dashboard/src/composants/Tendances.tsx:107
 msgid "Il faut quelques semaines d'historique pour estimer la suite."
 msgstr "A few weeks of history are needed to estimate what comes next."
 
@@ -1557,14 +1557,14 @@ msgstr "Why did a day get more, or fewer, visitors than usual? The day is compar
 msgid "Précision (facultatif)"
 msgstr "Detail (optional)"
 
-#: dashboard/src/composants/Tendances.tsx:103
-#: dashboard/src/composants/Tendances.tsx:121
+#: dashboard/src/composants/Tendances.tsx:104
+#: dashboard/src/composants/Tendances.tsx:122
 msgid "Prévision à 30 jours"
 msgstr "30-day forecast"
 
 #. placeholder {0}: nombre(Math.min(...jours.map((j) => j.visiteurs)))
 #. placeholder {1}: nombre(Math.max(...jours.map((j) => j.visiteurs)))
-#: dashboard/src/composants/Tendances.tsx:128
+#: dashboard/src/composants/Tendances.tsx:129
 msgid "Prévision jour par jour, de {0} à {1} visiteurs par jour."
 msgstr "Day-by-day forecast, from {0} to {1} visitors per day."
 
@@ -1661,7 +1661,7 @@ msgstr "Written automatically from your data, without AI."
 msgid "Rédigé par l'IA ; chaque nombre a été vérifié dans vos données."
 msgstr "Written by AI; every number was checked against your data."
 
-#: dashboard/src/composants/Tendances.tsx:80
+#: dashboard/src/composants/Tendances.tsx:81
 msgid "rédigé par l'IA, chiffres vérifiés"
 msgstr "written by AI, figures checked"
 
@@ -1773,6 +1773,8 @@ msgid "Site"
 msgstr "Site"
 
 #: dashboard/src/composants/Commandes.tsx:41
+#: dashboard/src/ecrans/Rapport.tsx:149
+#: dashboard/src/ecrans/Rapport.tsx:149
 msgid "Site d'exemple"
 msgstr "Sample site"
 
@@ -1880,7 +1882,7 @@ msgstr "Download"
 msgid "Temps réel"
 msgstr "Realtime"
 
-#: dashboard/src/composants/Tendances.tsx:146
+#: dashboard/src/composants/Tendances.tsx:147
 msgid "Tendances"
 msgstr "Trends"
 
@@ -2022,7 +2024,7 @@ msgid "visiteurs ces 30 dernières minutes. Mise à jour toutes les 30 secondes.
 msgstr "visitors in the last 30 minutes. Refreshed every 30 seconds."
 
 #. placeholder {0}: jourCourt(jours[jours.length - 1].jour)
-#: dashboard/src/composants/Tendances.tsx:124
+#: dashboard/src/composants/Tendances.tsx:125
 msgid "visiteurs d'ici le {0}"
 msgstr "visitors by {0}"
 

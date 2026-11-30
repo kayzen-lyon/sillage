@@ -60,16 +60,17 @@ function Anomalies({ liste }: { liste: Donnees["anomalies"] }) {
             const x = explications[a.jour];
             return (
               <li key={a.jour}>
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <Icone className={`h-4 w-4 shrink-0 ${a.sens === "pic" ? "text-success" : "text-attention"}`} aria-hidden="true" />
+                <div className="flex items-start gap-2">
+                  <Icone className={`mt-0.5 h-4 w-4 shrink-0 ${a.sens === "pic" ? "text-success" : "text-attention"}`} aria-hidden="true" />
                   <span className="text-foreground">
                     {a.sens === "pic"
                       ? t`${jourLong(a.jour)} : pic, ${nombre(a.visiteurs)} visiteurs au lieu d'environ ${nombre(a.attendu)}`
                       : t`${jourLong(a.jour)} : creux, ${nombre(a.visiteurs)} visiteurs au lieu d'environ ${nombre(a.attendu)}`}
+                    {" "}
+                    <button type="button" className="lien text-xs" onClick={() => expliquer(a.jour)} aria-expanded={ouvert === a.jour}>
+                      <Trans>Expliquer</Trans>
+                    </button>
                   </span>
-                  <button type="button" className="lien text-xs" onClick={() => expliquer(a.jour)} aria-expanded={ouvert === a.jour}>
-                    <Trans>Expliquer</Trans>
-                  </button>
                 </div>
                 {ouvert === a.jour && (
                   <p className="mt-1 rounded-md bg-muted/60 px-3 py-2 text-sm text-foreground" aria-live="polite">

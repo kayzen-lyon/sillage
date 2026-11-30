@@ -146,7 +146,7 @@ export default function Rapport() {
   const objectifs = useObjectifs(r);
   const tendances = useTendances(r);
   const nomMois = new Intl.DateTimeFormat(i18n.locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${de}T00:00:00Z`));
-  const sujet = base.site ?? marque.data?.nom ?? t`tous les sites`;
+  const sujet = base.site ? (base.site === session.data?.demo ? t`Site d'exemple` : base.site) : session.data?.fictif ? t`Site d'exemple` : (marque.data?.nom ?? t`tous les sites`);
   const d = stats.data;
   return (
     <div className="space-y-6">

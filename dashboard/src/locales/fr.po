@@ -264,7 +264,7 @@ msgstr "Ajoutez utm_source, utm_medium et utm_campaign à vos liens."
 msgid "Aller au contenu"
 msgstr "Aller au contenu"
 
-#: dashboard/src/composants/Tendances.tsx:76
+#: dashboard/src/composants/Tendances.tsx:77
 msgid "Analyse en cours…"
 msgstr "Analyse en cours…"
 
@@ -877,7 +877,7 @@ msgstr "Entreprises qui vous visitent"
 msgid "Entreprises reconnues sur la période"
 msgstr "Entreprises reconnues sur la période"
 
-#: dashboard/src/composants/Tendances.tsx:124
+#: dashboard/src/composants/Tendances.tsx:125
 msgid "Environ"
 msgstr "Environ"
 
@@ -890,7 +890,7 @@ msgstr "Erreur JavaScript"
 msgid "est"
 msgstr "est"
 
-#: dashboard/src/composants/Tendances.tsx:133
+#: dashboard/src/composants/Tendances.tsx:134
 msgid "Estimation : habitude de chaque jour de la semaine sur huit semaines, corrigée de la tendance récente."
 msgstr "Estimation : habitude de chaque jour de la semaine sur huit semaines, corrigée de la tendance récente."
 
@@ -976,7 +976,7 @@ msgstr "Formulaires abandonnés"
 
 #. placeholder {0}: nombre(bas)
 #. placeholder {1}: nombre(haut)
-#: dashboard/src/composants/Tendances.tsx:126
+#: dashboard/src/composants/Tendances.tsx:127
 msgid "fourchette habituelle : {0} à {1}"
 msgstr "fourchette habituelle : {0} à {1}"
 
@@ -1007,7 +1007,7 @@ msgstr "Hier"
 msgid "IA"
 msgstr "IA"
 
-#: dashboard/src/composants/Tendances.tsx:106
+#: dashboard/src/composants/Tendances.tsx:107
 msgid "Il faut quelques semaines d'historique pour estimer la suite."
 msgstr "Il faut quelques semaines d'historique pour estimer la suite."
 
@@ -1557,14 +1557,14 @@ msgstr "Pourquoi un jour a-t-il eu plus, ou moins, de visiteurs que d'habitude ?
 msgid "Précision (facultatif)"
 msgstr "Précision (facultatif)"
 
-#: dashboard/src/composants/Tendances.tsx:103
-#: dashboard/src/composants/Tendances.tsx:121
+#: dashboard/src/composants/Tendances.tsx:104
+#: dashboard/src/composants/Tendances.tsx:122
 msgid "Prévision à 30 jours"
 msgstr "Prévision à 30 jours"
 
 #. placeholder {0}: nombre(Math.min(...jours.map((j) => j.visiteurs)))
 #. placeholder {1}: nombre(Math.max(...jours.map((j) => j.visiteurs)))
-#: dashboard/src/composants/Tendances.tsx:128
+#: dashboard/src/composants/Tendances.tsx:129
 msgid "Prévision jour par jour, de {0} à {1} visiteurs par jour."
 msgstr "Prévision jour par jour, de {0} à {1} visiteurs par jour."
 
@@ -1661,7 +1661,7 @@ msgstr "Rédigé automatiquement à partir de vos données, sans IA."
 msgid "Rédigé par l'IA ; chaque nombre a été vérifié dans vos données."
 msgstr "Rédigé par l'IA ; chaque nombre a été vérifié dans vos données."
 
-#: dashboard/src/composants/Tendances.tsx:80
+#: dashboard/src/composants/Tendances.tsx:81
 msgid "rédigé par l'IA, chiffres vérifiés"
 msgstr "rédigé par l'IA, chiffres vérifiés"
 
@@ -1773,6 +1773,8 @@ msgid "Site"
 msgstr "Site"
 
 #: dashboard/src/composants/Commandes.tsx:41
+#: dashboard/src/ecrans/Rapport.tsx:149
+#: dashboard/src/ecrans/Rapport.tsx:149
 msgid "Site d'exemple"
 msgstr "Site d'exemple"
 
@@ -1880,7 +1882,7 @@ msgstr "Téléchargement"
 msgid "Temps réel"
 msgstr "Temps réel"
 
-#: dashboard/src/composants/Tendances.tsx:146
+#: dashboard/src/composants/Tendances.tsx:147
 msgid "Tendances"
 msgstr "Tendances"
 
@@ -2022,7 +2024,7 @@ msgid "visiteurs ces 30 dernières minutes. Mise à jour toutes les 30 secondes.
 msgstr "visiteurs ces 30 dernières minutes. Mise à jour toutes les 30 secondes."
 
 #. placeholder {0}: jourCourt(jours[jours.length - 1].jour)
-#: dashboard/src/composants/Tendances.tsx:124
+#: dashboard/src/composants/Tendances.tsx:125
 msgid "visiteurs d'ici le {0}"
 msgstr "visiteurs d'ici le {0}"
 
