@@ -77,6 +77,37 @@ const choisir = <T>(liste: Poids<T>, h: () => number): T => {
 
 const iso = (ms: number) => new Date(ms).toISOString().slice(0, 19).replace("T", " ");
 
+/** Zones cliquées sur ordinateur : [x en %, y en px, poids]. Menu, bouton d'appel, contenu, pied. */
+const ZONES_CLIC: [number, number, number][] = [
+  [8, 30, 6], [52, 30, 5], [62, 30, 6], [72, 30, 4], [88, 30, 7], [38, 470, 14], [52, 470, 6], [30, 1100, 5], [62, 1100, 4], [48, 1700, 4], [70, 2300, 3], [20, 2800, 2],
+];
+
+/** Clics, vidéos, copies, impressions et partages fictifs d'une page vue (module c.js). */
+function comportementDemo(r: JourDemo, h: () => number, isoDe: (ms: number) => string, instant: number, visiteur: string, page: string, mobile: boolean) {
+  let t = instant + 3000;
+  const ajouter = (type: string, cible: string) => r.evenements.push({ date: isoDe((t += 1000 + Math.floor(h() * 4000))), visiteur, page, type, cible });
+  const clics = h() < 0.35 ? 0 : 1 + Math.floor(h() * 3);
+  for (let k = 0; k < clics; k++) {
+    const [x, y] = choisir(ZONES_CLIC.map(([zx, zy, p]) => [[zx, zy], p] as [[number, number], number]), h);
+    // Sur mobile, la page est plus longue et le contenu occupe toute la largeur.
+    const cx = Math.min(100, Math.max(0, Math.round((mobile ? 50 + (x - 50) * 1.4 : x) + (h() - 0.5) * 8)));
+    const cy = Math.max(0, Math.round(((mobile ? y * 1.8 : y) + (h() - 0.5) * 60) / 10) * 10);
+    ajouter("clic", `${cx},${cy},${mobile ? "m" : "o"}`);
+  }
+  if (page === "/tarifs/" && h() < 0.02) ajouter("rage", "button Calculer mon tarif");
+  if (page === "/offres/" && h() < 0.03) ajouter("mort", "img Capture du tableau de bord");
+  if (page === "/" && h() < 0.08) {
+    ajouter("video", "presentation-sillage.mp4 · 0");
+    for (const [palier, garde] of [["25", 0.72], ["50", 0.7], ["75", 0.66], ["100", 0.6]] as const) {
+      if (h() > garde) break;
+      ajouter("video", `presentation-sillage.mp4 · ${palier}`);
+    }
+  }
+  if (page.startsWith("/blog/") && h() < 0.05) ajouter("copie", "");
+  if (page === "/tarifs/" && h() < 0.015) ajouter("impression", "");
+  if (page.startsWith("/blog/") && h() < 0.012) ajouter("partage", `https://demo.sillage.kayzen-lyon.com${page}`);
+}
+
 /** Toutes les visites fictives d'un jour (AAAA-MM-JJ), en temps universel. */
 export function jourDemo(jour: string): JourDemo {
   const h = hasardDu(jour);
@@ -97,13 +128,18 @@ export function jourDemo(jour: string): JourDemo {
     const heure = h() < 0.82 ? 7 + h() * 12 : h() * 24;
     const debut = debutJour + Math.floor(heure * 3600_000);
     let instant = debut;
+    let precedente = "";
     for (let p = 0; p < nb; p++) {
       const page = p === 0 ? (h() < 0.5 ? "/" : choisir(PAGES, h)) : choisir(PAGES, h);
       const duree = h() < 0.85 ? Math.round(10 + h() * 170) : null;
+      // Lien interne suivi depuis la page précédente (module c.js).
+      if (p > 0 && page !== precedente) r.evenements.push({ date: iso(instant - 2000), visiteur, page: precedente, type: "lien", cible: page });
       r.visites.push({
         date: iso(instant), ville, region, pays, page, provenance: p === 0 ? provenance : null, campagne: p === 0 ? campagne : null,
         visiteur, appareil, navigateur, systeme, duree, defilement: Math.round(25 + h() * 75),
       });
+      comportementDemo(r, h, iso, instant, visiteur, page, appareil === "mobile");
+      precedente = page;
       instant += (duree ?? 30) * 1000 + 4000;
     }
     const fin = iso(instant);

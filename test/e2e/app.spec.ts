@@ -268,3 +268,19 @@ test("lecture : notes d'exemple, regroupement par semaine, comparaison sur un an
   await sansViolation(page, "aide des raccourcis");
   await page.keyboard.press("Escape");
 });
+
+test("clics : pages à surveiller, carte des clics par écran, liens suivis et vidéos, sans violation", async ({ page }) => {
+  await page.goto("/app/clics");
+  await expect(page.getByRole("heading", { name: "Clics et comportement", level: 1 })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Pages à surveiller" })).toBeVisible();
+  await page.getByLabel("Page étudiée").selectOption("/");
+  await expect(page.getByRole("img", { name: /Carte des clics/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Zones les plus cliquées" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Liens suivis" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Vidéos de la page" })).toBeVisible();
+  await page.getByRole("button", { name: "Mobile" }).click();
+  await expect(page.getByRole("button", { name: "Mobile" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("img", { name: /Carte des clics/ })).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  await sansViolation(page, "clics");
+});

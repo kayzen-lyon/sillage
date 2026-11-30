@@ -232,6 +232,31 @@ export const useLecture = (r: Recherche) => useQuery({ queryKey: ["lecture", r],
 export const useHeures = (r: Recherche) =>
   useQuery({ queryKey: ["heures", r], queryFn: () => lireApi<{ cases: { jour: number; heure: number; visiteurs: number }[] }>("parcours/heures", parametres(r)), ...commun });
 
+/* ── Comportement (module c.js) ─────────────────────────────────────── */
+
+export interface Comportement {
+  vues: number;
+  clics: { ecran: "o" | "m"; total: number; autreEcran: number; cases: { x: number; y: number; n: number }[] };
+  liens: { valeur: string; n: number }[];
+  rage: { valeur: string; n: number }[];
+  mort: { valeur: string; n: number }[];
+  videos: { nom: string; paliers: Record<string, number> }[];
+  copies: number;
+  impressions: number;
+  partages: number;
+}
+
+export const usePagesFriction = (r: Recherche) =>
+  useQuery({ queryKey: ["friction", r], queryFn: () => lireApi<{ pages: { valeur: string; clics: number; rage: number; mort: number }[] }>("comportement", parametres(r)), ...commun });
+
+export const useComportement = (r: Recherche, page: string | undefined, ecran: "o" | "m") =>
+  useQuery({
+    queryKey: ["comportement", r, page, ecran],
+    queryFn: () => lireApi<Comportement>("comportement", parametres(r, { page: page ?? "", ecran })),
+    enabled: !!page,
+    ...commun,
+  });
+
 /* ── Objectifs ───────────────────────────────────────────────────────── */
 
 export interface ObjectifVu {

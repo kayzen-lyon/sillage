@@ -20,5 +20,15 @@ for (let j = 69; j >= 0; j--) {
   for (const r of robots.filter(passe)) lignes.push(`INSERT INTO robots_ia (date, site, robot, editeur, page) VALUES (${[r.date, SITE, r.robot, r.editeur, r.page].map(q).join(", ")});`);
   for (const p of performances.filter(passe)) lignes.push(`INSERT INTO performances (date, site, page, lcp, inp, cls) VALUES (${[p.date, SITE, p.page, p.lcp, p.inp, p.cls].map(q).join(", ")});`);
 }
+// Un site « réel » : une session connectée ne voit jamais le site de démonstration, il lui
+// faut donc des visites à elle (journal, entreprises, export). Trois jours suffisent.
+const REEL = "sillage.kayzen-lyon.com";
+for (let j = 2; j >= 0; j--) {
+  const jour = new Date(auj - j * 86400_000).toISOString().slice(0, 10);
+  for (const v of jourDemo(jour).visites.filter((x) => x.date <= maintenant && x.date.startsWith(jour)).slice(0, 40))
+    lignes.push(
+      `INSERT INTO visites (date, site, ville, region, pays, page, provenance, campagne, visiteur, appareil, navigateur, systeme, robot, duree, defilement) VALUES (${[v.date, REEL, v.ville, v.region, v.pays, v.page, v.provenance, v.campagne, `r${v.visiteur}`, v.appareil, v.navigateur, v.systeme, 0, v.duree, v.defilement].map(q).join(", ")});`,
+    );
+}
 lignes.push(`INSERT INTO etat (cle, valeur) VALUES ('demo:${SITE}', '${maintenant}') ON CONFLICT (cle) DO UPDATE SET valeur = excluded.valeur;`);
 console.log(lignes.join("\n"));

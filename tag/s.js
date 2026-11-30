@@ -9,7 +9,9 @@
    (ou appelés par sillage.objectif("nom")), les achats : sillage.achat(49.90, "Offre"),
    le terme des recherches internes (?q=, ?s=, ?search=…), les pages introuvables
    (titre « 404 » ou « introuvable », ou sillage.introuvable()) avec la page qui y
-   menait, et les formulaires commencés puis quittés sans envoi (leur nom seul).
+   menait, et les formulaires commencés puis quittés sans envoi (leur nom et celui du
+   dernier champ touché, jamais son contenu). sillage.evenement(type, cible) sert aux
+   modules facultatifs (c.js) et aux types d'événements connus du serveur.
 
    Ne dépose rien sur l'appareil, sauf un refus. N'envoie rien si le navigateur
    émet Global Privacy Control, s'il est piloté par un robot (navigator.webdriver),
@@ -69,7 +71,7 @@
     try { action = new URL(f.getAttribute("action") || "", location.href).pathname; } catch (x) { action = ""; }
     return f.getAttribute("data-sillage") || f.id || f.getAttribute("name") || action;
   }
-  function abandons() { for (var k in entames) evenement("abandon", k); entames = {}; }
+  function abandons() { for (var k in entames) evenement("abandon", k + " · " + entames[k]); entames = {}; }
   function introuvable() {
     var c;
     try { var u = new URL(d.referrer); c = u.host === location.host ? u.pathname : u.host; } catch (x) { c = ""; }
@@ -124,7 +126,7 @@
   }, true);
   d.addEventListener("focusin", function (e) {
     var el = e.target;
-    if (el && el.form && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) entames[nomForm(el.form)] = 1;
+    if (el && el.form && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) entames[nomForm(el.form)] = el.name || el.id || el.type;
   }, true);
   w.addEventListener("pagehide", abandons);
 
@@ -139,6 +141,7 @@
     accepter: function () { if (ls) ls.removeItem(CLE); },
     objectif: function (nom) { evenement("objectif", nom); },
     introuvable: introuvable,
+    evenement: function (type, cible) { evenement(type, cible); },
     achat: function (montant, produit) { if (+montant >= 0) evenement("achat", produit, +montant); },
     consentir: function () {
       if (!requis || !ls || identifiant()) return;

@@ -97,6 +97,9 @@ function Actions() {
     objectif: t`Objectif`,
     erreur: t`Erreur JavaScript`,
     achat: t`Achat`,
+    copie: t`Copie de texte`,
+    impression: t`Impression`,
+    partage: t`Partage`,
   };
   return (
     <Cadre titre={<Trans>Actions des visiteurs</Trans>}>
@@ -110,7 +113,7 @@ function Actions() {
         </Vide>
       ) : (
         <ul className="space-y-1">
-          {q.data.lignes.filter((l) => !FRICTIONS.includes(l.type)).slice(0, 9).map((l) => (
+          {q.data.lignes.filter((l) => !FRICTIONS.includes(l.type) && !PAR_PAGE.includes(l.type)).slice(0, 9).map((l) => (
             <li key={`${l.type}|${l.cible}`} className="flex min-h-[34px] items-center gap-3 rounded-md px-2.5 text-sm">
               <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">{libelles[l.type] ?? l.type}</span>
               <span className="min-w-0 flex-1 truncate text-foreground">{l.cible || "-"}</span>
@@ -125,6 +128,8 @@ function Actions() {
 
 /** Types montrés dans « Recherches et frictions » plutôt que dans les actions. */
 const FRICTIONS = ["recherche", "introuvable", "abandon"];
+/** Types détaillés dans l'onglet Clics, par page. */
+const PAR_PAGE = ["lien", "rage", "mort", "video"];
 
 function Frictions() {
   const { t } = useLingui();
@@ -132,11 +137,13 @@ function Frictions() {
   const q = useEvenements(r);
   const lignes = q.data?.lignes ?? [];
   const de = (type: string) => lignes.filter((l) => l.type === type).slice(0, 4);
+  const formulaire = (cible: string) => cible.split(" · ")[0];
+  const abandonsDe = (nom: string) => lignes.filter((l) => l.type === "abandon" && formulaire(l.cible) === nom).reduce((s, l) => s + l.n, 0);
   const envois = (nom: string) => lignes.find((l) => l.type === "formulaire" && l.cible === nom)?.n ?? 0;
   const groupes = [
     { type: "recherche", titre: t`Ce que les visiteurs cherchent`, aide: t`Termes tapés dans le moteur de recherche du site.` },
     { type: "introuvable", titre: t`Pages introuvables`, aide: t`Adresse en erreur 404, et la page qui y menait.` },
-    { type: "abandon", titre: t`Formulaires abandonnés`, aide: t`Commencés puis quittés sans envoi.` },
+    { type: "abandon", titre: t`Formulaires abandonnés`, aide: t`Commencés puis quittés sans envoi, avec le dernier champ touché.` },
   ];
   return (
     <Cadre titre={<Trans>Recherches et frictions</Trans>} className="lg:col-span-2">
@@ -159,12 +166,15 @@ function Frictions() {
                 <p className="mb-1 px-2.5 text-xs text-muted-foreground">{g.aide}</p>
                 <ul className="space-y-0.5">
                   {liste.map((l) => {
-                    const envoyes = g.type === "abandon" ? envois(l.cible) : 0;
+                    const nomForm = formulaire(l.cible);
+                    const envoyes = g.type === "abandon" ? envois(nomForm) : 0;
+                    const abandons = g.type === "abandon" ? abandonsDe(nomForm) : 0;
+                    const champ = g.type === "abandon" ? l.cible.split(" · ")[1] : undefined;
                     return (
                       <li key={l.cible} className="flex min-h-[32px] items-center gap-3 rounded-md px-2.5 text-sm">
-                        <span className="min-w-0 flex-1 truncate text-foreground">{l.cible || "-"}</span>
-                        {g.type === "abandon" && envoyes + l.n > 0 && (
-                          <span className="shrink-0 text-xs text-muted-foreground">{t`${pourcent(l.n / (envoyes + l.n))} des commencés`}</span>
+                        <span className="min-w-0 flex-1 truncate text-foreground">{champ ? t`${nomForm}, arrêté au champ « ${champ} »` : l.cible || "-"}</span>
+                        {g.type === "abandon" && envoyes + abandons > 0 && (
+                          <span className="shrink-0 text-xs text-muted-foreground">{t`${pourcent(abandons / (envoyes + abandons))} des commencés`}</span>
                         )}
                         <span className="w-12 shrink-0 text-right font-semibold tabular">{nombre(l.n)}</span>
                       </li>

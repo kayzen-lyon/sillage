@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 
 const LIMITE = 2048;
-for (const fichier of ["dist/s.js", "dist/v.js"]) {
+for (const fichier of ["dist/s.js", "dist/v.js", "dist/c.js"]) {
   const octets = gzipSync(readFileSync(fichier)).length;
   console.log(`${fichier} : ${octets} octets en gzip (limite ${LIMITE}).`);
   if (octets > LIMITE) {

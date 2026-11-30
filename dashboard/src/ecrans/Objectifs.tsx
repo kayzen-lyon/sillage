@@ -29,6 +29,14 @@ function useLibellesEvenement() {
     recherche: t`Recherche sur le site`,
     introuvable: t`Page introuvable`,
     abandon: t`Formulaire abandonné`,
+    lien: t`Lien interne suivi`,
+    clic: t`Clic (carte)`,
+    rage: t`Clics répétés`,
+    mort: t`Clic sans effet`,
+    video: t`Vidéo`,
+    copie: t`Copie de texte`,
+    impression: t`Impression`,
+    partage: t`Partage`,
   } as Record<string, string>;
 }
 
@@ -216,7 +224,7 @@ function NouvelObjectif({ sites, siteActuel }: { sites: string[]; siteActuel?: s
             <label className="text-sm">
               <span className="mb-1 block font-semibold text-foreground">{t`Événement`}</span>
               <select value={evenement} onChange={(e) => setEvenement(e.target.value)} className={champ}>
-                {TYPES_EVENEMENT.filter((x) => x !== "erreur").map((x) => (
+                {TYPES_EVENEMENT.filter((x) => x !== "erreur" && x !== "clic").map((x) => (
                   <option key={x} value={x}>
                     {libelles[x]}
                   </option>

@@ -5,12 +5,14 @@
 import { jourDemo } from "../shared/demo.ts";
 
 const SITE = "demo.sillage.kayzen-lyon.com";
-// Types à reprendre : node scripts/demo-achats.mjs recherche,introuvable,abandon (achat par défaut).
+// Types à reprendre et nombre de jours : node scripts/demo-achats.mjs recherche,introuvable 30
+// (achat et 70 jours par défaut ; garder peu de jours pour les types nombreux comme clic).
 const TYPES = (process.argv[2] ?? "achat").split(",");
+const JOURS = Number(process.argv[3] ?? 70);
 const q = (v) => (v === null || v === undefined ? "NULL" : typeof v === "number" ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
 const maintenant = new Date().toISOString().slice(0, 19).replace("T", " ");
 const auj = Date.parse(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`);
-for (let j = 69; j >= 0; j--) {
+for (let j = JOURS - 1; j >= 0; j--) {
   const jour = new Date(auj - j * 86400_000).toISOString().slice(0, 10);
   for (const e of jourDemo(jour).evenements) {
     if (!TYPES.includes(e.type) || e.date > maintenant) continue;

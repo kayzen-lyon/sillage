@@ -13,6 +13,7 @@
 //   GET, POST, DELETE /api/annotations   notes datées sur la courbe
 //   GET, POST, DELETE /api/objectifs   objectifs et conversions
 //   GET  /api/parcours/{entonnoir,page,sorties,lecture,heures}   parcours des visiteurs
+//   GET  /api/comportement[?page=&ecran=o|m]   clics, liens, vidéos (module c.js)
 //   POST /api/ia/vue, /api/ia/resume, GET /api/ia/quota, /api/ia/journal   interface générative
 // Tout le reste (site, tableau de bord, balise /s.js) est servi depuis dist/.
 //
@@ -29,6 +30,7 @@ import { verifierTotp } from "./totp";
 import { autourDe, entonnoir, heures, lecture, lireEtapes, sorties } from "./parcours";
 import { surveiller } from "./surveillance";
 import { adresseExclue, masquerPage, masquerTerme, pageExclue } from "./protection";
+import { comportementPage, lireClic, pagesAFriction } from "./comportement";
 import { lireObjectif, origines, resultat, revenus, type Objectif } from "./objectifs";
 import { composerVue, contributions, expliquer, quota, resumer as resumerIA, type Langue } from "./ia";
 import { alimenterDemo } from "./demo";
@@ -235,6 +237,8 @@ async function collecter(request: Request, env: Env, ctx: ExecutionContext): Pro
   // Événement : type connu, cible courte, aucune valeur saisie.
   if (corps.e !== undefined) {
     if (!TYPES_EVENEMENT.includes(corps.e as TypeEvenement)) return new Response(null, { status: 400 });
+    // Position d'un clic (carte des clics) : format strict, sinon refusée.
+    if (corps.e === "clic" && !lireClic(corps.t)) return new Response(null, { status: 400 });
     await db
       .prepare("INSERT INTO evenements (site, visiteur, page, type, cible, montant) VALUES (?, ?, ?, ?, ?, ?)")
       .bind(site, visiteur, page, corps.e, corps.e === "recherche" ? masquerTerme(corps.t) : texte(corps.t, 100), corps.e === "achat" ? montantCentimes(corps.m) : null)
@@ -625,7 +629,7 @@ app.get("/api/evenements", async (c) => {
   if (!r) return invalide(c);
   const w = clausePeriode(r.sites, r);
   const { results } = await c.env.DB.prepare(
-    `SELECT type, CASE WHEN type = 'introuvable' THEN page || CASE WHEN COALESCE(cible, '') <> '' THEN ' ← ' || cible ELSE '' END ELSE COALESCE(cible, '') END AS cible, COUNT(*) AS n, COUNT(DISTINCT substr(date, 1, 10) || COALESCE(visiteur, id)) AS visiteurs FROM evenements WHERE ${w.sql} GROUP BY type, cible ORDER BY n DESC LIMIT 100`,
+    `SELECT type, CASE WHEN type = 'introuvable' THEN page || CASE WHEN COALESCE(cible, '') <> '' THEN ' ← ' || cible ELSE '' END ELSE COALESCE(cible, '') END AS cible, COUNT(*) AS n, COUNT(DISTINCT substr(date, 1, 10) || COALESCE(visiteur, id)) AS visiteurs FROM evenements WHERE ${w.sql} AND type <> 'clic' GROUP BY type, cible ORDER BY n DESC LIMIT 100`,
   )
     .bind(...w.valeurs)
     .all();
@@ -800,6 +804,18 @@ const annotationsDemo = (site: string) => {
     { id: -2, site, jour: decaler(auj, -23), texte: "Campagne LinkedIn lancée" },
   ];
 };
+
+// Comportement d'une page (module c.js) ; sans page : les pages où l'on clique sans succès.
+app.get("/api/comportement", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const r = requete(c, l);
+  if (!r) return invalide(c);
+  const page = c.req.query("page");
+  if (page === undefined) return c.json({ pages: await pagesAFriction(c.env.DB, r) });
+  if (!page.startsWith("/") || page.length > 300) return invalide(c);
+  return c.json(await comportementPage(c.env.DB, r, page, c.req.query("ecran") === "m" ? "m" : "o"));
+});
 
 app.get("/api/annotations", async (c) => {
   const l = await lecteur(c.req.raw, c.env);
