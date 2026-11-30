@@ -18,13 +18,13 @@ msgstr "(usual: {0})"
 #~ msgstr "{0} · Analytics"
 
 #. placeholder {0}: nombre(d.clics.autreEcran)
-#: dashboard/src/ecrans/Comportement.tsx:236
+#: dashboard/src/ecrans/Comportement.tsx:238
 msgid "{0} clics ont été faits sur l'autre type d'écran."
 msgstr "{0} clicks were made on the other screen type."
 
 #. placeholder {0}: nombre(coupes)
 #. placeholder {1}: nombre(HAUTEUR_VUE)
-#: dashboard/src/ecrans/Comportement.tsx:132
+#: dashboard/src/ecrans/Comportement.tsx:134
 msgid "{0} clics plus bas que {1} px ne sont pas dessinés."
 msgstr "{0} clicks lower than {1} px are not drawn."
 
@@ -55,14 +55,14 @@ msgid "{0} visiteurs"
 msgstr "{0} visitors"
 
 #. placeholder {0}: nombre(y + CASE_Y / 2)
-#: dashboard/src/ecrans/Comportement.tsx:86
-msgid "{cote}, vers {0} px (écran {numero})"
-msgstr "{cote}, around {0} px (screen {numero})"
+#: dashboard/src/ecrans/Comportement.tsx:88
+#~ msgid "{cote}, vers {0} px (écran {numero})"
+#~ msgstr "{cote}, around {0} px (screen {numero})"
 
 #. placeholder {0}: nombre(y + CASE_Y / 2)
-#: dashboard/src/ecrans/Comportement.tsx:86
-msgid "{cote}, vers {0} px, visible dès l'arrivée"
-msgstr "{cote}, around {0} px, visible on arrival"
+#: dashboard/src/ecrans/Comportement.tsx:88
+#~ msgid "{cote}, vers {0} px, visible dès l'arrivée"
+#~ msgstr "{cote}, around {0} px, visible on arrival"
 
 #: dashboard/src/composants/Courbe.tsx:210
 msgid "{libelle} par jour"
@@ -101,17 +101,25 @@ msgstr "Last 7 days"
 msgid "90 derniers jours"
 msgstr "Last 90 days"
 
+#: dashboard/src/ecrans/Comportement.tsx:87
+msgid "à {largeur} de la largeur, vers {hauteur} px (écran {numero})"
+msgstr "{largeur} across, around {hauteur} px (screen {numero})"
+
+#: dashboard/src/ecrans/Comportement.tsx:87
+msgid "à {largeur} de la largeur, vers {hauteur} px (premier écran)"
+msgstr "{largeur} across, around {hauteur} px (first screen)"
+
 #: dashboard/src/ecrans/Synthese.tsx:229
 msgid "à améliorer"
 msgstr "needs improvement"
 
-#: dashboard/src/ecrans/Comportement.tsx:83
-msgid "à droite"
-msgstr "on the right"
+#: dashboard/src/ecrans/Comportement.tsx:85
+#~ msgid "à droite"
+#~ msgstr "on the right"
 
-#: dashboard/src/ecrans/Comportement.tsx:83
-msgid "à gauche"
-msgstr "on the left"
+#: dashboard/src/ecrans/Comportement.tsx:85
+#~ msgid "à gauche"
+#~ msgstr "on the left"
 
 #: dashboard/src/composants/Commandes.tsx:186
 msgid "à l'an dernier"
@@ -235,9 +243,9 @@ msgstr "Reached when the visitor…"
 msgid "Au"
 msgstr "To"
 
-#: dashboard/src/ecrans/Comportement.tsx:83
-msgid "au centre"
-msgstr "in the centre"
+#: dashboard/src/ecrans/Comportement.tsx:85
+#~ msgid "au centre"
+#~ msgstr "in the centre"
 
 #: dashboard/src/ecrans/Objectifs.tsx:275
 msgid "Aucun achat mesuré sur la période. Pour suivre vos ventes, appelez sillage.achat(montant, \"produit\") sur la page de confirmation de commande, par exemple sillage.achat(49.90, \"Offre Essentiel\")."
@@ -247,23 +255,23 @@ msgstr "No purchases measured this period. To track your sales, call sillage.ach
 msgid "Aucun appareil"
 msgstr "No device"
 
-#: dashboard/src/ecrans/Comportement.tsx:43
+#: dashboard/src/ecrans/Comportement.tsx:45
 msgid "Aucun clic mesuré sur la période"
 msgstr "No clicks measured in this period"
 
-#: dashboard/src/ecrans/Comportement.tsx:249
+#: dashboard/src/ecrans/Comportement.tsx:251
 msgid "Aucun clic répété : bonne nouvelle."
 msgstr "No repeated clicks: good news."
 
-#: dashboard/src/ecrans/Comportement.tsx:250
+#: dashboard/src/ecrans/Comportement.tsx:252
 msgid "Aucun clic sans effet."
 msgstr "No dead clicks."
 
-#: dashboard/src/ecrans/Comportement.tsx:235
+#: dashboard/src/ecrans/Comportement.tsx:237
 msgid "Aucun clic sur cet écran pour cette page"
 msgstr "No clicks on this screen type for this page"
 
-#: dashboard/src/ecrans/Comportement.tsx:248
+#: dashboard/src/ecrans/Comportement.tsx:250
 msgid "Aucun lien interne suivi."
 msgstr "No internal link followed."
 
@@ -392,11 +400,11 @@ msgid "Carte"
 msgstr "Map"
 
 #. placeholder {0}: nombre(d.clics.total)
-#: dashboard/src/ecrans/Comportement.tsx:115
+#: dashboard/src/ecrans/Comportement.tsx:117
 msgid "Carte des clics : {0} clics. Les zones les plus cliquées sont listées à côté."
 msgstr "Click map: {0} clicks. The most clicked areas are listed alongside."
 
-#: dashboard/src/ecrans/Comportement.tsx:219
+#: dashboard/src/ecrans/Comportement.tsx:221
 msgid "Carte des clics de {page}"
 msgstr "Click map of {page}"
 
@@ -408,11 +416,11 @@ msgstr "Map of visitors by country. The same figures are in the Countries tab."
 msgid "Ce que les visiteurs cherchent"
 msgstr "What visitors search for"
 
-#: dashboard/src/ecrans/Comportement.tsx:243
+#: dashboard/src/ecrans/Comportement.tsx:245
 msgid "Ce que les visiteurs font sur la page"
 msgstr "What visitors do on the page"
 
-#: dashboard/src/ecrans/Comportement.tsx:22
+#: dashboard/src/ecrans/Comportement.tsx:24
 msgid "Ces mesures viennent du module facultatif <0>c.js</0>, à ajouter après la balise : <1><script defer src=\"…/c.js\"></script></1>. Il ne lit jamais ce qui est saisi et suit les mêmes règles de confidentialité que la balise."
 msgstr "These measurements come from the optional <0>c.js</0> module, added after the tag: <1><script defer src=\"…/c.js\"></script></1>. It never reads what is typed and follows the same privacy rules as the tag."
 
@@ -479,26 +487,26 @@ msgid "Clic vers un autre site"
 msgstr "Click to another site"
 
 #: dashboard/src/Coque.tsx:183
-#: dashboard/src/ecrans/Comportement.tsx:52
+#: dashboard/src/ecrans/Comportement.tsx:54
 msgid "Clics"
 msgstr "Clicks"
 
-#: dashboard/src/ecrans/Comportement.tsx:269
+#: dashboard/src/ecrans/Comportement.tsx:271
 msgid "Clics et comportement"
 msgstr "Clicks and behaviour"
 
-#: dashboard/src/ecrans/Comportement.tsx:53
-#: dashboard/src/ecrans/Comportement.tsx:249
+#: dashboard/src/ecrans/Comportement.tsx:55
+#: dashboard/src/ecrans/Comportement.tsx:251
 #: dashboard/src/ecrans/Objectifs.tsx:34
 msgid "Clics répétés"
 msgstr "Repeated clicks"
 
-#: dashboard/src/ecrans/Comportement.tsx:36
+#: dashboard/src/ecrans/Comportement.tsx:38
 msgid "Clics répétés : trois clics en moins d'une seconde au même endroit, souvent signe d'agacement. Clics sans effet : un élément qui a l'air cliquable et ne réagit pas."
 msgstr "Repeated clicks: three clicks in under a second in the same spot, often a sign of frustration. Dead clicks: an element that looks clickable and does not respond."
 
-#: dashboard/src/ecrans/Comportement.tsx:54
-#: dashboard/src/ecrans/Comportement.tsx:250
+#: dashboard/src/ecrans/Comportement.tsx:56
+#: dashboard/src/ecrans/Comportement.tsx:252
 msgid "Clics sans effet"
 msgstr "Dead clicks"
 
@@ -691,11 +699,11 @@ msgstr "Wall screen (full screen)"
 msgid "Effectif"
 msgstr "Headcount"
 
-#: dashboard/src/ecrans/Comportement.tsx:249
+#: dashboard/src/ecrans/Comportement.tsx:251
 msgid "Élément cliqué trois fois de suite."
 msgstr "Element clicked three times in a row."
 
-#: dashboard/src/ecrans/Comportement.tsx:250
+#: dashboard/src/ecrans/Comportement.tsx:252
 msgid "Élément d'apparence cliquable qui ne réagit pas."
 msgstr "Element that looks clickable but does not respond."
 
@@ -909,7 +917,7 @@ msgstr "The start date must come before the end date, and neither can be in the 
 msgid "La reconnaissance des entreprises n'est pas activée"
 msgstr "Company identification is turned off"
 
-#: dashboard/src/ecrans/Comportement.tsx:183
+#: dashboard/src/ecrans/Comportement.tsx:185
 msgid "Lancées"
 msgstr "Started"
 
@@ -922,7 +930,7 @@ msgstr "Started"
 msgid "Langue : {0}"
 msgstr "Language: {0}"
 
-#: dashboard/src/ecrans/Comportement.tsx:131
+#: dashboard/src/ecrans/Comportement.tsx:133
 msgid "Largeur de la fenêtre de gauche à droite, hauteur dans la page en pixels. Le pointillé marque la fin du premier écran."
 msgstr "Window width from left to right, height in the page in pixels. The dotted line marks the end of the first screen."
 
@@ -1012,7 +1020,7 @@ msgstr "Link copied"
 msgid "Lien interne suivi"
 msgstr "Internal link followed"
 
-#: dashboard/src/ecrans/Comportement.tsx:248
+#: dashboard/src/ecrans/Comportement.tsx:250
 msgid "Liens suivis"
 msgstr "Links followed"
 
@@ -1060,7 +1068,7 @@ msgid "Mesures"
 msgstr "Samples"
 
 #: dashboard/src/ecrans/Autres.tsx:222
-#: dashboard/src/ecrans/Comportement.tsx:224
+#: dashboard/src/ecrans/Comportement.tsx:226
 #: dashboard/src/ecrans/Synthese.tsx:312
 msgid "Mobile"
 msgstr "Mobile"
@@ -1143,19 +1151,19 @@ msgid "Options d'accessibilité"
 msgstr "Accessibility options"
 
 #: dashboard/src/ecrans/Autres.tsx:222
-#: dashboard/src/ecrans/Comportement.tsx:224
+#: dashboard/src/ecrans/Comportement.tsx:226
 #: dashboard/src/ecrans/Synthese.tsx:312
 msgid "Ordinateur"
 msgstr "Desktop"
 
-#: dashboard/src/ecrans/Comportement.tsx:272
+#: dashboard/src/ecrans/Comportement.tsx:274
 msgid "Où les visiteurs cliquent, ce qui les agace et ce qu'ils regardent. Aucune session n'est enregistrée ni rejouée : seuls des comptages sont gardés."
 msgstr "Where visitors click, what frustrates them and what they watch. No session is recorded or replayed: only counts are kept."
 
 #: dashboard/src/Coque.tsx:89
 #: dashboard/src/ecrans/Assistant.tsx:304
 #: dashboard/src/ecrans/Autres.tsx:252
-#: dashboard/src/ecrans/Comportement.tsx:51
+#: dashboard/src/ecrans/Comportement.tsx:53
 #: dashboard/src/ecrans/Parcours.tsx:133
 #: dashboard/src/ecrans/Parcours.tsx:175
 #: dashboard/src/ecrans/Parcours.tsx:216
@@ -1177,7 +1185,7 @@ msgstr "Entry page"
 msgid "Page d'entrée des visiteurs convertis"
 msgstr "Entry page of converted visitors"
 
-#: dashboard/src/ecrans/Comportement.tsx:277
+#: dashboard/src/ecrans/Comportement.tsx:279
 msgid "Page étudiée"
 msgstr "Page studied"
 
@@ -1197,8 +1205,8 @@ msgstr "Page viewed right before"
 msgid "Pages"
 msgstr "Pages"
 
-#: dashboard/src/ecrans/Comportement.tsx:34
-#: dashboard/src/ecrans/Comportement.tsx:47
+#: dashboard/src/ecrans/Comportement.tsx:36
+#: dashboard/src/ecrans/Comportement.tsx:49
 msgid "Pages à surveiller"
 msgstr "Pages to watch"
 
@@ -1215,7 +1223,7 @@ msgstr "Exit pages"
 msgid "Pages dont le nombre de visiteurs a le plus baissé par rapport à la période précédente de même durée."
 msgstr "Pages whose visitors dropped the most compared with the previous period of the same length."
 
-#: dashboard/src/ecrans/Comportement.tsx:248
+#: dashboard/src/ecrans/Comportement.tsx:250
 msgid "Pages du site ouvertes depuis celle-ci."
 msgstr "Site pages opened from this one."
 
@@ -1564,7 +1572,7 @@ msgstr "Out of {0} visitors"
 #. placeholder {1}: nombre(d.copies)
 #. placeholder {2}: nombre(d.impressions)
 #. placeholder {3}: nombre(d.partages)
-#: dashboard/src/ecrans/Comportement.tsx:245
+#: dashboard/src/ecrans/Comportement.tsx:247
 msgid "Sur {0} vues : {1} copies de texte, {2} impressions et {3} partages."
 msgstr "Out of {0} views: {1} text copies, {2} prints and {3} shares."
 
@@ -1650,7 +1658,7 @@ msgstr "Whole site"
 msgid "Très grand"
 msgstr "Extra large"
 
-#: dashboard/src/ecrans/Comportement.tsx:221
+#: dashboard/src/ecrans/Comportement.tsx:223
 msgid "Type d'écran"
 msgstr "Screen type"
 
@@ -1691,13 +1699,13 @@ msgstr "Sales by product"
 msgid "Vérifier le code"
 msgstr "Verify code"
 
-#: dashboard/src/ecrans/Comportement.tsx:182
+#: dashboard/src/ecrans/Comportement.tsx:184
 #: dashboard/src/ecrans/Objectifs.tsx:36
 msgid "Vidéo"
 msgstr "Video"
 
-#: dashboard/src/ecrans/Comportement.tsx:177
-#: dashboard/src/ecrans/Comportement.tsx:178
+#: dashboard/src/ecrans/Comportement.tsx:179
+#: dashboard/src/ecrans/Comportement.tsx:180
 msgid "Vidéos de la page"
 msgstr "Videos on the page"
 
@@ -1796,7 +1804,7 @@ msgstr "Audience overview"
 msgid "Vues"
 msgstr "Views"
 
-#: dashboard/src/ecrans/Comportement.tsx:185
+#: dashboard/src/ecrans/Comportement.tsx:187
 msgid "Vues à {p} %"
 msgstr "Watched to {p}%"
 
@@ -1804,6 +1812,6 @@ msgstr "Watched to {p}%"
 msgid "Vues enregistrées"
 msgstr "Saved views"
 
-#: dashboard/src/ecrans/Comportement.tsx:137
+#: dashboard/src/ecrans/Comportement.tsx:139
 msgid "Zones les plus cliquées"
 msgstr "Most clicked areas"

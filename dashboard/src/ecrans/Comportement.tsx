@@ -15,6 +15,8 @@ const CASE_X = 5;
 const CASE_Y = 50;
 /** Hauteur affichée de la page : au-delà, les rares clics sont résumés sous la carte. */
 const HAUTEUR_VUE = 4000;
+/** Hauteur de la miniature de page, en pixels d'écran. */
+const MINIATURE = 560;
 
 function Installer() {
   return (
@@ -75,15 +77,14 @@ function Pages({ r, choisir, choisie }: { r: Recherche; choisir: (p: string) => 
   );
 }
 
-/** Position lisible d'une case : « à gauche, vers 1 250 px (2e écran) ». */
+/** Position lisible d'une case : « à 38 % de la largeur, vers 1 275 px (écran 2) ». */
 function usePosition() {
   const { t } = useLingui();
   return (x: number, y: number, ecran: "o" | "m") => {
-    const centre = x + CASE_X / 2;
-    const cote = centre < 34 ? t`à gauche` : centre > 66 ? t`à droite` : t`au centre`;
-    const hauteurEcran = ecran === "m" ? 700 : 850;
-    const numero = Math.floor((y + CASE_Y / 2) / hauteurEcran) + 1;
-    return numero === 1 ? t`${cote}, vers ${nombre(y + CASE_Y / 2)} px, visible dès l'arrivée` : t`${cote}, vers ${nombre(y + CASE_Y / 2)} px (écran ${numero})`;
+    const largeur = pourcent((x + CASE_X / 2) / 100);
+    const hauteur = nombre(y + CASE_Y / 2);
+    const numero = Math.floor((y + CASE_Y / 2) / (ecran === "m" ? 700 : 850)) + 1;
+    return numero === 1 ? t`à ${largeur} de la largeur, vers ${hauteur} px (premier écran)` : t`à ${largeur} de la largeur, vers ${hauteur} px (écran ${numero})`;
   };
 }
 
@@ -100,17 +101,18 @@ function Carte({ d }: { d: Donnees }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
       <figure className="min-w-0">
-        <div className="flex gap-2">
-          <div className="relative w-12 shrink-0 text-right text-[11px] tabular text-muted-foreground" aria-hidden="true">
+        <div className="flex justify-center gap-2">
+          <div className="relative w-12 shrink-0 text-right text-[11px] tabular text-muted-foreground" style={{ height: MINIATURE }} aria-hidden="true">
             {Array.from({ length: Math.floor(bas / 500) + 1 }, (_, i) => (
               <span key={i} className="absolute right-0 -translate-y-1/2" style={{ top: `${((i * 500) / bas) * 100}%` }}>
                 {nombre(i * 500)}
               </span>
             ))}
           </div>
+          {/* Miniature de la page à l'échelle : hauteur fixe, largeur déduite des proportions. */}
           <div
-            className={`relative mx-auto w-full overflow-hidden rounded-md border border-border bg-background ${ecran === "m" ? "max-w-[260px]" : ""}`}
-            style={{ aspectRatio: `${ecran === "m" ? 375 : 1280} / ${bas}` }}
+            className="relative max-w-full overflow-hidden rounded-md border border-border bg-background shadow-e1"
+            style={{ aspectRatio: `${ecran === "m" ? 375 : 1280} / ${bas}`, height: MINIATURE }}
             role="img"
             aria-label={t`Carte des clics : ${nombre(d.clics.total)} clics. Les zones les plus cliquées sont listées à côté.`}
           >

@@ -18,13 +18,13 @@ msgstr "(habituel : {0})"
 #~ msgstr "{0} · Statistiques"
 
 #. placeholder {0}: nombre(d.clics.autreEcran)
-#: dashboard/src/ecrans/Comportement.tsx:236
+#: dashboard/src/ecrans/Comportement.tsx:238
 msgid "{0} clics ont été faits sur l'autre type d'écran."
 msgstr "{0} clics ont été faits sur l'autre type d'écran."
 
 #. placeholder {0}: nombre(coupes)
 #. placeholder {1}: nombre(HAUTEUR_VUE)
-#: dashboard/src/ecrans/Comportement.tsx:132
+#: dashboard/src/ecrans/Comportement.tsx:134
 msgid "{0} clics plus bas que {1} px ne sont pas dessinés."
 msgstr "{0} clics plus bas que {1} px ne sont pas dessinés."
 
@@ -55,14 +55,14 @@ msgid "{0} visiteurs"
 msgstr "{0} visiteurs"
 
 #. placeholder {0}: nombre(y + CASE_Y / 2)
-#: dashboard/src/ecrans/Comportement.tsx:86
-msgid "{cote}, vers {0} px (écran {numero})"
-msgstr "{cote}, vers {0} px (écran {numero})"
+#: dashboard/src/ecrans/Comportement.tsx:88
+#~ msgid "{cote}, vers {0} px (écran {numero})"
+#~ msgstr "{cote}, vers {0} px (écran {numero})"
 
 #. placeholder {0}: nombre(y + CASE_Y / 2)
-#: dashboard/src/ecrans/Comportement.tsx:86
-msgid "{cote}, vers {0} px, visible dès l'arrivée"
-msgstr "{cote}, vers {0} px, visible dès l'arrivée"
+#: dashboard/src/ecrans/Comportement.tsx:88
+#~ msgid "{cote}, vers {0} px, visible dès l'arrivée"
+#~ msgstr "{cote}, vers {0} px, visible dès l'arrivée"
 
 #: dashboard/src/composants/Courbe.tsx:210
 msgid "{libelle} par jour"
@@ -101,17 +101,25 @@ msgstr "7 derniers jours"
 msgid "90 derniers jours"
 msgstr "90 derniers jours"
 
+#: dashboard/src/ecrans/Comportement.tsx:87
+msgid "à {largeur} de la largeur, vers {hauteur} px (écran {numero})"
+msgstr "à {largeur} de la largeur, vers {hauteur} px (écran {numero})"
+
+#: dashboard/src/ecrans/Comportement.tsx:87
+msgid "à {largeur} de la largeur, vers {hauteur} px (premier écran)"
+msgstr "à {largeur} de la largeur, vers {hauteur} px (premier écran)"
+
 #: dashboard/src/ecrans/Synthese.tsx:229
 msgid "à améliorer"
 msgstr "à améliorer"
 
-#: dashboard/src/ecrans/Comportement.tsx:83
-msgid "à droite"
-msgstr "à droite"
+#: dashboard/src/ecrans/Comportement.tsx:85
+#~ msgid "à droite"
+#~ msgstr "à droite"
 
-#: dashboard/src/ecrans/Comportement.tsx:83
-msgid "à gauche"
-msgstr "à gauche"
+#: dashboard/src/ecrans/Comportement.tsx:85
+#~ msgid "à gauche"
+#~ msgstr "à gauche"
 
 #: dashboard/src/composants/Commandes.tsx:186
 msgid "à l'an dernier"
@@ -235,9 +243,9 @@ msgstr "Atteint quand le visiteur…"
 msgid "Au"
 msgstr "Au"
 
-#: dashboard/src/ecrans/Comportement.tsx:83
-msgid "au centre"
-msgstr "au centre"
+#: dashboard/src/ecrans/Comportement.tsx:85
+#~ msgid "au centre"
+#~ msgstr "au centre"
 
 #: dashboard/src/ecrans/Objectifs.tsx:275
 msgid "Aucun achat mesuré sur la période. Pour suivre vos ventes, appelez sillage.achat(montant, \"produit\") sur la page de confirmation de commande, par exemple sillage.achat(49.90, \"Offre Essentiel\")."
@@ -247,23 +255,23 @@ msgstr "Aucun achat mesuré sur la période. Pour suivre vos ventes, appelez sil
 msgid "Aucun appareil"
 msgstr "Aucun appareil"
 
-#: dashboard/src/ecrans/Comportement.tsx:43
+#: dashboard/src/ecrans/Comportement.tsx:45
 msgid "Aucun clic mesuré sur la période"
 msgstr "Aucun clic mesuré sur la période"
 
-#: dashboard/src/ecrans/Comportement.tsx:249
+#: dashboard/src/ecrans/Comportement.tsx:251
 msgid "Aucun clic répété : bonne nouvelle."
 msgstr "Aucun clic répété : bonne nouvelle."
 
-#: dashboard/src/ecrans/Comportement.tsx:250
+#: dashboard/src/ecrans/Comportement.tsx:252
 msgid "Aucun clic sans effet."
 msgstr "Aucun clic sans effet."
 
-#: dashboard/src/ecrans/Comportement.tsx:235
+#: dashboard/src/ecrans/Comportement.tsx:237
 msgid "Aucun clic sur cet écran pour cette page"
 msgstr "Aucun clic sur cet écran pour cette page"
 
-#: dashboard/src/ecrans/Comportement.tsx:248
+#: dashboard/src/ecrans/Comportement.tsx:250
 msgid "Aucun lien interne suivi."
 msgstr "Aucun lien interne suivi."
 
@@ -392,11 +400,11 @@ msgid "Carte"
 msgstr "Carte"
 
 #. placeholder {0}: nombre(d.clics.total)
-#: dashboard/src/ecrans/Comportement.tsx:115
+#: dashboard/src/ecrans/Comportement.tsx:117
 msgid "Carte des clics : {0} clics. Les zones les plus cliquées sont listées à côté."
 msgstr "Carte des clics : {0} clics. Les zones les plus cliquées sont listées à côté."
 
-#: dashboard/src/ecrans/Comportement.tsx:219
+#: dashboard/src/ecrans/Comportement.tsx:221
 msgid "Carte des clics de {page}"
 msgstr "Carte des clics de {page}"
 
@@ -408,11 +416,11 @@ msgstr "Carte des visiteurs par pays. Les mêmes chiffres sont dans l'onglet Pay
 msgid "Ce que les visiteurs cherchent"
 msgstr "Ce que les visiteurs cherchent"
 
-#: dashboard/src/ecrans/Comportement.tsx:243
+#: dashboard/src/ecrans/Comportement.tsx:245
 msgid "Ce que les visiteurs font sur la page"
 msgstr "Ce que les visiteurs font sur la page"
 
-#: dashboard/src/ecrans/Comportement.tsx:22
+#: dashboard/src/ecrans/Comportement.tsx:24
 msgid "Ces mesures viennent du module facultatif <0>c.js</0>, à ajouter après la balise : <1><script defer src=\"…/c.js\"></script></1>. Il ne lit jamais ce qui est saisi et suit les mêmes règles de confidentialité que la balise."
 msgstr "Ces mesures viennent du module facultatif <0>c.js</0>, à ajouter après la balise : <1><script defer src=\"…/c.js\"></script></1>. Il ne lit jamais ce qui est saisi et suit les mêmes règles de confidentialité que la balise."
 
@@ -479,26 +487,26 @@ msgid "Clic vers un autre site"
 msgstr "Clic vers un autre site"
 
 #: dashboard/src/Coque.tsx:183
-#: dashboard/src/ecrans/Comportement.tsx:52
+#: dashboard/src/ecrans/Comportement.tsx:54
 msgid "Clics"
 msgstr "Clics"
 
-#: dashboard/src/ecrans/Comportement.tsx:269
+#: dashboard/src/ecrans/Comportement.tsx:271
 msgid "Clics et comportement"
 msgstr "Clics et comportement"
 
-#: dashboard/src/ecrans/Comportement.tsx:53
-#: dashboard/src/ecrans/Comportement.tsx:249
+#: dashboard/src/ecrans/Comportement.tsx:55
+#: dashboard/src/ecrans/Comportement.tsx:251
 #: dashboard/src/ecrans/Objectifs.tsx:34
 msgid "Clics répétés"
 msgstr "Clics répétés"
 
-#: dashboard/src/ecrans/Comportement.tsx:36
+#: dashboard/src/ecrans/Comportement.tsx:38
 msgid "Clics répétés : trois clics en moins d'une seconde au même endroit, souvent signe d'agacement. Clics sans effet : un élément qui a l'air cliquable et ne réagit pas."
 msgstr "Clics répétés : trois clics en moins d'une seconde au même endroit, souvent signe d'agacement. Clics sans effet : un élément qui a l'air cliquable et ne réagit pas."
 
-#: dashboard/src/ecrans/Comportement.tsx:54
-#: dashboard/src/ecrans/Comportement.tsx:250
+#: dashboard/src/ecrans/Comportement.tsx:56
+#: dashboard/src/ecrans/Comportement.tsx:252
 msgid "Clics sans effet"
 msgstr "Clics sans effet"
 
@@ -691,11 +699,11 @@ msgstr "Écran de salle (plein écran)"
 msgid "Effectif"
 msgstr "Effectif"
 
-#: dashboard/src/ecrans/Comportement.tsx:249
+#: dashboard/src/ecrans/Comportement.tsx:251
 msgid "Élément cliqué trois fois de suite."
 msgstr "Élément cliqué trois fois de suite."
 
-#: dashboard/src/ecrans/Comportement.tsx:250
+#: dashboard/src/ecrans/Comportement.tsx:252
 msgid "Élément d'apparence cliquable qui ne réagit pas."
 msgstr "Élément d'apparence cliquable qui ne réagit pas."
 
@@ -909,7 +917,7 @@ msgstr "La date de début doit précéder la date de fin, et ni l'une ni l'autre
 msgid "La reconnaissance des entreprises n'est pas activée"
 msgstr "La reconnaissance des entreprises n'est pas activée"
 
-#: dashboard/src/ecrans/Comportement.tsx:183
+#: dashboard/src/ecrans/Comportement.tsx:185
 msgid "Lancées"
 msgstr "Lancées"
 
@@ -922,7 +930,7 @@ msgstr "Lancées"
 msgid "Langue : {0}"
 msgstr "Langue : {0}"
 
-#: dashboard/src/ecrans/Comportement.tsx:131
+#: dashboard/src/ecrans/Comportement.tsx:133
 msgid "Largeur de la fenêtre de gauche à droite, hauteur dans la page en pixels. Le pointillé marque la fin du premier écran."
 msgstr "Largeur de la fenêtre de gauche à droite, hauteur dans la page en pixels. Le pointillé marque la fin du premier écran."
 
@@ -1012,7 +1020,7 @@ msgstr "Lien copié"
 msgid "Lien interne suivi"
 msgstr "Lien interne suivi"
 
-#: dashboard/src/ecrans/Comportement.tsx:248
+#: dashboard/src/ecrans/Comportement.tsx:250
 msgid "Liens suivis"
 msgstr "Liens suivis"
 
@@ -1060,7 +1068,7 @@ msgid "Mesures"
 msgstr "Mesures"
 
 #: dashboard/src/ecrans/Autres.tsx:222
-#: dashboard/src/ecrans/Comportement.tsx:224
+#: dashboard/src/ecrans/Comportement.tsx:226
 #: dashboard/src/ecrans/Synthese.tsx:312
 msgid "Mobile"
 msgstr "Mobile"
@@ -1143,19 +1151,19 @@ msgid "Options d'accessibilité"
 msgstr "Options d'accessibilité"
 
 #: dashboard/src/ecrans/Autres.tsx:222
-#: dashboard/src/ecrans/Comportement.tsx:224
+#: dashboard/src/ecrans/Comportement.tsx:226
 #: dashboard/src/ecrans/Synthese.tsx:312
 msgid "Ordinateur"
 msgstr "Ordinateur"
 
-#: dashboard/src/ecrans/Comportement.tsx:272
+#: dashboard/src/ecrans/Comportement.tsx:274
 msgid "Où les visiteurs cliquent, ce qui les agace et ce qu'ils regardent. Aucune session n'est enregistrée ni rejouée : seuls des comptages sont gardés."
 msgstr "Où les visiteurs cliquent, ce qui les agace et ce qu'ils regardent. Aucune session n'est enregistrée ni rejouée : seuls des comptages sont gardés."
 
 #: dashboard/src/Coque.tsx:89
 #: dashboard/src/ecrans/Assistant.tsx:304
 #: dashboard/src/ecrans/Autres.tsx:252
-#: dashboard/src/ecrans/Comportement.tsx:51
+#: dashboard/src/ecrans/Comportement.tsx:53
 #: dashboard/src/ecrans/Parcours.tsx:133
 #: dashboard/src/ecrans/Parcours.tsx:175
 #: dashboard/src/ecrans/Parcours.tsx:216
@@ -1177,7 +1185,7 @@ msgstr "Page d'entrée"
 msgid "Page d'entrée des visiteurs convertis"
 msgstr "Page d'entrée des visiteurs convertis"
 
-#: dashboard/src/ecrans/Comportement.tsx:277
+#: dashboard/src/ecrans/Comportement.tsx:279
 msgid "Page étudiée"
 msgstr "Page étudiée"
 
@@ -1197,8 +1205,8 @@ msgstr "Page vue juste avant"
 msgid "Pages"
 msgstr "Pages"
 
-#: dashboard/src/ecrans/Comportement.tsx:34
-#: dashboard/src/ecrans/Comportement.tsx:47
+#: dashboard/src/ecrans/Comportement.tsx:36
+#: dashboard/src/ecrans/Comportement.tsx:49
 msgid "Pages à surveiller"
 msgstr "Pages à surveiller"
 
@@ -1215,7 +1223,7 @@ msgstr "Pages de sortie"
 msgid "Pages dont le nombre de visiteurs a le plus baissé par rapport à la période précédente de même durée."
 msgstr "Pages dont le nombre de visiteurs a le plus baissé par rapport à la période précédente de même durée."
 
-#: dashboard/src/ecrans/Comportement.tsx:248
+#: dashboard/src/ecrans/Comportement.tsx:250
 msgid "Pages du site ouvertes depuis celle-ci."
 msgstr "Pages du site ouvertes depuis celle-ci."
 
@@ -1564,7 +1572,7 @@ msgstr "Sur {0} visiteurs"
 #. placeholder {1}: nombre(d.copies)
 #. placeholder {2}: nombre(d.impressions)
 #. placeholder {3}: nombre(d.partages)
-#: dashboard/src/ecrans/Comportement.tsx:245
+#: dashboard/src/ecrans/Comportement.tsx:247
 msgid "Sur {0} vues : {1} copies de texte, {2} impressions et {3} partages."
 msgstr "Sur {0} vues : {1} copies de texte, {2} impressions et {3} partages."
 
@@ -1650,7 +1658,7 @@ msgstr "Tout le site"
 msgid "Très grand"
 msgstr "Très grand"
 
-#: dashboard/src/ecrans/Comportement.tsx:221
+#: dashboard/src/ecrans/Comportement.tsx:223
 msgid "Type d'écran"
 msgstr "Type d'écran"
 
@@ -1691,13 +1699,13 @@ msgstr "Ventes par produit"
 msgid "Vérifier le code"
 msgstr "Vérifier le code"
 
-#: dashboard/src/ecrans/Comportement.tsx:182
+#: dashboard/src/ecrans/Comportement.tsx:184
 #: dashboard/src/ecrans/Objectifs.tsx:36
 msgid "Vidéo"
 msgstr "Vidéo"
 
-#: dashboard/src/ecrans/Comportement.tsx:177
-#: dashboard/src/ecrans/Comportement.tsx:178
+#: dashboard/src/ecrans/Comportement.tsx:179
+#: dashboard/src/ecrans/Comportement.tsx:180
 msgid "Vidéos de la page"
 msgstr "Vidéos de la page"
 
@@ -1796,7 +1804,7 @@ msgstr "Vue d'ensemble de l'audience"
 msgid "Vues"
 msgstr "Vues"
 
-#: dashboard/src/ecrans/Comportement.tsx:185
+#: dashboard/src/ecrans/Comportement.tsx:187
 msgid "Vues à {p} %"
 msgstr "Vues à {p} %"
 
@@ -1804,6 +1812,6 @@ msgstr "Vues à {p} %"
 msgid "Vues enregistrées"
 msgstr "Vues enregistrées"
 
-#: dashboard/src/ecrans/Comportement.tsx:137
+#: dashboard/src/ecrans/Comportement.tsx:139
 msgid "Zones les plus cliquées"
 msgstr "Zones les plus cliquées"

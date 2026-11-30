@@ -406,5 +406,7 @@
   "Vidéo": "Video",
   "Vidéos de la page": "Videos on the page",
   "Vues à {p} %": "Watched to {p}%",
-  "Zones les plus cliquées": "Most clicked areas"
+  "Zones les plus cliquées": "Most clicked areas",
+  "à {largeur} de la largeur, vers {hauteur} px (premier écran)": "{largeur} across, around {hauteur} px (first screen)",
+  "à {largeur} de la largeur, vers {hauteur} px (écran {numero})": "{largeur} across, around {hauteur} px (screen {numero})"
 }
