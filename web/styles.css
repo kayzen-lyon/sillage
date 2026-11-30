@@ -158,7 +158,8 @@
   .bouton {
     @apply relative inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-heading font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
   }
-  .bouton-plein { @apply bouton font-bold bg-primary text-primary-foreground hover:bg-primary/90; }
+  /* Survol : plus foncé en clair, plus clair en sombre, pour garder le contraste du texte (4,5:1). */
+  .bouton-plein { @apply bouton font-bold bg-primary text-primary-foreground hover:brightness-90 dark:hover:brightness-110; }
   .bouton-bord { @apply bouton border border-border-strong bg-card text-foreground hover:bg-muted; }
   .bouton-icone {
     @apply inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground;

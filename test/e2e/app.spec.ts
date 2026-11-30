@@ -209,3 +209,19 @@ test("assistant (interface générative) : question, vue composée, résumé vé
   await expect(page.getByRole("heading", { name: "Vue partagée", level: 2 })).toBeVisible();
   await expect(page.getByText("Visiteurs par pays")).toBeVisible();
 });
+
+test("parcours : entonnoir, pages voisines, sorties, lecture et carte horaire, sans violation", async ({ page }) => {
+  await page.goto("/app/parcours");
+  await expect(page.getByRole("heading", { name: "Parcours des visiteurs", level: 1 })).toBeVisible();
+  await page.getByLabel("Étape 1").fill("/");
+  await page.getByLabel("Étape 2").fill("/tarifs/");
+  await page.getByRole("button", { name: "Calculer l'entonnoir" }).click();
+  await expect(page.getByText("1. /")).toBeVisible();
+  await expect(page.getByText("2. /tarifs/")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Page vue juste après" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Pages de sortie" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Lecture et défilement par page" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Fréquentation par jour et par heure" })).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  await sansViolation(page, "parcours");
+});

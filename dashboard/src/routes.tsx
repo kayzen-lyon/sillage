@@ -4,6 +4,7 @@ import { BASE_APP } from "./base";
 import Coque from "./Coque";
 import { Connexion, Entreprises, Installer, Journal, Messages, TempsReel } from "./ecrans/Autres";
 import Assistant from "./ecrans/Assistant";
+import Parcours from "./ecrans/Parcours";
 import Synthese from "./ecrans/Synthese";
 import { validerRecherche } from "./recherche";
 
@@ -14,6 +15,7 @@ const ecran = (path: string, component: () => React.ReactNode) => createRoute({ 
 const arbre = racine.addChildren([
   ecran("/", Synthese),
   ecran("/temps-reel", TempsReel),
+  ecran("/parcours", Parcours),
   ecran("/assistant", Assistant),
   ecran("/entreprises", Entreprises),
   ecran("/journal", Journal),

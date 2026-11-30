@@ -194,3 +194,40 @@ export interface ExplicationJour {
 
 export const expliquerJour = (r: Recherche, jour: string, langue: string) =>
   envoyerIA<ExplicationJour>("ia/expliquer", parametres({ site: r.site, filtres: r.filtres, periode: "perso", de: jour, a: jour }, { langue }), {});
+
+/* ── Parcours ─────────────────────────────────────────────────────────── */
+
+export interface LigneLecture {
+  valeur: string;
+  pv: number;
+  mediane: number | null;
+  mesures: number;
+  d25: number;
+  d50: number;
+  d75: number;
+  d90: number;
+}
+
+export const useEntonnoir = (r: Recherche, etapes: string[]) =>
+  useQuery({
+    queryKey: ["entonnoir", r, etapes],
+    queryFn: () => lireApi<{ etapes: { etape: string; visiteurs: number }[] }>("parcours/entonnoir", parametres(r, { etapes: etapes.join(",") })),
+    enabled: etapes.length >= 2,
+    ...commun,
+  });
+
+export const useAutourDe = (r: Recherche, page: string | undefined) =>
+  useQuery({
+    queryKey: ["autour", r, page],
+    queryFn: () => lireApi<{ page: string; avant: { valeur: string | null; n: number }[]; apres: { valeur: string | null; n: number }[] }>("parcours/page", parametres(r, { page: page ?? "" })),
+    enabled: !!page,
+    ...commun,
+  });
+
+export const useSorties = (r: Recherche) =>
+  useQuery({ queryKey: ["sorties", r], queryFn: () => lireApi<{ lignes: { valeur: string; sorties: number; pv: number }[] }>("parcours/sorties", parametres(r)), ...commun });
+
+export const useLecture = (r: Recherche) => useQuery({ queryKey: ["lecture", r], queryFn: () => lireApi<{ lignes: LigneLecture[] }>("parcours/lecture", parametres(r)), ...commun });
+
+export const useHeures = (r: Recherche) =>
+  useQuery({ queryKey: ["heures", r], queryFn: () => lireApi<{ cases: { jour: number; heure: number; visiteurs: number }[] }>("parcours/heures", parametres(r)), ...commun });

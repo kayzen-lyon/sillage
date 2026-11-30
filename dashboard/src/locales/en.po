@@ -22,6 +22,16 @@ msgstr "(usual: {0})"
 msgid "{0} conversions"
 msgstr "{0} conversions"
 
+#. placeholder {0}: pourcent(1 - e.visiteurs / avant)
+#: dashboard/src/ecrans/Parcours.tsx:96
+msgid "{0} perdus depuis l'étape précédente"
+msgstr "{0} lost since the previous step"
+
+#. placeholder {0}: nombre(n)
+#: dashboard/src/ecrans/Parcours.tsx:285
+msgid "{0} visiteurs"
+msgstr "{0} visitors"
+
 #: dashboard/src/composants/Courbe.tsx:159
 msgid "{libelle} par jour"
 msgstr "{libelle} per day"
@@ -65,7 +75,7 @@ msgstr "Direct or unknown"
 
 #: dashboard/src/composants/Accessibilite.tsx:96
 #: dashboard/src/composants/Accessibilite.tsx:99
-#: dashboard/src/Coque.tsx:290
+#: dashboard/src/Coque.tsx:291
 msgid "Accessibilité"
 msgstr "Accessibility"
 
@@ -85,6 +95,10 @@ msgstr "Show this period"
 msgid "Afficher les données en tableau"
 msgstr "Show data as a table"
 
+#: dashboard/src/ecrans/Parcours.tsx:66
+msgid "Ajouter une étape"
+msgstr "Add a step"
+
 #: dashboard/src/ecrans/Autres.tsx:314
 msgid "Ajoutez ?sillage=exclure à une adresse de votre site pour ne pas compter vos propres visites."
 msgstr "Add ?sillage=exclure to any URL of your site to stop counting your own visits."
@@ -97,7 +111,7 @@ msgstr "Add the optional v.js module next to the tag to measure LCP, INP and CLS
 msgid "Ajoutez utm_source, utm_medium et utm_campaign à vos liens."
 msgstr "Add utm_source, utm_medium and utm_campaign to your links."
 
-#: dashboard/src/Coque.tsx:190
+#: dashboard/src/Coque.tsx:191
 msgid "Aller au contenu"
 msgstr "Skip to content"
 
@@ -117,7 +131,11 @@ msgstr "Device"
 msgid "Appareils"
 msgstr "Devices"
 
-#: dashboard/src/Coque.tsx:181
+#: dashboard/src/ecrans/Parcours.tsx:149
+msgid "Arrivée sur le site"
+msgstr "Arrived on the site"
+
+#: dashboard/src/Coque.tsx:182
 #: dashboard/src/ecrans/Assistant.tsx:451
 msgid "Assistant"
 msgstr "Assistant"
@@ -159,6 +177,8 @@ msgid "Aucune campagne"
 msgstr "No campaign"
 
 #: dashboard/src/ecrans/Assistant.tsx:143
+#: dashboard/src/ecrans/Parcours.tsx:169
+#: dashboard/src/ecrans/Parcours.tsx:210
 msgid "Aucune donnée sur la période"
 msgstr "No data for this period"
 
@@ -214,9 +234,17 @@ msgstr "Today"
 msgid "Autre"
 msgstr "Other"
 
+#: dashboard/src/ecrans/Parcours.tsx:131
+msgid "Avant et après une page"
+msgstr "Before and after a page"
+
 #: dashboard/src/ecrans/Synthese.tsx:160
 msgid "bon"
 msgstr "good"
+
+#: dashboard/src/ecrans/Parcours.tsx:71
+msgid "Calculer l'entonnoir"
+msgstr "Calculate the funnel"
 
 #: dashboard/src/Coque.tsx:95
 msgid "Campagne"
@@ -271,6 +299,10 @@ msgstr "Phone click"
 msgid "Code de vérification"
 msgstr "Verification code"
 
+#: dashboard/src/ecrans/Parcours.tsx:34
+msgid "Combien de visiteurs passent par ces pages, dans cet ordre, au cours d'une même journée ? Terminez une adresse par * pour inclure toutes les pages qui commencent ainsi."
+msgstr "How many visitors go through these pages, in this order, within the same day? End an address with * to include every page that starts that way."
+
 #: dashboard/src/ecrans/Assistant.tsx:379
 msgid "Combien rapporterait un taux de conversion de 3 % ?"
 msgstr "How much would a 3% conversion rate bring in?"
@@ -278,6 +310,10 @@ msgstr "How much would a 3% conversion rate bring in?"
 #: dashboard/src/ecrans/Assistant.tsx:376
 msgid "Comment évolue {premiere} sur 90 jours ?"
 msgstr "How has {premiere} evolved over 90 days?"
+
+#: dashboard/src/ecrans/Parcours.tsx:309
+msgid "Comment les visiteurs circulent sur le site au cours d'une même journée. Aucun parcours ne relie deux journées, et aucun visiteur n'est identifié."
+msgstr "How visitors move around the site within a single day. No path links two days, and no visitor is identified."
 
 #: dashboard/src/composants/Commandes.tsx:166
 msgid "Comparer"
@@ -291,11 +327,11 @@ msgstr "Build the view"
 msgid "Comprendre ce bloc"
 msgstr "Understand this block"
 
-#: dashboard/src/Coque.tsx:287
+#: dashboard/src/Coque.tsx:288
 msgid "Confidentialité"
 msgstr "Privacy"
 
-#: dashboard/src/Coque.tsx:220
+#: dashboard/src/Coque.tsx:221
 #: dashboard/src/ecrans/Autres.tsx:354
 msgid "Connexion"
 msgstr "Sign in"
@@ -346,7 +382,7 @@ msgstr "Date"
 msgid "Dates libres…"
 msgstr "Custom dates…"
 
-#: dashboard/src/Coque.tsx:212
+#: dashboard/src/Coque.tsx:213
 msgid "Déconnexion"
 msgstr "Sign out"
 
@@ -359,14 +395,18 @@ msgstr "demo"
 #~ msgid "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 #~ msgstr "Demo: <0>{0}</0> is a sample website and its visits are fictitious, generated throughout the day. Sign in to see your own figures."
 
-#: dashboard/src/Coque.tsx:252
+#: dashboard/src/Coque.tsx:253
 msgid "Démonstration : vous explorez un <0>site d'exemple</0> dont toutes les visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 msgstr "Demo: you are exploring a <0>sample site</0> whose visits are all fictitious, generated throughout the day. Sign in to see your own figures."
 
 #. placeholder {0}: s.sites.join(", ")
-#: dashboard/src/Coque.tsx:259
+#: dashboard/src/Coque.tsx:260
 msgid "Démonstration publique : vous voyez les vraies visites de <0>{0}</0>. Les entreprises et le journal des visites ne sont jamais publics."
 msgstr "Public demo: you are seeing the real visits of <0>{0}</0>. Companies and the visit log are never public."
+
+#: dashboard/src/ecrans/Parcours.tsx:151
+msgid "Départ du site"
+msgstr "Left the site"
 
 #: dashboard/src/ecrans/Autres.tsx:118
 msgid "Dernière visite"
@@ -413,6 +453,10 @@ msgstr "up"
 msgid "Enregistrer"
 msgstr "Save"
 
+#: dashboard/src/ecrans/Parcours.tsx:32
+msgid "Entonnoir de conversion"
+msgstr "Conversion funnel"
+
 #: dashboard/src/ecrans/Synthese.tsx:250
 msgid "Entrées"
 msgstr "Entry pages"
@@ -421,7 +465,7 @@ msgstr "Entry pages"
 msgid "Entreprise"
 msgstr "Company"
 
-#: dashboard/src/Coque.tsx:182
+#: dashboard/src/Coque.tsx:183
 #: dashboard/src/ecrans/Autres.tsx:80
 #: dashboard/src/ecrans/Autres.tsx:92
 msgid "Entreprises"
@@ -443,6 +487,11 @@ msgstr "JavaScript error"
 #: dashboard/src/ecrans/Assistant.tsx:57
 msgid "Estimation : visiteurs de la période × taux de conversion × valeur d'une conversion. Ce n'est pas une mesure."
 msgstr "Estimate: visitors in the period × conversion rate × value of a conversion. This is not a measurement."
+
+#. placeholder {0}: i + 1
+#: dashboard/src/ecrans/Parcours.tsx:45
+msgid "Étape {0}"
+msgstr "Step {0}"
 
 #: dashboard/src/ecrans/Assistant.tsx:468
 msgid "Ex. : d'où viennent les visiteurs de /tarifs/ cette semaine ?"
@@ -481,6 +530,11 @@ msgstr "Form submitted"
 msgid "Fréquentation du site"
 msgstr "Website traffic"
 
+#: dashboard/src/ecrans/Parcours.tsx:254
+#: dashboard/src/ecrans/Parcours.tsx:263
+msgid "Fréquentation par jour et par heure"
+msgstr "Traffic by day and hour"
+
 #: dashboard/src/composants/Accessibilite.tsx:41
 msgid "Grand"
 msgstr "Large"
@@ -510,7 +564,7 @@ msgstr "Unknown"
 msgid "Inconnue"
 msgstr "Unknown"
 
-#: dashboard/src/Coque.tsx:184
+#: dashboard/src/Coque.tsx:185
 msgid "Installer"
 msgstr "Install"
 
@@ -528,7 +582,7 @@ msgstr "Day"
 msgid "Jour le plus fréquenté de la période : {0}"
 msgstr "Busiest day of the period: {0}"
 
-#: dashboard/src/Coque.tsx:182
+#: dashboard/src/Coque.tsx:183
 msgid "Journal"
 msgstr "Log"
 
@@ -576,6 +630,19 @@ msgstr "The contact form is not enabled on this installation"
 #: dashboard/src/ecrans/Autres.tsx:256
 msgid "Lecture"
 msgstr "Reading"
+
+#: dashboard/src/ecrans/Parcours.tsx:201
+#: dashboard/src/ecrans/Parcours.tsx:212
+msgid "Lecture et défilement par page"
+msgstr "Reading and scrolling by page"
+
+#: dashboard/src/ecrans/Parcours.tsx:218
+msgid "Lecture médiane"
+msgstr "Median reading"
+
+#: dashboard/src/ecrans/Parcours.tsx:203
+msgid "Lecture médiane : la moitié des lectures dure moins, l'autre moitié plus (onglet visible seulement). Défilement : part des lectures arrivées au moins à ce niveau de la page."
+msgstr "Median reading: half of the reads are shorter, half longer (visible tab only). Scrolling: share of reads that reached at least that point of the page."
 
 #: dashboard/src/ecrans/Assistant.tsx:89
 #: dashboard/src/ecrans/Synthese.tsx:38
@@ -642,11 +709,11 @@ msgstr "Hide the table"
 msgid "mauvais"
 msgstr "poor"
 
-#: dashboard/src/Coque.tsx:293
+#: dashboard/src/Coque.tsx:294
 msgid "Mentions légales"
 msgstr "Legal notice"
 
-#: dashboard/src/Coque.tsx:183
+#: dashboard/src/Coque.tsx:184
 #: dashboard/src/ecrans/Autres.tsx:178
 #: dashboard/src/ecrans/Autres.tsx:182
 #: dashboard/src/ecrans/Autres.tsx:188
@@ -721,6 +788,9 @@ msgstr "Desktop"
 #: dashboard/src/Coque.tsx:88
 #: dashboard/src/ecrans/Assistant.tsx:304
 #: dashboard/src/ecrans/Autres.tsx:252
+#: dashboard/src/ecrans/Parcours.tsx:133
+#: dashboard/src/ecrans/Parcours.tsx:175
+#: dashboard/src/ecrans/Parcours.tsx:216
 #: dashboard/src/ecrans/Synthese.tsx:206
 #: dashboard/src/ecrans/Synthese.tsx:249
 msgid "Page"
@@ -730,6 +800,14 @@ msgstr "Page"
 msgid "Page d'entrée"
 msgstr "Entry page"
 
+#: dashboard/src/ecrans/Parcours.tsx:151
+msgid "Page vue juste après"
+msgstr "Page viewed right after"
+
+#: dashboard/src/ecrans/Parcours.tsx:149
+msgid "Page vue juste avant"
+msgstr "Page viewed right before"
+
 #: dashboard/src/ecrans/Synthese.tsx:314
 msgid "Pages"
 msgstr "Pages"
@@ -737,6 +815,11 @@ msgstr "Pages"
 #: dashboard/src/ecrans/Assistant.tsx:42
 msgid "Pages d'entrée"
 msgstr "Entry pages"
+
+#: dashboard/src/ecrans/Parcours.tsx:163
+#: dashboard/src/ecrans/Parcours.tsx:171
+msgid "Pages de sortie"
+msgstr "Exit pages"
 
 #: dashboard/src/ecrans/Assistant.tsx:56
 msgid "Pages dont le nombre de visiteurs a le plus baissé par rapport à la période précédente de même durée."
@@ -770,6 +853,14 @@ msgstr "Page views per day"
 #: dashboard/src/Coque.tsx:60
 msgid "par KAYZEN"
 msgstr "by KAYZEN"
+
+#: dashboard/src/Coque.tsx:181
+msgid "Parcours"
+msgstr "Paths"
+
+#: dashboard/src/ecrans/Parcours.tsx:306
+msgid "Parcours des visiteurs"
+msgstr "Visitor paths"
 
 #: dashboard/src/ecrans/Autres.tsx:168
 msgid "Partenariat"
@@ -915,6 +1006,11 @@ msgstr "Written summary"
 msgid "Résumer la période affichée"
 msgstr "Summarise the period shown"
 
+#. placeholder {0}: i + 1
+#: dashboard/src/ecrans/Parcours.tsx:56
+msgid "Retirer l'étape {0}"
+msgstr "Remove step {0}"
+
 #. placeholder {0}: v.vue.titre
 #: dashboard/src/ecrans/Assistant.tsx:498
 msgid "Retirer la vue {0}"
@@ -941,7 +1037,7 @@ msgstr "No campaign"
 msgid "Se connecter"
 msgstr "Sign in"
 
-#: dashboard/src/Coque.tsx:229
+#: dashboard/src/Coque.tsx:230
 msgid "Sections du tableau de bord"
 msgstr "Dashboard sections"
 
@@ -972,6 +1068,10 @@ msgstr "Site"
 #: dashboard/src/composants/Commandes.tsx:41
 msgid "Site d'exemple"
 msgstr "Sample site"
+
+#: dashboard/src/ecrans/Parcours.tsx:176
+msgid "Sorties"
+msgstr "Exits"
 
 #: dashboard/src/ecrans/Synthese.tsx:313
 msgid "Sources"
@@ -1017,6 +1117,10 @@ msgstr "Text size"
 #: dashboard/src/ecrans/Assistant.tsx:203
 msgid "Taux de conversion (%)"
 msgstr "Conversion rate (%)"
+
+#: dashboard/src/ecrans/Parcours.tsx:177
+msgid "Taux de sortie"
+msgstr "Exit rate"
 
 #: dashboard/src/ecrans/Synthese.tsx:92
 msgid "Téléchargement"
@@ -1102,9 +1206,17 @@ msgstr "Visitors: distinct people each day, added up over the period. Page views
 msgid "visiteurs ces 30 dernières minutes. Mise à jour toutes les 30 secondes."
 msgstr "visitors in the last 30 minutes. Refreshed every 30 seconds."
 
+#: dashboard/src/ecrans/Parcours.tsx:256
+msgid "Visiteurs distincts par créneau d'une heure, en temps universel (UTC). Plus la case est foncée, plus le créneau est fréquenté."
+msgstr "Distinct visitors per one-hour slot, in universal time (UTC). The darker the cell, the busier the slot."
+
 #: dashboard/src/ecrans/Assistant.tsx:114
 msgid "Visiteurs par jour"
 msgstr "Visitors per day"
+
+#: dashboard/src/ecrans/Parcours.tsx:265
+msgid "Visiteurs par jour de la semaine et par heure (UTC)"
+msgstr "Visitors by day of the week and hour (UTC)"
 
 #: dashboard/src/ecrans/Assistant.tsx:151
 msgid "Visiteurs par pays"
@@ -1141,6 +1253,10 @@ msgstr "Overview"
 #: dashboard/src/ecrans/Synthese.tsx:268
 msgid "Vue d'ensemble de l'audience"
 msgstr "Audience overview"
+
+#: dashboard/src/ecrans/Parcours.tsx:217
+msgid "Vues"
+msgstr "Views"
 
 #: dashboard/src/ecrans/Assistant.tsx:490
 msgid "Vues enregistrées"

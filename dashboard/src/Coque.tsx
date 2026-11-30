@@ -178,6 +178,7 @@ export default function Coque() {
   const onglets = [
     { to: "/", libelle: t`Vue d'ensemble` },
     { to: "/temps-reel", libelle: t`Temps réel` },
+    { to: "/parcours", libelle: t`Parcours` },
     { to: "/assistant", libelle: t`Assistant` },
     ...(connecte ? [{ to: "/entreprises", libelle: t`Entreprises` }, { to: "/journal", libelle: t`Journal` }] : []),
     ...(s?.messages ? [{ to: "/messages", libelle: t`Messages` }] : []),

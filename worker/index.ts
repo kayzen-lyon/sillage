@@ -10,6 +10,7 @@
 //   GET  /api/evenements, /api/robots, /api/performances
 //   GET  /api/entreprises, /api/journal, /api/export   (session requise, jamais en démonstration)
 //   POST /api/contact, GET /api/messages   formulaire de contact (CONTACT=1)
+//   GET  /api/parcours/{entonnoir,page,sorties,lecture,heures}   parcours des visiteurs
 //   POST /api/ia/vue, /api/ia/resume, GET /api/ia/quota, /api/ia/journal   interface générative
 // Tout le reste (site, tableau de bord, balise /s.js) est servi depuis dist/.
 //
@@ -23,6 +24,7 @@ import { DIMENSIONS_TOP, type DimensionTop, type Marque, type ReponseStats, type
 import { rattraper } from "./agreger";
 import { enregistrer, lireMessage } from "./contact";
 import { verifierTotp } from "./totp";
+import { autourDe, entonnoir, heures, lecture, lireEtapes, sorties } from "./parcours";
 import { composerVue, contributions, expliquer, quota, resumer as resumerIA, type Langue } from "./ia";
 import { alimenterDemo } from "./demo";
 import { classement, clausePeriode, decaler, lireFiltres, lirePeriode, periodePrecedente, tempsReel, totauxEtSerie, type Requete } from "./stats";
@@ -739,6 +741,35 @@ app.get("/api/messages", async (c) => {
   if (!l?.connecte || l.acces !== TOUS || c.env.CONTACT !== "1") return refus(c);
   const { results } = await c.env.DB.prepare("SELECT id, date, nom, email, entreprise, objet, message, langue FROM messages ORDER BY id DESC LIMIT 200").all();
   return c.json({ messages: results });
+});
+
+/* ── Parcours (pages vues brutes, sans donnée d'identification) ───────── */
+
+app.get("/api/parcours/:vue", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const r = requete(c, l);
+  if (!r) return invalide(c);
+  switch (c.req.param("vue")) {
+    case "entonnoir": {
+      const etapes = lireEtapes(c.req.query("etapes"));
+      if (!etapes) return c.json({ erreur: "De 2 à 5 étapes, chacune commençant par « / »." }, 400);
+      return c.json({ etapes: await entonnoir(c.env.DB, r, etapes) });
+    }
+    case "page": {
+      const page = c.req.query("page") ?? "";
+      if (!page.startsWith("/") || page.length > 300) return invalide(c);
+      return c.json(await autourDe(c.env.DB, r, page));
+    }
+    case "sorties":
+      return c.json({ lignes: await sorties(c.env.DB, r) });
+    case "lecture":
+      return c.json({ lignes: await lecture(c.env.DB, r) });
+    case "heures":
+      return c.json({ cases: await heures(c.env.DB, r) });
+    default:
+      return c.json({ erreur: "Introuvable." }, 404);
+  }
 });
 
 /* ── Interface générative ─────────────────────────────────────────────── */
