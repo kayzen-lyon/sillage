@@ -14,6 +14,7 @@ import { Erreur, Squelette, Vide } from "../composants/Etats";
 import { Cadre } from "../composants/Panneau";
 import { useRecherche } from "../etat";
 import { dateHeure, duree, ecart, nombre, nomPays, pourcent } from "../format";
+import { BASE_APP } from "../base";
 import { bornes, decaler, type Recherche } from "../recherche";
 
 const Carte = lazy(() => import("../composants/Carte"));
@@ -363,7 +364,7 @@ export default function Assistant() {
     demander(question);
   };
 
-  const lien = useMemo(() => (resultat ? `${location.origin}/app/assistant?vue=${encoderVue(resultat.vue)}${r.site ? `&site=${encodeURIComponent(r.site)}` : ""}` : ""), [resultat, r.site]);
+  const lien = useMemo(() => (resultat ? `${location.origin}${BASE_APP}/assistant?vue=${encoderVue(resultat.vue)}${r.site ? `&site=${encodeURIComponent(r.site)}` : ""}` : ""), [resultat, r.site]);
 
   return (
     <div className="space-y-6">

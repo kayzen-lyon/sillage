@@ -1,5 +1,6 @@
 // Commandes de la barre du haut : site, période (dont dates libres), comparaison, thème, langue.
 import { Trans, useLingui } from "@lingui/react/macro";
+import { chemin } from "../base";
 import { CalendarRange, Check, ChevronDown, Globe2, Moon, Sun } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button, Dialog, Heading, Label, ListBox, ListBoxItem, Modal, ModalOverlay, Popover, Select, SelectValue, Switch } from "react-aria-components";
@@ -256,7 +257,7 @@ export function ChoixLangue({ langue, changer }: { langue: Langue; changer: (l: 
         aria-label={t`Langue : ${LANGUES[langue]}`}
         className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
       >
-        <img src={`/flags/${DRAPEAUX[langue]}.svg`} alt="" width={22} height={16} className="h-4 w-[22px] rounded-[2px] object-cover shadow-[0_0_0_1px_hsl(var(--border))]" />
+        <img src={chemin(`/flags/${DRAPEAUX[langue]}.svg`)} alt="" width={22} height={16} className="h-4 w-[22px] rounded-[2px] object-cover shadow-[0_0_0_1px_hsl(var(--border))]" />
       </button>
       {ouvert && (
         <div role="menu" aria-label={t`Choisir la langue`} className="absolute end-0 top-full z-dropdown mt-2 min-w-[13rem] rounded-2xl border border-border bg-card py-2 shadow-e3">
@@ -272,7 +273,7 @@ export function ChoixLangue({ langue, changer }: { langue: Langue; changer: (l: 
                 aria-current={actif ? "true" : undefined}
                 className={`flex w-full items-center gap-3 px-4 py-2.5 text-start font-heading text-sm font-semibold transition-colors duration-150 ${actif ? "bg-muted/60 text-primary" : "text-foreground hover:bg-muted"}`}
               >
-                <img src={`/flags/${DRAPEAUX[l]}.svg`} alt="" width={22} height={16} className="h-4 w-[22px] shrink-0 rounded-[2px] object-cover shadow-[0_0_0_1px_hsl(var(--border))]" />
+                <img src={chemin(`/flags/${DRAPEAUX[l]}.svg`)} alt="" width={22} height={16} className="h-4 w-[22px] shrink-0 rounded-[2px] object-cover shadow-[0_0_0_1px_hsl(var(--border))]" />
                 <span className="flex-1">{LANGUES[l]}</span>
                 {actif && <Check className="h-4 w-4 shrink-0" aria-hidden="true" />}
               </button>

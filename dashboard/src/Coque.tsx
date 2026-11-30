@@ -1,6 +1,7 @@
 // Mise en page commune : barre du haut (bascules au même endroit que sur Nexus),
 // onglets, filtres actifs, bandeau de démonstration, pied de page.
 import { Trans, useLingui } from "@lingui/react/macro";
+import { BASE_APP, chemin } from "./base";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, Outlet, useLocation, useNavigate, useRouterState } from "@tanstack/react-router";
 import { BarChart3, LogIn, LogOut, X } from "lucide-react";
@@ -31,7 +32,7 @@ function Enseigne({ demo, marque, site }: { demo: boolean; marque: Marque | unde
           </span>
         ) : (
           <img
-            src={`/api/icone?site=${encodeURIComponent(site)}`}
+            src={chemin(`/api/icone?site=${encodeURIComponent(site)}`)}
             width={40}
             height={40}
             alt=""
@@ -51,8 +52,8 @@ function Enseigne({ demo, marque, site }: { demo: boolean; marque: Marque | unde
   if (demo) {
     return (
       <>
-        <img src="/logo/sillage-symbole.webp" width={38} height={46} alt="" className="h-10 w-auto shrink-0 dark:hidden" />
-        <img src="/logo/sillage-symbole-sombre.webp" width={38} height={46} alt="" className="hidden h-10 w-auto shrink-0 dark:block" />
+        <img src={chemin("/logo/sillage-symbole.webp")} width={38} height={46} alt="" className="h-10 w-auto shrink-0 dark:hidden" />
+        <img src={chemin("/logo/sillage-symbole-sombre.webp")} width={38} height={46} alt="" className="hidden h-10 w-auto shrink-0 dark:block" />
         <span className="sr-only flex-col leading-none sm:not-sr-only sm:flex">
           <span className="font-heading text-xl font-bold tracking-tight text-navy">Sillage</span>
           <span className="mt-1 text-xs font-medium text-muted-foreground">
@@ -65,7 +66,7 @@ function Enseigne({ demo, marque, site }: { demo: boolean; marque: Marque | unde
   return (
     <>
       {marque?.logo ? (
-        <img src={marque.logo} height={40} alt="" className="h-10 w-auto max-w-[120px] shrink-0 object-contain" />
+        <img src={chemin(marque.logo)} height={40} alt="" className="h-10 w-auto max-w-[120px] shrink-0 object-contain" />
       ) : (
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-deep text-white" aria-hidden="true">
           <BarChart3 className="h-5 w-5" />
@@ -190,7 +191,7 @@ export default function Coque() {
       </a>
       <header className="sticky top-0 z-header border-b border-border bg-background/95 backdrop-blur-sm">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-          <a href={demo ? "/" : "/app/"} className="flex shrink-0 items-center gap-2.5 rounded-lg">
+          <a href={demo ? "/" : `${BASE_APP}/`} className="flex shrink-0 items-center gap-2.5 rounded-lg">
             <Enseigne demo={demo} marque={marque} site={siteAffiche} />
           </a>
           <div className="flex items-center gap-2">

@@ -2,6 +2,7 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { DimensionTop, LigneTop, Marque, ReponseStats, Session } from "../../shared/stats";
 import type { Vue } from "../../shared/genui";
+import { chemin as adresse } from "./base";
 import { parametres, type Recherche } from "./recherche";
 
 export class ErreurApi extends Error {
@@ -14,7 +15,7 @@ export class ErreurApi extends Error {
 }
 
 export async function lireApi<T>(chemin: string, params?: URLSearchParams): Promise<T> {
-  const r = await fetch(`/api/${chemin}${params ? `?${params}` : ""}`, { credentials: "same-origin" });
+  const r = await fetch(adresse(`/api/${chemin}${params ? `?${params}` : ""}`), { credentials: "same-origin" });
   if (!r.ok) {
     let message = `Erreur ${r.status}`;
     try {
@@ -127,11 +128,11 @@ export const useMessages = (actif: boolean) =>
   useQuery({ queryKey: ["messages"], queryFn: () => lireApi<{ messages: MessageContact[] }>("messages"), enabled: actif, ...commun });
 
 export async function connecter(motDePasse: string): Promise<void> {
-  const r = await fetch("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ motDePasse }) });
+  const r = await fetch(adresse("/api/login"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ motDePasse }) });
   if (!r.ok) throw new ErreurApi(r.status, ((await r.json().catch(() => ({}))) as { erreur?: string }).erreur ?? `Erreur ${r.status}`);
 }
 
-export const deconnecter = () => fetch("/api/logout", { method: "POST" });
+export const deconnecter = () => fetch(adresse("/api/logout"), { method: "POST" });
 
 declare module "@tanstack/react-query" {
   interface Register {
@@ -151,7 +152,7 @@ export interface QuotaIA {
 export const useQuotaIA = () => useQuery({ queryKey: ["ia-quota"], queryFn: () => lireApi<QuotaIA>("ia/quota"), retry: sansNouvelEssai401, staleTime: 30_000 });
 
 async function envoyerIA<T>(chemin: string, params: URLSearchParams, corps: unknown): Promise<T> {
-  const r = await fetch(`/api/${chemin}?${params}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(corps), credentials: "same-origin" });
+  const r = await fetch(adresse(`/api/${chemin}?${params}`), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(corps), credentials: "same-origin" });
   const json = (await r.json().catch(() => ({}))) as T & { erreur?: string };
   if (!r.ok) throw new ErreurApi(r.status, json.erreur ?? `Erreur ${r.status}`);
   return json;

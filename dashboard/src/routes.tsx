@@ -1,5 +1,6 @@
 // Arbre des écrans (TanStack Router), servi sous /app.
 import { createRootRoute, createRoute, createRouter } from "@tanstack/react-router";
+import { BASE_APP } from "./base";
 import Coque from "./Coque";
 import { Connexion, Entreprises, Installer, Journal, Messages, TempsReel } from "./ecrans/Autres";
 import Assistant from "./ecrans/Assistant";
@@ -21,4 +22,4 @@ const arbre = racine.addChildren([
   ecran("/connexion", Connexion),
 ]);
 
-export const router = createRouter({ routeTree: arbre, basepath: "/app", defaultPreload: "intent", scrollRestoration: true });
+export const router = createRouter({ routeTree: arbre, basepath: BASE_APP, defaultPreload: "intent", scrollRestoration: true });

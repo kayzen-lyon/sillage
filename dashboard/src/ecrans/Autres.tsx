@@ -1,4 +1,5 @@
 // Écrans secondaires : temps réel, entreprises, journal des visites, messages, installation, connexion.
+import { chemin } from "../base";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
@@ -225,7 +226,7 @@ export function Journal() {
         <h1 className="text-2xl font-bold text-foreground">
           <Trans>Journal des visites</Trans>
         </h1>
-        <a href={`/api/export?${parametres(r)}`} className="bouton-bord" download>
+        <a href={chemin(`/api/export?${parametres(r)}`)} className="bouton-bord" download>
           <Download className="h-4 w-4" aria-hidden="true" />
           <Trans>Exporter en CSV</Trans>
         </a>

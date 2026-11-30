@@ -1,0 +1,32 @@
+{
+  // Installation de KAYZEN pour son propre site : tableau de bord en marque blanche servi
+  // sous www.kayzen-lyon.com/visites. Elle lit la même base que sillage.kayzen-lyon.com
+  // (la balise de kayzen-lyon.com ne change pas) et ne montre que les sites de KAYZEN.
+  // Aucune tâche planifiée : les totaux sont calculés par l'instance principale.
+  // Déploiement : npm run build:visites && npx wrangler deploy -c wrangler.kayzen-visites.jsonc
+  "name": "sillage-kayzen-visites",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "www.kayzen-lyon.com/visites*", "zone_name": "kayzen-lyon.com" }],
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist-visites",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "vars": {
+    "PREFIXE": "/visites",
+    "ALLOWED_SITES": "www.kayzen-lyon.com,kayzen-lyon.com",
+    "RETENTION_MONTHS": "13",
+    "ENTREPRISES": "0",
+    "CIBLE": "{}",
+    "ALERTES": "[]",
+    "IA": "1",
+    "IA_QUOTA": "150",
+    "MARQUE_NOM": "KAYZEN",
+    "MARQUE_LOGO": "/kayzen/logo.webp"
+  },
+  "ai": { "binding": "AI" },
+  "d1_databases": [{ "binding": "DB", "database_name": "sillage", "database_id": "bd6b95c1-6720-427a-b72f-ac7cfc006e91" }],
+  "observability": { "enabled": true }
+}

@@ -68,7 +68,13 @@ export interface Env {
   IA_QUOTA?: string;
   /** Modèle Workers AI (par défaut @cf/meta/llama-3.1-8b-instruct-fast). */
   IA_MODELE?: string;
+  /** Installation sous un chemin du site du client (ex. « /visites ») : le tableau de bord y est
+   *  servi à la racine, l'API sous <PREFIXE>/api ; rien n'est servi hors de ce chemin. */
+  PREFIXE?: string;
 }
+
+/** Préfixe normalisé (« /visites ») ou chaîne vide. */
+const prefixe = (env: Env) => (env.PREFIXE ?? "").trim().replace(/\/+$/, "");
 
 const EXPORT_MAX = 50000;
 const SESSION_JOURS = 30;
@@ -378,13 +384,13 @@ async function connecter(request: Request, env: Env): Promise<Response> {
   const code = b64url(acces);
   const jeton = `${expiration}.${code}.${await signer(`${expiration}.${code}`, env)}`;
   return json({ ok: true }, 200, {
-    "set-cookie": `${COOKIE}=${jeton}; Path=/api; Max-Age=${SESSION_JOURS * 86400}; HttpOnly; Secure; SameSite=Strict`,
+    "set-cookie": `${COOKIE}=${jeton}; Path=${prefixe(env)}/api; Max-Age=${SESSION_JOURS * 86400}; HttpOnly; Secure; SameSite=Strict`,
   });
 }
 
-function deconnecter(request: Request): Response {
+function deconnecter(request: Request, env: Env): Response {
   if (request.method !== "POST" || !memeOrigine(request)) return new Response(null, { status: 403 });
-  return json({ ok: true }, 200, { "set-cookie": `${COOKIE}=; Path=/api; Max-Age=0; HttpOnly; Secure; SameSite=Strict` });
+  return json({ ok: true }, 200, { "set-cookie": `${COOKIE}=; Path=${prefixe(env)}/api; Max-Age=0; HttpOnly; Secure; SameSite=Strict` });
 }
 
 
@@ -441,7 +447,7 @@ app.use("/api/*", async (c, next) => {
 app.all("/api/collect", (c) => collecter(c.req.raw, c.env, c.executionCtx as unknown as ExecutionContext));
 app.all("/api/hit", (c) => signalerRobot(c.req.raw, c.env));
 app.all("/api/login", (c) => connecter(c.req.raw, c.env));
-app.all("/api/logout", (c) => deconnecter(c.req.raw));
+app.all("/api/logout", (c) => deconnecter(c.req.raw, c.env));
 
 // Marque blanche : publique, car affichée aussi sur l'écran de connexion. Le logo doit
 // être servi par ce Worker (la politique de sécurité n'autorise que la même origine).
@@ -515,7 +521,7 @@ app.get("/api/icone", async (c) => {
   // Copie : les en-têtes d'une réponse sortie du cache sont figés, et le traitement
   // commun des /api/* doit pouvoir en ajouter.
   if (enCache) return new Response(enCache.body, enCache);
-  const icone = await chercherIcone(site, new URL(c.req.url).hostname, c.env.ASSETS);
+  const icone = await chercherIcone(site, prefixe(c.env) ? "" : new URL(c.req.url).hostname, c.env.ASSETS);
   if (!icone) return c.json({ erreur: "Aucune icône trouvée." }, 404, { "cache-control": "public, max-age=3600" });
   c.executionCtx.waitUntil(cache.put(cle, icone.clone()));
   return icone;
@@ -877,9 +883,22 @@ const sansContexte = { waitUntil: (p: Promise<unknown>) => void p.catch(() => un
 /** La tâche « 17 4 * * * » purge ; l'autre (toutes les 15 minutes) agrège les jours clos. */
 const CRON_PURGE = "17 4 * * *";
 
+/** Installation sous un chemin : <PREFIXE>/api/… → /api/…, fichiers → eux-mêmes, toute autre
+ *  adresse → l'application (/app/…). Hors du préfixe : introuvable. Null sans préfixe. */
+export function sousPrefixe(request: Request, env: Env): Request | null {
+  const p = prefixe(env);
+  if (!p) return null;
+  const url = new URL(request.url);
+  if (url.pathname !== p && !url.pathname.startsWith(`${p}/`)) return new Request(new URL("/api/introuvable", url), request);
+  const reste = url.pathname.slice(p.length) || "/";
+  const fichier = /^\/(api|assets|fonts|flags|logo|kayzen|qr)\//.test(reste) || /\.[a-z0-9]{2,5}$/i.test(reste);
+  url.pathname = fichier ? reste : `/app${reste}`;
+  return new Request(url, request);
+}
+
 export default {
   // Sans contexte (tests), les tâches lancées après la réponse sont simplement attendues en arrière-plan.
-  fetch: (request: Request, env: Env, ctx?: ExecutionContext) => app.fetch(request, env, ctx ?? sansContexte),
+  fetch: (request: Request, env: Env, ctx?: ExecutionContext) => app.fetch(sousPrefixe(request, env) ?? request, env, ctx ?? sansContexte),
 
   async scheduled(evenement: ScheduledController, env: Env): Promise<void> {
     if (evenement.cron === CRON_PURGE) await purger(env);

@@ -147,9 +147,18 @@ const partage = (): Plugin => ({
   },
 });
 
-export default defineConfig({
-  root: RACINE,
-  plugins: [morceaux(), langues(), partage(), mots(), faq(), react({ babel: { plugins: ["@lingui/babel-plugin-lingui-macro"] } }), lingui()],
-  server: { fs: { allow: [".."] } },
-  build: { outDir: "../dist", emptyOutDir: true, rollupOptions: { input: pages() } },
+// Mode « visites » : installation sous www.kayzen-lyon.com/visites (wrangler.kayzen-visites.jsonc).
+// Seul le tableau de bord est construit, avec ses fichiers sous /visites/.
+export default defineConfig(({ mode }) => {
+  const prefixe = mode === "visites" ? "/visites" : "";
+  return {
+    root: RACINE,
+    base: prefixe ? `${prefixe}/` : "/",
+    define: { "import.meta.env.VITE_PREFIXE": JSON.stringify(prefixe) },
+    plugins: [morceaux(), langues(), partage(), mots(), faq(), react({ babel: { plugins: ["@lingui/babel-plugin-lingui-macro"] } }), lingui()],
+    server: { fs: { allow: [".."] } },
+    build: prefixe
+      ? { outDir: "../dist-visites", emptyOutDir: true, rollupOptions: { input: { app: join(RACINE, "app", "index.html") } } }
+      : { outDir: "../dist", emptyOutDir: true, rollupOptions: { input: pages() } },
+  };
 });
