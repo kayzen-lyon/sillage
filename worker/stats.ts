@@ -2,6 +2,7 @@
 // les jours pas encore agrégés (le jour en cours) et pour toute vue filtrée.
 import { DIMENSIONS, EXPRESSION, PAR_VISITE, aujourdhui, dernierAgrege, jourSuivant, type Dimension } from "./agreger";
 import type { LigneTop, Periode, PointSerie, Totaux } from "../shared/stats";
+import { conditionFiltre } from "../shared/filtres";
 
 export type Filtres = Partial<Record<(typeof DIMENSIONS)[number], string>>;
 
@@ -54,14 +55,17 @@ function clauseBrute(r: Requete, de: string, a: string): { sql: string; valeurs:
   for (const [d, v] of Object.entries(r.filtres)) {
     const expr = EXPRESSION[d as keyof typeof EXPRESSION];
     if (PAR_VISITE.has(d)) {
-      // Provenance, campagne : toutes les pages des visites dont la première page a cette valeur.
+      // Provenance, campagne : toutes les pages des visites dont la première page remplit la condition.
+      const c = conditionFiltre("valeur", v);
       parts.push(
-        `(substr(date, 1, 10) || site || COALESCE(visiteur, id)) IN (SELECT cle FROM (SELECT substr(date, 1, 10) || site || COALESCE(visiteur, id) AS cle, ${expr} AS valeur, ROW_NUMBER() OVER (PARTITION BY substr(date, 1, 10), site, COALESCE(visiteur, id) ORDER BY id) AS rang FROM visites WHERE ${base.join(" AND ")}) WHERE rang = 1 AND valeur = ?)`,
+        `(substr(date, 1, 10) || site || COALESCE(visiteur, id)) IN (SELECT cle FROM (SELECT substr(date, 1, 10) || site || COALESCE(visiteur, id) AS cle, ${expr} AS valeur, ROW_NUMBER() OVER (PARTITION BY substr(date, 1, 10), site, COALESCE(visiteur, id) ORDER BY id) AS rang FROM visites WHERE ${base.join(" AND ")}) WHERE rang = 1 AND ${c.sql})`,
       );
-      valeurs.push(...valeursBase, v);
+      valeurs.push(...valeursBase, c.valeur);
     } else {
-      parts.push(`${expr} = ?`);
-      valeurs.push(v);
+      // Égal, différent, contient, ne contient pas (voir shared/filtres.ts).
+      const c = conditionFiltre(expr, v);
+      parts.push(c.sql);
+      valeurs.push(c.valeur);
     }
   }
   return { sql: parts.join(" AND "), valeurs };

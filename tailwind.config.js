@@ -26,6 +26,7 @@ export default {
         "navy-deep": c("navy-deep"),
         gold: c("gold-bright"),
         success: c("kayzen-green"),
+        attention: c("attention"),
         destructive: { DEFAULT: c("destructive"), foreground: c("destructive-foreground") },
         border: c("border"),
         "border-strong": c("border-strong"),

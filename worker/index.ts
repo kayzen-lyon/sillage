@@ -14,6 +14,7 @@
 //   GET, POST, DELETE /api/objectifs   objectifs et conversions
 //   GET  /api/parcours/{entonnoir,page,sorties,lecture,heures}   parcours des visiteurs
 //   GET  /api/comportement[?page=&ecran=o|m]   clics, liens, vidéos (module c.js)
+//   GET  /api/tendances   aujourd'hui contre la semaine dernière, anomalies, prévision
 //   POST /api/ia/vue, /api/ia/resume, GET /api/ia/quota, /api/ia/journal   interface générative
 // Tout le reste (site, tableau de bord, balise /s.js) est servi depuis dist/.
 //
@@ -31,6 +32,7 @@ import { autourDe, entonnoir, heures, lecture, lireEtapes, sorties } from "./par
 import { surveiller } from "./surveillance";
 import { adresseExclue, masquerPage, masquerTerme, pageExclue } from "./protection";
 import { comportementPage, lireClic, pagesAFriction } from "./comportement";
+import { tendances } from "./tendances";
 import { lireObjectif, origines, resultat, revenus, type Objectif } from "./objectifs";
 import { composerVue, contributions, expliquer, quota, resumer as resumerIA, type Langue } from "./ia";
 import { alimenterDemo } from "./demo";
@@ -804,6 +806,15 @@ const annotationsDemo = (site: string) => {
     { id: -2, site, jour: decaler(auj, -23), texte: "Campagne LinkedIn lancée" },
   ];
 };
+
+// Tendances : aujourd'hui contre la semaine dernière, jours anormaux, prévision à 30 jours.
+app.get("/api/tendances", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const r = requete(c, l);
+  if (!r) return invalide(c);
+  return c.json(await tendances(c.env.DB, r));
+});
 
 // Comportement d'une page (module c.js) ; sans page : les pages où l'on clique sans succès.
 app.get("/api/comportement", async (c) => {

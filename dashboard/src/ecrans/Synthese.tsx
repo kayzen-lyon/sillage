@@ -4,9 +4,10 @@ import { Link } from "@tanstack/react-router";
 import { ArrowDownRight, ArrowUpRight, Bot, FileText, Gauge, Globe2, Megaphone, MonitorSmartphone, MousePointerClick, Radar, Route, Search } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import type { Totaux } from "../../../shared/stats";
-import { useAnnotations, useEvenements, usePerformances, useRobots, useSession, useStats, useTop, type Mesures } from "../api";
+import { useAnnotations, useEvenements, usePerformances, useRobots, useSession, useStats, useTendances, useTop, type Mesures } from "../api";
 import Courbe, { regrouper, type Mesure, type Pas } from "../composants/Courbe";
 import Notes from "../composants/Notes";
+import Tendances from "../composants/Tendances";
 import { Erreur, Squelette, Vide } from "../composants/Etats";
 import Panneau, { Cadre, type Onglet } from "../composants/Panneau";
 import { useFiltrer, useRecherche } from "../etat";
@@ -21,8 +22,10 @@ function Variation({ actuel, avant, inverse = false }: { actuel: number | null; 
   const hausse = e >= 0;
   const bon = inverse ? !hausse : hausse;
   const Icone = hausse ? ArrowUpRight : ArrowDownRight;
+  const ampleur = Math.abs(e);
+  const couleur = ampleur < 0.05 ? "text-muted-foreground" : bon ? "text-success" : ampleur < 0.2 ? "text-attention" : "text-destructive";
   return (
-    <span className={`inline-flex items-center gap-0.5 text-xs font-semibold tabular ${bon ? "text-success" : "text-destructive"}`}>
+    <span className={`inline-flex items-center gap-0.5 text-xs font-semibold tabular ${couleur}`} title={ampleur < 0.05 ? t`Stable : moins de 5 % d'écart` : undefined}>
       <Icone className="h-3.5 w-3.5" aria-hidden="true" />
       <span className="sr-only">{hausse ? t`en hausse de` : t`en baisse de`}</span>
       {pourcent(Math.abs(e))}
@@ -307,6 +310,15 @@ export default function Synthese() {
   const [mesure, setMesure] = useState<Mesure>("visiteurs");
   const [pas, setPas] = useState<Pas>("jour");
   const notes = useAnnotations(r);
+  const tendances = useTendances(r);
+  // Jours inhabituels repérés par le Worker : notés automatiquement sur la courbe.
+  const reperes = [
+    ...(notes.data?.annotations ?? []),
+    ...(tendances.data?.anomalies ?? []).map((a) => ({
+      jour: a.jour,
+      texte: a.sens === "pic" ? t`Pic inhabituel : ${nombre(a.visiteurs)} visiteurs (habituellement ${nombre(a.attendu)})` : t`Creux inhabituel : ${nombre(a.visiteurs)} visiteurs (habituellement ${nombre(a.attendu)})`,
+    })),
+  ];
   const session = useSession();
 
   const appareils: Record<string, string> = { mobile: t`Mobile`, tablette: t`Tablette`, ordinateur: t`Ordinateur` };
@@ -375,7 +387,7 @@ export default function Synthese() {
                 precedente={stats.data.seriePrecedente ? regrouper(stats.data.seriePrecedente, pas) : null}
                 mesure={mesure}
                 pas={pas}
-                annotations={notes.data?.annotations ?? []}
+                annotations={reperes}
                 libelleAvant={r.reference === "annee" ? t`Même période l'an dernier` : undefined}
               />
               <Notes annotations={notes.data?.annotations ?? []} modifiable={!!notes.data?.modifiable} sites={session.data?.sites ?? []} site={r.site} />
@@ -388,6 +400,8 @@ export default function Synthese() {
           </div>
         )}
       </section>
+
+      {!sansVisite && <Tendances />}
 
       {sansVisite && (
         <section className="rounded-xl border border-border bg-card p-6 shadow-e1">

@@ -232,6 +232,16 @@ export const useLecture = (r: Recherche) => useQuery({ queryKey: ["lecture", r],
 export const useHeures = (r: Recherche) =>
   useQuery({ queryKey: ["heures", r], queryFn: () => lireApi<{ cases: { jour: number; heure: number; visiteurs: number }[] }>("parcours/heures", parametres(r)), ...commun });
 
+/* ── Tendances ─────────────────────────────────────────────────────── */
+
+export interface Tendances {
+  aujourdhui: { jour: string; heure: string; semaineDerniere: string; actuel: { visiteurs: number; pv: number }; avant: { visiteurs: number; pv: number } };
+  anomalies: { jour: string; visiteurs: number; attendu: number; sens: "pic" | "creux" }[];
+  prevision: { jour: string; visiteurs: number; bas: number; haut: number }[];
+}
+
+export const useTendances = (r: Recherche) => useQuery({ queryKey: ["tendances", r], queryFn: () => lireApi<Tendances>("tendances", parametres(r)), ...commun });
+
 /* ── Comportement (module c.js) ─────────────────────────────────────── */
 
 export interface Comportement {

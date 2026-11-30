@@ -27,10 +27,29 @@ test("un clic sur une ligne filtre tout le tableau, et le filtre se retire", asy
   const total = await page.getByRole("button", { name: /Visiteurs/ }).first().innerText();
   await page.getByRole("button", { name: /www\.google\.com/ }).first().click();
   await expect(page).toHaveURL(/filtres=/);
-  await expect(page.getByRole("group", { name: "Filtres actifs" })).toContainText("www.google.com");
+  await expect(page.getByRole("group", { name: "Filtres" })).toContainText("www.google.com");
   await expect.poll(async () => page.getByRole("button", { name: /Visiteurs/ }).first().innerText()).not.toBe(total);
   await page.getByRole("button", { name: /Retirer le filtre/ }).click();
   await expect(page).not.toHaveURL(/filtres=/);
+});
+
+test("filtre avancé « ne contient pas » et segment enregistré, puis réappliqué", async ({ page }) => {
+  await page.goto("/app/");
+  const total = await page.getByRole("button", { name: /Pages vues/ }).first().innerText();
+  await page.getByRole("button", { name: "Ajouter un filtre" }).click();
+  await page.getByLabel("Condition").selectOption("necontient");
+  await page.getByLabel("Valeur").fill("/blog/");
+  await page.getByRole("button", { name: "Filtrer" }).click();
+  await expect(page.getByRole("group", { name: "Filtres" })).toContainText("ne contient pas");
+  await expect.poll(async () => page.getByRole("button", { name: /Pages vues/ }).first().innerText()).not.toBe(total);
+  await page.getByRole("button", { name: "Segments" }).click();
+  await page.getByLabel("Nom du segment").fill("Hors blog");
+  await page.getByRole("button", { name: "Enregistrer" }).click();
+  await page.getByRole("button", { name: /Retirer le filtre/ }).click();
+  await expect(page).not.toHaveURL(/filtres=/);
+  await page.getByRole("button", { name: "Hors blog", exact: true }).click();
+  await expect(page).toHaveURL(/filtres=/);
+  await sansViolation(page, "filtres avancés");
 });
 
 test("période, comparaison et dates libres restent dans l'adresse", async ({ page }) => {

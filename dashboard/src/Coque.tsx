@@ -3,17 +3,17 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { BASE_APP, chemin, PREFIXE } from "./base";
 import Outils from "./composants/Outils";
+import BarreFiltres from "./composants/Filtres";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, Outlet, useLocation, useNavigate, useRouterState } from "@tanstack/react-router";
-import { BarChart3, LogIn, LogOut, X } from "lucide-react";
+import { BarChart3, LogIn, LogOut } from "lucide-react";
 import { useEffect, useState } from "react";
-import type { DimensionFiltre, Marque } from "../../shared/stats";
+import type { Marque } from "../../shared/stats";
 import { deconnecter, ErreurApi, useMarque, useSession } from "./api";
 import { Accessibilite } from "./composants/Accessibilite";
 import { BasculeTheme, ChoixLangue, ChoixPeriode, ChoixSite, Comparer, ReferenceComparaison } from "./composants/Commandes";
 import { Erreur } from "./composants/Etats";
 import { useMaj, useRecherche } from "./etat";
-import { nomPays } from "./format";
 import { i18n, type Langue } from "./i18n";
 
 /** En-tête de marque. Sillage est une marque blanche : seule la démonstration publique
@@ -80,59 +80,6 @@ function Enseigne({ demo, marque, site }: { demo: boolean; marque: Marque | unde
         </span>
       </span>
     </>
-  );
-}
-
-export function useLibellesDimensions(): Record<DimensionFiltre, string> {
-  const { t } = useLingui();
-  return {
-    page: t`Page`,
-    provenance: t`Provenance`,
-    pays: t`Pays`,
-    ville: t`Ville`,
-    appareil: t`Appareil`,
-    navigateur: t`Navigateur`,
-    systeme: t`Système`,
-    campagne: t`Campagne`,
-  };
-}
-
-function FiltresActifs() {
-  const { t } = useLingui();
-  const r = useRecherche();
-  const maj = useMaj();
-  const libelles = useLibellesDimensions();
-  const filtres = Object.entries(r.filtres ?? {}) as [DimensionFiltre, string][];
-  if (!filtres.length) return null;
-  const valeur = (d: DimensionFiltre, v: string) => (d === "pays" ? nomPays(v) : d === "ville" ? v.split("|")[0] || t`Inconnue` : d === "provenance" && !v ? t`Accès direct` : v || t`Inconnu`);
-  return (
-    <div className="flex flex-wrap items-center gap-2" aria-label={t`Filtres actifs`} role="group">
-      {filtres.map(([d, v]) => (
-        <span key={d} className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-primary/40 bg-primary-soft pl-3 pr-1 text-sm text-foreground">
-          <span className="text-muted-foreground">{libelles[d]}</span>
-          <span className="max-w-[220px] truncate font-semibold">{valeur(d, v)}</span>
-          <button
-            type="button"
-            onClick={() =>
-              maj((s) => {
-                const f = { ...s.filtres };
-                delete f[d];
-                return { ...s, filtres: Object.keys(f).length ? f : undefined };
-              })
-            }
-            className="flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground hover:bg-card hover:text-foreground"
-            aria-label={t`Retirer le filtre ${libelles[d]}`}
-          >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </span>
-      ))}
-      {filtres.length > 1 && (
-        <button type="button" className="min-h-[32px] px-2 text-sm font-semibold text-primary hover:underline" onClick={() => maj((s) => ({ ...s, filtres: undefined }))}>
-          <Trans>Tout effacer</Trans>
-        </button>
-      )}
-    </div>
   );
 }
 
@@ -274,8 +221,8 @@ export default function Coque() {
               <Comparer />
               <ReferenceComparaison />
             </div>
-            <div className="mb-5 empty:hidden">
-              <FiltresActifs />
+            <div className="mb-5">
+              <BarreFiltres />
             </div>
           </>
         )}
