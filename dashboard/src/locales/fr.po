@@ -30,7 +30,7 @@ msgstr "{0} : code {1}"
 #. placeholder {2}: nombre(a.attendu)
 #. placeholder {2}: nombre(x.attendu)
 #: dashboard/src/composants/Tendances.tsx:68
-#: dashboard/src/ecrans/Rapport.tsx:236
+#: dashboard/src/ecrans/Rapport.tsx:237
 msgid "{0} : creux, {1} visiteurs au lieu d'environ {2}"
 msgstr "{0} : creux, {1} visiteurs au lieu d'environ {2}"
 
@@ -41,7 +41,7 @@ msgstr "{0} : creux, {1} visiteurs au lieu d'environ {2}"
 #. placeholder {2}: nombre(a.attendu)
 #. placeholder {2}: nombre(x.attendu)
 #: dashboard/src/composants/Tendances.tsx:67
-#: dashboard/src/ecrans/Rapport.tsx:235
+#: dashboard/src/ecrans/Rapport.tsx:236
 msgid "{0} : pic, {1} visiteurs au lieu d'environ {2}"
 msgstr "{0} : pic, {1} visiteurs au lieu d'environ {2}"
 
@@ -68,7 +68,7 @@ msgstr "{0} conversions"
 
 #. placeholder {0}: nombre(o.conversions)
 #. placeholder {1}: pourcent(o.visiteurs ? o.conversions / o.visiteurs : 0)
-#: dashboard/src/ecrans/Rapport.tsx:217
+#: dashboard/src/ecrans/Rapport.tsx:218
 msgid "{0} conversions, soit {1} des visiteurs"
 msgstr "{0} conversions, soit {1} des visiteurs"
 
@@ -128,7 +128,7 @@ msgstr "{0} vues, {1} lentes"
 
 #. placeholder {0}: e >= 0 ? "+" : "-"
 #. placeholder {1}: pourcent(Math.abs(e))
-#: dashboard/src/ecrans/Rapport.tsx:27
+#: dashboard/src/ecrans/Rapport.tsx:28
 msgid "{0}{1} sur le mois précédent"
 msgstr "{0}{1} sur le mois précédent"
 
@@ -146,7 +146,7 @@ msgstr "{0}{1} sur le mois précédent"
 msgid "{libelle} par jour"
 msgstr "{libelle} par jour"
 
-#: dashboard/src/Coque.tsx:126
+#: dashboard/src/Coque.tsx:130
 msgid "{nom} · Statistiques"
 msgstr "{nom} · Statistiques"
 
@@ -156,9 +156,13 @@ msgstr "{nomForm}, arrêté au champ « {champ} »"
 
 #. placeholder {0}: jourLong(de)
 #. placeholder {1}: jourLong(a)
-#: dashboard/src/ecrans/Rapport.tsx:168
+#: dashboard/src/ecrans/Rapport.tsx:169
 msgid "{sujet}, du {0} au {1}. Mesure sans cookie, chiffres arrêtés en temps universel."
 msgstr "{sujet}, du {0} au {1}. Mesure sans cookie, chiffres arrêtés en temps universel."
+
+#: dashboard/src/composants/PartagesAdmin.tsx:75
+msgid "1 an"
+msgstr "1 an"
 
 #: dashboard/src/composants/Commandes.tsx:125
 #: dashboard/src/composants/Outils.tsx:64
@@ -178,17 +182,29 @@ msgstr "200 dernières pages vues de la période"
 msgid "30 derniers jours"
 msgstr "30 derniers jours"
 
+#: dashboard/src/composants/PartagesAdmin.tsx:73
+msgid "30 jours"
+msgstr "30 jours"
+
 #: dashboard/src/composants/Commandes.tsx:122
 #: dashboard/src/composants/Outils.tsx:61
 #: dashboard/src/composants/Palette.tsx:37
 msgid "7 derniers jours"
 msgstr "7 derniers jours"
 
+#: dashboard/src/composants/PartagesAdmin.tsx:72
+msgid "7 jours"
+msgstr "7 jours"
+
 #: dashboard/src/composants/Commandes.tsx:124
 #: dashboard/src/composants/Outils.tsx:63
 #: dashboard/src/composants/Palette.tsx:39
 msgid "90 derniers jours"
 msgstr "90 derniers jours"
+
+#: dashboard/src/composants/PartagesAdmin.tsx:74
+msgid "90 jours"
+msgstr "90 jours"
 
 #. placeholder {0}: d.heure
 #: dashboard/src/composants/Tendances.tsx:23
@@ -233,7 +249,7 @@ msgid "à la période précédente"
 msgstr "à la période précédente"
 
 #: dashboard/src/composants/Filtres.tsx:201
-#: dashboard/src/ecrans/Rapport.tsx:43
+#: dashboard/src/ecrans/Rapport.tsx:44
 msgid "Accès direct"
 msgstr "Accès direct"
 
@@ -242,9 +258,22 @@ msgstr "Accès direct"
 msgid "Accès direct ou inconnu"
 msgstr "Accès direct ou inconnu"
 
+#. placeholder {0}: partage.site
+#. placeholder {1}: partage.nom
+#. placeholder {2}: jourLong(partage.expiration.slice(0, 10))
+#: dashboard/src/Coque.tsx:220
+msgid "Accès partagé en lecture seule aux statistiques de {0}, pour {1}, valable jusqu'au {2}."
+msgstr "Accès partagé en lecture seule aux statistiques de {0}, pour {1}, valable jusqu'au {2}."
+
+#. placeholder {0}: partage.site
+#. placeholder {1}: partage.nom
+#: dashboard/src/Coque.tsx:221
+msgid "Accès partagé en lecture seule aux statistiques de {0}, pour {1}."
+msgstr "Accès partagé en lecture seule aux statistiques de {0}, pour {1}."
+
 #: dashboard/src/composants/Accessibilite.tsx:96
 #: dashboard/src/composants/Accessibilite.tsx:99
-#: dashboard/src/Coque.tsx:254
+#: dashboard/src/Coque.tsx:265
 msgid "Accessibilité"
 msgstr "Accessibilité"
 
@@ -287,6 +316,10 @@ msgstr "Adresse de la page"
 #: dashboard/src/ecrans/Synthese.tsx:150
 msgid "Adresse en erreur 404, et la page qui y menait."
 msgstr "Adresse en erreur 404, et la page qui y menait."
+
+#: dashboard/src/ecrans/Partage.tsx:44
+msgid "Adresse incomplète : le lien partagé doit contenir son jeton."
+msgstr "Adresse incomplète : le lien partagé doit contenir son jeton."
 
 #: dashboard/src/composants/Palette.tsx:44
 #: dashboard/src/composants/Palette.tsx:45
@@ -347,7 +380,7 @@ msgstr "Ajoutez utm_source, utm_medium et utm_campaign à vos liens."
 msgid "Aller à"
 msgstr "Aller à"
 
-#: dashboard/src/Coque.tsx:149
+#: dashboard/src/Coque.tsx:153
 msgid "Aller au contenu"
 msgstr "Aller au contenu"
 
@@ -386,7 +419,7 @@ msgstr "Appareils"
 msgid "Arrivée sur le site"
 msgstr "Arrivée sur le site"
 
-#: dashboard/src/Coque.tsx:135
+#: dashboard/src/Coque.tsx:139
 #: dashboard/src/ecrans/Assistant.tsx:451
 msgid "Assistant"
 msgstr "Assistant"
@@ -627,6 +660,14 @@ msgstr "Carte des clics de {page}"
 msgid "Carte des visiteurs par pays. Les mêmes chiffres sont dans l'onglet Pays."
 msgstr "Carte des visiteurs par pays. Les mêmes chiffres sont dans l'onglet Pays."
 
+#: dashboard/src/ecrans/Partage.tsx:80
+msgid "Ce lien est protégé : saisissez le mot de passe que l'on vous a transmis."
+msgstr "Ce lien est protégé : saisissez le mot de passe que l'on vous a transmis."
+
+#: dashboard/src/ecrans/Partage.tsx:38
+msgid "Ce lien ne peut pas être ouvert."
+msgstr "Ce lien ne peut pas être ouvert."
+
 #: dashboard/src/ecrans/Synthese.tsx:149
 msgid "Ce que les visiteurs cherchent"
 msgstr "Ce que les visiteurs cherchent"
@@ -676,12 +717,12 @@ msgstr "Choisir la langue"
 msgid "Choisissez un site"
 msgstr "Choisissez un site"
 
-#: dashboard/src/ecrans/Rapport.tsx:88
+#: dashboard/src/ecrans/Rapport.tsx:89
 msgid "Choisissez un site en haut de page pour obtenir son flux et son compteur."
 msgstr "Choisissez un site en haut de page pour obtenir son flux et son compteur."
 
 #. placeholder {0}: nombre(o.cible_mois)
-#: dashboard/src/ecrans/Rapport.tsx:218
+#: dashboard/src/ecrans/Rapport.tsx:219
 msgid "cible {0}"
 msgstr "cible {0}"
 
@@ -722,7 +763,7 @@ msgstr "Clic sur une adresse e-mail"
 msgid "Clic vers un autre site"
 msgstr "Clic vers un autre site"
 
-#: dashboard/src/Coque.tsx:133
+#: dashboard/src/Coque.tsx:137
 #: dashboard/src/ecrans/Comportement.tsx:54
 msgid "Clics"
 msgstr "Clics"
@@ -798,7 +839,7 @@ msgstr "Composer la vue"
 msgid "Comprendre ce bloc"
 msgstr "Comprendre ce bloc"
 
-#: dashboard/src/ecrans/Rapport.tsx:110
+#: dashboard/src/ecrans/Rapport.tsx:111
 msgid "Compteur public"
 msgstr "Compteur public"
 
@@ -806,16 +847,16 @@ msgstr "Compteur public"
 msgid "Condition"
 msgstr "Condition"
 
-#: dashboard/src/Coque.tsx:251
+#: dashboard/src/Coque.tsx:262
 msgid "Confidentialité"
 msgstr "Confidentialité"
 
-#: dashboard/src/Coque.tsx:138
+#: dashboard/src/Coque.tsx:142
 #: dashboard/src/ecrans/Conformite.tsx:258
 msgid "Conformité"
 msgstr "Conformité"
 
-#: dashboard/src/Coque.tsx:179
+#: dashboard/src/Coque.tsx:183
 #: dashboard/src/ecrans/Autres.tsx:354
 msgid "Connexion"
 msgstr "Connexion"
@@ -850,9 +891,10 @@ msgstr "Conversions"
 msgid "Cookies déposés par la page elle-même (pas par Sillage) : {0}"
 msgstr "Cookies déposés par la page elle-même (pas par Sillage) : {0}"
 
+#: dashboard/src/composants/PartagesAdmin.tsx:116
 #: dashboard/src/ecrans/Autres.tsx:308
 #: dashboard/src/ecrans/Conformite.tsx:65
-#: dashboard/src/ecrans/Rapport.tsx:74
+#: dashboard/src/ecrans/Rapport.tsx:75
 msgid "Copié"
 msgstr "Copié"
 
@@ -862,18 +904,19 @@ msgid "Copie de texte"
 msgstr "Copie de texte"
 
 #: dashboard/src/ecrans/Autres.tsx:308
-#: dashboard/src/ecrans/Rapport.tsx:74
+#: dashboard/src/ecrans/Rapport.tsx:75
 msgid "Copier"
 msgstr "Copier"
 
-#: dashboard/src/ecrans/Rapport.tsx:103
+#: dashboard/src/ecrans/Rapport.tsx:104
 msgid "Copier l'adresse du flux"
 msgstr "Copier l'adresse du flux"
 
-#: dashboard/src/ecrans/Rapport.tsx:120
+#: dashboard/src/ecrans/Rapport.tsx:121
 msgid "Copier le code du compteur"
 msgstr "Copier le code du compteur"
 
+#: dashboard/src/composants/PartagesAdmin.tsx:116
 #: dashboard/src/ecrans/Assistant.tsx:542
 msgid "Copier le lien"
 msgstr "Copier le lien"
@@ -904,9 +947,22 @@ msgstr "Courbe des {0} par mois : {1} sur la période. Flèches gauche et droite
 msgid "Courbe des {0} par semaine : {1} sur la période. Flèches gauche et droite pour lire chaque semaine."
 msgstr "Courbe des {0} par semaine : {1} sur la période. Flèches gauche et droite pour lire chaque semaine."
 
+#: dashboard/src/composants/PartagesAdmin.tsx:39
+msgid "Création impossible."
+msgstr "Création impossible."
+
+#. placeholder {0}: dateHeure(p.cree)
+#: dashboard/src/composants/PartagesAdmin.tsx:130
+msgid "créé le {0}"
+msgstr "créé le {0}"
+
 #: dashboard/src/ecrans/Objectifs.tsx:256
 msgid "Créer l'objectif"
 msgstr "Créer l'objectif"
+
+#: dashboard/src/composants/PartagesAdmin.tsx:86
+msgid "Créer le lien"
+msgstr "Créer le lien"
 
 #. placeholder {0}: nombre(a.visiteurs)
 #. placeholder {1}: nombre(a.attendu)
@@ -940,7 +996,7 @@ msgstr "Dates libres…"
 msgid "déclenche un événement"
 msgstr "déclenche un événement"
 
-#: dashboard/src/Coque.tsx:171
+#: dashboard/src/Coque.tsx:175
 msgid "Déconnexion"
 msgstr "Déconnexion"
 
@@ -953,12 +1009,12 @@ msgstr "démonstration"
 #~ msgid "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 #~ msgstr "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 
-#: dashboard/src/Coque.tsx:215
+#: dashboard/src/Coque.tsx:226
 msgid "Démonstration : vous explorez un <0>site d'exemple</0> dont toutes les visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 msgstr "Démonstration : vous explorez un <0>site d'exemple</0> dont toutes les visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 
 #. placeholder {0}: s.sites.join(", ")
-#: dashboard/src/Coque.tsx:222
+#: dashboard/src/Coque.tsx:233
 msgid "Démonstration publique : vous voyez les vraies visites de <0>{0}</0>. Les entreprises et le journal des visites ne sont jamais publics."
 msgstr "Démonstration publique : vous voyez les vraies visites de <0>{0}</0>. Les entreprises et le journal des visites ne sont jamais publics."
 
@@ -990,7 +1046,7 @@ msgstr "Dernières 24 h"
 msgid "Dernières pages vues"
 msgstr "Dernières pages vues"
 
-#: dashboard/src/ecrans/Rapport.tsx:125
+#: dashboard/src/ecrans/Rapport.tsx:126
 msgid "Désactivé pour ce site. Ajoutez-le au réglage COMPTEUR_SITES de l'installation pour rendre public le nombre de visiteurs des 30 derniers jours."
 msgstr "Désactivé pour ce site. Ajoutez-le au réglage COMPTEUR_SITES de l'installation pour rendre public le nombre de visiteurs des 30 derniers jours."
 
@@ -1002,7 +1058,7 @@ msgstr "Description de 50 à 160 caractères"
 msgid "Détail"
 msgstr "Détail"
 
-#: dashboard/src/ecrans/Rapport.tsx:85
+#: dashboard/src/ecrans/Rapport.tsx:86
 msgid "Diffuser les chiffres"
 msgstr "Diffuser les chiffres"
 
@@ -1025,6 +1081,10 @@ msgstr "Disponible en thème sombre"
 #: dashboard/src/ecrans/Conformite.tsx:261
 msgid "Documents générés à partir de la configuration réelle de cette installation. Ils décrivent l'outil et ne remplacent pas l'avis d'un juriste ou de votre DPO."
 msgstr "Documents générés à partir de la configuration réelle de cette installation. Ils décrivent l'outil et ne remplacent pas l'avis d'un juriste ou de votre DPO."
+
+#: dashboard/src/composants/PartagesAdmin.tsx:52
+msgid "Donnez à un client ou un collègue l'accès aux statistiques d'un seul site, sans compte : il voit les chiffres, jamais le journal, les entreprises ni l'export, et ne peut rien modifier."
+msgstr "Donnez à un client ou un collègue l'accès aux statistiques d'un seul site, sans compte : il voit les chiffres, jamais le journal, les entreprises ni l'export, et ne peut rien modifier."
 
 #: dashboard/src/composants/Commandes.tsx:90
 #: dashboard/src/ecrans/Conformite.tsx:200
@@ -1140,7 +1200,7 @@ msgstr "Entrées"
 msgid "Entreprise"
 msgstr "Entreprise"
 
-#: dashboard/src/Coque.tsx:139
+#: dashboard/src/Coque.tsx:143
 #: dashboard/src/ecrans/Autres.tsx:80
 #: dashboard/src/ecrans/Autres.tsx:92
 msgid "Entreprises"
@@ -1205,6 +1265,10 @@ msgstr "Ex. : demande de devis"
 msgid "Ex. : mise en ligne du nouveau site"
 msgstr "Ex. : mise en ligne du nouveau site"
 
+#: dashboard/src/composants/PartagesAdmin.tsx:130
+msgid "expiré"
+msgstr "expiré"
+
 #. placeholder {0}: jourLong(d.domaine)
 #. placeholder {1}: nombre(jours)
 #: dashboard/src/ecrans/Qualite.tsx:97
@@ -1253,7 +1317,7 @@ msgstr "Filtres"
 #~ msgid "Filtres actifs"
 #~ msgstr "Filtres actifs"
 
-#: dashboard/src/ecrans/Rapport.tsx:95
+#: dashboard/src/ecrans/Rapport.tsx:96
 msgid "Flux RSS des faits marquants"
 msgstr "Flux RSS des faits marquants"
 
@@ -1280,8 +1344,8 @@ msgstr "Formulaires abandonnés"
 msgid "fourchette habituelle : {0} à {1}"
 msgstr "fourchette habituelle : {0} à {1}"
 
-#: dashboard/src/Coque.tsx:49
-#: dashboard/src/Coque.tsx:81
+#: dashboard/src/Coque.tsx:50
+#: dashboard/src/Coque.tsx:82
 msgid "Fréquentation du site"
 msgstr "Fréquentation du site"
 
@@ -1339,7 +1403,7 @@ msgstr "Imprimer cette vue"
 msgid "Imprimer le dossier pour le DPO"
 msgstr "Imprimer le dossier pour le DPO"
 
-#: dashboard/src/ecrans/Rapport.tsx:160
+#: dashboard/src/ecrans/Rapport.tsx:161
 msgid "Imprimer ou enregistrer en PDF"
 msgstr "Imprimer ou enregistrer en PDF"
 
@@ -1350,7 +1414,7 @@ msgstr "Incidents des 30 derniers jours"
 #: dashboard/src/composants/Filtres.tsx:201
 #: dashboard/src/ecrans/Qualite.tsx:173
 #: dashboard/src/ecrans/Qualite.tsx:200
-#: dashboard/src/ecrans/Rapport.tsx:204
+#: dashboard/src/ecrans/Rapport.tsx:205
 #: dashboard/src/ecrans/Synthese.tsx:328
 msgid "Inconnu"
 msgstr "Inconnu"
@@ -1363,7 +1427,7 @@ msgstr "Inconnue"
 msgid "Injoignable"
 msgstr "Injoignable"
 
-#: dashboard/src/Coque.tsx:141
+#: dashboard/src/Coque.tsx:145
 msgid "Installer"
 msgstr "Installer"
 
@@ -1381,7 +1445,7 @@ msgstr "Jour"
 msgid "Jour le plus fréquenté de la période : {0}"
 msgstr "Jour le plus fréquenté de la période : {0}"
 
-#: dashboard/src/Coque.tsx:139
+#: dashboard/src/Coque.tsx:143
 msgid "Journal"
 msgstr "Journal"
 
@@ -1402,7 +1466,7 @@ msgstr "Journal des visites"
 msgid "Jours"
 msgstr "Jours"
 
-#: dashboard/src/ecrans/Rapport.tsx:229
+#: dashboard/src/ecrans/Rapport.tsx:230
 msgid "Jours à retenir"
 msgstr "Jours à retenir"
 
@@ -1410,9 +1474,14 @@ msgstr "Jours à retenir"
 msgid "Jours inhabituels"
 msgstr "Jours inhabituels"
 
-#: dashboard/src/ecrans/Rapport.tsx:98
+#: dashboard/src/ecrans/Rapport.tsx:99
 msgid "Jours inhabituels et bilan de chaque semaine, à suivre dans un lecteur de flux, sans connexion. L'adresse contient une clé : ne la publiez pas."
 msgstr "Jours inhabituels et bilan de chaque semaine, à suivre dans un lecteur de flux, sans connexion. L'adresse contient une clé : ne la publiez pas."
+
+#. placeholder {0}: jourLong(p.expiration.slice(0, 10))
+#: dashboard/src/composants/PartagesAdmin.tsx:130
+msgid "jusqu'au {0}"
+msgstr "jusqu'au {0}"
 
 #: dashboard/src/ecrans/Conformite.tsx:173
 msgid "La CNIL recommande 13 mois au plus pour les données brutes et 25 mois pour les statistiques. Les totaux par jour, sans empreinte, restent gardés 25 mois."
@@ -1497,7 +1566,7 @@ msgid "Lecture médiane : la moitié des lectures dure moins, l'autre moitié pl
 msgstr "Lecture médiane : la moitié des lectures dure moins, l'autre moitié plus (onglet visible seulement). Défilement : part des lectures arrivées au moins à ce niveau de la page."
 
 #: dashboard/src/ecrans/Assistant.tsx:89
-#: dashboard/src/ecrans/Rapport.tsx:182
+#: dashboard/src/ecrans/Rapport.tsx:183
 #: dashboard/src/ecrans/Synthese.tsx:44
 msgid "Lecture moyenne"
 msgstr "Lecture moyenne"
@@ -1558,9 +1627,17 @@ msgstr "Licence commerciale"
 msgid "Lien copié"
 msgstr "Lien copié"
 
+#: dashboard/src/composants/PartagesAdmin.tsx:98
+msgid "Lien créé. Copiez-le maintenant : il ne sera plus affiché."
+msgstr "Lien créé. Copiez-le maintenant : il ne sera plus affiché."
+
 #: dashboard/src/ecrans/Objectifs.tsx:32
 msgid "Lien interne suivi"
 msgstr "Lien interne suivi"
+
+#: dashboard/src/composants/PartagesAdmin.tsx:50
+msgid "Liens de partage en lecture seule"
+msgstr "Liens de partage en lecture seule"
 
 #: dashboard/src/ecrans/Comportement.tsx:250
 msgid "Liens suivis"
@@ -1586,7 +1663,7 @@ msgstr "mauvais"
 msgid "Même période l'an dernier"
 msgstr "Même période l'an dernier"
 
-#: dashboard/src/Coque.tsx:257
+#: dashboard/src/Coque.tsx:268
 msgid "Mentions légales"
 msgstr "Mentions légales"
 
@@ -1594,7 +1671,7 @@ msgstr "Mentions légales"
 msgid "Message"
 msgstr "Message"
 
-#: dashboard/src/Coque.tsx:140
+#: dashboard/src/Coque.tsx:144
 #: dashboard/src/ecrans/Autres.tsx:178
 #: dashboard/src/ecrans/Autres.tsx:182
 #: dashboard/src/ecrans/Autres.tsx:188
@@ -1641,13 +1718,22 @@ msgstr "Modules facultatifs présents : {0}"
 msgid "Moins de 2 Ko compressée, aucun cookie, Global Privacy Control respecté."
 msgstr "Moins de 2 Ko compressée, aucun cookie, Global Privacy Control respecté."
 
-#: dashboard/src/ecrans/Rapport.tsx:155
+#: dashboard/src/ecrans/Rapport.tsx:156
 msgid "Mois du rapport"
 msgstr "Mois du rapport"
 
 #: dashboard/src/ecrans/Autres.tsx:392
+#: dashboard/src/ecrans/Partage.tsx:83
 msgid "Mot de passe"
 msgstr "Mot de passe"
+
+#: dashboard/src/composants/PartagesAdmin.tsx:80
+msgid "Mot de passe (facultatif)"
+msgstr "Mot de passe (facultatif)"
+
+#: dashboard/src/ecrans/Partage.tsx:34
+msgid "Mot de passe incorrect."
+msgstr "Mot de passe incorrect."
 
 #: dashboard/src/ecrans/Assistant.tsx:568
 msgid "mots-clés"
@@ -1683,6 +1769,10 @@ msgstr "Nom de domaine"
 msgid "Nom de l'objectif"
 msgstr "Nom de l'objectif"
 
+#: dashboard/src/composants/PartagesAdmin.tsx:67
+msgid "Nom du client"
+msgstr "Nom du client"
+
 #: dashboard/src/ecrans/Objectifs.tsx:236
 msgid "nom du formulaire, du fichier…"
 msgstr "nom du formulaire, du fichier…"
@@ -1715,10 +1805,10 @@ msgstr "Objectif"
 msgid "Objectif data-sillage"
 msgstr "Objectif data-sillage"
 
-#: dashboard/src/Coque.tsx:134
+#: dashboard/src/Coque.tsx:138
 #: dashboard/src/ecrans/Objectifs.tsx:338
 #: dashboard/src/ecrans/Objectifs.tsx:354
-#: dashboard/src/ecrans/Rapport.tsx:210
+#: dashboard/src/ecrans/Rapport.tsx:211
 msgid "Objectifs"
 msgstr "Objectifs"
 
@@ -1749,6 +1839,10 @@ msgstr "Ordinateur"
 #: dashboard/src/ecrans/Comportement.tsx:274
 msgid "Où les visiteurs cliquent, ce qui les agace et ce qu'ils regardent. Aucune session n'est enregistrée ni rejouée : seuls des comptages sont gardés."
 msgstr "Où les visiteurs cliquent, ce qui les agace et ce qu'ils regardent. Aucune session n'est enregistrée ni rejouée : seuls des comptages sont gardés."
+
+#: dashboard/src/ecrans/Partage.tsx:69
+msgid "Ouverture du lien…"
+msgstr "Ouverture du lien…"
 
 #: dashboard/src/composants/Filtres.tsx:16
 #: dashboard/src/ecrans/Assistant.tsx:304
@@ -1842,7 +1936,7 @@ msgstr "Pages lentes les plus vues"
 msgid "Pages les plus lues"
 msgstr "Pages les plus lues"
 
-#: dashboard/src/ecrans/Rapport.tsx:202
+#: dashboard/src/ecrans/Rapport.tsx:203
 msgid "Pages les plus vues"
 msgstr "Pages les plus vues"
 
@@ -1855,7 +1949,7 @@ msgstr "Pages lues en ce moment"
 #: dashboard/src/composants/Panneau.tsx:147
 #: dashboard/src/ecrans/Assistant.tsx:87
 #: dashboard/src/ecrans/Autres.tsx:112
-#: dashboard/src/ecrans/Rapport.tsx:181
+#: dashboard/src/ecrans/Rapport.tsx:182
 #: dashboard/src/ecrans/Synthese.tsx:42
 msgid "Pages vues"
 msgstr "Pages vues"
@@ -1885,7 +1979,7 @@ msgstr "Par appareil"
 msgid "par jour"
 msgstr "par jour"
 
-#: dashboard/src/Coque.tsx:63
+#: dashboard/src/Coque.tsx:64
 msgid "par KAYZEN"
 msgstr "par KAYZEN"
 
@@ -1905,7 +1999,7 @@ msgstr "par semaine"
 msgid "Paragraphe pour votre politique de confidentialité"
 msgstr "Paragraphe pour votre politique de confidentialité"
 
-#: dashboard/src/Coque.tsx:132
+#: dashboard/src/Coque.tsx:136
 msgid "Parcours"
 msgstr "Parcours"
 
@@ -1941,7 +2035,7 @@ msgstr "Passer en mode simplifié"
 #: dashboard/src/composants/Filtres.tsx:18
 #: dashboard/src/ecrans/Assistant.tsx:44
 #: dashboard/src/ecrans/Assistant.tsx:304
-#: dashboard/src/ecrans/Rapport.tsx:204
+#: dashboard/src/ecrans/Rapport.tsx:205
 #: dashboard/src/ecrans/Synthese.tsx:341
 msgid "Pays"
 msgstr "Pays"
@@ -1990,6 +2084,10 @@ msgstr "Police lisible"
 msgid "Posez une question sur votre audience : l'assistant assemble la vue qui y répond, à partir des composants du tableau de bord. Les chiffres viennent toujours de vos données."
 msgstr "Posez une question sur votre audience : l'assistant assemble la vue qui y répond, à partir des composants du tableau de bord. Les chiffres viennent toujours de vos données."
 
+#: dashboard/src/composants/PartagesAdmin.tsx:66
+msgid "Pour qui"
+msgstr "Pour qui"
+
 #: dashboard/src/ecrans/Assistant.tsx:322
 msgid "Pourquoi un jour a-t-il eu plus, ou moins, de visiteurs que d'habitude ? Le jour est comparé à la moyenne des 14 jours précédents."
 msgstr "Pourquoi un jour a-t-il eu plus, ou moins, de visiteurs que d'habitude ? Le jour est comparé à la moyenne des 14 jours précédents."
@@ -2021,6 +2119,10 @@ msgstr "Prévision jour par jour, de {0} à {1} visiteurs par jour."
 msgid "Produit"
 msgstr "Produit"
 
+#: dashboard/src/composants/PartagesAdmin.tsx:131
+msgid "protégé par mot de passe"
+msgstr "protégé par mot de passe"
+
 #: dashboard/src/composants/Filtres.tsx:17
 #: dashboard/src/ecrans/Assistant.tsx:304
 #: dashboard/src/ecrans/Autres.tsx:253
@@ -2032,12 +2134,12 @@ msgid "Provenance des visiteurs convertis"
 msgstr "Provenance des visiteurs convertis"
 
 #: dashboard/src/ecrans/Assistant.tsx:43
-#: dashboard/src/ecrans/Rapport.tsx:203
+#: dashboard/src/ecrans/Rapport.tsx:204
 #: dashboard/src/ecrans/Synthese.tsx:332
 msgid "Provenances"
 msgstr "Provenances"
 
-#: dashboard/src/Coque.tsx:137
+#: dashboard/src/Coque.tsx:141
 msgid "Qualité"
 msgstr "Qualité"
 
@@ -2076,11 +2178,11 @@ msgstr "Quitter le mode simplifié"
 msgid "Raccourcis clavier"
 msgstr "Raccourcis clavier"
 
-#: dashboard/src/Coque.tsx:136
+#: dashboard/src/Coque.tsx:140
 msgid "Rapport"
 msgstr "Rapport"
 
-#: dashboard/src/ecrans/Rapport.tsx:167
+#: dashboard/src/ecrans/Rapport.tsx:168
 msgid "Rapport de {nomMois}"
 msgstr "Rapport de {nomMois}"
 
@@ -2088,7 +2190,7 @@ msgstr "Rapport de {nomMois}"
 msgid "Rapport de la semaine"
 msgstr "Rapport de la semaine"
 
-#: dashboard/src/ecrans/Rapport.tsx:243
+#: dashboard/src/ecrans/Rapport.tsx:244
 msgid "Rapport établi à partir de mesures d'audience sans cookie : aucune donnée ne permet d'identifier un visiteur."
 msgstr "Rapport établi à partir de mesures d'audience sans cookie : aucune donnée ne permet d'identifier un visiteur."
 
@@ -2187,6 +2289,15 @@ msgstr "Retirer le filtre {0}"
 msgid "Revenus"
 msgstr "Revenus"
 
+#: dashboard/src/composants/PartagesAdmin.tsx:136
+msgid "Révoquer"
+msgstr "Révoquer"
+
+#. placeholder {0}: p.nom
+#: dashboard/src/composants/PartagesAdmin.tsx:134
+msgid "Révoquer le lien de {0}"
+msgstr "Révoquer le lien de {0}"
+
 #: dashboard/src/ecrans/Synthese.tsx:203
 msgid "Robots des assistants d'IA"
 msgstr "Robots des assistants d'IA"
@@ -2199,6 +2310,14 @@ msgstr "Saisissez le mot de passe de votre tableau de bord."
 msgid "Sans campagne"
 msgstr "Sans campagne"
 
+#: dashboard/src/composants/PartagesAdmin.tsx:130
+msgid "sans limite"
+msgstr "sans limite"
+
+#: dashboard/src/composants/PartagesAdmin.tsx:76
+msgid "Sans limite"
+msgstr "Sans limite"
+
 #: dashboard/src/ecrans/Objectifs.tsx:316
 msgid "Sans nom"
 msgstr "Sans nom"
@@ -2207,7 +2326,7 @@ msgstr "Sans nom"
 msgid "Se connecter"
 msgstr "Se connecter"
 
-#: dashboard/src/Coque.tsx:189
+#: dashboard/src/Coque.tsx:193
 msgid "Sections du tableau de bord"
 msgstr "Sections du tableau de bord"
 
@@ -2219,7 +2338,7 @@ msgstr "Segments"
 msgid "Si vous venez d'installer Sillage, vérifiez que la balise est bien sur vos pages : <0>voir comment l'installer</0>."
 msgstr "Si vous venez d'installer Sillage, vérifiez que la balise est bien sur vos pages : <0>voir comment l'installer</0>."
 
-#: dashboard/src/Coque.tsx:126
+#: dashboard/src/Coque.tsx:130
 msgid "Sillage · Démonstration"
 msgstr "Sillage · Démonstration"
 
@@ -2241,6 +2360,7 @@ msgstr "Simulateur de conversions"
 
 #: dashboard/src/composants/Commandes.tsx:45
 #: dashboard/src/composants/Notes.tsx:78
+#: dashboard/src/composants/PartagesAdmin.tsx:56
 #: dashboard/src/ecrans/Conformite.tsx:190
 #: dashboard/src/ecrans/Objectifs.tsx:191
 msgid "Site"
@@ -2248,8 +2368,8 @@ msgstr "Site"
 
 #: dashboard/src/composants/Commandes.tsx:41
 #: dashboard/src/ecrans/Qualite.tsx:307
-#: dashboard/src/ecrans/Rapport.tsx:149
-#: dashboard/src/ecrans/Rapport.tsx:149
+#: dashboard/src/ecrans/Rapport.tsx:150
+#: dashboard/src/ecrans/Rapport.tsx:150
 msgid "Site d'exemple"
 msgstr "Site d'exemple"
 
@@ -2265,14 +2385,18 @@ msgstr "Sources"
 msgid "Stable : moins de 5 % d'écart"
 msgstr "Stable : moins de 5 % d'écart"
 
-#: dashboard/src/Coque.tsx:79
-#: dashboard/src/Coque.tsx:126
+#: dashboard/src/Coque.tsx:80
+#: dashboard/src/Coque.tsx:130
 msgid "Statistiques"
 msgstr "Statistiques"
 
-#: dashboard/src/ecrans/Rapport.tsx:166
+#: dashboard/src/ecrans/Rapport.tsx:167
 msgid "Statistiques de fréquentation"
 msgstr "Statistiques de fréquentation"
+
+#: dashboard/src/ecrans/Partage.tsx:65
+msgid "Statistiques partagées"
+msgstr "Statistiques partagées"
 
 #: dashboard/src/ecrans/Conformite.tsx:156
 msgid "Suppression impossible."
@@ -2377,7 +2501,7 @@ msgstr "Téléchargement"
 msgid "Temps de réponse moyen"
 msgstr "Temps de réponse moyen"
 
-#: dashboard/src/Coque.tsx:131
+#: dashboard/src/Coque.tsx:135
 #: dashboard/src/ecrans/Autres.tsx:22
 msgid "Temps réel"
 msgstr "Temps réel"
@@ -2406,7 +2530,7 @@ msgstr "Titre de 10 à 65 caractères"
 msgid "Tous les contrôles sont réussis."
 msgstr "Tous les contrôles sont réussis."
 
-#: dashboard/src/ecrans/Rapport.tsx:149
+#: dashboard/src/ecrans/Rapport.tsx:150
 msgid "tous les sites"
 msgstr "tous les sites"
 
@@ -2461,13 +2585,17 @@ msgstr "Un seul titre principal (h1)"
 msgid "Une conversion est un visiteur qui, dans la journée, voit une page ou déclenche un événement choisi. Les objectifs se créent ici, sans modifier le site."
 msgstr "Une conversion est un visiteur qui, dans la journée, voit une page ou déclenche un événement choisi. Les objectifs se créent ici, sans modifier le site."
 
-#: dashboard/src/ecrans/Rapport.tsx:115
+#: dashboard/src/ecrans/Rapport.tsx:116
 msgid "Une image à poser sur n'importe quelle page : elle affiche les visiteurs des 30 derniers jours, mise à jour toutes les heures."
 msgstr "Une image à poser sur n'importe quelle page : elle affiche les visiteurs des 30 derniers jours, mise à jour toutes les heures."
 
 #: dashboard/src/ecrans/Autres.tsx:294
 msgid "Une ligne dans l'en-tête de vos pages"
 msgstr "Une ligne dans l'en-tête de vos pages"
+
+#: dashboard/src/composants/PartagesAdmin.tsx:70
+msgid "Valable"
+msgstr "Valable"
 
 #: dashboard/src/composants/Filtres.tsx:89
 #: dashboard/src/ecrans/Objectifs.tsx:118
@@ -2535,7 +2663,7 @@ msgid "Villes"
 msgstr "Villes"
 
 #: dashboard/src/ecrans/Assistant.tsx:88
-#: dashboard/src/ecrans/Rapport.tsx:183
+#: dashboard/src/ecrans/Rapport.tsx:184
 #: dashboard/src/ecrans/Synthese.tsx:43
 msgid "Visites d'une page"
 msgstr "Visites d'une page"
@@ -2553,7 +2681,7 @@ msgstr "visiteurs"
 #: dashboard/src/composants/Panneau.tsx:87
 #: dashboard/src/composants/Panneau.tsx:144
 #: dashboard/src/ecrans/Assistant.tsx:86
-#: dashboard/src/ecrans/Rapport.tsx:180
+#: dashboard/src/ecrans/Rapport.tsx:181
 #: dashboard/src/ecrans/Synthese.tsx:41
 msgid "Visiteurs"
 msgstr "Visiteurs"
@@ -2571,7 +2699,7 @@ msgstr "visiteurs ces 30 dernières minutes. Mise à jour toutes les 30 secondes
 msgid "visiteurs d'ici le {0}"
 msgstr "visiteurs d'ici le {0}"
 
-#: dashboard/src/ecrans/Rapport.tsx:117
+#: dashboard/src/ecrans/Rapport.tsx:118
 msgid "Visiteurs des 30 derniers jours"
 msgstr "Visiteurs des 30 derniers jours"
 
@@ -2607,6 +2735,10 @@ msgstr "Vitesse des pages (Web Vitals, 75e centile)"
 msgid "Vitesse par page"
 msgstr "Vitesse par page"
 
+#: dashboard/src/ecrans/Partage.tsx:101
+msgid "Voir les statistiques"
+msgstr "Voir les statistiques"
+
 #: dashboard/src/ecrans/Objectifs.tsx:208
 msgid "voit une page"
 msgstr "voit une page"
@@ -2627,7 +2759,7 @@ msgstr "Vue composée par l'IA à partir du catalogue de composants."
 msgid "Vue composée par mots-clés."
 msgstr "Vue composée par mots-clés."
 
-#: dashboard/src/Coque.tsx:130
+#: dashboard/src/Coque.tsx:134
 msgid "Vue d'ensemble"
 msgstr "Vue d'ensemble"
 

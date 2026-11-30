@@ -17,6 +17,7 @@ import { BasculeTheme, ChoixLangue, ChoixPeriode, ChoixSite, Comparer, Reference
 import { Erreur } from "./composants/Etats";
 import { useMaj, useRecherche } from "./etat";
 import { i18n, type Langue } from "./i18n";
+import { jourLong } from "./format";
 
 /** En-tête de marque. Sillage est une marque blanche : seule la démonstration publique
  *  porte le logo Sillage. Chez un client, le tableau de bord d'un site prend l'icône et
@@ -92,10 +93,12 @@ export default function Coque() {
   const naviguer = useNavigate();
   const client = useQueryClient();
   const [langue, setLangue] = useState<Langue>(i18n.locale as Langue);
-  const surConnexion = location.pathname.endsWith("/connexion");
+  // Connexion et ouverture d'un lien partagé : écrans sans barre de commandes.
+  const surConnexion = /\/(connexion|partage)$/.test(location.pathname);
   // Pendant le passage vers /connexion, l'Outlet montre encore l'écran précédent, qui
   // lançait ses requêtes sur un site refusé : on attend que la transition soit terminée.
-  const connexionAffichee = useRouterState({ select: (st) => st.resolvedLocation?.pathname ?? "" }).endsWith("/connexion");
+  const connexionAffichee = useRouterState({ select: (st) => st.resolvedLocation?.pathname ?? "" });
+  const connexionAfficheeOk = /\/(connexion|partage)$/.test(connexionAffichee);
 
   // Sans session ni démonstration : écran de connexion.
   useEffect(() => {
@@ -103,7 +106,8 @@ export default function Coque() {
   }, [session.error, surConnexion, naviguer]);
 
   const s = session.data;
-  const connecte = !!s && s.acces !== "public";
+  const connecte = !!s && s.acces !== "public" && s.acces !== "partage";
+  const partage = s?.partage;
   const marque = useMarque().data;
   const recherche = useRecherche();
   const maj = useMaj();
@@ -156,7 +160,7 @@ export default function Coque() {
           <div className="flex items-center gap-2">
             <ChoixLangue langue={langue} changer={setLangue} />
             <BasculeTheme />
-            {connecte ? (
+            {connecte || partage ? (
               <button
                 type="button"
                 className="relative ml-1 flex min-h-[44px] items-center gap-2 rounded-full px-3 text-sm font-heading font-semibold text-foreground hover:bg-muted"
@@ -210,6 +214,13 @@ export default function Coque() {
         {session.isError && !(session.error instanceof ErreurApi && session.error.statut === 401) && <Erreur message={session.error.message} reessayer={() => session.refetch()} />}
         {s && !surConnexion && !siteRefuse && (
           <>
+            {partage && (
+              <p className="mb-5 rounded-lg border border-primary/30 bg-primary-soft px-4 py-3 text-sm text-foreground">
+                {partage.expiration
+                  ? t`Accès partagé en lecture seule aux statistiques de ${partage.site}, pour ${partage.nom}, valable jusqu'au ${jourLong(partage.expiration.slice(0, 10))}.`
+                  : t`Accès partagé en lecture seule aux statistiques de ${partage.site}, pour ${partage.nom}.`}
+              </p>
+            )}
             {s.acces === "public" && s.fictif && (
               <p className="mb-5 rounded-lg border border-primary/30 bg-primary-soft px-4 py-3 text-sm text-foreground">
                 <Trans>
@@ -235,7 +246,7 @@ export default function Coque() {
             </div>
           </>
         )}
-        {(surConnexion ? connexionAffichee : s && !siteRefuse) && <Outlet />}
+        {(surConnexion ? connexionAfficheeOk : s && !siteRefuse) && <Outlet />}
       </main>
 
       <footer className="border-t border-border bg-background">

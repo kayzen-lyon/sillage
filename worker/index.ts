@@ -18,6 +18,7 @@
 //   GET  /api/compteur?site=   compteur public SVG (COMPTEUR_SITES)
 //   GET  /api/qualite?site=   disponibilité, domaine, pages analysées, vitesse, erreurs
 //   GET  /api/conformite, POST /api/conformite/conservation, POST /api/donnees/supprimer, GET /api/verifier?url=
+//   GET, POST, DELETE /api/partages, POST /api/partage/ouvrir   liens de partage en lecture seule
 //   GET  /api/flux?site=&cle=, /api/flux/lien   flux RSS des faits marquants
 //   POST /api/ia/vue, /api/ia/resume, GET /api/ia/quota, /api/ia/journal   interface générative
 // Tout le reste (site, tableau de bord, balise /s.js) est servi depuis dist/.
@@ -41,6 +42,7 @@ import { badge, faits, rss } from "./diffusion";
 import { analyserSites, hoteDe, lireQualite, verifierDisponibilite } from "./qualite";
 import { conservationEffective, journaliser, lireAudit, lireSuppression, paragraphe, registre, supprimer, type Configuration } from "./conformite";
 import { verifierPage } from "./verifier";
+import { creerPartage, lirePartage, listerPartages, ouvrirPartage, partageValide, revoquerPartage } from "./partages";
 import { lireObjectif, origines, resultat, revenus, type Objectif } from "./objectifs";
 import { composerVue, contributions, expliquer, quota, resumer as resumerIA, type Langue } from "./ia";
 import { alimenterDemo } from "./demo";
@@ -384,6 +386,8 @@ async function accesSession(request: Request, env: Env): Promise<string | null> 
   } catch {
     return null;
   }
+  // Lien de partage : sa validité (révocation, expiration) est vérifiée par lecteur().
+  if (/^partage:\d+$/.test(acces)) return acces;
   // Un accès à un site retiré de la configuration ne vaut plus rien.
   if (acces === TOUS) return env.DASHBOARD_PASSWORD ? TOUS : null;
   return motsDePasseSites(env).some(([s]) => s === acces) ? acces : null;
@@ -462,8 +466,10 @@ const sitesPublics = (env: Env) => listeSites(env.PUBLIC_SITES).filter((s) => si
 interface Lecteur {
   acces: string;
   sites: string[];
-  /** Vrai pour une vraie session ; faux pour la démonstration publique. */
+  /** Vrai pour une vraie session ; faux pour la démonstration publique et les liens partagés. */
   connecte: boolean;
+  /** Lien de partage en lecture seule ouvert dans ce navigateur. */
+  partage?: { nom: string; site: string; expiration: string | null };
 }
 
 async function lecteur(request: Request, env: Env): Promise<Lecteur | null> {
@@ -471,7 +477,10 @@ async function lecteur(request: Request, env: Env): Promise<Lecteur | null> {
   // Une session connectée ne voit que de vraies visites : le site de démonstration, aux
   // visites fictives, reste réservé aux visiteurs sans compte.
   const demo = env.DEMO_SITE?.trim();
-  if (acces) return { acces, sites: acces === TOUS ? sitesAutorises(env.ALLOWED_SITES).filter((s) => s !== demo) : [acces], connecte: true };
+  if (acces?.startsWith("partage:")) {
+    const p = await partageValide(env.DB, Number(acces.slice(8)));
+    if (p && sitesAutorises(env.ALLOWED_SITES).includes(p.site)) return { acces: "partage", sites: [p.site], connecte: false, partage: p };
+  } else if (acces) return { acces, sites: acces === TOUS ? sitesAutorises(env.ALLOWED_SITES).filter((s) => s !== demo) : [acces], connecte: true };
   const publics = sitesPublics(env);
   return publics.length ? { acces: "public", sites: publics, connecte: false } : null;
 }
@@ -597,6 +606,7 @@ app.get("/api/session", async (c) => {
     ...(demo && l.sites.includes(demo) ? { demo } : {}),
     messages: l.connecte && l.acces === TOUS && c.env.CONTACT === "1",
     compteurs: listeSites(c.env.COMPTEUR_SITES).filter((s) => l.sites.includes(s)),
+    ...(l.partage ? { partage: l.partage } : {}),
   };
   return c.json(corps);
 });
@@ -873,6 +883,54 @@ async function configuration(env: Env, sites: string[]): Promise<Configuration> 
     exclusions: true,
   };
 }
+
+// Liens de partage en lecture seule (administrateur).
+app.get("/api/partages", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l?.connecte || l.acces !== TOUS) return refus(c);
+  return c.json({ partages: await listerPartages(c.env.DB, l.sites) });
+});
+
+app.post("/api/partages", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l?.connecte || l.acces !== TOUS) return refus(c);
+  if (!memeOrigine(c.req.raw)) return new Response(null, { status: 403 });
+  const p = lirePartage(await c.req.json().catch(() => null), l.sites);
+  if (typeof p === "string") return c.json({ erreur: p }, 400);
+  const cree = await creerPartage(c.env.DB, p);
+  await journaliser(c.env.DB, "partage créé", `${p.site} pour « ${p.nom} »${cree.expiration ? `, jusqu'au ${cree.expiration.slice(0, 10)}` : ", sans limite"}${p.motDePasse ? ", avec mot de passe" : ""}`);
+  return c.json({ id: cree.id, url: `${new URL(c.req.url).origin}${prefixe(c.env) || "/app"}/partage?jeton=${cree.jeton}` });
+});
+
+app.delete("/api/partages/:id", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l?.connecte || l.acces !== TOUS) return refus(c);
+  if (!memeOrigine(c.req.raw)) return new Response(null, { status: 403 });
+  const id = Number(c.req.param("id"));
+  if (!Number.isInteger(id) || !(await revoquerPartage(c.env.DB, id, l.sites))) return c.json({ erreur: "Lien introuvable." }, 404);
+  await journaliser(c.env.DB, "partage révoqué", `lien n° ${id}`);
+  return c.json({ ok: true });
+});
+
+// Ouverture d'un lien partagé : pose une session en lecture seule, limitée au site du lien.
+app.post("/api/partage/ouvrir", async (c) => {
+  if (!memeOrigine(c.req.raw)) return new Response(null, { status: 403 });
+  const essais = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM echecs WHERE date > datetime('now', '-15 minutes')").first<{ n: number }>();
+  if ((essais?.n ?? 0) >= ESSAIS_MAX) return c.json({ erreur: "Trop d'essais. Réessayez dans un quart d'heure." }, 429);
+  const corps = (await c.req.json().catch(() => ({}))) as { jeton?: unknown; motDePasse?: unknown };
+  const r = await ouvrirPartage(c.env.DB, typeof corps.jeton === "string" ? corps.jeton : "", typeof corps.motDePasse === "string" ? corps.motDePasse : "");
+  if (r === "inconnu" || r === "mot-de-passe") {
+    if (r === "mot-de-passe" && typeof corps.motDePasse === "string" && corps.motDePasse) await c.env.DB.prepare("INSERT INTO echecs DEFAULT VALUES").run();
+    return c.json(r === "inconnu" ? { erreur: "Ce lien n'existe pas, a été révoqué ou a expiré." } : { erreur: "Mot de passe incorrect.", motDePasse: true }, r === "inconnu" ? 404 : 401);
+  }
+  const fin = Math.min(Date.now() + SESSION_JOURS * 86400_000, r.expiration ? Date.parse(`${r.expiration.replace(" ", "T")}Z`) : Infinity);
+  const expiration = String(fin);
+  const code = b64url(`partage:${r.id}`);
+  const jeton = `${expiration}.${code}.${await signer(`${expiration}.${code}`, c.env)}`;
+  return c.json({ site: r.site }, 200, {
+    "set-cookie": `${COOKIE}=${jeton}; Path=${prefixe(c.env)}/api; Max-Age=${Math.max(60, Math.round((fin - Date.now()) / 1000))}; HttpOnly; Secure; SameSite=Strict`,
+  });
+});
 
 // Conformité : registre, paragraphe de confidentialité (fr, en), réglages ; journal pour l'administrateur.
 app.get("/api/conformite", async (c) => {

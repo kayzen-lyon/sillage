@@ -382,3 +382,23 @@ test("conformité : registre et paragraphe en démonstration, réglages, suppres
   await page.getByRole("button", { name: "Enregistrer" }).click();
   await sansViolation(page, "conformité (administrateur)");
 });
+
+test("lien de partage : créé par l'administrateur, ouvert avec mot de passe, lecture seule, puis révoqué", async ({ page, browser }) => {
+  await seConnecter(page);
+  await page.goto("/app/rapport");
+  await page.getByLabel("Pour qui").fill("Client test");
+  await page.getByLabel("Mot de passe (facultatif)").fill("mot-de-passe-client");
+  await page.getByRole("button", { name: "Créer le lien" }).click();
+  const lien = await page.locator("code").filter({ hasText: "/partage?jeton=" }).innerText();
+  const invite = await (await browser.newContext()).newPage();
+  await invite.goto(new URL(lien).pathname + new URL(lien).search);
+  await invite.getByLabel("Mot de passe").fill("mot-de-passe-client");
+  await invite.getByRole("button", { name: "Voir les statistiques" }).click();
+  await expect(invite.getByText(/Accès partagé en lecture seule/)).toBeVisible();
+  await expect(invite.getByRole("link", { name: "Journal" })).toHaveCount(0);
+  await sansViolation(invite, "partage");
+  await page.reload();
+  await page.getByRole("button", { name: "Révoquer le lien de Client test" }).click();
+  await invite.reload();
+  await expect(invite.getByText(/Accès partagé en lecture seule/)).toHaveCount(0);
+});

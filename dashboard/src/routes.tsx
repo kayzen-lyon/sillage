@@ -10,6 +10,7 @@ import Parcours from "./ecrans/Parcours";
 import Rapport from "./ecrans/Rapport";
 import Qualite from "./ecrans/Qualite";
 import Conformite from "./ecrans/Conformite";
+import Partage from "./ecrans/Partage";
 import Synthese from "./ecrans/Synthese";
 import { validerRecherche } from "./recherche";
 
@@ -32,6 +33,7 @@ const arbre = racine.addChildren([
   ecran("/messages", Messages),
   ecran("/installer", Installer),
   ecran("/connexion", Connexion),
+  ecran("/partage", Partage),
 ]);
 
 export const router = createRouter({ routeTree: arbre, basepath: BASE_APP, defaultPreload: "intent", scrollRestoration: true });

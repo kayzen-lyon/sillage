@@ -6,8 +6,8 @@ export function d1(db: DatabaseSync): D1Database {
   const instruction = (sql: string, args: unknown[] = []) => ({
     bind: (...valeurs: unknown[]) => instruction(sql, valeurs),
     run: async () => {
-      db.prepare(sql).run(...(args as never[]));
-      return { success: true };
+      const r = db.prepare(sql).run(...(args as never[]));
+      return { success: true, meta: { changes: Number(r.changes) } };
     },
     all: async () => ({ results: db.prepare(sql).all(...(args as never[])) }),
     first: async () => db.prepare(sql).get(...(args as never[])) ?? null,
@@ -15,8 +15,9 @@ export function d1(db: DatabaseSync): D1Database {
   return {
     prepare: (sql: string) => instruction(sql),
     batch: async (lots: { run: () => Promise<unknown> }[]) => {
-      for (const l of lots) await l.run();
-      return [];
+      const resultats: unknown[] = [];
+      for (const l of lots) resultats.push(await l.run());
+      return resultats;
     },
   } as unknown as D1Database;
 }

@@ -54,6 +54,8 @@ export interface Session {
   messages?: boolean;
   /** Sites dont le compteur public est activé (COMPTEUR_SITES). */
   compteurs?: string[];
+  /** Lien de partage en lecture seule ouvert dans ce navigateur. */
+  partage?: { nom: string; site: string; expiration: string | null };
 }
 
 /** Marque blanche de l'installation (MARQUE_NOM, MARQUE_LOGO) ; null : en-tête neutre. */

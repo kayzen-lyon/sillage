@@ -10,6 +10,7 @@ import { chemin } from "../base";
 import Courbe from "../composants/Courbe";
 import { Erreur, Squelette } from "../composants/Etats";
 import { Cadre } from "../composants/Panneau";
+import PartagesAdmin from "../composants/PartagesAdmin";
 import { useRecherche } from "../etat";
 import { compact, duree, ecart, jourLong, nombre, nomPays, pourcent } from "../format";
 import { aujourdhui, decaler, type Recherche } from "../recherche";
@@ -245,6 +246,7 @@ export default function Rapport() {
       </article>
 
       <Diffusion site={siteUnique} />
+      {session.data?.acces === "*" && <PartagesAdmin sites={session.data.sites} />}
     </div>
   );
 }
