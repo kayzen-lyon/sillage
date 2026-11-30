@@ -29,7 +29,7 @@ msgstr "{0} perdus depuis l'étape précédente"
 
 #. placeholder {0}: nombre(o.mois)
 #. placeholder {1}: nombre(o.cible_mois)
-#: dashboard/src/ecrans/Objectifs.tsx:114
+#: dashboard/src/ecrans/Objectifs.tsx:115
 msgid "{0} sur {1}"
 msgstr "{0} sur {1}"
 
@@ -87,7 +87,7 @@ msgstr "à la période précédente"
 msgid "Accès direct"
 msgstr "Accès direct"
 
-#: dashboard/src/ecrans/Objectifs.tsx:55
+#: dashboard/src/ecrans/Objectifs.tsx:56
 #: dashboard/src/ecrans/Synthese.tsx:249
 msgid "Accès direct ou inconnu"
 msgstr "Accès direct ou inconnu"
@@ -97,6 +97,15 @@ msgstr "Accès direct ou inconnu"
 #: dashboard/src/Coque.tsx:297
 msgid "Accessibilité"
 msgstr "Accessibilité"
+
+#: dashboard/src/ecrans/Objectifs.tsx:28
+msgid "Achat"
+msgstr "Achat"
+
+#: dashboard/src/ecrans/Objectifs.tsx:271
+#: dashboard/src/ecrans/Objectifs.tsx:298
+msgid "Achats"
+msgstr "Achats"
 
 #: dashboard/src/ecrans/Synthese.tsx:101
 msgid "Actions des visiteurs"
@@ -110,7 +119,7 @@ msgstr "Activer ou couper la comparaison"
 msgid "Activité"
 msgstr "Activité"
 
-#: dashboard/src/ecrans/Objectifs.tsx:206
+#: dashboard/src/ecrans/Objectifs.tsx:207
 msgid "Adresse de la page"
 msgstr "Adresse de la page"
 
@@ -175,13 +184,17 @@ msgstr "Arrivée sur le site"
 msgid "Assistant"
 msgstr "Assistant"
 
-#: dashboard/src/ecrans/Objectifs.tsx:192
+#: dashboard/src/ecrans/Objectifs.tsx:193
 msgid "Atteint quand le visiteur…"
 msgstr "Atteint quand le visiteur…"
 
 #: dashboard/src/composants/Commandes.tsx:94
 msgid "Au"
 msgstr "Au"
+
+#: dashboard/src/ecrans/Objectifs.tsx:264
+msgid "Aucun achat mesuré sur la période. Pour suivre vos ventes, appelez sillage.achat(montant, \"produit\") sur la page de confirmation de commande, par exemple sillage.achat(49.90, \"Offre Essentiel\")."
+msgstr "Aucun achat mesuré sur la période. Pour suivre vos ventes, appelez sillage.achat(montant, \"produit\") sur la page de confirmation de commande, par exemple sillage.achat(49.90, \"Offre Essentiel\")."
 
 #: dashboard/src/ecrans/Synthese.tsx:262
 msgid "Aucun appareil"
@@ -195,7 +208,7 @@ msgstr "Aucun message pour le moment"
 msgid "Aucun navigateur"
 msgstr "Aucun navigateur"
 
-#: dashboard/src/ecrans/Objectifs.tsx:278
+#: dashboard/src/ecrans/Objectifs.tsx:344
 msgid "Aucun objectif pour le moment"
 msgstr "Aucun objectif pour le moment"
 
@@ -219,7 +232,7 @@ msgstr "Aucune action sur la période"
 msgid "Aucune campagne"
 msgstr "Aucune campagne"
 
-#: dashboard/src/ecrans/Objectifs.tsx:49
+#: dashboard/src/ecrans/Objectifs.tsx:50
 msgid "Aucune conversion sur la période"
 msgstr "Aucune conversion sur la période"
 
@@ -315,6 +328,11 @@ msgstr "Carte des visiteurs par pays. Les mêmes chiffres sont dans l'onglet Pay
 msgid "Chaque point est un jour. En pointillés, la période précédente de même durée quand la comparaison est demandée."
 msgstr "Chaque point est un jour. En pointillés, la période précédente de même durée quand la comparaison est demandée."
 
+#: dashboard/src/ecrans/Objectifs.tsx:270
+#: dashboard/src/ecrans/Objectifs.tsx:299
+msgid "Chiffre d'affaires"
+msgstr "Chiffre d'affaires"
+
 #: dashboard/src/ecrans/Assistant.tsx:92
 msgid "Chiffres clés"
 msgstr "Chiffres clés"
@@ -331,11 +349,11 @@ msgstr "Choisir deux dates"
 msgid "Choisir la langue"
 msgstr "Choisir la langue"
 
-#: dashboard/src/ecrans/Objectifs.tsx:113
+#: dashboard/src/ecrans/Objectifs.tsx:114
 msgid "Cible du mois"
 msgstr "Cible du mois"
 
-#: dashboard/src/ecrans/Objectifs.tsx:233
+#: dashboard/src/ecrans/Objectifs.tsx:234
 msgid "Cible par mois (facultatif)"
 msgstr "Cible par mois (facultatif)"
 
@@ -417,7 +435,7 @@ msgstr "Connexion…"
 msgid "Contraste renforcé"
 msgstr "Contraste renforcé"
 
-#: dashboard/src/ecrans/Objectifs.tsx:98
+#: dashboard/src/ecrans/Objectifs.tsx:99
 msgid "Conversions"
 msgstr "Conversions"
 
@@ -451,11 +469,11 @@ msgstr "Courbe des {0} par mois : {1} sur la période. Flèches gauche et droite
 msgid "Courbe des {0} par semaine : {1} sur la période. Flèches gauche et droite pour lire chaque semaine."
 msgstr "Courbe des {0} par semaine : {1} sur la période. Flèches gauche et droite pour lire chaque semaine."
 
-#: dashboard/src/ecrans/Objectifs.tsx:244
+#: dashboard/src/ecrans/Objectifs.tsx:245
 msgid "Créer l'objectif"
 msgstr "Créer l'objectif"
 
-#: dashboard/src/ecrans/Objectifs.tsx:123
+#: dashboard/src/ecrans/Objectifs.tsx:124
 msgid "D'où viennent les conversions"
 msgstr "D'où viennent les conversions"
 
@@ -476,7 +494,7 @@ msgstr "Date"
 msgid "Dates libres…"
 msgstr "Dates libres…"
 
-#: dashboard/src/ecrans/Objectifs.tsx:200
+#: dashboard/src/ecrans/Objectifs.tsx:201
 msgid "déclenche un événement"
 msgstr "déclenche un événement"
 
@@ -601,7 +619,7 @@ msgstr "Estimation : visiteurs de la période × taux de conversion × valeur d'
 msgid "Étape {0}"
 msgstr "Étape {0}"
 
-#: dashboard/src/ecrans/Objectifs.tsx:213
+#: dashboard/src/ecrans/Objectifs.tsx:214
 msgid "Événement"
 msgstr "Événement"
 
@@ -609,7 +627,7 @@ msgstr "Événement"
 msgid "Ex. : d'où viennent les visiteurs de /tarifs/ cette semaine ?"
 msgstr "Ex. : d'où viennent les visiteurs de /tarifs/ cette semaine ?"
 
-#: dashboard/src/ecrans/Objectifs.tsx:189
+#: dashboard/src/ecrans/Objectifs.tsx:190
 msgid "Ex. : demande de devis"
 msgstr "Ex. : demande de devis"
 
@@ -894,11 +912,11 @@ msgstr "Navigateurs"
 msgid "Noir pur (OLED)"
 msgstr "Noir pur (OLED)"
 
-#: dashboard/src/ecrans/Objectifs.tsx:188
+#: dashboard/src/ecrans/Objectifs.tsx:189
 msgid "Nom de l'objectif"
 msgstr "Nom de l'objectif"
 
-#: dashboard/src/ecrans/Objectifs.tsx:224
+#: dashboard/src/ecrans/Objectifs.tsx:225
 msgid "nom du formulaire, du fichier…"
 msgstr "nom du formulaire, du fichier…"
 
@@ -914,7 +932,7 @@ msgstr "Note"
 msgid "Notes sur la courbe"
 msgstr "Notes sur la courbe"
 
-#: dashboard/src/ecrans/Objectifs.tsx:175
+#: dashboard/src/ecrans/Objectifs.tsx:176
 msgid "Nouvel objectif"
 msgstr "Nouvel objectif"
 
@@ -927,12 +945,12 @@ msgid "Objectif data-sillage"
 msgstr "Objectif data-sillage"
 
 #: dashboard/src/Coque.tsx:183
-#: dashboard/src/ecrans/Objectifs.tsx:261
-#: dashboard/src/ecrans/Objectifs.tsx:277
+#: dashboard/src/ecrans/Objectifs.tsx:327
+#: dashboard/src/ecrans/Objectifs.tsx:343
 msgid "Objectifs"
 msgstr "Objectifs"
 
-#: dashboard/src/ecrans/Objectifs.tsx:269
+#: dashboard/src/ecrans/Objectifs.tsx:335
 msgid "Objectifs d'exemple de la démonstration. Connectez-vous pour créer les vôtres."
 msgstr "Objectifs d'exemple de la démonstration. Connectez-vous pour créer les vôtres."
 
@@ -962,7 +980,7 @@ msgid "Page"
 msgstr "Page"
 
 #. placeholder {0}: o.cible
-#: dashboard/src/ecrans/Objectifs.tsx:69
+#: dashboard/src/ecrans/Objectifs.tsx:70
 msgid "Page {0}"
 msgstr "Page {0}"
 
@@ -970,7 +988,7 @@ msgstr "Page {0}"
 msgid "Page d'entrée"
 msgstr "Page d'entrée"
 
-#: dashboard/src/ecrans/Objectifs.tsx:56
+#: dashboard/src/ecrans/Objectifs.tsx:57
 msgid "Page d'entrée des visiteurs convertis"
 msgstr "Page d'entrée des visiteurs convertis"
 
@@ -1023,6 +1041,10 @@ msgstr "Pages vues"
 #: dashboard/src/ecrans/Assistant.tsx:114
 msgid "Pages vues par jour"
 msgstr "Pages vues par jour"
+
+#: dashboard/src/ecrans/Objectifs.tsx:272
+msgid "Panier moyen"
+msgstr "Panier moyen"
 
 #: dashboard/src/ecrans/Synthese.tsx:299
 msgid "par jour"
@@ -1103,9 +1125,13 @@ msgstr "Posez une question sur votre audience : l'assistant assemble la vue qui 
 msgid "Pourquoi un jour a-t-il eu plus, ou moins, de visiteurs que d'habitude ? Le jour est comparé à la moyenne des 14 jours précédents."
 msgstr "Pourquoi un jour a-t-il eu plus, ou moins, de visiteurs que d'habitude ? Le jour est comparé à la moyenne des 14 jours précédents."
 
-#: dashboard/src/ecrans/Objectifs.tsx:223
+#: dashboard/src/ecrans/Objectifs.tsx:224
 msgid "Précision (facultatif)"
 msgstr "Précision (facultatif)"
+
+#: dashboard/src/ecrans/Objectifs.tsx:297
+msgid "Produit"
+msgstr "Produit"
 
 #: dashboard/src/Coque.tsx:90
 #: dashboard/src/ecrans/Assistant.tsx:304
@@ -1113,7 +1139,7 @@ msgstr "Précision (facultatif)"
 msgid "Provenance"
 msgstr "Provenance"
 
-#: dashboard/src/ecrans/Objectifs.tsx:55
+#: dashboard/src/ecrans/Objectifs.tsx:56
 msgid "Provenance des visiteurs convertis"
 msgstr "Provenance des visiteurs convertis"
 
@@ -1223,6 +1249,11 @@ msgstr "Retirer la vue {0}"
 msgid "Retirer le filtre {0}"
 msgstr "Retirer le filtre {0}"
 
+#: dashboard/src/ecrans/Objectifs.tsx:262
+#: dashboard/src/ecrans/Objectifs.tsx:276
+msgid "Revenus"
+msgstr "Revenus"
+
 #: dashboard/src/ecrans/Synthese.tsx:130
 msgid "Robots des assistants d'IA"
 msgstr "Robots des assistants d'IA"
@@ -1234,6 +1265,10 @@ msgstr "Saisissez le mot de passe de votre tableau de bord."
 #: dashboard/src/ecrans/Synthese.tsx:250
 msgid "Sans campagne"
 msgstr "Sans campagne"
+
+#: dashboard/src/ecrans/Objectifs.tsx:305
+msgid "Sans nom"
+msgstr "Sans nom"
 
 #: dashboard/src/ecrans/Autres.tsx:437
 msgid "Se connecter"
@@ -1265,7 +1300,7 @@ msgstr "Simulateur de conversions"
 
 #: dashboard/src/composants/Commandes.tsx:45
 #: dashboard/src/composants/Notes.tsx:78
-#: dashboard/src/ecrans/Objectifs.tsx:179
+#: dashboard/src/ecrans/Objectifs.tsx:180
 msgid "Site"
 msgstr "Site"
 
@@ -1287,12 +1322,12 @@ msgid "Statistiques"
 msgstr "Statistiques"
 
 #. placeholder {0}: o.nom
-#: dashboard/src/ecrans/Objectifs.tsx:72
+#: dashboard/src/ecrans/Objectifs.tsx:73
 msgid "Supprimer l'objectif « {0} » ? Les visites ne sont pas effacées."
 msgstr "Supprimer l'objectif « {0} » ? Les visites ne sont pas effacées."
 
 #. placeholder {0}: o.nom
-#: dashboard/src/ecrans/Objectifs.tsx:91
+#: dashboard/src/ecrans/Objectifs.tsx:92
 msgid "Supprimer l'objectif {0}"
 msgstr "Supprimer l'objectif {0}"
 
@@ -1311,6 +1346,7 @@ msgid "Sur cette installation, les vues sont composées par mots-clés, sans IA.
 msgstr "Sur cette installation, les vues sont composées par mots-clés, sans IA."
 
 #: dashboard/src/ecrans/Assistant.tsx:101
+#: dashboard/src/ecrans/Objectifs.tsx:285
 msgid "sur la période précédente"
 msgstr "sur la période précédente"
 
@@ -1333,7 +1369,7 @@ msgstr "Tablette"
 msgid "Taille du texte"
 msgstr "Taille du texte"
 
-#: dashboard/src/ecrans/Objectifs.tsx:102
+#: dashboard/src/ecrans/Objectifs.tsx:103
 msgid "Taux de conversion"
 msgstr "Taux de conversion"
 
@@ -1355,7 +1391,7 @@ msgstr "Téléchargement"
 msgid "Temps réel"
 msgstr "Temps réel"
 
-#: dashboard/src/ecrans/Objectifs.tsx:208
+#: dashboard/src/ecrans/Objectifs.tsx:209
 msgid "Terminez par * pour toutes les pages qui commencent ainsi, ex. /blog/*."
 msgstr "Terminez par * pour toutes les pages qui commencent ainsi, ex. /blog/*."
 
@@ -1387,7 +1423,7 @@ msgstr "Très grand"
 msgid "Un attribut data-sillage=\"devis\" sur un bouton compte un objectif à chaque clic. Le module facultatif v.js mesure la vitesse des pages :"
 msgstr "Un attribut data-sillage=\"devis\" sur un bouton compte un objectif à chaque clic. Le module facultatif v.js mesure la vitesse des pages :"
 
-#: dashboard/src/ecrans/Objectifs.tsx:264
+#: dashboard/src/ecrans/Objectifs.tsx:330
 msgid "Une conversion est un visiteur qui, dans la journée, voit une page ou déclenche un événement choisi. Les objectifs se créent ici, sans modifier le site."
 msgstr "Une conversion est un visiteur qui, dans la journée, voit une page ou déclenche un événement choisi. Les objectifs se créent ici, sans modifier le site."
 
@@ -1395,7 +1431,7 @@ msgstr "Une conversion est un visiteur qui, dans la journée, voit une page ou d
 msgid "Une ligne dans l'en-tête de vos pages"
 msgstr "Une ligne dans l'en-tête de vos pages"
 
-#: dashboard/src/ecrans/Objectifs.tsx:106
+#: dashboard/src/ecrans/Objectifs.tsx:107
 msgid "Valeur"
 msgstr "Valeur"
 
@@ -1403,13 +1439,18 @@ msgstr "Valeur"
 msgid "Valeur d'une conversion (€)"
 msgstr "Valeur d'une conversion (€)"
 
-#: dashboard/src/ecrans/Objectifs.tsx:229
+#: dashboard/src/ecrans/Objectifs.tsx:230
 msgid "Valeur d'une conversion en € (facultatif)"
 msgstr "Valeur d'une conversion en € (facultatif)"
 
-#: dashboard/src/ecrans/Objectifs.tsx:156
+#: dashboard/src/ecrans/Objectifs.tsx:157
 msgid "Valeur ou cible mensuelle invalide."
 msgstr "Valeur ou cible mensuelle invalide."
+
+#: dashboard/src/ecrans/Objectifs.tsx:292
+#: dashboard/src/ecrans/Objectifs.tsx:294
+msgid "Ventes par produit"
+msgstr "Ventes par produit"
 
 #: dashboard/src/ecrans/Autres.tsx:437
 msgid "Vérifier le code"
@@ -1466,6 +1507,10 @@ msgstr "Visiteurs par jour de la semaine et par heure (UTC)"
 msgid "Visiteurs par pays"
 msgstr "Visiteurs par pays"
 
+#: dashboard/src/ecrans/Objectifs.tsx:273
+msgid "Visiteurs qui achètent"
+msgstr "Visiteurs qui achètent"
+
 #: dashboard/src/ecrans/Synthese.tsx:192
 msgid "Vitesse des pages (Web Vitals, 75e centile)"
 msgstr "Vitesse des pages (Web Vitals, 75e centile)"
@@ -1474,7 +1519,7 @@ msgstr "Vitesse des pages (Web Vitals, 75e centile)"
 msgid "Vitesse par page"
 msgstr "Vitesse par page"
 
-#: dashboard/src/ecrans/Objectifs.tsx:196
+#: dashboard/src/ecrans/Objectifs.tsx:197
 msgid "voit une page"
 msgstr "voit une page"
 

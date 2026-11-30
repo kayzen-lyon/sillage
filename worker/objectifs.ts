@@ -95,3 +95,21 @@ export async function origines(db: D1Database, o: Objectif, r: Requete) {
   const [provenances, entrees] = await Promise.all([lire("provenance"), lire("page")]);
   return { provenances, entrees };
 }
+
+/** Revenus des achats (sillage.achat) : total, nombre, acheteurs, taux, panier moyen, produits. */
+export async function revenus(db: D1Database, r: Requete) {
+  const w = clausePeriode(r.sites, r);
+  const total = await db
+    .prepare(
+      `SELECT COUNT(*) AS achats, COALESCE(SUM(montant), 0) AS montant, COUNT(DISTINCT visiteur) AS acheteurs,
+        (SELECT COUNT(DISTINCT visiteur) FROM visites WHERE ${w.sql} AND robot = 0) AS visiteurs
+       FROM evenements WHERE ${w.sql} AND type = 'achat' AND montant IS NOT NULL`,
+    )
+    .bind(...w.valeurs, ...w.valeurs)
+    .first<{ achats: number; montant: number; acheteurs: number; visiteurs: number }>();
+  const { results: produits } = await db
+    .prepare(`SELECT COALESCE(cible, '') AS valeur, COUNT(*) AS achats, SUM(montant) AS montant FROM evenements WHERE ${w.sql} AND type = 'achat' AND montant IS NOT NULL GROUP BY cible ORDER BY montant DESC LIMIT 10`)
+    .bind(...w.valeurs)
+    .all<{ valeur: string; achats: number; montant: number }>();
+  return { achats: total?.achats ?? 0, montant: total?.montant ?? 0, acheteurs: total?.acheteurs ?? 0, visiteurs: total?.visiteurs ?? 0, produits };
+}

@@ -52,6 +52,7 @@ npm run deploy</code></pre>
               <thead><tr><th scope="col">Setting</th><th scope="col">Effect</th></tr></thead>
               <tbody>
                 <tr><td><code>data-sillage="name"</code></td><td>On a button or link: counts a goal on every click. In JavaScript: <code>sillage.objectif("name")</code>.</td></tr>
+                <tr><td><code>sillage.achat(49.90, "Plan")</code></td><td>On the order confirmation page: records a purchase, its amount in euros and its product. Revenue, average order and sales by product appear in the Goals tab.</td></tr>
                 <tr><td><code>/v.js</code></td><td>Optional second script: measures LCP, INP and CLS (Web Vitals), with no link to the visitor.</td></tr>
                 <tr><td><code>PUBLIC_SITES</code></td><td>Sites whose statistics can be read without signing in, like a demo. Never the companies, the log or the export.</td></tr>
                 <tr><td><code>SITE_PASSWORDS</code></td><td>JSON secret <code>{"www.a.com": "password"}</code>: access limited to a single site, for a client.</td></tr>

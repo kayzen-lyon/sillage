@@ -28,7 +28,7 @@ import { enregistrer, lireMessage } from "./contact";
 import { verifierTotp } from "./totp";
 import { autourDe, entonnoir, heures, lecture, lireEtapes, sorties } from "./parcours";
 import { surveiller } from "./surveillance";
-import { lireObjectif, origines, resultat, type Objectif } from "./objectifs";
+import { lireObjectif, origines, resultat, revenus, type Objectif } from "./objectifs";
 import { composerVue, contributions, expliquer, quota, resumer as resumerIA, type Langue } from "./ia";
 import { alimenterDemo } from "./demo";
 import { classement, clausePeriode, decaler, lireFiltres, lirePeriode, periodePrecedente, tempsReel, totauxEtSerie, type Requete } from "./stats";
@@ -183,7 +183,7 @@ async function collecter(request: Request, env: Env, ctx: ExecutionContext): Pro
   const site = hoteOrigine(request);
   if (!site || !sitesAutorises(env.ALLOWED_SITES).includes(site)) return new Response(null, { status: 403 });
 
-  let corps: { p?: unknown; r?: unknown; c?: unknown; d?: unknown; s?: unknown; e?: unknown; t?: unknown; v?: unknown; i?: unknown };
+  let corps: { p?: unknown; r?: unknown; c?: unknown; d?: unknown; s?: unknown; e?: unknown; t?: unknown; m?: unknown; v?: unknown; i?: unknown };
   try {
     const brut = await request.text();
     if (brut.length > 2000) return new Response(null, { status: 413 });
@@ -228,8 +228,8 @@ async function collecter(request: Request, env: Env, ctx: ExecutionContext): Pro
   if (corps.e !== undefined) {
     if (!TYPES_EVENEMENT.includes(corps.e as TypeEvenement)) return new Response(null, { status: 400 });
     await db
-      .prepare("INSERT INTO evenements (site, visiteur, page, type, cible) VALUES (?, ?, ?, ?, ?)")
-      .bind(site, visiteur, page, corps.e, texte(corps.t, 100))
+      .prepare("INSERT INTO evenements (site, visiteur, page, type, cible, montant) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(site, visiteur, page, corps.e, texte(corps.t, 100), corps.e === "achat" ? montantCentimes(corps.m) : null)
       .run();
     return new Response(null, { status: 204 });
   }
@@ -857,6 +857,15 @@ app.get("/api/objectifs", async (c) => {
   return c.json({ objectifs: resultats, modifiable: l.connecte });
 });
 
+app.get("/api/revenus", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const r = requete(c, l);
+  if (!r) return invalide(c);
+  const [actuel, avant] = await Promise.all([revenus(c.env.DB, r), revenus(c.env.DB, { ...r, ...periodePrecedente(r) })]);
+  return c.json({ ...actuel, precedent: avant.montant });
+});
+
 app.get("/api/objectifs/:id/origines", async (c) => {
   const l = await lecteur(c.req.raw, c.env);
   if (!l) return refus(c);
@@ -1071,6 +1080,11 @@ const sansContexte = { waitUntil: (p: Promise<unknown>) => void p.catch(() => un
 
 /** La tâche « 17 4 * * * » purge ; l'autre (toutes les 15 minutes) agrège les jours clos. */
 const CRON_PURGE = "17 4 * * *";
+
+/** Montant d'un achat en centimes : nombre fini de 0 à 1 000 000 €, sinon rien. */
+export function montantCentimes(m: unknown): number | null {
+  return typeof m === "number" && Number.isFinite(m) && m >= 0 && m <= 1_000_000 ? Math.round(m * 100) : null;
+}
 
 /** Installation sous un chemin : <PREFIXE>/api/… → /api/…, fichiers → eux-mêmes, toute autre
  *  adresse → l'application (/app/…). Hors du préfixe : introuvable. Null sans préfixe. */

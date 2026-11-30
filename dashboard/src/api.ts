@@ -285,3 +285,14 @@ export const useAnnotations = (r: Recherche) =>
 
 export const creerAnnotation = (a: { site: string; jour: string; texte: string }) => ecrire("POST", "annotations", a);
 export const supprimerAnnotation = (id: number) => ecrire("DELETE", `annotations/${id}`);
+
+export interface Revenus {
+  achats: number;
+  montant: number;
+  acheteurs: number;
+  visiteurs: number;
+  precedent: number;
+  produits: { valeur: string; achats: number; montant: number }[];
+}
+
+export const useRevenus = (r: Recherche) => useQuery({ queryKey: ["revenus", r], queryFn: () => lireApi<Revenus>("revenus", parametres(r)), ...commun });

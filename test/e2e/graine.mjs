@@ -16,7 +16,7 @@ for (let j = 69; j >= 0; j--) {
     lignes.push(
       `INSERT INTO visites (date, site, ville, region, pays, page, provenance, campagne, visiteur, appareil, navigateur, systeme, robot, duree, defilement) VALUES (${[v.date, SITE, v.ville, v.region, v.pays, v.page, v.provenance, v.campagne, v.visiteur, v.appareil, v.navigateur, v.systeme, 0, v.duree, v.defilement].map(q).join(", ")});`,
     );
-  for (const e of evenements.filter(passe)) lignes.push(`INSERT INTO evenements (date, site, visiteur, page, type, cible) VALUES (${[e.date, SITE, e.visiteur, e.page, e.type, e.cible].map(q).join(", ")});`);
+  for (const e of evenements.filter(passe)) lignes.push(`INSERT INTO evenements (date, site, visiteur, page, type, cible, montant) VALUES (${[e.date, SITE, e.visiteur, e.page, e.type, e.cible].map(q).join(", ")}, ${e.montant ?? "NULL"});`);
   for (const r of robots.filter(passe)) lignes.push(`INSERT INTO robots_ia (date, site, robot, editeur, page) VALUES (${[r.date, SITE, r.robot, r.editeur, r.page].map(q).join(", ")});`);
   for (const p of performances.filter(passe)) lignes.push(`INSERT INTO performances (date, site, page, lcp, inp, cls) VALUES (${[p.date, SITE, p.page, p.lcp, p.inp, p.cls].map(q).join(", ")});`);
 }

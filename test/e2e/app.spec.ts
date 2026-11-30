@@ -233,6 +233,8 @@ test("objectifs : exemples en démonstration, puis création, conversions et sup
   await page.getByRole("button", { name: "D'où viennent les conversions" }).first().click();
   await expect(page.getByText("Provenance des visiteurs convertis").first()).toBeVisible();
   await page.waitForLoadState("networkidle");
+  await expect(page.getByText("Chiffre d'affaires").first()).toBeVisible();
+  await expect(page.getByRole("region", { name: "Ventes par produit" })).toBeVisible();
   await sansViolation(page, "objectifs (démonstration)");
   await seConnecter(page);
   await page.goto("/app/objectifs?site=demo.sillage.kayzen-lyon.com");

@@ -56,3 +56,29 @@ describe("objectifs", () => {
     expect(o.entrees).toEqual([{ valeur: "/", conversions: 1 }]);
   });
 });
+
+describe("achats et revenus", () => {
+  it("borne le montant d'un achat et le convertit en centimes", async () => {
+    const { montantCentimes } = await import("../worker/index");
+    expect(montantCentimes(49.9)).toBe(4990);
+    expect(montantCentimes(0)).toBe(0);
+    expect(montantCentimes(-1)).toBeNull();
+    expect(montantCentimes("49")).toBeNull();
+    expect(montantCentimes(Infinity)).toBeNull();
+    expect(montantCentimes(2_000_000)).toBeNull();
+  });
+
+  it("calcule chiffre d'affaires, acheteurs et ventes par produit", async () => {
+    const { revenus } = await import("../worker/objectifs");
+    const { db, d1 } = nouvelleBase();
+    const v = db.prepare("INSERT INTO visites (date, site, page, visiteur, robot) VALUES ('2026-11-02 09:00:00', 'a.test', '/', ?, 0)");
+    for (const id of ["v1", "v2", "v3", "v4"]) v.run(id);
+    const e = db.prepare("INSERT INTO evenements (date, site, page, visiteur, type, cible, montant) VALUES ('2026-11-02 09:05:00', 'a.test', '/merci/', ?, 'achat', ?, ?)");
+    e.run("v1", "Pro", 14900);
+    e.run("v1", "Essentiel", 4900);
+    e.run("v2", "Pro", 14900);
+    const r = await revenus(d1, { sites: ["a.test"], de: "2026-11-01", a: "2026-11-30", filtres: {} });
+    expect(r).toMatchObject({ achats: 3, montant: 34700, acheteurs: 2, visiteurs: 4 });
+    expect(r.produits[0]).toEqual({ valeur: "Pro", achats: 2, montant: 29800 });
+  });
+});

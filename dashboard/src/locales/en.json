@@ -339,5 +339,15 @@
   "par semaine": "by week",
   "Raccourcis clavier": "Keyboard shortcuts",
   "Regrouper": "Group",
-  "Supprimer la note {0}": "Delete the note {0}"
+  "Supprimer la note {0}": "Delete the note {0}",
+  "Revenus": "Revenue",
+  "Aucun achat mesuré sur la période. Pour suivre vos ventes, appelez sillage.achat(montant, \"produit\") sur la page de confirmation de commande, par exemple sillage.achat(49.90, \"Offre Essentiel\").": "No purchases measured this period. To track your sales, call sillage.achat(amount, \"product\") on the order confirmation page, for example sillage.achat(49.90, \"Basic plan\").",
+  "Chiffre d'affaires": "Revenue",
+  "Achats": "Purchases",
+  "Panier moyen": "Average order",
+  "Visiteurs qui achètent": "Visitors who buy",
+  "Ventes par produit": "Sales by product",
+  "Produit": "Product",
+  "Sans nom": "Unnamed",
+  "Achat": "Purchase"
 }

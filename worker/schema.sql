@@ -65,7 +65,8 @@ CREATE TABLE IF NOT EXISTS evenements (
   visiteur TEXT,
   page TEXT NOT NULL,
   type TEXT NOT NULL,        -- sortant, telechargement, formulaire, telephone, email, objectif
-  cible TEXT                 -- domaine de destination, nom du fichier, du formulaire ou de l'objectif
+  cible TEXT,                -- domaine de destination, nom du fichier, du formulaire, de l'objectif ou du produit
+  montant INTEGER            -- achat seulement : montant en centimes
 );
 CREATE INDEX IF NOT EXISTS evenements_site_date ON evenements (site, date);
 

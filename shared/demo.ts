@@ -19,7 +19,7 @@ export interface VisiteDemo {
   duree: number | null;
   defilement: number;
 }
-export interface EvenementDemo { date: string; visiteur: string; page: string; type: string; cible: string }
+export interface EvenementDemo { date: string; visiteur: string; page: string; type: string; cible: string; montant?: number }
 export interface RobotDemo { date: string; robot: string; editeur: string; page: string }
 export interface PerformanceDemo { date: string; page: string; lcp: number; inp: number; cls: number }
 export interface JourDemo { visites: VisiteDemo[]; evenements: EvenementDemo[]; robots: RobotDemo[]; performances: PerformanceDemo[] }
@@ -107,6 +107,11 @@ export function jourDemo(jour: string): JourDemo {
     if (h() < 0.05) r.evenements.push({ date: fin, visiteur, page: "/offres/", type: "telechargement", cible: "brochure.pdf" });
     if (h() < 0.06) r.evenements.push({ date: fin, visiteur, page: "/blog/choisir-son-hebergeur/", type: "sortant", cible: "developers.cloudflare.com" });
     if (h() < 0.03) r.evenements.push({ date: fin, visiteur, page: "/contact/", type: "telephone", cible: "accueil" });
+    // Achats fictifs (offres de la boutique d'exemple), montants en centimes.
+    if (h() < 0.025) {
+      const offre = h() < 0.6 ? ["Offre Essentiel", 4900] : h() < 0.8 ? ["Offre Pro", 14900] : ["Accompagnement", 49000];
+      r.evenements.push({ date: fin, visiteur, page: "/offres/", type: "achat", cible: offre[0] as string, montant: offre[1] as number });
+    }
   }
   for (const [robot, editeur, n] of ROBOTS) {
     for (let k = 0; k < n; k++) r.robots.push({ date: iso(debutJour + Math.floor(h() * 86400_000)), robot, editeur, page: choisir(PAGES, h) });

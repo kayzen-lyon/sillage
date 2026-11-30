@@ -6,7 +6,7 @@
    la part de la page parcourue. Enregistre aussi, sans aucune valeur saisie :
    clics sortants, téléchargements, formulaires envoyés, clics sur un numéro de
    téléphone ou une adresse e-mail, et les objectifs marqués data-sillage="nom"
-   (ou appelés par sillage.objectif("nom")).
+   (ou appelés par sillage.objectif("nom")), et les achats : sillage.achat(49.90, "Offre").
 
    Ne dépose rien sur l'appareil, sauf un refus. N'envoie rien si le navigateur
    émet Global Privacy Control, s'il est piloté par un robot (navigator.webdriver),
@@ -73,7 +73,7 @@
     envoyer({ p: page, r: d.referrer, c: c.join(" / ") || undefined });
   }
 
-  function evenement(type, cible) { envoyer({ p: page, e: type, t: cible ? String(cible).slice(0, 100) : undefined }); }
+  function evenement(type, cible, m) { envoyer({ p: page, e: type, t: cible ? String(cible).slice(0, 100) : undefined, m: m }); }
 
   d.addEventListener("visibilitychange", function () {
     if (visible()) depuis = Date.now();
@@ -112,6 +112,7 @@
     refuser: function () { if (ls) ls.setItem(CLE, "1"); },
     accepter: function () { if (ls) ls.removeItem(CLE); },
     objectif: function (nom) { evenement("objectif", nom); },
+    achat: function (montant, produit) { if (+montant >= 0) evenement("achat", produit, +montant); },
     consentir: function () {
       if (!requis || !ls || identifiant()) return;
       var a = new Uint8Array(16);

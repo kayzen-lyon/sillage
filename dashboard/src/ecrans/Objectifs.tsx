@@ -6,11 +6,11 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ChevronDown, Plus, Target, Trash2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { TYPES_EVENEMENT } from "../../../shared/types";
-import { creerObjectif, supprimerObjectif, useObjectifs, useOrigines, useSession, type ObjectifVu } from "../api";
+import { creerObjectif, supprimerObjectif, useObjectifs, useOrigines, useRevenus, useSession, type ObjectifVu } from "../api";
 import { Erreur, Squelette, Vide } from "../composants/Etats";
 import { Cadre } from "../composants/Panneau";
 import { useRecherche } from "../etat";
-import { nombre, pourcent } from "../format";
+import { ecart, nombre, pourcent } from "../format";
 import type { Recherche } from "../recherche";
 
 const euros = (centimes: number) => new Intl.NumberFormat(undefined, { style: "currency", currency: "EUR", maximumFractionDigits: centimes % 100 ? 2 : 0 }).format(centimes / 100);
@@ -25,6 +25,7 @@ function useLibellesEvenement() {
     email: t`Clic sur une adresse e-mail`,
     objectif: t`Objectif data-sillage`,
     erreur: t`Erreur JavaScript`,
+    achat: t`Achat`,
   } as Record<string, string>;
 }
 
@@ -249,6 +250,71 @@ function NouvelObjectif({ sites, siteActuel }: { sites: string[]; siteActuel?: s
   );
 }
 
+/** Revenus des achats envoyés par sillage.achat(montant, produit). */
+function Revenus({ r }: { r: Recherche }) {
+  const { t } = useLingui();
+  const q = useRevenus(r);
+  if (q.isPending) return <Squelette lignes={4} />;
+  if (q.isError) return <Erreur message={q.error.message} />;
+  const d = q.data;
+  if (!d.achats)
+    return (
+      <Cadre titre={<Trans>Revenus</Trans>}>
+        <p className="max-w-prose text-sm text-muted-foreground">
+          <Trans>Aucun achat mesuré sur la période. Pour suivre vos ventes, appelez sillage.achat(montant, "produit") sur la page de confirmation de commande, par exemple sillage.achat(49.90, "Offre Essentiel").</Trans>
+        </p>
+      </Cadre>
+    );
+  const e = ecart(d.montant, d.precedent);
+  const cases = [
+    { l: t`Chiffre d'affaires`, v: euros(d.montant), e },
+    { l: t`Achats`, v: nombre(d.achats), e: null },
+    { l: t`Panier moyen`, v: euros(Math.round(d.montant / d.achats)), e: null },
+    { l: t`Visiteurs qui achètent`, v: pourcent(d.visiteurs ? d.acheteurs / d.visiteurs : 0), e: null },
+  ];
+  return (
+    <Cadre titre={<Trans>Revenus</Trans>}>
+      <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {cases.map((c) => (
+          <div key={c.l}>
+            <dt className="text-xs text-muted-foreground">{c.l}</dt>
+            <dd className="font-heading text-2xl font-bold tabular text-foreground">{c.v}</dd>
+            {c.e !== null && (
+              <dd className={`text-xs font-semibold ${c.e >= 0 ? "text-success" : "text-destructive"}`}>
+                {c.e >= 0 ? "+" : "−"}
+                {pourcent(Math.abs(c.e))} <span className="font-normal text-muted-foreground">{t`sur la période précédente`}</span>
+              </dd>
+            )}
+          </div>
+        ))}
+      </dl>
+      {d.produits.length > 0 && (
+        <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label={t`Ventes par produit`}>
+          <table className="w-full min-w-[420px] text-sm">
+            <caption className="sr-only">{t`Ventes par produit`}</caption>
+            <thead className="text-left text-xs text-muted-foreground">
+              <tr>
+                <th scope="col" className="py-2 font-semibold"><Trans>Produit</Trans></th>
+                <th scope="col" className="py-2 text-right font-semibold"><Trans>Achats</Trans></th>
+                <th scope="col" className="py-2 text-right font-semibold"><Trans>Chiffre d'affaires</Trans></th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {d.produits.map((p) => (
+                <tr key={p.valeur}>
+                  <td className="py-2 text-foreground">{p.valeur || t`Sans nom`}</td>
+                  <td className="py-2 text-right tabular text-foreground">{nombre(p.achats)}</td>
+                  <td className="py-2 text-right tabular text-foreground">{euros(p.montant)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </Cadre>
+  );
+}
+
 export default function Objectifs() {
   const { t } = useLingui();
   const r = useRecherche();
@@ -284,6 +350,7 @@ export default function Objectifs() {
           ))}
         </ul>
       )}
+      <Revenus r={r} />
       {q.data?.modifiable && session.data && <NouvelObjectif sites={session.data.sites} siteActuel={r.site} />}
     </div>
   );
