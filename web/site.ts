@@ -44,6 +44,35 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") fermerMenu();
 });
 
+// ── Carte de contact numérique (DigitalContactCard de kayzen-lyon.com) ─────────
+// <dialog> natif : focus piégé, Échap et retour du focus au bouton par le navigateur.
+const carte = document.querySelector<HTMLDialogElement>("[data-carte]");
+document.querySelector("[data-carte-ouvrir]")?.addEventListener("click", () => carte?.showModal());
+carte?.querySelector("[data-carte-fermer]")?.addEventListener("click", () => carte.close());
+// Un clic sur le fond (le dialogue lui-même, hors de la carte) ferme.
+carte?.addEventListener("click", (e) => {
+  if (e.target === carte) carte.close();
+});
+for (const b of carte?.querySelectorAll<HTMLButtonElement>("[data-carte-panneau]") ?? []) {
+  b.addEventListener("click", () => {
+    for (const autre of carte?.querySelectorAll<HTMLButtonElement>("[data-carte-panneau]") ?? []) {
+      const actif = autre === b;
+      autre.setAttribute("aria-pressed", String(actif));
+      autre.classList.toggle("vcard-tab--active", actif);
+      autre.classList.toggle("vcard-tab--idle", !actif);
+    }
+    const qr = carte?.querySelector<HTMLImageElement>("[data-carte-qr]");
+    if (qr) {
+      qr.src = b.dataset.qr ?? qr.src;
+      qr.alt = (qr.dataset.alt ?? "") + (b.dataset.libelle ?? "");
+    }
+    const lien = carte?.querySelector<HTMLAnchorElement>("[data-carte-lien]");
+    if (lien) lien.href = b.dataset.cible ?? lien.href;
+    const texte = carte?.querySelector("[data-carte-texte]");
+    if (texte) texte.textContent = b.dataset.texte ?? "";
+  });
+}
+
 // ── Sélecteur de langue (LanguageSwitcher de kayzen-lyon.com) ──────────────────
 // Flèches haut et bas dans la liste, Échap ferme et rend le focus, clic dehors ferme.
 const zoneLangue = document.querySelector<HTMLElement>("[data-langue]");

@@ -57,6 +57,23 @@ test("sélecteur de langue de KAYZEN : drapeau, endonymes, clavier, page équiva
   await expect(page).toHaveURL(/\/tarifs\/$/);
 });
 
+test("carte de contact numérique de KAYZEN : QR site, localisation, avis, vCard, Échap", async ({ page, request }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Carte de contact numérique" }).click();
+  const carte = page.getByRole("dialog", { name: "Carte de contact — KAYZEN" });
+  await expect(carte).toBeVisible();
+  await expect(carte.getByRole("img", { name: "QR code — Site web" })).toHaveAttribute("src", "/qr/site.svg");
+  await carte.getByRole("button", { name: "Avis Google" }).click();
+  await expect(carte.getByRole("button", { name: "Avis Google" })).toHaveAttribute("aria-pressed", "true");
+  await expect(carte.getByRole("img", { name: "QR code — Avis Google" })).toHaveAttribute("src", "/qr/avis.svg");
+  await expect(carte.getByRole("link", { name: /Laisser un avis/ })).toHaveAttribute("href", /maps\.google\.com\/\?cid=/);
+  await sansViolation(page, "carte de contact ouverte");
+  for (const f of ["/qr/site.svg", "/qr/maps.svg", "/qr/avis.svg", "/kayzen-lyon.vcf"]) expect((await request.get(f)).ok()).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(carte).toBeHidden();
+  await expect(page.getByRole("button", { name: "Carte de contact numérique" })).toBeFocused();
+});
+
 test("aucun cookie n'est déposé par le site", async ({ page, context }) => {
   await page.goto("/");
   await page.goto("/tarifs/");

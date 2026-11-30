@@ -314,3 +314,37 @@ button:hover .link-grow::after, button:focus-visible .link-grow::after { transfo
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Carte de contact numérique, reprise de kayzen-lyon.com (index.css) ───────────
+   Dialogue natif (<dialog>) : piège de focus, Échap et retour du focus fournis par le navigateur. */
+@keyframes qr-card-enter-kf {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.vcard-dialogue[open] .qr-card-enter { animation: qr-card-enter-kf 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.vcard-dialogue::backdrop { background: rgb(0 0 0 / 0.7); }
+.vcard-shell { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); box-shadow: 0 24px 56px -16px hsl(214 30% 20% / 0.28); }
+.vcard-monogram { background: hsl(var(--muted)); border: 1px solid hsl(var(--border)); }
+.vcard-close { background: hsl(var(--muted)); border: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); }
+.vcard-close:hover { background: hsl(var(--secondary)); color: hsl(var(--foreground)); }
+.vcard-divider { height: 1px; background: hsl(var(--border)); }
+.vcard-tabs { background: hsl(var(--muted)); border: 1px solid hsl(var(--border)); border-radius: 14px; padding: 3px; }
+.vcard-tab { font-family: "Outfit", system-ui, sans-serif; border-radius: 10px; border: 1px solid transparent; }
+.vcard-tab--active { background: hsl(var(--card)); color: hsl(var(--foreground)); box-shadow: 0 1px 3px hsl(214 30% 20% / 0.1); border-color: hsl(var(--border)); }
+.vcard-tab--idle { color: hsl(var(--muted-foreground)); background: transparent; }
+.vcard-tab--idle:hover { color: hsl(var(--foreground)); }
+/* Cadre du QR : toujours blanc, code foncé, quel que soit le thème. */
+.vcard-qr-frame { background: #ffffff; border: 1px solid hsl(var(--border)); border-radius: 20px; }
+.vcard-qr-frame img { mix-blend-mode: multiply; }
+.qr-corner { position: absolute; width: 16px; height: 16px; border-color: rgb(31 59 97 / 0.25); border-style: solid; border-radius: 2px; }
+.qr-corner--tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+.qr-corner--tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+.qr-corner--bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+.qr-corner--br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+.vcard-info-row { background: transparent; }
+.vcard-info-row:hover { background: hsl(var(--muted)); }
+.vcard-download-btn { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-family: "Outfit", system-ui, sans-serif; transition: background-color 0.18s ease; }
+.vcard-download-btn:hover { background: hsl(var(--primary) / 0.9); }
+@media (prefers-reduced-motion: reduce) {
+  .vcard-dialogue[open] .qr-card-enter { animation: none; }
+}

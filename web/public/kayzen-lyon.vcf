@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:KAYZEN
+N:KAYZEN;;;;
+ORG:KAYZEN
+TITLE:Agence web à Lyon — création de sites internet, SEO, solutions IA
+TEL;TYPE=WORK,VOICE:+33487776861
+EMAIL;TYPE=WORK:contact@kayzen-lyon.fr
+URL:https://www.kayzen-lyon.com
+ADR;TYPE=WORK:;;6 Rue de Bourgogne;Lyon;;69009;France
+GEO:45.7758039;4.8051837
+CATEGORIES:Agence Web,SEO,Design,Marketing Digital
+NOTE:Agence web à Lyon — Création de sites internet\, SEO\, UX/UI & solutions IA pour TPE/PME en Auvergne-Rhône-Alpes. Lun–Ven 9h–19h.
+END:VCARD

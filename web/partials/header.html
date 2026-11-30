@@ -43,6 +43,10 @@
           </a>
         </div>
       </div>
+      <!-- Carte de contact numérique de kayzen-lyon.com (DigitalContactCard.tsx) : QR site, localisation et avis, coordonnées, vCard. Logique : site.ts. -->
+      <button type="button" class="bouton-icone" data-carte-ouvrir aria-haspopup="dialog" aria-label="Carte de contact numérique">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1" /><rect width="5" height="5" x="16" y="3" rx="1" /><rect width="5" height="5" x="3" y="16" rx="1" /><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1" /></svg>
+      </button>
       <!-- Comme kayzen-lyon.com : libellé FIXE et aria-pressed ; seule l'icône change. -->
       <button type="button" class="bouton-icone" data-theme-bascule aria-label="Thème sombre" aria-pressed="false">
         <svg data-icone-lune width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
@@ -66,3 +70,45 @@
     </div>
   </nav>
 </header>
+
+<dialog id="carte-contact" data-carte aria-labelledby="carte-titre" class="vcard-dialogue m-auto w-[calc(100%-2rem)] max-w-sm bg-transparent p-0 text-foreground">
+  <div class="vcard-shell qr-card-enter overflow-hidden rounded-3xl">
+    <div class="flex items-center justify-between px-5 pb-4 pt-4">
+      <div class="flex items-center gap-3">
+        <span class="vcard-monogram flex h-10 w-10 items-center justify-center rounded-2xl" aria-hidden="true"><img src="/kayzen/logo.webp" alt="" width="28" height="28" class="h-7 w-auto" /></span>
+        <div>
+          <p id="carte-titre" class="font-heading text-sm font-bold leading-tight text-foreground">Carte de contact — KAYZEN</p>
+          <p class="text-sm font-medium text-muted-foreground">Agence Web · Lyon</p>
+        </div>
+      </div>
+      <button type="button" data-carte-fermer class="vcard-close flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors" aria-label="Fermer la carte de contact">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </button>
+    </div>
+    <div class="vcard-divider mx-5"></div>
+    <div class="px-5 pb-2 pt-4">
+      <div class="vcard-tabs mb-4 flex gap-1" role="group" aria-label="Contenu du QR code">
+          <button type="button" data-carte-panneau="0" data-qr="/qr/site.svg" data-cible="https://sillage.kayzen-lyon.com/" data-libelle="Site web" data-texte="Ouvrir le site Sillage" aria-pressed="true" aria-label="Site web" class="vcard-tab vcard-tab--active flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl py-2 text-sm font-semibold transition-[background-color,border-color,color,box-shadow] duration-200"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" /></svg><span class="hidden sm:inline" aria-hidden="true">Site web</span></button>
+          <button type="button" data-carte-panneau="1" data-qr="/qr/maps.svg" data-cible="https://maps.google.com/?cid=13733496944041442777" data-libelle="Localisation" data-texte="Nous trouver" aria-pressed="false" aria-label="Localisation" class="vcard-tab vcard-tab--idle flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl py-2 text-sm font-semibold transition-[background-color,border-color,color,box-shadow] duration-200"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg><span class="hidden sm:inline" aria-hidden="true">Localisation</span></button>
+          <button type="button" data-carte-panneau="2" data-qr="/qr/avis.svg" data-cible="https://maps.google.com/?cid=13733496944041442777" data-libelle="Avis Google" data-texte="Laisser un avis" aria-pressed="false" aria-label="Avis Google" class="vcard-tab vcard-tab--idle flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl py-2 text-sm font-semibold transition-[background-color,border-color,color,box-shadow] duration-200"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z" /></svg><span class="hidden sm:inline" aria-hidden="true">Avis Google</span></button>
+      </div>
+      <div class="vcard-qr-frame relative mx-auto flex aspect-square max-h-52 w-full items-center justify-center rounded-2xl p-5">
+        <img data-carte-qr src="/qr/site.svg" alt="QR code — Site web" data-alt="QR code — " width="256" height="256" loading="lazy" decoding="async" class="h-full w-full object-contain [image-rendering:pixelated]" />
+        <span class="qr-corner qr-corner--tl" aria-hidden="true"></span><span class="qr-corner qr-corner--tr" aria-hidden="true"></span><span class="qr-corner qr-corner--bl" aria-hidden="true"></span><span class="qr-corner qr-corner--br" aria-hidden="true"></span>
+      </div>
+      <p class="mb-4 mt-2 text-center text-sm font-medium"><a data-carte-lien href="https://sillage.kayzen-lyon.com/" target="_blank" rel="noopener noreferrer" class="text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"><span data-carte-texte>Ouvrir le site Sillage</span><span class="sr-only"> (nouvel onglet)</span></a></p>
+    </div>
+    <div class="vcard-divider mx-5"></div>
+    <div class="space-y-2.5 px-5 py-4">
+      <a href="tel:+33487776861" class="vcard-info-row flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 transition-colors"><svg class="h-4 w-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" /></svg><span class="text-sm font-medium text-foreground">04 87 77 68 61</span></a>
+      <a href="mailto:contact@kayzen-lyon.fr" class="vcard-info-row flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 transition-colors"><svg class="h-4 w-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg><span class="text-sm font-medium text-foreground">contact@kayzen-lyon.fr</span></a>
+      <a href="https://maps.google.com/?cid=13733496944041442777" target="_blank" rel="noopener noreferrer" class="vcard-info-row flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 transition-colors"><svg class="h-4 w-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg><span class="text-sm font-medium text-foreground">Lyon 9e · Lun — Ven, 9h — 19h<span class="sr-only"> — itinéraire sur Google Maps (nouvel onglet)</span></span></a>
+    </div>
+    <div class="px-5 pb-5">
+      <a href="/kayzen-lyon.vcf" download="kayzen-lyon.vcf" class="vcard-download-btn flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-semibold">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></svg>
+        Enregistrer dans mes contacts
+      </a>
+    </div>
+  </div>
+</dialog>
