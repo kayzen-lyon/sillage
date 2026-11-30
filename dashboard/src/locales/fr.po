@@ -262,6 +262,10 @@ msgstr "Clic sur un e-mail"
 msgid "Clic sur un téléphone"
 msgstr "Clic sur un téléphone"
 
+#: dashboard/src/ecrans/Autres.tsx:409
+msgid "Code de vérification"
+msgstr "Code de vérification"
+
 #: dashboard/src/ecrans/Assistant.tsx:301
 msgid "Combien rapporterait un taux de conversion de 3 % ?"
 msgstr "Combien rapporterait un taux de conversion de 3 % ?"
@@ -287,15 +291,15 @@ msgid "Confidentialité"
 msgstr "Confidentialité"
 
 #: dashboard/src/Coque.tsx:220
-#: dashboard/src/ecrans/Autres.tsx:351
+#: dashboard/src/ecrans/Autres.tsx:354
 msgid "Connexion"
 msgstr "Connexion"
 
-#: dashboard/src/ecrans/Autres.tsx:374
+#: dashboard/src/ecrans/Autres.tsx:384
 msgid "Connexion impossible."
 msgstr "Connexion impossible."
 
-#: dashboard/src/ecrans/Autres.tsx:402
+#: dashboard/src/ecrans/Autres.tsx:437
 msgid "Connexion…"
 msgstr "Connexion…"
 
@@ -559,6 +563,10 @@ msgstr "Lecture"
 msgid "Lecture moyenne"
 msgstr "Lecture moyenne"
 
+#: dashboard/src/ecrans/Autres.tsx:412
+msgid "Les 6 chiffres affichés par votre application d'authentification."
+msgstr "Les 6 chiffres affichés par votre application d'authentification."
+
 #: dashboard/src/ecrans/Synthese.tsx:294
 msgid "Les chiffres du jour en cours sont provisoires. Les jours sont comptés en temps universel (UTC)."
 msgstr "Les chiffres du jour en cours sont provisoires. Les jours sont comptés en temps universel (UTC)."
@@ -587,7 +595,7 @@ msgstr "Les passages de GPTBot, ClaudeBot, PerplexityBot et des autres sont comp
 msgid "Les plus vues"
 msgstr "Les plus vues"
 
-#: dashboard/src/ecrans/Autres.tsx:355
+#: dashboard/src/ecrans/Autres.tsx:358
 msgid "Les statistiques de <0>{site}</0> sont privées. Saisissez le mot de passe de votre tableau de bord."
 msgstr "Les statistiques de <0>{site}</0> sont privées. Saisissez le mot de passe de votre tableau de bord."
 
@@ -647,7 +655,7 @@ msgstr "Mobile"
 msgid "Moins de 2 Ko compressée, aucun cookie, Global Privacy Control respecté."
 msgstr "Moins de 2 Ko compressée, aucun cookie, Global Privacy Control respecté."
 
-#: dashboard/src/ecrans/Autres.tsx:382
+#: dashboard/src/ecrans/Autres.tsx:392
 msgid "Mot de passe"
 msgstr "Mot de passe"
 
@@ -747,7 +755,7 @@ msgstr "par KAYZEN"
 msgid "Partenariat"
 msgstr "Partenariat"
 
-#: dashboard/src/ecrans/Autres.tsx:407
+#: dashboard/src/ecrans/Autres.tsx:442
 msgid "Pas de compte ? <0>Voir la démonstration publique</0>."
 msgstr "Pas de compte ? <0>Voir la démonstration publique</0>."
 
@@ -893,7 +901,7 @@ msgstr "Retirer le filtre {0}"
 msgid "Robots des assistants d'IA"
 msgstr "Robots des assistants d'IA"
 
-#: dashboard/src/ecrans/Autres.tsx:359
+#: dashboard/src/ecrans/Autres.tsx:362
 msgid "Saisissez le mot de passe de votre tableau de bord."
 msgstr "Saisissez le mot de passe de votre tableau de bord."
 
@@ -901,7 +909,7 @@ msgstr "Saisissez le mot de passe de votre tableau de bord."
 msgid "Sans campagne"
 msgstr "Sans campagne"
 
-#: dashboard/src/ecrans/Autres.tsx:402
+#: dashboard/src/ecrans/Autres.tsx:437
 msgid "Se connecter"
 msgstr "Se connecter"
 
@@ -1026,6 +1034,10 @@ msgstr "Une ligne dans l'en-tête de vos pages"
 #: dashboard/src/ecrans/Assistant.tsx:207
 msgid "Valeur d'une conversion (€)"
 msgstr "Valeur d'une conversion (€)"
+
+#: dashboard/src/ecrans/Autres.tsx:437
+msgid "Vérifier le code"
+msgstr "Vérifier le code"
 
 #: dashboard/src/Coque.tsx:91
 msgid "Ville"

@@ -22,6 +22,7 @@ import { TYPES_EVENEMENT, type OrganisationVue, type TypeEvenement } from "../sh
 import { DIMENSIONS_TOP, type DimensionTop, type Marque, type ReponseStats, type Session } from "../shared/stats";
 import { rattraper } from "./agreger";
 import { enregistrer, lireMessage } from "./contact";
+import { verifierTotp } from "./totp";
 import { composerVue, quota, resumer as resumerIA, type Langue } from "./ia";
 import { alimenterDemo } from "./demo";
 import { classement, clausePeriode, lireFiltres, lirePeriode, periodePrecedente, tempsReel, totauxEtSerie, type Requete } from "./stats";
@@ -71,6 +72,8 @@ export interface Env {
   /** Installation sous un chemin du site du client (ex. « /visites ») : le tableau de bord y est
    *  servi à la racine, l'API sous <PREFIXE>/api ; rien n'est servi hors de ce chemin. */
   PREFIXE?: string;
+  /** Secret : clé TOTP (base32) de la double vérification de l'administrateur. */
+  TOTP_SECRET?: string;
 }
 
 /** Préfixe normalisé (« /visites ») ou chaîne vide. */
@@ -322,7 +325,7 @@ const deB64url = (valeur: string) => {
 async function signer(valeur: string, env: Env): Promise<string> {
   const cle = await crypto.subtle.importKey(
     "raw",
-    await sha256(`sillage-session|${env.DASHBOARD_PASSWORD ?? ""}|${env.SITE_PASSWORDS ?? ""}`),
+    await sha256(`sillage-session|${env.DASHBOARD_PASSWORD ?? ""}|${env.SITE_PASSWORDS ?? ""}|${env.TOTP_SECRET ?? ""}`),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign"],
@@ -366,9 +369,11 @@ async function connecter(request: Request, env: Env): Promise<Response> {
   if ((essais?.n ?? 0) >= ESSAIS_MAX) return json({ erreur: "Trop d'essais. Réessayez dans un quart d'heure." }, 429);
 
   let motDePasse = "";
+  let codeTotp = "";
   try {
-    const corps = (await request.json()) as { motDePasse?: unknown };
+    const corps = (await request.json()) as { motDePasse?: unknown; code?: unknown };
     motDePasse = typeof corps.motDePasse === "string" ? corps.motDePasse.trim() : "";
+    codeTotp = typeof corps.code === "string" ? corps.code.replace(/\s/g, "") : "";
   } catch {
     /* corps illisible : traité comme un mot de passe faux */
   }
@@ -379,6 +384,18 @@ async function connecter(request: Request, env: Env): Promise<Response> {
   if (!motDePasse || !acces) {
     await env.DB.prepare("INSERT INTO echecs DEFAULT VALUES").run();
     return json({ erreur: "Mot de passe incorrect." }, 401);
+  }
+  // Double vérification de l'administrateur (accès à tous les sites) quand TOTP_SECRET est posé.
+  if (acces === TOUS && env.TOTP_SECRET) {
+    if (!codeTotp) return json({ erreur: "Saisissez le code de votre application d'authentification.", deuxiemeEtape: true }, 401);
+    const pas = await verifierTotp(env.TOTP_SECRET, codeTotp);
+    // Un code déjà utilisé est refusé (rejeu), même s'il est encore dans sa fenêtre de 30 s.
+    const dernier = await env.DB.prepare("SELECT valeur FROM etat WHERE cle = 'totp:dernier'").first<{ valeur: string }>();
+    if (pas === null || (dernier && Number(dernier.valeur) >= pas)) {
+      await env.DB.prepare("INSERT INTO echecs DEFAULT VALUES").run();
+      return json({ erreur: "Code de vérification incorrect ou déjà utilisé.", deuxiemeEtape: true }, 401);
+    }
+    await env.DB.prepare("INSERT INTO etat (cle, valeur) VALUES ('totp:dernier', ?) ON CONFLICT(cle) DO UPDATE SET valeur = excluded.valeur").bind(String(pas)).run();
   }
   const expiration = String(Date.now() + SESSION_JOURS * 86400_000);
   const code = b64url(acces);

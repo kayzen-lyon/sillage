@@ -5,7 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Building2, Download, EyeOff, History, KeyRound, Mail, Radio } from "lucide-react";
 import { useState } from "react";
-import { connecter, useEntreprises, useJournal, useMessages, useSession, useTempsReel } from "../api";
+import { connecter, DeuxiemeEtape, useEntreprises, useJournal, useMessages, useSession, useTempsReel } from "../api";
 import { Erreur, Squelette, Vide } from "../composants/Etats";
 import { Cadre } from "../composants/Panneau";
 import { useRecherche } from "../etat";
@@ -337,6 +337,9 @@ export function Connexion() {
   const client = useQueryClient();
   const session = useSession();
   const [mot, setMot] = useState("");
+  const [code, setCode] = useState("");
+  // Deuxième étape : le mot de passe administrateur est bon, le code à usage unique est demandé.
+  const [etape2, setEtape2] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   const [envoi, setEnvoi] = useState(false);
   const demo = session.data?.acces === "public";
@@ -366,11 +369,18 @@ export function Connexion() {
             setEnvoi(true);
             setErreur(null);
             try {
-              await connecter(mot);
+              await connecter(mot, etape2 ? code : undefined);
               await client.invalidateQueries();
               // Retour au site demandé avant la connexion (ex. ?site=www.kayzen-lyon.com).
               naviguer({ to: "/", search: (site ? { site } : {}) as never });
             } catch (err) {
+              if (err instanceof DeuxiemeEtape) {
+                // Premier passage : on demande le code sans afficher d'erreur.
+                if (etape2) setErreur(err.message);
+                setEtape2(true);
+                setCode("");
+                return;
+              }
               setErreur(err instanceof Error ? err.message : t`Connexion impossible.`);
             } finally {
               setEnvoi(false);
@@ -390,16 +400,41 @@ export function Connexion() {
               onChange={(e) => setMot(e.target.value)}
               aria-invalid={!!erreur}
               aria-describedby={erreur ? "erreur-connexion" : undefined}
-              className="mt-1.5 h-11 w-full rounded-lg border border-input bg-background px-3 text-foreground"
+              readOnly={etape2}
+              className="mt-1.5 h-11 w-full rounded-lg border border-input bg-background px-3 text-foreground read-only:opacity-70"
             />
+            {etape2 && (
+              <div className="mt-4">
+                <label htmlFor="code-totp" className="text-sm font-semibold text-foreground">
+                  <Trans>Code de vérification</Trans>
+                </label>
+                <p id="code-totp-aide" className="mt-0.5 text-xs text-muted-foreground">
+                  <Trans>Les 6 chiffres affichés par votre application d'authentification.</Trans>
+                </p>
+                <input
+                  id="code-totp"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  required
+                  autoFocus
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                  aria-invalid={!!erreur}
+                  aria-describedby={erreur ? "code-totp-aide erreur-connexion" : "code-totp-aide"}
+                  className="mt-1.5 h-11 w-full rounded-lg border border-input bg-background px-3 text-center font-mono text-lg tracking-[0.4em] text-foreground"
+                />
+              </div>
+            )}
             {erreur && (
               <p id="erreur-connexion" role="alert" className="mt-2 text-sm text-destructive">
                 {erreur}
               </p>
             )}
           </div>
-          <button type="submit" disabled={envoi || !mot} className="bouton-plein w-full">
-            {envoi ? t`Connexion…` : t`Se connecter`}
+          <button type="submit" disabled={envoi || !mot || (etape2 && code.length !== 6)} className="bouton-plein w-full">
+            {envoi ? t`Connexion…` : etape2 ? t`Vérifier le code` : t`Se connecter`}
           </button>
         </form>
         {demo && (

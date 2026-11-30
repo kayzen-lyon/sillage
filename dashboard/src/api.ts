@@ -127,9 +127,15 @@ export interface MessageContact {
 export const useMessages = (actif: boolean) =>
   useQuery({ queryKey: ["messages"], queryFn: () => lireApi<{ messages: MessageContact[] }>("messages"), enabled: actif, ...commun });
 
-export async function connecter(motDePasse: string): Promise<void> {
-  const r = await fetch(adresse("/api/login"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ motDePasse }) });
-  if (!r.ok) throw new ErreurApi(r.status, ((await r.json().catch(() => ({}))) as { erreur?: string }).erreur ?? `Erreur ${r.status}`);
+/** Le mot de passe est bon, il manque le code de l'application d'authentification. */
+export class DeuxiemeEtape extends ErreurApi {}
+
+export async function connecter(motDePasse: string, code?: string): Promise<void> {
+  const r = await fetch(adresse("/api/login"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ motDePasse, code }) });
+  if (r.ok) return;
+  const corps = (await r.json().catch(() => ({}))) as { erreur?: string; deuxiemeEtape?: boolean };
+  const message = corps.erreur ?? `Erreur ${r.status}`;
+  throw corps.deuxiemeEtape ? new DeuxiemeEtape(r.status, message) : new ErreurApi(r.status, message);
 }
 
 export const deconnecter = () => fetch(adresse("/api/logout"), { method: "POST" });

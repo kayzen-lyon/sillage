@@ -250,5 +250,8 @@
   "vue": "view",
   "Vue composée par l'IA à partir du catalogue de composants.": "View built by AI from the component catalogue.",
   "Vue composée par mots-clés.": "View built from keywords.",
-  "Vues enregistrées": "Saved views"
+  "Vues enregistrées": "Saved views",
+  "Code de vérification": "Verification code",
+  "Les 6 chiffres affichés par votre application d'authentification.": "The 6 digits shown by your authenticator app.",
+  "Vérifier le code": "Verify code"
 }
