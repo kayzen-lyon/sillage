@@ -2,6 +2,7 @@
 // onglets, filtres actifs, bandeau de démonstration, pied de page.
 import { Trans, useLingui } from "@lingui/react/macro";
 import { BASE_APP, chemin, PREFIXE } from "./base";
+import Outils from "./composants/Outils";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, Outlet, useLocation, useNavigate, useRouterState } from "@tanstack/react-router";
 import { BarChart3, LogIn, LogOut, X } from "lucide-react";
@@ -9,7 +10,7 @@ import { useEffect, useState } from "react";
 import type { DimensionFiltre, Marque } from "../../shared/stats";
 import { deconnecter, ErreurApi, useMarque, useSession } from "./api";
 import { Accessibilite } from "./composants/Accessibilite";
-import { BasculeTheme, ChoixLangue, ChoixPeriode, ChoixSite, Comparer } from "./composants/Commandes";
+import { BasculeTheme, ChoixLangue, ChoixPeriode, ChoixSite, Comparer, ReferenceComparaison } from "./composants/Commandes";
 import { Erreur } from "./composants/Etats";
 import { useMaj, useRecherche } from "./etat";
 import { nomPays } from "./format";
@@ -228,7 +229,8 @@ export default function Coque() {
         </div>
         {!surConnexion && s && (
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <nav aria-label={t`Sections du tableau de bord`} className="-mb-px flex gap-1 overflow-x-auto">
+            <div className="flex items-center justify-between gap-2">
+            <nav aria-label={t`Sections du tableau de bord`} className="-mb-px flex min-w-0 gap-1 overflow-x-auto">
               {onglets.map((o) => (
                 <Link
                   key={o.to}
@@ -241,6 +243,8 @@ export default function Coque() {
                 </Link>
               ))}
             </nav>
+            <Outils />
+            </div>
           </div>
         )}
       </header>
@@ -267,6 +271,7 @@ export default function Coque() {
               <ChoixSite sites={s.sites} demo={s.demo} />
               <ChoixPeriode />
               <Comparer />
+              <ReferenceComparaison />
             </div>
             <div className="mb-5 empty:hidden">
               <FiltresActifs />

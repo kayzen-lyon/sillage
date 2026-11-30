@@ -166,3 +166,13 @@ CREATE TABLE IF NOT EXISTS objectifs (
 );
 CREATE INDEX IF NOT EXISTS objectifs_site ON objectifs (site);
 CREATE INDEX IF NOT EXISTS evenements_site_date_type ON evenements (site, date, type);
+
+-- Notes datées affichées sur la courbe (« mise en ligne du nouveau site »).
+CREATE TABLE IF NOT EXISTS annotations (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  site TEXT NOT NULL,
+  jour TEXT NOT NULL,
+  texte TEXT NOT NULL,
+  date TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS annotations_site_jour ON annotations (site, jour);

@@ -40,7 +40,7 @@ test("période, comparaison et dates libres restent dans l'adresse", async ({ pa
   await expect(page).toHaveURL(/periode=7j/);
   await page.getByText("Comparer", { exact: true }).click();
   await expect(page).toHaveURL(/comparer=true/);
-  await expect(page.getByText("Période précédente").first()).toBeVisible();
+  await expect(page.getByText("Période précédente", { exact: true }).first()).toBeVisible();
   await page.getByRole("button", { name: /7 derniers jours/ }).click();
   await page.getByRole("option", { name: /Dates libres/ }).click();
   const dialogue = page.getByRole("dialog", { name: "Choisir deux dates" });
@@ -245,4 +245,24 @@ test("objectifs : exemples en démonstration, puis création, conversions et sup
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Supprimer l'objectif Brochure téléchargée" }).click();
   await expect(page.getByRole("heading", { name: "Brochure téléchargée" })).toHaveCount(0);
+});
+
+test("lecture : notes d'exemple, regroupement par semaine, comparaison sur un an, raccourcis clavier", async ({ page }) => {
+  await page.goto("/app/");
+  await expect(page.getByText("Notes sur la courbe")).toBeVisible();
+  await expect(page.getByText("Article de blog publié")).toBeVisible();
+  await page.getByLabel("Regrouper").selectOption("semaine");
+  await expect(page.getByRole("img", { name: /par semaine/ })).toBeVisible();
+  // Raccourci « C » : comparaison, puis choix de l'an dernier.
+  await page.locator("body").press("c");
+  await expect(page).toHaveURL(/comparer=true/);
+  await page.getByLabel("Comparer à").selectOption("annee");
+  await expect(page).toHaveURL(/reference=annee/);
+  await expect(page.getByText("Même période l'an dernier").first()).toBeVisible();
+  await page.locator("body").press("s");
+  await expect(page).toHaveURL(/periode=7j/);
+  await page.locator("body").press("?");
+  await expect(page.getByRole("dialog", { name: "Raccourcis clavier" })).toBeVisible();
+  await sansViolation(page, "aide des raccourcis");
+  await page.keyboard.press("Escape");
 });

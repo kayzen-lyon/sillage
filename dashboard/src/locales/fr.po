@@ -38,15 +38,16 @@ msgstr "{0} sur {1}"
 msgid "{0} visiteurs"
 msgstr "{0} visiteurs"
 
-#: dashboard/src/composants/Courbe.tsx:159
+#: dashboard/src/composants/Courbe.tsx:210
 msgid "{libelle} par jour"
 msgstr "{libelle} par jour"
 
-#: dashboard/src/Coque.tsx:176
+#: dashboard/src/Coque.tsx:177
 msgid "{nom} · Statistiques"
 msgstr "{nom} · Statistiques"
 
 #: dashboard/src/composants/Commandes.tsx:125
+#: dashboard/src/composants/Outils.tsx:62
 msgid "12 derniers mois"
 msgstr "12 derniers mois"
 
@@ -56,39 +57,54 @@ msgid "200 dernières pages vues de la période"
 msgstr "200 dernières pages vues de la période"
 
 #: dashboard/src/composants/Commandes.tsx:123
+#: dashboard/src/composants/Outils.tsx:60
 msgid "30 derniers jours"
 msgstr "30 derniers jours"
 
 #: dashboard/src/composants/Commandes.tsx:122
+#: dashboard/src/composants/Outils.tsx:59
 msgid "7 derniers jours"
 msgstr "7 derniers jours"
 
 #: dashboard/src/composants/Commandes.tsx:124
+#: dashboard/src/composants/Outils.tsx:61
 msgid "90 derniers jours"
 msgstr "90 derniers jours"
 
-#: dashboard/src/ecrans/Synthese.tsx:160
+#: dashboard/src/ecrans/Synthese.tsx:161
 msgid "à améliorer"
 msgstr "à améliorer"
 
-#: dashboard/src/Coque.tsx:106
+#: dashboard/src/composants/Commandes.tsx:186
+msgid "à l'an dernier"
+msgstr "à l'an dernier"
+
+#: dashboard/src/composants/Commandes.tsx:185
+msgid "à la période précédente"
+msgstr "à la période précédente"
+
+#: dashboard/src/Coque.tsx:107
 msgid "Accès direct"
 msgstr "Accès direct"
 
 #: dashboard/src/ecrans/Objectifs.tsx:55
-#: dashboard/src/ecrans/Synthese.tsx:245
+#: dashboard/src/ecrans/Synthese.tsx:249
 msgid "Accès direct ou inconnu"
 msgstr "Accès direct ou inconnu"
 
 #: dashboard/src/composants/Accessibilite.tsx:96
 #: dashboard/src/composants/Accessibilite.tsx:99
-#: dashboard/src/Coque.tsx:292
+#: dashboard/src/Coque.tsx:297
 msgid "Accessibilité"
 msgstr "Accessibilité"
 
-#: dashboard/src/ecrans/Synthese.tsx:100
+#: dashboard/src/ecrans/Synthese.tsx:101
 msgid "Actions des visiteurs"
 msgstr "Actions des visiteurs"
+
+#: dashboard/src/composants/Outils.tsx:63
+msgid "Activer ou couper la comparaison"
+msgstr "Activer ou couper la comparaison"
 
 #: dashboard/src/ecrans/Autres.tsx:106
 msgid "Activité"
@@ -98,11 +114,15 @@ msgstr "Activité"
 msgid "Adresse de la page"
 msgstr "Adresse de la page"
 
+#: dashboard/src/composants/Outils.tsx:65
+msgid "Afficher cette aide"
+msgstr "Afficher cette aide"
+
 #: dashboard/src/composants/Commandes.tsx:104
 msgid "Afficher cette période"
 msgstr "Afficher cette période"
 
-#: dashboard/src/composants/Courbe.tsx:153
+#: dashboard/src/composants/Courbe.tsx:204
 msgid "Afficher les données en tableau"
 msgstr "Afficher les données en tableau"
 
@@ -110,19 +130,23 @@ msgstr "Afficher les données en tableau"
 msgid "Ajouter une étape"
 msgstr "Ajouter une étape"
 
+#: dashboard/src/composants/Notes.tsx:45
+msgid "Ajouter une note"
+msgstr "Ajouter une note"
+
 #: dashboard/src/ecrans/Autres.tsx:314
 msgid "Ajoutez ?sillage=exclure à une adresse de votre site pour ne pas compter vos propres visites."
 msgstr "Ajoutez ?sillage=exclure à une adresse de votre site pour ne pas compter vos propres visites."
 
-#: dashboard/src/ecrans/Synthese.tsx:198
+#: dashboard/src/ecrans/Synthese.tsx:199
 msgid "Ajoutez le module facultatif v.js à côté de la balise pour mesurer LCP, INP et CLS."
 msgstr "Ajoutez le module facultatif v.js à côté de la balise pour mesurer LCP, INP et CLS."
 
-#: dashboard/src/ecrans/Synthese.tsx:246
+#: dashboard/src/ecrans/Synthese.tsx:250
 msgid "Ajoutez utm_source, utm_medium et utm_campaign à vos liens."
 msgstr "Ajoutez utm_source, utm_medium et utm_campaign à vos liens."
 
-#: dashboard/src/Coque.tsx:192
+#: dashboard/src/Coque.tsx:193
 msgid "Aller au contenu"
 msgstr "Aller au contenu"
 
@@ -130,15 +154,15 @@ msgstr "Aller au contenu"
 msgid "Annuler"
 msgstr "Annuler"
 
-#: dashboard/src/Coque.tsx:92
+#: dashboard/src/Coque.tsx:93
 #: dashboard/src/ecrans/Autres.tsx:255
-#: dashboard/src/ecrans/Synthese.tsx:258
+#: dashboard/src/ecrans/Synthese.tsx:262
 msgid "Appareil"
 msgstr "Appareil"
 
 #: dashboard/src/ecrans/Assistant.tsx:46
-#: dashboard/src/ecrans/Synthese.tsx:258
-#: dashboard/src/ecrans/Synthese.tsx:316
+#: dashboard/src/ecrans/Synthese.tsx:262
+#: dashboard/src/ecrans/Synthese.tsx:338
 msgid "Appareils"
 msgstr "Appareils"
 
@@ -146,7 +170,7 @@ msgstr "Appareils"
 msgid "Arrivée sur le site"
 msgstr "Arrivée sur le site"
 
-#: dashboard/src/Coque.tsx:183
+#: dashboard/src/Coque.tsx:184
 #: dashboard/src/ecrans/Assistant.tsx:451
 msgid "Assistant"
 msgstr "Assistant"
@@ -159,7 +183,7 @@ msgstr "Atteint quand le visiteur…"
 msgid "Au"
 msgstr "Au"
 
-#: dashboard/src/ecrans/Synthese.tsx:258
+#: dashboard/src/ecrans/Synthese.tsx:262
 msgid "Aucun appareil"
 msgstr "Aucun appareil"
 
@@ -167,7 +191,7 @@ msgstr "Aucun appareil"
 msgid "Aucun message pour le moment"
 msgstr "Aucun message pour le moment"
 
-#: dashboard/src/ecrans/Synthese.tsx:259
+#: dashboard/src/ecrans/Synthese.tsx:263
 msgid "Aucun navigateur"
 msgstr "Aucun navigateur"
 
@@ -175,23 +199,23 @@ msgstr "Aucun navigateur"
 msgid "Aucun objectif pour le moment"
 msgstr "Aucun objectif pour le moment"
 
-#: dashboard/src/ecrans/Synthese.tsx:254
+#: dashboard/src/ecrans/Synthese.tsx:258
 msgid "Aucun pays"
 msgstr "Aucun pays"
 
-#: dashboard/src/ecrans/Synthese.tsx:135
+#: dashboard/src/ecrans/Synthese.tsx:136
 msgid "Aucun robot d'IA sur la période"
 msgstr "Aucun robot d'IA sur la période"
 
-#: dashboard/src/ecrans/Synthese.tsx:260
+#: dashboard/src/ecrans/Synthese.tsx:264
 msgid "Aucun système"
 msgstr "Aucun système"
 
-#: dashboard/src/ecrans/Synthese.tsx:106
+#: dashboard/src/ecrans/Synthese.tsx:107
 msgid "Aucune action sur la période"
 msgstr "Aucune action sur la période"
 
-#: dashboard/src/ecrans/Synthese.tsx:246
+#: dashboard/src/ecrans/Synthese.tsx:250
 msgid "Aucune campagne"
 msgstr "Aucune campagne"
 
@@ -209,11 +233,11 @@ msgstr "Aucune donnée sur la période"
 msgid "Aucune entreprise reconnue sur la période"
 msgstr "Aucune entreprise reconnue sur la période"
 
-#: dashboard/src/ecrans/Synthese.tsx:197
+#: dashboard/src/ecrans/Synthese.tsx:198
 msgid "Aucune mesure de vitesse"
 msgstr "Aucune mesure de vitesse"
 
-#: dashboard/src/ecrans/Synthese.tsx:250
+#: dashboard/src/ecrans/Synthese.tsx:254
 msgid "Aucune page d'entrée"
 msgstr "Aucune page d'entrée"
 
@@ -221,7 +245,7 @@ msgstr "Aucune page d'entrée"
 msgid "Aucune page en baisse sur la période"
 msgstr "Aucune page en baisse sur la période"
 
-#: dashboard/src/ecrans/Synthese.tsx:249
+#: dashboard/src/ecrans/Synthese.tsx:253
 msgid "Aucune page vue"
 msgstr "Aucune page vue"
 
@@ -229,7 +253,7 @@ msgstr "Aucune page vue"
 msgid "Aucune page vue sur la période"
 msgstr "Aucune page vue sur la période"
 
-#: dashboard/src/ecrans/Synthese.tsx:245
+#: dashboard/src/ecrans/Synthese.tsx:249
 msgid "Aucune provenance"
 msgstr "Aucune provenance"
 
@@ -237,11 +261,11 @@ msgstr "Aucune provenance"
 msgid "Aucune question pour le moment"
 msgstr "Aucune question pour le moment"
 
-#: dashboard/src/ecrans/Synthese.tsx:255
+#: dashboard/src/ecrans/Synthese.tsx:259
 msgid "Aucune ville"
 msgstr "Aucune ville"
 
-#: dashboard/src/ecrans/Synthese.tsx:304
+#: dashboard/src/ecrans/Synthese.tsx:326
 msgid "Aucune visite sur cette période"
 msgstr "Aucune visite sur cette période"
 
@@ -250,6 +274,7 @@ msgid "Augmenter la taille du texte"
 msgstr "Augmenter la taille du texte"
 
 #: dashboard/src/composants/Commandes.tsx:120
+#: dashboard/src/composants/Outils.tsx:57
 msgid "Aujourd'hui"
 msgstr "Aujourd'hui"
 
@@ -261,7 +286,7 @@ msgstr "Autre"
 msgid "Avant et après une page"
 msgstr "Avant et après une page"
 
-#: dashboard/src/ecrans/Synthese.tsx:160
+#: dashboard/src/ecrans/Synthese.tsx:161
 msgid "bon"
 msgstr "bon"
 
@@ -269,16 +294,16 @@ msgstr "bon"
 msgid "Calculer l'entonnoir"
 msgstr "Calculer l'entonnoir"
 
-#: dashboard/src/Coque.tsx:95
+#: dashboard/src/Coque.tsx:96
 msgid "Campagne"
 msgstr "Campagne"
 
 #: dashboard/src/ecrans/Assistant.tsx:49
-#: dashboard/src/ecrans/Synthese.tsx:246
+#: dashboard/src/ecrans/Synthese.tsx:250
 msgid "Campagnes"
 msgstr "Campagnes"
 
-#: dashboard/src/ecrans/Synthese.tsx:253
+#: dashboard/src/ecrans/Synthese.tsx:257
 msgid "Carte"
 msgstr "Carte"
 
@@ -294,7 +319,7 @@ msgstr "Chaque point est un jour. En pointillés, la période précédente de m�
 msgid "Chiffres clés"
 msgstr "Chiffres clés"
 
-#: dashboard/src/ecrans/Synthese.tsx:270
+#: dashboard/src/ecrans/Synthese.tsx:274
 msgid "Chiffres clés et courbe"
 msgstr "Chiffres clés et courbe"
 
@@ -302,7 +327,7 @@ msgstr "Chiffres clés et courbe"
 msgid "Choisir deux dates"
 msgstr "Choisir deux dates"
 
-#: dashboard/src/composants/Commandes.tsx:263
+#: dashboard/src/composants/Commandes.tsx:284
 msgid "Choisir la langue"
 msgstr "Choisir la langue"
 
@@ -314,16 +339,16 @@ msgstr "Cible du mois"
 msgid "Cible par mois (facultatif)"
 msgstr "Cible par mois (facultatif)"
 
-#: dashboard/src/ecrans/Synthese.tsx:91
+#: dashboard/src/ecrans/Synthese.tsx:92
 msgid "Clic sortant"
 msgstr "Clic sortant"
 
-#: dashboard/src/ecrans/Synthese.tsx:95
+#: dashboard/src/ecrans/Synthese.tsx:96
 msgid "Clic sur un e-mail"
 msgstr "Clic sur un e-mail"
 
 #: dashboard/src/ecrans/Objectifs.tsx:24
-#: dashboard/src/ecrans/Synthese.tsx:94
+#: dashboard/src/ecrans/Synthese.tsx:95
 msgid "Clic sur un téléphone"
 msgstr "Clic sur un téléphone"
 
@@ -359,6 +384,10 @@ msgstr "Comment les visiteurs circulent sur le site au cours d'une même journé
 msgid "Comparer"
 msgstr "Comparer"
 
+#: dashboard/src/composants/Commandes.tsx:179
+msgid "Comparer à"
+msgstr "Comparer à"
+
 #: dashboard/src/ecrans/Assistant.tsx:474
 msgid "Composer la vue"
 msgstr "Composer la vue"
@@ -367,11 +396,11 @@ msgstr "Composer la vue"
 msgid "Comprendre ce bloc"
 msgstr "Comprendre ce bloc"
 
-#: dashboard/src/Coque.tsx:289
+#: dashboard/src/Coque.tsx:294
 msgid "Confidentialité"
 msgstr "Confidentialité"
 
-#: dashboard/src/Coque.tsx:222
+#: dashboard/src/Coque.tsx:223
 #: dashboard/src/ecrans/Autres.tsx:354
 msgid "Connexion"
 msgstr "Connexion"
@@ -406,9 +435,21 @@ msgstr "Copier le lien"
 
 #. placeholder {0}: libelle.toLowerCase()
 #. placeholder {1}: nombre(total)
-#: dashboard/src/composants/Courbe.tsx:83
+#: dashboard/src/composants/Courbe.tsx:123
 msgid "Courbe des {0} par jour : {1} sur la période. Flèches gauche et droite pour lire chaque jour."
 msgstr "Courbe des {0} par jour : {1} sur la période. Flèches gauche et droite pour lire chaque jour."
+
+#. placeholder {0}: libelle.toLowerCase()
+#. placeholder {1}: nombre(total)
+#: dashboard/src/composants/Courbe.tsx:123
+msgid "Courbe des {0} par mois : {1} sur la période. Flèches gauche et droite pour lire chaque mois."
+msgstr "Courbe des {0} par mois : {1} sur la période. Flèches gauche et droite pour lire chaque mois."
+
+#. placeholder {0}: libelle.toLowerCase()
+#. placeholder {1}: nombre(total)
+#: dashboard/src/composants/Courbe.tsx:123
+msgid "Courbe des {0} par semaine : {1} sur la période. Flèches gauche et droite pour lire chaque semaine."
+msgstr "Courbe des {0} par semaine : {1} sur la période. Flèches gauche et droite pour lire chaque semaine."
 
 #: dashboard/src/ecrans/Objectifs.tsx:244
 msgid "Créer l'objectif"
@@ -426,6 +467,7 @@ msgstr "D'où viennent mes visiteurs cette semaine ?"
 msgid "Dans quels pays sont mes visiteurs ?"
 msgstr "Dans quels pays sont mes visiteurs ?"
 
+#: dashboard/src/composants/Notes.tsx:87
 #: dashboard/src/ecrans/Autres.tsx:251
 msgid "Date"
 msgstr "Date"
@@ -438,7 +480,7 @@ msgstr "Dates libres…"
 msgid "déclenche un événement"
 msgstr "déclenche un événement"
 
-#: dashboard/src/Coque.tsx:214
+#: dashboard/src/Coque.tsx:215
 msgid "Déconnexion"
 msgstr "Déconnexion"
 
@@ -451,12 +493,12 @@ msgstr "démonstration"
 #~ msgid "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 #~ msgstr "Démonstration : <0>{0}</0> est un site d'exemple et ses visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 
-#: dashboard/src/Coque.tsx:254
+#: dashboard/src/Coque.tsx:258
 msgid "Démonstration : vous explorez un <0>site d'exemple</0> dont toutes les visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 msgstr "Démonstration : vous explorez un <0>site d'exemple</0> dont toutes les visites sont fictives, générées au fil de la journée. Connectez-vous pour voir vos propres chiffres."
 
 #. placeholder {0}: s.sites.join(", ")
-#: dashboard/src/Coque.tsx:261
+#: dashboard/src/Coque.tsx:265
 msgid "Démonstration publique : vous voyez les vraies visites de <0>{0}</0>. Les entreprises et le journal des visites ne sont jamais publics."
 msgstr "Démonstration publique : vous voyez les vraies visites de <0>{0}</0>. Les entreprises et le journal des visites ne sont jamais publics."
 
@@ -485,6 +527,11 @@ msgstr "Disponible en thème sombre"
 msgid "Du"
 msgstr "Du"
 
+#: dashboard/src/composants/Outils.tsx:64
+#: dashboard/src/composants/Outils.tsx:74
+msgid "Écran de salle (plein écran)"
+msgstr "Écran de salle (plein écran)"
+
 #: dashboard/src/ecrans/Autres.tsx:109
 msgid "Effectif"
 msgstr "Effectif"
@@ -493,7 +540,7 @@ msgstr "Effectif"
 msgid "Elle s'active avec la variable ENTREPRISES=1 du Worker. Lisez d'abord la page confidentialité : elle doit être mentionnée dans votre politique."
 msgstr "Elle s'active avec la variable ENTREPRISES=1 du Worker. Lisez d'abord la page confidentialité : elle doit être mentionnée dans votre politique."
 
-#: dashboard/src/ecrans/Synthese.tsx:26
+#: dashboard/src/ecrans/Synthese.tsx:27
 msgid "en baisse de"
 msgstr "en baisse de"
 
@@ -501,7 +548,7 @@ msgstr "en baisse de"
 msgid "En ce moment"
 msgstr "En ce moment"
 
-#: dashboard/src/ecrans/Synthese.tsx:26
+#: dashboard/src/ecrans/Synthese.tsx:27
 msgid "en hausse de"
 msgstr "en hausse de"
 
@@ -509,11 +556,15 @@ msgstr "en hausse de"
 msgid "Enregistrer"
 msgstr "Enregistrer"
 
+#: dashboard/src/composants/Notes.tsx:95
+msgid "Enregistrer la note"
+msgstr "Enregistrer la note"
+
 #: dashboard/src/ecrans/Parcours.tsx:32
 msgid "Entonnoir de conversion"
 msgstr "Entonnoir de conversion"
 
-#: dashboard/src/ecrans/Synthese.tsx:250
+#: dashboard/src/ecrans/Synthese.tsx:254
 msgid "Entrées"
 msgstr "Entrées"
 
@@ -521,7 +572,7 @@ msgstr "Entrées"
 msgid "Entreprise"
 msgstr "Entreprise"
 
-#: dashboard/src/Coque.tsx:184
+#: dashboard/src/Coque.tsx:185
 #: dashboard/src/ecrans/Autres.tsx:80
 #: dashboard/src/ecrans/Autres.tsx:92
 msgid "Entreprises"
@@ -537,7 +588,7 @@ msgid "Entreprises reconnues sur la période"
 msgstr "Entreprises reconnues sur la période"
 
 #: dashboard/src/ecrans/Objectifs.tsx:27
-#: dashboard/src/ecrans/Synthese.tsx:97
+#: dashboard/src/ecrans/Synthese.tsx:98
 msgid "Erreur JavaScript"
 msgstr "Erreur JavaScript"
 
@@ -562,6 +613,10 @@ msgstr "Ex. : d'où viennent les visiteurs de /tarifs/ cette semaine ?"
 msgid "Ex. : demande de devis"
 msgstr "Ex. : demande de devis"
 
+#: dashboard/src/composants/Notes.tsx:92
+msgid "Ex. : mise en ligne du nouveau site"
+msgstr "Ex. : mise en ligne du nouveau site"
+
 #: dashboard/src/ecrans/Assistant.tsx:331
 msgid "Expliquer"
 msgstr "Expliquer"
@@ -574,6 +629,7 @@ msgstr "Expliquer un jour"
 msgid "Exporter en CSV"
 msgstr "Exporter en CSV"
 
+#: dashboard/src/composants/Outils.tsx:95
 #: dashboard/src/composants/Panneau.tsx:113
 msgid "Fermer"
 msgstr "Fermer"
@@ -582,17 +638,17 @@ msgstr "Fermer"
 msgid "Filtrer sur cette valeur"
 msgstr "Filtrer sur cette valeur"
 
-#: dashboard/src/Coque.tsx:108
+#: dashboard/src/Coque.tsx:109
 msgid "Filtres actifs"
 msgstr "Filtres actifs"
 
 #: dashboard/src/ecrans/Objectifs.tsx:23
-#: dashboard/src/ecrans/Synthese.tsx:93
+#: dashboard/src/ecrans/Synthese.tsx:94
 msgid "Formulaire envoyé"
 msgstr "Formulaire envoyé"
 
-#: dashboard/src/Coque.tsx:46
-#: dashboard/src/Coque.tsx:78
+#: dashboard/src/Coque.tsx:47
+#: dashboard/src/Coque.tsx:79
 msgid "Fréquentation du site"
 msgstr "Fréquentation du site"
 
@@ -610,6 +666,7 @@ msgid "Guide complet d'installation"
 msgstr "Guide complet d'installation"
 
 #: dashboard/src/composants/Commandes.tsx:121
+#: dashboard/src/composants/Outils.tsx:58
 msgid "Hier"
 msgstr "Hier"
 
@@ -621,16 +678,20 @@ msgstr "IA"
 msgid "Impossible de charger ces données."
 msgstr "Impossible de charger ces données."
 
-#: dashboard/src/Coque.tsx:106
-#: dashboard/src/ecrans/Synthese.tsx:241
+#: dashboard/src/composants/Outils.tsx:71
+msgid "Imprimer cette vue"
+msgstr "Imprimer cette vue"
+
+#: dashboard/src/Coque.tsx:107
+#: dashboard/src/ecrans/Synthese.tsx:245
 msgid "Inconnu"
 msgstr "Inconnu"
 
-#: dashboard/src/Coque.tsx:106
+#: dashboard/src/Coque.tsx:107
 msgid "Inconnue"
 msgstr "Inconnue"
 
-#: dashboard/src/Coque.tsx:186
+#: dashboard/src/Coque.tsx:187
 msgid "Installer"
 msgstr "Installer"
 
@@ -638,7 +699,7 @@ msgstr "Installer"
 msgid "Installer la balise"
 msgstr "Installer la balise"
 
-#: dashboard/src/composants/Courbe.tsx:163
+#: dashboard/src/composants/Courbe.tsx:214
 #: dashboard/src/ecrans/Assistant.tsx:326
 msgid "Jour"
 msgstr "Jour"
@@ -648,7 +709,7 @@ msgstr "Jour"
 msgid "Jour le plus fréquenté de la période : {0}"
 msgstr "Jour le plus fréquenté de la période : {0}"
 
-#: dashboard/src/Coque.tsx:184
+#: dashboard/src/Coque.tsx:185
 msgid "Journal"
 msgstr "Journal"
 
@@ -677,7 +738,7 @@ msgstr "La reconnaissance des entreprises n'est pas activée"
 #~ msgstr "Langue"
 
 #. placeholder {0}: LANGUES[langue]
-#: dashboard/src/composants/Commandes.tsx:257
+#: dashboard/src/composants/Commandes.tsx:278
 msgid "Langue : {0}"
 msgstr "Langue : {0}"
 
@@ -711,7 +772,7 @@ msgid "Lecture médiane : la moitié des lectures dure moins, l'autre moitié pl
 msgstr "Lecture médiane : la moitié des lectures dure moins, l'autre moitié plus (onglet visible seulement). Défilement : part des lectures arrivées au moins à ce niveau de la page."
 
 #: dashboard/src/ecrans/Assistant.tsx:89
-#: dashboard/src/ecrans/Synthese.tsx:38
+#: dashboard/src/ecrans/Synthese.tsx:39
 msgid "Lecture moyenne"
 msgstr "Lecture moyenne"
 
@@ -719,11 +780,11 @@ msgstr "Lecture moyenne"
 msgid "Les 6 chiffres affichés par votre application d'authentification."
 msgstr "Les 6 chiffres affichés par votre application d'authentification."
 
-#: dashboard/src/ecrans/Synthese.tsx:294
+#: dashboard/src/ecrans/Synthese.tsx:316
 msgid "Les chiffres du jour en cours sont provisoires. Les jours sont comptés en temps universel (UTC)."
 msgstr "Les chiffres du jour en cours sont provisoires. Les jours sont comptés en temps universel (UTC)."
 
-#: dashboard/src/ecrans/Synthese.tsx:107
+#: dashboard/src/ecrans/Synthese.tsx:108
 msgid "Les clics sortants, téléchargements, formulaires et objectifs marqués data-sillage apparaîtront ici."
 msgstr "Les clics sortants, téléchargements, formulaires et objectifs marqués data-sillage apparaîtront ici."
 
@@ -739,11 +800,11 @@ msgstr "Les lignes sont classées par visiteurs. La barre montre la part de chaq
 msgid "Les pages ouvertes ces 30 dernières minutes apparaîtront ici."
 msgstr "Les pages ouvertes ces 30 dernières minutes apparaîtront ici."
 
-#: dashboard/src/ecrans/Synthese.tsx:136
+#: dashboard/src/ecrans/Synthese.tsx:137
 msgid "Les passages de GPTBot, ClaudeBot, PerplexityBot et des autres sont comptés ici, jamais comme des visites."
 msgstr "Les passages de GPTBot, ClaudeBot, PerplexityBot et des autres sont comptés ici, jamais comme des visites."
 
-#: dashboard/src/ecrans/Synthese.tsx:249
+#: dashboard/src/ecrans/Synthese.tsx:253
 msgid "Les plus vues"
 msgstr "Les plus vues"
 
@@ -763,23 +824,27 @@ msgstr "Lien copié"
 msgid "Lieu"
 msgstr "Lieu"
 
-#: dashboard/src/ecrans/Synthese.tsx:315
+#: dashboard/src/ecrans/Synthese.tsx:337
 msgid "Lieux"
 msgstr "Lieux"
 
-#: dashboard/src/composants/Courbe.tsx:153
+#: dashboard/src/composants/Courbe.tsx:204
 msgid "Masquer le tableau"
 msgstr "Masquer le tableau"
 
-#: dashboard/src/ecrans/Synthese.tsx:160
+#: dashboard/src/ecrans/Synthese.tsx:161
 msgid "mauvais"
 msgstr "mauvais"
 
-#: dashboard/src/Coque.tsx:295
+#: dashboard/src/ecrans/Synthese.tsx:311
+msgid "Même période l'an dernier"
+msgstr "Même période l'an dernier"
+
+#: dashboard/src/Coque.tsx:300
 msgid "Mentions légales"
 msgstr "Mentions légales"
 
-#: dashboard/src/Coque.tsx:185
+#: dashboard/src/Coque.tsx:186
 #: dashboard/src/ecrans/Autres.tsx:178
 #: dashboard/src/ecrans/Autres.tsx:182
 #: dashboard/src/ecrans/Autres.tsx:188
@@ -794,12 +859,12 @@ msgstr "Messages de contact"
 msgid "Messages envoyés depuis le formulaire du site, conservés trois ans puis effacés automatiquement. Répondez par e-mail depuis votre messagerie."
 msgstr "Messages envoyés depuis le formulaire du site, conservés trois ans puis effacés automatiquement. Répondez par e-mail depuis votre messagerie."
 
-#: dashboard/src/ecrans/Synthese.tsx:218
+#: dashboard/src/ecrans/Synthese.tsx:219
 msgid "Mesures"
 msgstr "Mesures"
 
 #: dashboard/src/ecrans/Autres.tsx:222
-#: dashboard/src/ecrans/Synthese.tsx:240
+#: dashboard/src/ecrans/Synthese.tsx:244
 msgid "Mobile"
 msgstr "Mobile"
 
@@ -815,13 +880,13 @@ msgstr "Mot de passe"
 msgid "mots-clés"
 msgstr "mots-clés"
 
-#: dashboard/src/Coque.tsx:93
-#: dashboard/src/ecrans/Synthese.tsx:259
+#: dashboard/src/Coque.tsx:94
+#: dashboard/src/ecrans/Synthese.tsx:263
 msgid "Navigateur"
 msgstr "Navigateur"
 
 #: dashboard/src/ecrans/Assistant.tsx:47
-#: dashboard/src/ecrans/Synthese.tsx:259
+#: dashboard/src/ecrans/Synthese.tsx:263
 msgid "Navigateurs"
 msgstr "Navigateurs"
 
@@ -841,11 +906,19 @@ msgstr "nom du formulaire, du fichier…"
 msgid "Normal"
 msgstr "Normal"
 
+#: dashboard/src/composants/Notes.tsx:91
+msgid "Note"
+msgstr "Note"
+
+#: dashboard/src/composants/Notes.tsx:40
+msgid "Notes sur la courbe"
+msgstr "Notes sur la courbe"
+
 #: dashboard/src/ecrans/Objectifs.tsx:175
 msgid "Nouvel objectif"
 msgstr "Nouvel objectif"
 
-#: dashboard/src/ecrans/Synthese.tsx:96
+#: dashboard/src/ecrans/Synthese.tsx:97
 msgid "Objectif"
 msgstr "Objectif"
 
@@ -853,7 +926,7 @@ msgstr "Objectif"
 msgid "Objectif data-sillage"
 msgstr "Objectif data-sillage"
 
-#: dashboard/src/Coque.tsx:182
+#: dashboard/src/Coque.tsx:183
 #: dashboard/src/ecrans/Objectifs.tsx:261
 #: dashboard/src/ecrans/Objectifs.tsx:277
 msgid "Objectifs"
@@ -873,18 +946,18 @@ msgid "Options d'accessibilité"
 msgstr "Options d'accessibilité"
 
 #: dashboard/src/ecrans/Autres.tsx:222
-#: dashboard/src/ecrans/Synthese.tsx:240
+#: dashboard/src/ecrans/Synthese.tsx:244
 msgid "Ordinateur"
 msgstr "Ordinateur"
 
-#: dashboard/src/Coque.tsx:88
+#: dashboard/src/Coque.tsx:89
 #: dashboard/src/ecrans/Assistant.tsx:304
 #: dashboard/src/ecrans/Autres.tsx:252
 #: dashboard/src/ecrans/Parcours.tsx:133
 #: dashboard/src/ecrans/Parcours.tsx:175
 #: dashboard/src/ecrans/Parcours.tsx:216
-#: dashboard/src/ecrans/Synthese.tsx:206
-#: dashboard/src/ecrans/Synthese.tsx:249
+#: dashboard/src/ecrans/Synthese.tsx:207
+#: dashboard/src/ecrans/Synthese.tsx:253
 msgid "Page"
 msgstr "Page"
 
@@ -893,7 +966,7 @@ msgstr "Page"
 msgid "Page {0}"
 msgstr "Page {0}"
 
-#: dashboard/src/ecrans/Synthese.tsx:250
+#: dashboard/src/ecrans/Synthese.tsx:254
 msgid "Page d'entrée"
 msgstr "Page d'entrée"
 
@@ -909,7 +982,7 @@ msgstr "Page vue juste après"
 msgid "Page vue juste avant"
 msgstr "Page vue juste avant"
 
-#: dashboard/src/ecrans/Synthese.tsx:314
+#: dashboard/src/ecrans/Synthese.tsx:336
 msgid "Pages"
 msgstr "Pages"
 
@@ -938,12 +1011,12 @@ msgstr "Pages les plus lues"
 msgid "Pages lues en ce moment"
 msgstr "Pages lues en ce moment"
 
-#: dashboard/src/composants/Courbe.tsx:70
-#: dashboard/src/composants/Courbe.tsx:169
+#: dashboard/src/composants/Courbe.tsx:109
+#: dashboard/src/composants/Courbe.tsx:220
 #: dashboard/src/composants/Panneau.tsx:147
 #: dashboard/src/ecrans/Assistant.tsx:87
 #: dashboard/src/ecrans/Autres.tsx:112
-#: dashboard/src/ecrans/Synthese.tsx:36
+#: dashboard/src/ecrans/Synthese.tsx:37
 msgid "Pages vues"
 msgstr "Pages vues"
 
@@ -951,11 +1024,23 @@ msgstr "Pages vues"
 msgid "Pages vues par jour"
 msgstr "Pages vues par jour"
 
-#: dashboard/src/Coque.tsx:60
+#: dashboard/src/ecrans/Synthese.tsx:299
+msgid "par jour"
+msgstr "par jour"
+
+#: dashboard/src/Coque.tsx:61
 msgid "par KAYZEN"
 msgstr "par KAYZEN"
 
-#: dashboard/src/Coque.tsx:181
+#: dashboard/src/ecrans/Synthese.tsx:301
+msgid "par mois"
+msgstr "par mois"
+
+#: dashboard/src/ecrans/Synthese.tsx:300
+msgid "par semaine"
+msgstr "par semaine"
+
+#: dashboard/src/Coque.tsx:182
 msgid "Parcours"
 msgstr "Parcours"
 
@@ -979,10 +1064,10 @@ msgstr "Pas de compte ? <0>Voir la démonstration publique</0>."
 #~ msgid "Passer en mode sombre"
 #~ msgstr "Passer en mode sombre"
 
-#: dashboard/src/Coque.tsx:90
+#: dashboard/src/Coque.tsx:91
 #: dashboard/src/ecrans/Assistant.tsx:44
 #: dashboard/src/ecrans/Assistant.tsx:304
-#: dashboard/src/ecrans/Synthese.tsx:254
+#: dashboard/src/ecrans/Synthese.tsx:258
 msgid "Pays"
 msgstr "Pays"
 
@@ -990,8 +1075,7 @@ msgstr "Pays"
 msgid "Période"
 msgstr "Période"
 
-#: dashboard/src/composants/Courbe.tsx:131
-#: dashboard/src/composants/Courbe.tsx:148
+#: dashboard/src/composants/Courbe.tsx:110
 msgid "Période précédente"
 msgstr "Période précédente"
 
@@ -1023,7 +1107,7 @@ msgstr "Pourquoi un jour a-t-il eu plus, ou moins, de visiteurs que d'habitude ?
 msgid "Précision (facultatif)"
 msgstr "Précision (facultatif)"
 
-#: dashboard/src/Coque.tsx:89
+#: dashboard/src/Coque.tsx:90
 #: dashboard/src/ecrans/Assistant.tsx:304
 #: dashboard/src/ecrans/Autres.tsx:253
 msgid "Provenance"
@@ -1034,7 +1118,7 @@ msgid "Provenance des visiteurs convertis"
 msgstr "Provenance des visiteurs convertis"
 
 #: dashboard/src/ecrans/Assistant.tsx:43
-#: dashboard/src/ecrans/Synthese.tsx:245
+#: dashboard/src/ecrans/Synthese.tsx:249
 msgid "Provenances"
 msgstr "Provenances"
 
@@ -1059,6 +1143,11 @@ msgstr "Questions suggérées"
 #: dashboard/src/ecrans/Assistant.tsx:479
 msgid "Questions traitées par l'IA restantes aujourd'hui : {0} sur {1}. Au-delà, les vues sont composées par mots-clés."
 msgstr "Questions traitées par l'IA restantes aujourd'hui : {0} sur {1}. Au-delà, les vues sont composées par mots-clés."
+
+#: dashboard/src/composants/Outils.tsx:77
+#: dashboard/src/composants/Outils.tsx:82
+msgid "Raccourcis clavier"
+msgstr "Raccourcis clavier"
 
 #: dashboard/src/ecrans/Assistant.tsx:273
 msgid "Rapport de la semaine"
@@ -1094,6 +1183,10 @@ msgstr "Réduire la taille du texte"
 msgid "Réessayer"
 msgstr "Réessayer"
 
+#: dashboard/src/ecrans/Synthese.tsx:297
+msgid "Regrouper"
+msgstr "Regrouper"
+
 #: dashboard/src/composants/Accessibilite.tsx:170
 msgid "Réinitialiser les options"
 msgstr "Réinitialiser les options"
@@ -1126,11 +1219,11 @@ msgid "Retirer la vue {0}"
 msgstr "Retirer la vue {0}"
 
 #. placeholder {0}: libelles[d]
-#: dashboard/src/Coque.tsx:123
+#: dashboard/src/Coque.tsx:124
 msgid "Retirer le filtre {0}"
 msgstr "Retirer le filtre {0}"
 
-#: dashboard/src/ecrans/Synthese.tsx:129
+#: dashboard/src/ecrans/Synthese.tsx:130
 msgid "Robots des assistants d'IA"
 msgstr "Robots des assistants d'IA"
 
@@ -1138,7 +1231,7 @@ msgstr "Robots des assistants d'IA"
 msgid "Saisissez le mot de passe de votre tableau de bord."
 msgstr "Saisissez le mot de passe de votre tableau de bord."
 
-#: dashboard/src/ecrans/Synthese.tsx:246
+#: dashboard/src/ecrans/Synthese.tsx:250
 msgid "Sans campagne"
 msgstr "Sans campagne"
 
@@ -1146,15 +1239,15 @@ msgstr "Sans campagne"
 msgid "Se connecter"
 msgstr "Se connecter"
 
-#: dashboard/src/Coque.tsx:231
+#: dashboard/src/Coque.tsx:233
 msgid "Sections du tableau de bord"
 msgstr "Sections du tableau de bord"
 
-#: dashboard/src/ecrans/Synthese.tsx:305
+#: dashboard/src/ecrans/Synthese.tsx:327
 msgid "Si vous venez d'installer Sillage, vérifiez que la balise est bien sur vos pages : <0>voir comment l'installer</0>."
 msgstr "Si vous venez d'installer Sillage, vérifiez que la balise est bien sur vos pages : <0>voir comment l'installer</0>."
 
-#: dashboard/src/Coque.tsx:176
+#: dashboard/src/Coque.tsx:177
 msgid "Sillage · Démonstration"
 msgstr "Sillage · Démonstration"
 
@@ -1171,6 +1264,7 @@ msgid "Simulateur de conversions"
 msgstr "Simulateur de conversions"
 
 #: dashboard/src/composants/Commandes.tsx:45
+#: dashboard/src/composants/Notes.tsx:78
 #: dashboard/src/ecrans/Objectifs.tsx:179
 msgid "Site"
 msgstr "Site"
@@ -1183,12 +1277,12 @@ msgstr "Site d'exemple"
 msgid "Sorties"
 msgstr "Sorties"
 
-#: dashboard/src/ecrans/Synthese.tsx:313
+#: dashboard/src/ecrans/Synthese.tsx:335
 msgid "Sources"
 msgstr "Sources"
 
-#: dashboard/src/Coque.tsx:76
-#: dashboard/src/Coque.tsx:176
+#: dashboard/src/Coque.tsx:77
+#: dashboard/src/Coque.tsx:177
 msgid "Statistiques"
 msgstr "Statistiques"
 
@@ -1201,6 +1295,11 @@ msgstr "Supprimer l'objectif « {0} » ? Les visites ne sont pas effacées."
 #: dashboard/src/ecrans/Objectifs.tsx:91
 msgid "Supprimer l'objectif {0}"
 msgstr "Supprimer l'objectif {0}"
+
+#. placeholder {0}: a.texte
+#: dashboard/src/composants/Notes.tsx:61
+msgid "Supprimer la note {0}"
+msgstr "Supprimer la note {0}"
 
 #. placeholder {0}: nombre(visiteurs)
 #: dashboard/src/ecrans/Assistant.tsx:211
@@ -1215,18 +1314,18 @@ msgstr "Sur cette installation, les vues sont composées par mots-clés, sans IA
 msgid "sur la période précédente"
 msgstr "sur la période précédente"
 
-#: dashboard/src/Coque.tsx:94
-#: dashboard/src/ecrans/Synthese.tsx:260
+#: dashboard/src/Coque.tsx:95
+#: dashboard/src/ecrans/Synthese.tsx:264
 msgid "Système"
 msgstr "Système"
 
 #: dashboard/src/ecrans/Assistant.tsx:48
-#: dashboard/src/ecrans/Synthese.tsx:260
+#: dashboard/src/ecrans/Synthese.tsx:264
 msgid "Systèmes"
 msgstr "Systèmes"
 
 #: dashboard/src/ecrans/Autres.tsx:222
-#: dashboard/src/ecrans/Synthese.tsx:240
+#: dashboard/src/ecrans/Synthese.tsx:244
 msgid "Tablette"
 msgstr "Tablette"
 
@@ -1247,11 +1346,11 @@ msgid "Taux de sortie"
 msgstr "Taux de sortie"
 
 #: dashboard/src/ecrans/Objectifs.tsx:22
-#: dashboard/src/ecrans/Synthese.tsx:92
+#: dashboard/src/ecrans/Synthese.tsx:93
 msgid "Téléchargement"
 msgstr "Téléchargement"
 
-#: dashboard/src/Coque.tsx:180
+#: dashboard/src/Coque.tsx:181
 #: dashboard/src/ecrans/Autres.tsx:22
 msgid "Temps réel"
 msgstr "Temps réel"
@@ -1260,7 +1359,7 @@ msgstr "Temps réel"
 msgid "Terminez par * pour toutes les pages qui commencent ainsi, ex. /blog/*."
 msgstr "Terminez par * pour toutes les pages qui commencent ainsi, ex. /blog/*."
 
-#: dashboard/src/composants/Commandes.tsx:190
+#: dashboard/src/composants/Commandes.tsx:211
 msgid "Thème sombre"
 msgstr "Thème sombre"
 
@@ -1272,11 +1371,11 @@ msgstr "Tous les sites"
 msgid "Tout afficher"
 msgstr "Tout afficher"
 
-#: dashboard/src/Coque.tsx:131
+#: dashboard/src/Coque.tsx:132
 msgid "Tout effacer"
 msgstr "Tout effacer"
 
-#: dashboard/src/ecrans/Synthese.tsx:223
+#: dashboard/src/ecrans/Synthese.tsx:224
 msgid "Tout le site"
 msgstr "Tout le site"
 
@@ -1316,17 +1415,17 @@ msgstr "Valeur ou cible mensuelle invalide."
 msgid "Vérifier le code"
 msgstr "Vérifier le code"
 
-#: dashboard/src/Coque.tsx:91
+#: dashboard/src/Coque.tsx:92
 msgid "Ville"
 msgstr "Ville"
 
 #: dashboard/src/ecrans/Assistant.tsx:45
-#: dashboard/src/ecrans/Synthese.tsx:255
+#: dashboard/src/ecrans/Synthese.tsx:259
 msgid "Villes"
 msgstr "Villes"
 
 #: dashboard/src/ecrans/Assistant.tsx:88
-#: dashboard/src/ecrans/Synthese.tsx:37
+#: dashboard/src/ecrans/Synthese.tsx:38
 msgid "Visites d'une page"
 msgstr "Visites d'une page"
 
@@ -1334,12 +1433,12 @@ msgstr "Visites d'une page"
 msgid "Visiteur du jour"
 msgstr "Visiteur du jour"
 
-#: dashboard/src/composants/Courbe.tsx:70
-#: dashboard/src/composants/Courbe.tsx:166
+#: dashboard/src/composants/Courbe.tsx:109
+#: dashboard/src/composants/Courbe.tsx:217
 #: dashboard/src/composants/Panneau.tsx:87
 #: dashboard/src/composants/Panneau.tsx:144
 #: dashboard/src/ecrans/Assistant.tsx:86
-#: dashboard/src/ecrans/Synthese.tsx:35
+#: dashboard/src/ecrans/Synthese.tsx:36
 msgid "Visiteurs"
 msgstr "Visiteurs"
 
@@ -1367,11 +1466,11 @@ msgstr "Visiteurs par jour de la semaine et par heure (UTC)"
 msgid "Visiteurs par pays"
 msgstr "Visiteurs par pays"
 
-#: dashboard/src/ecrans/Synthese.tsx:191
+#: dashboard/src/ecrans/Synthese.tsx:192
 msgid "Vitesse des pages (Web Vitals, 75e centile)"
 msgstr "Vitesse des pages (Web Vitals, 75e centile)"
 
-#: dashboard/src/ecrans/Synthese.tsx:201
+#: dashboard/src/ecrans/Synthese.tsx:202
 msgid "Vitesse par page"
 msgstr "Vitesse par page"
 
@@ -1395,11 +1494,11 @@ msgstr "Vue composée par l'IA à partir du catalogue de composants."
 msgid "Vue composée par mots-clés."
 msgstr "Vue composée par mots-clés."
 
-#: dashboard/src/Coque.tsx:179
+#: dashboard/src/Coque.tsx:180
 msgid "Vue d'ensemble"
 msgstr "Vue d'ensemble"
 
-#: dashboard/src/ecrans/Synthese.tsx:268
+#: dashboard/src/ecrans/Synthese.tsx:272
 msgid "Vue d'ensemble de l'audience"
 msgstr "Vue d'ensemble de l'audience"
 

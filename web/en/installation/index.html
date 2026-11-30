@@ -59,6 +59,7 @@ npm run deploy</code></pre>
                 <tr><td><code>HIT_KEY</code></td><td>Secret that lets your server report AI crawlers on <code>/api/hit</code>.</td></tr>
                 <tr><td><code>RETENTION_MONTHS</code></td><td>Retention of raw page views, 13 months by default. Daily totals are kept for 25 months.</td></tr>
                 <tr><td><code>MARQUE_NOM, MARQUE_LOGO</code></td><td>White label. A site's dashboard already shows that site's icon and name, read from the site itself. These two settings set the branding of the "All sites" view (logo served by your Worker, path starting with <code>/</code>).</td></tr>
+                <tr><td><code>SURVEILLANCE_WEBHOOK</code></td><td>HTTPS webhook (Slack, Discord, Teams…) that receives drop, peak or silent-site alerts every morning, and the weekly report on Mondays.</td></tr>
                 <tr><td><code>DEMO_SITE</code></td><td>Name of a demo site (also add it to <code>ALLOWED_SITES</code> and <code>PUBLIC_SITES</code>) fed with fictitious visits every 15 minutes, to show the dashboard without exposing real data.</td></tr>
               </tbody>
             </table></div>

@@ -371,3 +371,12 @@ button:hover .link-grow::after, button:focus-visible .link-grow::after { transfo
   .fondu.en-charge { opacity: 1; filter: none; }
   .capture-cadre:hover { transform: none; }
 }
+
+/* ── Impression d'une vue du tableau de bord ─────────────────────────────────
+   Fond blanc, sans en-tête interactif, menus, bascules ni panneau d'accessibilité. */
+@media print {
+  html, body { background: #fff !important; color: #000 !important; }
+  header nav, header button, header select, [data-a11y], #a11y-bouton, footer, .bouton-plein, .bouton-bord { display: none !important; }
+  header { position: static !important; border: 0 !important; }
+  section, li, .shadow-e1, .shadow-e2 { box-shadow: none !important; break-inside: avoid; }
+}

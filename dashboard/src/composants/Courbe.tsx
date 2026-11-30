@@ -12,7 +12,38 @@ const MARGE = { haut: 16, droite: 12, bas: 28, gauche: 44 };
 
 export type Mesure = "visiteurs" | "pv";
 
-export default function Courbe({ serie, precedente, mesure }: { serie: PointSerie[]; precedente: PointSerie[] | null; mesure: Mesure }) {
+export type Pas = "jour" | "semaine" | "mois";
+
+/** Regroupe une série quotidienne par semaine (commençant le lundi) ou par mois. */
+export function regrouper(serie: PointSerie[], pas: Pas): PointSerie[] {
+  if (pas === "jour") return serie;
+  const groupes = new Map<string, PointSerie>();
+  for (const p of serie) {
+    const d = new Date(`${p.jour}T00:00:00Z`);
+    if (pas === "mois") d.setUTCDate(1);
+    else d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    const cle = d.toISOString().slice(0, 10);
+    const g = groupes.get(cle) ?? { jour: cle, pv: 0, visiteurs: 0 };
+    groupes.set(cle, { jour: cle, pv: g.pv + p.pv, visiteurs: g.visiteurs + p.visiteurs });
+  }
+  return [...groupes.values()];
+}
+
+export default function Courbe({
+  serie,
+  precedente,
+  mesure,
+  annotations = [],
+  libelleAvant,
+  pas = "jour",
+}: {
+  serie: PointSerie[];
+  precedente: PointSerie[] | null;
+  mesure: Mesure;
+  annotations?: { jour: string; texte: string }[];
+  libelleAvant?: string;
+  pas?: Pas;
+}) {
   const { t } = useLingui();
   const boite = useRef<HTMLDivElement>(null);
   const [largeur, setLargeur] = useState(720);
@@ -67,7 +98,16 @@ export default function Courbe({ serie, precedente, mesure }: { serie: PointSeri
     setActif(Math.max(0, Math.min(serie.length - 1, i)));
   };
 
+  const indexDe = (jour: string) => {
+    let i = -1;
+    serie.forEach((p, j) => {
+      if (p.jour <= jour) i = j;
+    });
+    return i;
+  };
+  const reperes = annotations.map((a) => ({ ...a, i: indexDe(a.jour) })).filter((a) => a.i >= 0);
   const libelle = mesure === "visiteurs" ? t`Visiteurs` : t`Pages vues`;
+  const avantLibelle = libelleAvant ?? t`Période précédente`;
   const total = serie.reduce((s, p) => s + valeur(p), 0);
   const point = actif !== null ? serie[actif] : null;
   const avant = actif !== null && precedente ? precedente[actif] : null;
@@ -80,7 +120,7 @@ export default function Courbe({ serie, precedente, mesure }: { serie: PointSeri
           className="block h-auto w-full touch-none select-none outline-none"
           tabIndex={0}
           role="img"
-          aria-label={t`Courbe des ${libelle.toLowerCase()} par jour : ${nombre(total)} sur la période. Flèches gauche et droite pour lire chaque jour.`}
+          aria-label={pas === "jour" ? t`Courbe des ${libelle.toLowerCase()} par jour : ${nombre(total)} sur la période. Flèches gauche et droite pour lire chaque jour.` : pas === "semaine" ? t`Courbe des ${libelle.toLowerCase()} par semaine : ${nombre(total)} sur la période. Flèches gauche et droite pour lire chaque semaine.` : t`Courbe des ${libelle.toLowerCase()} par mois : ${nombre(total)} sur la période. Flèches gauche et droite pour lire chaque mois.`}
           onPointerMove={(e) => choisir(e.clientX)}
           onKeyDown={(e) => {
             if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
@@ -107,6 +147,12 @@ export default function Courbe({ serie, precedente, mesure }: { serie: PointSeri
           <path d={fond} fill="hsl(var(--serie) / 0.12)" />
           {traceAvant && <path d={traceAvant} fill="none" stroke="hsl(var(--serie-2))" strokeWidth="1.5" strokeDasharray="4 4" />}
           <path d={trace} fill="none" stroke="hsl(var(--serie))" strokeWidth="2.25" strokeLinejoin="round" />
+          {reperes.map((a) => (
+            <g key={`${a.jour}-${a.texte}`} aria-hidden="true">
+              <line x1={x(a.i)} x2={x(a.i)} y1={MARGE.haut} y2={HAUTEUR - MARGE.bas} stroke="hsl(var(--primary))" strokeWidth="1.25" strokeDasharray="3 3" />
+              <circle cx={x(a.i)} cy={MARGE.haut} r="4" fill="hsl(var(--primary))" />
+            </g>
+          ))}
           {point && actif !== null && (
             <g>
               <line x1={x(actif)} x2={x(actif)} y1={MARGE.haut} y2={HAUTEUR - MARGE.bas} stroke="hsl(var(--border-strong))" />
@@ -125,11 +171,16 @@ export default function Courbe({ serie, precedente, mesure }: { serie: PointSeri
               <span>{libelle}</span>
               <span className="font-semibold text-foreground tabular">{nombre(valeur(point))}</span>
             </p>
+            {reperes
+              .filter((a) => a.i === actif)
+              .map((a) => (
+                <p key={a.texte} className="mt-1 font-medium text-primary">
+                  {a.texte}
+                </p>
+              ))}
             {avant && (
               <p className="mt-0.5 flex justify-between gap-4 text-muted-foreground">
-                <span>
-                  <Trans>Période précédente</Trans>
-                </span>
+                <span>{avantLibelle}</span>
                 <span className="tabular">{nombre(valeur(avant))}</span>
               </p>
             )}
@@ -145,7 +196,7 @@ export default function Courbe({ serie, precedente, mesure }: { serie: PointSeri
           {precedente && (
             <span className="flex items-center gap-1.5">
               <span className="h-0 w-4 border-t-2 border-dashed border-serie-2" aria-hidden="true" />
-              <Trans>Période précédente</Trans>
+              {avantLibelle}
             </span>
           )}
         </div>

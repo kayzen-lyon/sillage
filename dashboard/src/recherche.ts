@@ -13,6 +13,8 @@ export interface Recherche {
   de?: string;
   a?: string;
   comparer?: boolean;
+  /** Comparer à la même période un an plus tôt plutôt qu'à la période précédente. */
+  reference?: "annee";
   filtres?: Filtres;
 }
 
@@ -26,6 +28,7 @@ export function validerRecherche(brut: Record<string, unknown>): Recherche {
   if (typeof brut.de === "string" && JOUR.test(brut.de)) r.de = brut.de;
   if (typeof brut.a === "string" && JOUR.test(brut.a)) r.a = brut.a;
   if (brut.comparer === true || brut.comparer === "true") r.comparer = true;
+  if (brut.reference === "annee") r.reference = "annee";
   if (brut.filtres && typeof brut.filtres === "object") {
     const f: Filtres = {};
     for (const d of DIMENSIONS_FILTRE) {

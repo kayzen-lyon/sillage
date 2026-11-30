@@ -168,6 +168,27 @@ export function Comparer() {
   );
 }
 
+/** Référence de la comparaison, proposée quand elle est active. */
+export function ReferenceComparaison() {
+  const { t } = useLingui();
+  const r = useRecherche();
+  const maj = useMaj();
+  if (!r.comparer) return null;
+  return (
+    <label className="flex items-center gap-2 text-sm">
+      <span className="sr-only">{t`Comparer à`}</span>
+      <select
+        value={r.reference ?? "precedente"}
+        onChange={(e) => maj((s) => ({ ...s, reference: e.target.value === "annee" ? "annee" : undefined }))}
+        className="min-h-[40px] rounded-lg border border-border bg-card px-2 text-sm font-semibold text-foreground"
+      >
+        <option value="precedente">{t`à la période précédente`}</option>
+        <option value="annee">{t`à l'an dernier`}</option>
+      </select>
+    </label>
+  );
+}
+
 /** Thème, comme kayzen-lyon.com : libellé FIXE « Thème sombre » et aria-pressed ;
  *  seule l'icône change (un nom qui change avec l'état se contredisait avec lui). */
 export function BasculeTheme() {

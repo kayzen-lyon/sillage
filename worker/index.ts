@@ -10,6 +10,7 @@
 //   GET  /api/evenements, /api/robots, /api/performances
 //   GET  /api/entreprises, /api/journal, /api/export   (session requise, jamais en démonstration)
 //   POST /api/contact, GET /api/messages   formulaire de contact (CONTACT=1)
+//   GET, POST, DELETE /api/annotations   notes datées sur la courbe
 //   GET, POST, DELETE /api/objectifs   objectifs et conversions
 //   GET  /api/parcours/{entonnoir,page,sorties,lecture,heures}   parcours des visiteurs
 //   POST /api/ia/vue, /api/ia/resume, GET /api/ia/quota, /api/ia/journal   interface générative
@@ -26,6 +27,7 @@ import { rattraper } from "./agreger";
 import { enregistrer, lireMessage } from "./contact";
 import { verifierTotp } from "./totp";
 import { autourDe, entonnoir, heures, lecture, lireEtapes, sorties } from "./parcours";
+import { surveiller } from "./surveillance";
 import { lireObjectif, origines, resultat, type Objectif } from "./objectifs";
 import { composerVue, contributions, expliquer, quota, resumer as resumerIA, type Langue } from "./ia";
 import { alimenterDemo } from "./demo";
@@ -78,6 +80,8 @@ export interface Env {
   PREFIXE?: string;
   /** Secret : clé TOTP (base32) de la double vérification de l'administrateur. */
   TOTP_SECRET?: string;
+  /** Webhook HTTPS (Slack, Discord, Teams…) des alertes de chute, de pic, de site muet et du rapport du lundi. */
+  SURVEILLANCE_WEBHOOK?: string;
 }
 
 /** Préfixe normalisé (« /visites ») ou chaîne vide. */
@@ -569,8 +573,9 @@ app.get("/api/stats", async (c) => {
   if (!l) return refus(c);
   const r = requete(c, l);
   if (!r) return invalide(c);
-  const comparer = c.req.query("comparer") === "1";
-  const avant = periodePrecedente(r);
+  const mode = c.req.query("comparer");
+  const comparer = mode === "1" || mode === "an";
+  const avant = mode === "an" ? { de: decaler(r.de, -364), a: decaler(r.a, -364) } : periodePrecedente(r);
   const [actuel, precedent] = await Promise.all([totauxEtSerie(c.env.DB, r), comparer ? totauxEtSerie(c.env.DB, { ...r, ...avant }) : null]);
   const corps: ReponseStats = {
     periode: { de: r.de, a: r.a },
@@ -772,6 +777,53 @@ app.get("/api/parcours/:vue", async (c) => {
     default:
       return c.json({ erreur: "Introuvable." }, 404);
   }
+});
+
+/* ── Annotations de la courbe ────────────────────────────────────────── */
+
+/** Notes d'exemple de la démonstration, datées par rapport à aujourd'hui : jamais stockées. */
+const annotationsDemo = (site: string) => {
+  const auj = new Date().toISOString().slice(0, 10);
+  return [
+    { id: -1, site, jour: decaler(auj, -9), texte: "Article de blog publié" },
+    { id: -2, site, jour: decaler(auj, -23), texte: "Campagne LinkedIn lancée" },
+  ];
+};
+
+app.get("/api/annotations", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l) return refus(c);
+  const r = requete(c, l);
+  if (!r) return invalide(c);
+  const demo = c.env.DEMO_SITE?.trim();
+  const { results } = await c.env.DB.prepare(`SELECT id, site, jour, texte FROM annotations WHERE site IN (${r.sites.map(() => "?").join(", ")}) AND jour BETWEEN ? AND ? ORDER BY jour`)
+    .bind(...r.sites, r.de, r.a)
+    .all<{ id: number; site: string; jour: string; texte: string }>();
+  const exemples = demo && r.sites.includes(demo) ? annotationsDemo(demo).filter((a) => a.jour >= r.de && a.jour <= r.a) : [];
+  return c.json({ annotations: [...exemples, ...results], modifiable: l.connecte });
+});
+
+app.post("/api/annotations", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l?.connecte) return refus(c);
+  if (!memeOrigine(c.req.raw)) return new Response(null, { status: 403 });
+  const b = (await c.req.json().catch(() => ({}))) as { site?: unknown; jour?: unknown; texte?: unknown };
+  const site = typeof b.site === "string" ? b.site.toLowerCase() : "";
+  const jour = typeof b.jour === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.jour) ? b.jour : "";
+  const texte = typeof b.texte === "string" ? b.texte.trim() : "";
+  if (!l.sites.includes(site) || !jour || texte.length < 2 || texte.length > 140) return c.json({ erreur: "Site, date et texte de 2 à 140 caractères." }, 400);
+  const ligne = await c.env.DB.prepare("INSERT INTO annotations (site, jour, texte) VALUES (?, ?, ?) RETURNING id").bind(site, jour, texte).first<{ id: number }>();
+  return c.json({ id: ligne?.id });
+});
+
+app.delete("/api/annotations/:id", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l?.connecte) return refus(c);
+  if (!memeOrigine(c.req.raw)) return new Response(null, { status: 403 });
+  const res = await c.env.DB.prepare(`DELETE FROM annotations WHERE id = ? AND site IN (${l.sites.map(() => "?").join(", ")})`)
+    .bind(Number(c.req.param("id")), ...l.sites)
+    .run();
+  return res.meta.changes ? c.json({ ok: true }) : c.json({ erreur: "Note introuvable." }, 404);
 });
 
 /* ── Objectifs (définis dans le tableau de bord) ────────────────────────── */
@@ -1038,7 +1090,11 @@ export default {
   fetch: (request: Request, env: Env, ctx?: ExecutionContext) => app.fetch(sousPrefixe(request, env) ?? request, env, ctx ?? sansContexte),
 
   async scheduled(evenement: ScheduledController, env: Env): Promise<void> {
-    if (evenement.cron === CRON_PURGE) await purger(env);
+    if (evenement.cron === CRON_PURGE) {
+      await purger(env);
+      const demo = env.DEMO_SITE?.trim();
+      await surveiller(env, sitesAutorises(env.ALLOWED_SITES).filter((s) => s !== demo));
+    }
     else {
       // Démonstration : d'abord les visites fictives écoulées, puis l'agrégation avec
       // le budget de requêtes restant (50 requêtes D1 au plus par appel).

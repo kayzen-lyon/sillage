@@ -38,7 +38,7 @@ export const useMarque = () => useQuery({ queryKey: ["marque"], queryFn: () => l
 const commun = { placeholderData: keepPreviousData, retry: sansNouvelEssai401, staleTime: 30_000 } as const;
 
 export const useStats = (r: Recherche) =>
-  useQuery({ queryKey: ["stats", r], queryFn: () => lireApi<ReponseStats>("stats", parametres(r, r.comparer ? { comparer: "1" } : {})), ...commun });
+  useQuery({ queryKey: ["stats", r], queryFn: () => lireApi<ReponseStats>("stats", parametres(r, r.comparer ? { comparer: r.reference === "annee" ? "an" : "1" } : {})), ...commun });
 
 export const useTop = (r: Recherche, dim: DimensionTop, limite = 9) =>
   useQuery({ queryKey: ["top", dim, limite, r], queryFn: () => lireApi<{ lignes: LigneTop[] }>("top", parametres(r, { dim, limite: String(limite) })), ...commun });
@@ -270,3 +270,18 @@ async function ecrire(methode: "POST" | "DELETE", chemin: string, corps?: unknow
 
 export const creerObjectif = (o: { site: string; nom: string; type: "page" | "evenement"; cible: string; valeur: number | null; cible_mois: number | null }) => ecrire("POST", "objectifs", o);
 export const supprimerObjectif = (id: number) => ecrire("DELETE", `objectifs/${id}`);
+
+/* ── Annotations de la courbe ─────────────────────────────────────────── */
+
+export interface Annotation {
+  id: number;
+  site: string;
+  jour: string;
+  texte: string;
+}
+
+export const useAnnotations = (r: Recherche) =>
+  useQuery({ queryKey: ["annotations", r], queryFn: () => lireApi<{ annotations: Annotation[]; modifiable: boolean }>("annotations", parametres(r)), ...commun });
+
+export const creerAnnotation = (a: { site: string; jour: string; texte: string }) => ecrire("POST", "annotations", a);
+export const supprimerAnnotation = (id: number) => ecrire("DELETE", `annotations/${id}`);

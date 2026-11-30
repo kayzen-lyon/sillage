@@ -4,8 +4,9 @@ import { Link } from "@tanstack/react-router";
 import { ArrowDownRight, ArrowUpRight, Bot, FileText, Gauge, Globe2, Megaphone, MonitorSmartphone, MousePointerClick, Radar, Route } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import type { Totaux } from "../../../shared/stats";
-import { useEvenements, usePerformances, useRobots, useStats, useTop, type Mesures } from "../api";
-import Courbe, { type Mesure } from "../composants/Courbe";
+import { useAnnotations, useEvenements, usePerformances, useRobots, useSession, useStats, useTop, type Mesures } from "../api";
+import Courbe, { regrouper, type Mesure, type Pas } from "../composants/Courbe";
+import Notes from "../composants/Notes";
 import { Erreur, Squelette, Vide } from "../composants/Etats";
 import Panneau, { Cadre, type Onglet } from "../composants/Panneau";
 import { useFiltrer, useRecherche } from "../etat";
@@ -236,6 +237,9 @@ export default function Synthese() {
   const filtrer = useFiltrer();
   const stats = useStats(r);
   const [mesure, setMesure] = useState<Mesure>("visiteurs");
+  const [pas, setPas] = useState<Pas>("jour");
+  const notes = useAnnotations(r);
+  const session = useSession();
 
   const appareils: Record<string, string> = { mobile: t`Mobile`, tablette: t`Tablette`, ordinateur: t`Ordinateur` };
   const inconnu = t`Inconnu`;
@@ -288,7 +292,25 @@ export default function Synthese() {
           <div className={stats.isPlaceholderData ? "opacity-60 transition-opacity" : "transition-opacity"}>
             <Chiffres totaux={stats.data.totaux} precedent={stats.data.precedent} mesure={mesure} choisir={setMesure} />
             <div className="px-3 pb-4 pt-5 sm:px-5">
-              <Courbe serie={stats.data.serie} precedente={stats.data.seriePrecedente} mesure={mesure} />
+              <div className="mb-2 flex justify-end">
+                <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <span>{t`Regrouper`}</span>
+                  <select value={pas} onChange={(e) => setPas(e.target.value as Pas)} className="min-h-[36px] rounded-lg border border-border bg-card px-2 text-sm font-semibold text-foreground">
+                    <option value="jour">{t`par jour`}</option>
+                    <option value="semaine">{t`par semaine`}</option>
+                    <option value="mois">{t`par mois`}</option>
+                  </select>
+                </label>
+              </div>
+              <Courbe
+                serie={regrouper(stats.data.serie, pas)}
+                precedente={stats.data.seriePrecedente ? regrouper(stats.data.seriePrecedente, pas) : null}
+                mesure={mesure}
+                pas={pas}
+                annotations={notes.data?.annotations ?? []}
+                libelleAvant={r.reference === "annee" ? t`Même période l'an dernier` : undefined}
+              />
+              <Notes annotations={notes.data?.annotations ?? []} modifiable={!!notes.data?.modifiable} sites={session.data?.sites ?? []} site={r.site} />
               {stats.data.provisoire && (
                 <p className="mt-2 text-xs text-muted-foreground">
                   <Trans>Les chiffres du jour en cours sont provisoires. Les jours sont comptés en temps universel (UTC).</Trans>
