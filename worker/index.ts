@@ -28,7 +28,7 @@ import { enregistrer, lireMessage } from "./contact";
 import { verifierTotp } from "./totp";
 import { autourDe, entonnoir, heures, lecture, lireEtapes, sorties } from "./parcours";
 import { surveiller } from "./surveillance";
-import { adresseExclue, masquerPage, pageExclue } from "./protection";
+import { adresseExclue, masquerPage, masquerTerme, pageExclue } from "./protection";
 import { lireObjectif, origines, resultat, revenus, type Objectif } from "./objectifs";
 import { composerVue, contributions, expliquer, quota, resumer as resumerIA, type Langue } from "./ia";
 import { alimenterDemo } from "./demo";
@@ -237,7 +237,7 @@ async function collecter(request: Request, env: Env, ctx: ExecutionContext): Pro
     if (!TYPES_EVENEMENT.includes(corps.e as TypeEvenement)) return new Response(null, { status: 400 });
     await db
       .prepare("INSERT INTO evenements (site, visiteur, page, type, cible, montant) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(site, visiteur, page, corps.e, texte(corps.t, 100), corps.e === "achat" ? montantCentimes(corps.m) : null)
+      .bind(site, visiteur, page, corps.e, corps.e === "recherche" ? masquerTerme(corps.t) : texte(corps.t, 100), corps.e === "achat" ? montantCentimes(corps.m) : null)
       .run();
     return new Response(null, { status: 204 });
   }
@@ -625,7 +625,7 @@ app.get("/api/evenements", async (c) => {
   if (!r) return invalide(c);
   const w = clausePeriode(r.sites, r);
   const { results } = await c.env.DB.prepare(
-    `SELECT type, COALESCE(cible, '') AS cible, COUNT(*) AS n, COUNT(DISTINCT substr(date, 1, 10) || COALESCE(visiteur, id)) AS visiteurs FROM evenements WHERE ${w.sql} GROUP BY type, cible ORDER BY n DESC LIMIT 100`,
+    `SELECT type, CASE WHEN type = 'introuvable' THEN page || CASE WHEN COALESCE(cible, '') <> '' THEN ' ← ' || cible ELSE '' END ELSE COALESCE(cible, '') END AS cible, COUNT(*) AS n, COUNT(DISTINCT substr(date, 1, 10) || COALESCE(visiteur, id)) AS visiteurs FROM evenements WHERE ${w.sql} GROUP BY type, cible ORDER BY n DESC LIMIT 100`,
   )
     .bind(...w.valeurs)
     .all();

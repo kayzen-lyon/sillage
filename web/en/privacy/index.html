@@ -16,6 +16,7 @@
 
           <h2>What Sillage records</h2>
           <p>For each page view: the page viewed, the domain of the referring site if it is external, a link's campaign (utm parameters), the approximate country, region and city and the access network as determined by Cloudflare, the type of device, browser and operating system, the active reading time and how much of the page was scrolled.</p>
+          <p>For actions: the kind of action (click to another site, download, form sent or started then abandoned, page not found, purchase) and its target (domain, file or form name, amount and product of a purchase). For a search made in the site's own search box, the search term, cut to 60 characters; an email address, number or token in it is replaced by ":id".</p>
           <p>To link the page views of a single day, the server computes a <strong>daily hash</strong>: SHA-256 of a key drawn at random every day, the site, the IP address and the browser, truncated. The key is erased the next day: the hash can no longer be recomputed from an address, nor linked to another day.</p>
 
           <h2>What Sillage never records</h2>
@@ -24,7 +25,7 @@
             <li>A cookie, or any other identifier on the visitor's device. The only possible write is the visitor's own opt-out, at their request.</li>
             <li>A browser fingerprint (fonts, screen, graphics cards): Sillage computes none.</li>
             <li>What the visitor types into a form.</li>
-            <li>Address parameters (<code>?token=…</code>); an identifier slipped into a page path (email address, token, long number) is replaced by ":id" before anything is recorded.</li>
+            <li>Address parameters (<code>?token=…</code>), except the site search term described above; an identifier slipped into a page path (email address, token, long number) is replaced by ":id" before anything is recorded.</li>
             <li>The name of a sole trader, or of a company whose headcount is unknown.</li>
           </ul>
 

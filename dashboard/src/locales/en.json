@@ -349,5 +349,18 @@
   "Ventes par produit": "Sales by product",
   "Produit": "Product",
   "Sans nom": "Unnamed",
-  "Achat": "Purchase"
+  "Achat": "Purchase",
+  "Recherche sur le site": "Site search",
+  "Page introuvable": "Page not found",
+  "Formulaire abandonné": "Abandoned form",
+  "Ce que les visiteurs cherchent": "What visitors search for",
+  "Termes tapés dans le moteur de recherche du site.": "Terms typed into the site search box.",
+  "Pages introuvables": "Pages not found",
+  "Adresse en erreur 404, et la page qui y menait.": "404 address, and the page that linked to it.",
+  "Formulaires abandonnés": "Abandoned forms",
+  "Commencés puis quittés sans envoi.": "Started, then left without sending.",
+  "Recherches et frictions": "Searches and friction",
+  "Aucune recherche ni friction sur la période": "No searches or friction in this period",
+  "Les recherches faites sur votre site, les pages introuvables et les formulaires abandonnés apparaîtront ici.": "Searches on your site, pages not found and abandoned forms will appear here.",
+  "{0} des commencés": "{0} of those started"
 }

@@ -6,7 +6,10 @@
    la part de la page parcourue. Enregistre aussi, sans aucune valeur saisie :
    clics sortants, téléchargements, formulaires envoyés, clics sur un numéro de
    téléphone ou une adresse e-mail, et les objectifs marqués data-sillage="nom"
-   (ou appelés par sillage.objectif("nom")), et les achats : sillage.achat(49.90, "Offre").
+   (ou appelés par sillage.objectif("nom")), les achats : sillage.achat(49.90, "Offre"),
+   le terme des recherches internes (?q=, ?s=, ?search=…), les pages introuvables
+   (titre « 404 » ou « introuvable », ou sillage.introuvable()) avec la page qui y
+   menait, et les formulaires commencés puis quittés sans envoi (leur nom seul).
 
    Ne dépose rien sur l'appareil, sauf un refus. N'envoie rien si le navigateur
    émet Global Privacy Control, s'il est piloté par un robot (navigator.webdriver),
@@ -59,10 +62,25 @@
     if (part > vu) vu = part;
   }
 
+  // Formulaires commencés (un champ touché) et pas encore envoyés.
+  var entames = {};
+  function nomForm(f) {
+    var action;
+    try { action = new URL(f.getAttribute("action") || "", location.href).pathname; } catch (x) { action = ""; }
+    return f.getAttribute("data-sillage") || f.id || f.getAttribute("name") || action;
+  }
+  function abandons() { for (var k in entames) evenement("abandon", k); entames = {}; }
+  function introuvable() {
+    var c;
+    try { var u = new URL(d.referrer); c = u.host === location.host ? u.pathname : u.host; } catch (x) { c = ""; }
+    evenement("introuvable", c);
+  }
+
   function vue() {
     if (location.pathname === page) return;
     compter();
     sortie();
+    abandons();
     page = location.pathname;
     lu = 0;
     vu = 0;
@@ -71,6 +89,9 @@
     var s = new URLSearchParams(location.search), c = [];
     ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) { if (s.get(k)) c.push(s.get(k)); });
     envoyer({ p: page, r: d.referrer, c: c.join(" / ") || undefined });
+    var k = ["q", "s", "search", "query", "recherche"].map(function (x) { return s.get(x); }).filter(Boolean)[0];
+    if (k) evenement("recherche", k);
+    if (d.querySelector("meta[name=sillage-404]") || /\b404\b|introuvable|not found/i.test(d.title)) introuvable();
   }
 
   function evenement(type, cible, m) { envoyer({ p: page, e: type, t: cible ? String(cible).slice(0, 100) : undefined, m: m }); }
@@ -97,10 +118,15 @@
 
   // Formulaire envoyé : son nom seulement, jamais ce qui a été saisi.
   d.addEventListener("submit", function (e) {
-    var f = e.target, action;
-    try { action = new URL(f.getAttribute("action") || "", location.href).pathname; } catch (x) { action = ""; }
-    evenement("formulaire", f.getAttribute("data-sillage") || f.id || f.getAttribute("name") || action);
+    var nom = nomForm(e.target);
+    delete entames[nom];
+    evenement("formulaire", nom);
   }, true);
+  d.addEventListener("focusin", function (e) {
+    var el = e.target;
+    if (el && el.form && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) entames[nomForm(el.form)] = 1;
+  }, true);
+  w.addEventListener("pagehide", abandons);
 
   // Sites à une seule page (React, Vue…) : chaque changement d'adresse compte.
   var push = history.pushState;
@@ -112,6 +138,7 @@
     refuser: function () { if (ls) ls.setItem(CLE, "1"); },
     accepter: function () { if (ls) ls.removeItem(CLE); },
     objectif: function (nom) { evenement("objectif", nom); },
+    introuvable: introuvable,
     achat: function (montant, produit) { if (+montant >= 0) evenement("achat", produit, +montant); },
     consentir: function () {
       if (!requis || !ls || identifiant()) return;

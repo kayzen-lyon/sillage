@@ -34,6 +34,8 @@ function executer(options: { gpc?: boolean; refus?: boolean; recherche?: string;
     referrer: "https://www.google.com/",
     visibilityState: "visible",
     documentElement: { scrollHeight: 2000 },
+    title: "Accueil",
+    querySelector: () => null,
     addEventListener: (type: string, f: Ecouteur) => (ecouteursDoc[type] = f),
   };
   const window: Record<string, unknown> = {

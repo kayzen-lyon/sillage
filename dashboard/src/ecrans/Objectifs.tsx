@@ -26,6 +26,9 @@ function useLibellesEvenement() {
     objectif: t`Objectif data-sillage`,
     erreur: t`Erreur JavaScript`,
     achat: t`Achat`,
+    recherche: t`Recherche sur le site`,
+    introuvable: t`Page introuvable`,
+    abandon: t`Formulaire abandonné`,
   } as Record<string, string>;
 }
 

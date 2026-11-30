@@ -30,6 +30,15 @@ export function masquerPage(page: string): string {
     .join("/");
 }
 
+/** Terme d'une recherche interne : minuscules, 60 caractères ; un identifiant (e-mail,
+ *  numéro, jeton) saisi dans le champ de recherche est remplacé par « :id ». */
+export function masquerTerme(v: unknown): string | null {
+  if (typeof v !== "string") return null;
+  const t = v.trim().toLowerCase().replace(/\s+/g, " ").slice(0, 60);
+  if (!t) return null;
+  return t.split(" ").map((m) => (identifiant(m) ? ":id" : m)).join(" ");
+}
+
 const liste = (v: string | undefined) =>
   (v ?? "")
     .split(",")

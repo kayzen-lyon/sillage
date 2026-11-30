@@ -1,7 +1,7 @@
 // Vue d'ensemble : chiffres clés, courbe, puis panneaux filtrables.
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
-import { ArrowDownRight, ArrowUpRight, Bot, FileText, Gauge, Globe2, Megaphone, MonitorSmartphone, MousePointerClick, Radar, Route } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Bot, FileText, Gauge, Globe2, Megaphone, MonitorSmartphone, MousePointerClick, Radar, Route, Search } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import type { Totaux } from "../../../shared/stats";
 import { useAnnotations, useEvenements, usePerformances, useRobots, useSession, useStats, useTop, type Mesures } from "../api";
@@ -96,6 +96,7 @@ function Actions() {
     email: t`Clic sur un e-mail`,
     objectif: t`Objectif`,
     erreur: t`Erreur JavaScript`,
+    achat: t`Achat`,
   };
   return (
     <Cadre titre={<Trans>Actions des visiteurs</Trans>}>
@@ -109,7 +110,7 @@ function Actions() {
         </Vide>
       ) : (
         <ul className="space-y-1">
-          {q.data.lignes.slice(0, 9).map((l) => (
+          {q.data.lignes.filter((l) => !FRICTIONS.includes(l.type)).slice(0, 9).map((l) => (
             <li key={`${l.type}|${l.cible}`} className="flex min-h-[34px] items-center gap-3 rounded-md px-2.5 text-sm">
               <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">{libelles[l.type] ?? l.type}</span>
               <span className="min-w-0 flex-1 truncate text-foreground">{l.cible || "-"}</span>
@@ -117,6 +118,63 @@ function Actions() {
             </li>
           ))}
         </ul>
+      )}
+    </Cadre>
+  );
+}
+
+/** Types montrés dans « Recherches et frictions » plutôt que dans les actions. */
+const FRICTIONS = ["recherche", "introuvable", "abandon"];
+
+function Frictions() {
+  const { t } = useLingui();
+  const r = useRecherche();
+  const q = useEvenements(r);
+  const lignes = q.data?.lignes ?? [];
+  const de = (type: string) => lignes.filter((l) => l.type === type).slice(0, 4);
+  const envois = (nom: string) => lignes.find((l) => l.type === "formulaire" && l.cible === nom)?.n ?? 0;
+  const groupes = [
+    { type: "recherche", titre: t`Ce que les visiteurs cherchent`, aide: t`Termes tapés dans le moteur de recherche du site.` },
+    { type: "introuvable", titre: t`Pages introuvables`, aide: t`Adresse en erreur 404, et la page qui y menait.` },
+    { type: "abandon", titre: t`Formulaires abandonnés`, aide: t`Commencés puis quittés sans envoi.` },
+  ];
+  return (
+    <Cadre titre={<Trans>Recherches et frictions</Trans>}>
+      {q.isPending ? (
+        <Squelette lignes={5} />
+      ) : q.isError ? (
+        <Erreur message={q.error.message} reessayer={() => q.refetch()} />
+      ) : !lignes.some((l) => FRICTIONS.includes(l.type)) ? (
+        <Vide icone={Search} titre={t`Aucune recherche ni friction sur la période`}>
+          <Trans>Les recherches faites sur votre site, les pages introuvables et les formulaires abandonnés apparaîtront ici.</Trans>
+        </Vide>
+      ) : (
+        <div className="space-y-4">
+          {groupes.map((g) => {
+            const liste = de(g.type);
+            if (!liste.length) return null;
+            return (
+              <div key={g.type}>
+                <h3 className="px-2.5 text-sm font-semibold text-foreground">{g.titre}</h3>
+                <p className="mb-1 px-2.5 text-xs text-muted-foreground">{g.aide}</p>
+                <ul className="space-y-0.5">
+                  {liste.map((l) => {
+                    const envoyes = g.type === "abandon" ? envois(l.cible) : 0;
+                    return (
+                      <li key={l.cible} className="flex min-h-[32px] items-center gap-3 rounded-md px-2.5 text-sm">
+                        <span className="min-w-0 flex-1 truncate text-foreground">{l.cible || "-"}</span>
+                        {g.type === "abandon" && envoyes + l.n > 0 && (
+                          <span className="shrink-0 text-xs text-muted-foreground">{t`${pourcent(l.n / (envoyes + l.n))} des commencés`}</span>
+                        )}
+                        <span className="w-12 shrink-0 text-right font-semibold tabular">{nombre(l.n)}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
       )}
     </Cadre>
   );
@@ -339,6 +397,7 @@ export default function Synthese() {
         <Actions />
         <Robots />
         <Performances />
+        <Frictions />
       </div>
     </div>
   );

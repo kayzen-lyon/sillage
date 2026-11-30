@@ -16,6 +16,7 @@
 
           <h2>Ce que Sillage enregistre</h2>
           <p>Pour chaque page vue : la page consultée, le domaine du site de provenance s'il est externe, la campagne d'un lien (paramètres utm), le pays, la région et la ville approximatives et le réseau d'accès déduits par Cloudflare, le type d'appareil, de navigateur et de système, le temps de lecture actif et la part de la page parcourue.</p>
+          <p>Pour les actions : le type d'action (clic vers un autre site, téléchargement, formulaire envoyé ou commencé puis abandonné, page introuvable, achat) et sa cible (domaine, nom du fichier ou du formulaire, montant et produit d'un achat). Pour une recherche faite dans le moteur du site, le terme cherché, ramené à 60 caractères ; une adresse e-mail, un numéro ou un jeton qui s'y trouverait est remplacé par « :id ».</p>
           <p>Pour relier les pages vues d'une même journée, le serveur calcule une <strong>empreinte du jour</strong> : SHA-256 d'une clé tirée au hasard chaque jour, du site, de l'adresse IP et du navigateur, tronquée. La clé est effacée le lendemain : l'empreinte ne peut plus être recalculée à partir d'une adresse, ni rapprochée d'un autre jour.</p>
 
           <h2>Ce que Sillage n'enregistre jamais</h2>
@@ -24,7 +25,7 @@
             <li>Un cookie, ou tout autre identifiant sur l'appareil du visiteur. La seule écriture possible est le refus de la mesure, à la demande du visiteur.</li>
             <li>Une empreinte du navigateur (polices, écran, cartes graphiques) : Sillage n'en calcule aucune.</li>
             <li>Ce que le visiteur saisit dans un formulaire.</li>
-            <li>Les paramètres des adresses (<code>?token=…</code>) ; un identifiant glissé dans le chemin d'une page (adresse e-mail, jeton, numéro long) est remplacé par « :id » avant tout enregistrement.</li>
+            <li>Les paramètres des adresses (<code>?token=…</code>), sauf le terme d'une recherche interne décrit plus haut ; un identifiant glissé dans le chemin d'une page (adresse e-mail, jeton, numéro long) est remplacé par « :id » avant tout enregistrement.</li>
             <li>Le nom d'une entreprise individuelle, ou d'une entreprise dont l'effectif est inconnu.</li>
           </ul>
 

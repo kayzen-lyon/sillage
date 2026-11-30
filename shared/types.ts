@@ -27,9 +27,9 @@ export interface PageVue {
 
 export type TypeReseau = "operateur" | "entreprise" | "hebergeur" | "relais" | "inconnu";
 
-export type TypeEvenement = "sortant" | "telechargement" | "formulaire" | "telephone" | "email" | "objectif" | "erreur" | "achat";
+export type TypeEvenement = "sortant" | "telechargement" | "formulaire" | "telephone" | "email" | "objectif" | "erreur" | "achat" | "recherche" | "introuvable" | "abandon";
 
-export const TYPES_EVENEMENT: readonly TypeEvenement[] = ["sortant", "telechargement", "formulaire", "telephone", "email", "objectif", "erreur", "achat"];
+export const TYPES_EVENEMENT: readonly TypeEvenement[] = ["sortant", "telechargement", "formulaire", "telephone", "email", "objectif", "erreur", "achat", "recherche", "introuvable", "abandon"];
 
 /** Mesure du module v.js (Web Vitals). */
 export interface Performance {

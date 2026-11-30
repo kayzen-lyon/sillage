@@ -1,6 +1,6 @@
 // Protections de la collecte : identifiants masqués, pages et appareils exclus.
 import { describe, expect, it } from "vitest";
-import { adresseExclue, masquerPage, pageExclue } from "../worker/protection";
+import { adresseExclue, masquerPage, masquerTerme, pageExclue } from "../worker/protection";
 
 describe("masquerPage", () => {
   it("masque e-mails, jetons, UUID et numéros longs, garde les mots", () => {
@@ -28,5 +28,16 @@ describe("exclusions", () => {
     expect(adresseExclue("2001:db8::1", "2001:db8:")).toBe(true);
     expect(adresseExclue("198.51.100.40", "198.51.100.4")).toBe(false);
     expect(adresseExclue(null, "198.51.100.4")).toBe(false);
+  });
+});
+
+describe("masquerTerme", () => {
+  it("normalise le terme cherché et masque les identifiants", () => {
+    expect(masquerTerme("  Tarifs   RGPD ")).toBe("tarifs rgpd");
+    expect(masquerTerme("facture jeanne.martin@exemple.fr")).toBe("facture :id");
+    expect(masquerTerme("commande 20261130042")).toBe("commande :id");
+    expect(masquerTerme("")).toBeNull();
+    expect(masquerTerme(42)).toBeNull();
+    expect(masquerTerme("x".repeat(80))?.length).toBe(60);
   });
 });
