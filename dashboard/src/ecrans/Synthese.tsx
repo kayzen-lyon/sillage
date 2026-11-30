@@ -8,6 +8,8 @@ import { useAnnotations, useEvenements, usePerformances, useRobots, useSession, 
 import Courbe, { regrouper, type Mesure, type Pas } from "../composants/Courbe";
 import Notes from "../composants/Notes";
 import Tendances from "../composants/Tendances";
+import ResumeSimple from "../composants/ResumeSimple";
+import { useModeSimple } from "../simple";
 import { Erreur, Squelette, Vide } from "../composants/Etats";
 import Panneau, { Cadre, type Onglet } from "../composants/Panneau";
 import { useFiltrer, useRecherche } from "../etat";
@@ -311,6 +313,7 @@ export default function Synthese() {
   const [pas, setPas] = useState<Pas>("jour");
   const notes = useAnnotations(r);
   const tendances = useTendances(r);
+  const simple = useModeSimple();
   // Jours inhabituels repérés par le Worker : notés automatiquement sur la courbe.
   const reperes = [
     ...(notes.data?.annotations ?? []),
@@ -351,6 +354,7 @@ export default function Synthese() {
       <h1 className="sr-only">
         <Trans>Vue d'ensemble de l'audience</Trans>
       </h1>
+      {simple && <ResumeSimple />}
       <section className="overflow-hidden rounded-xl border border-border bg-card shadow-e1" aria-label={t`Chiffres clés et courbe`}>
         {stats.isPending ? (
           <div className="p-5">
@@ -417,11 +421,15 @@ export default function Synthese() {
         <Panneau titre={t`Sources`} onglets={sources} r={r} filtrer={filtrer} />
         <Panneau titre={t`Pages`} onglets={pages} r={r} filtrer={filtrer} />
         <Panneau titre={t`Lieux`} onglets={lieux} r={r} filtrer={filtrer} extra={(id) => (id === "carte" ? <Lieux /> : null)} />
-        <Panneau titre={t`Appareils`} onglets={technique} r={r} filtrer={filtrer} />
-        <Actions />
-        <Robots />
-        <Performances />
-        <Frictions />
+        {!simple && (
+          <>
+            <Panneau titre={t`Appareils`} onglets={technique} r={r} filtrer={filtrer} />
+            <Actions />
+            <Robots />
+            <Performances />
+            <Frictions />
+          </>
+        )}
       </div>
     </div>
   );

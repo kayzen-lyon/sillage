@@ -3,10 +3,11 @@
 // la saisie dans un champ.
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQueryClient } from "@tanstack/react-query";
-import { Keyboard, Maximize2, Printer } from "lucide-react";
+import { BookOpen, Keyboard, Maximize2, Printer } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useMaj } from "../etat";
 import type { CodePeriode } from "../recherche";
+import { changerModeSimple, useModeSimple } from "../simple";
 
 const PERIODES: Record<string, CodePeriode> = { j: "jour", h: "hier", s: "7j", m: "30j", t: "90j", a: "12m" };
 
@@ -16,6 +17,7 @@ export default function Outils() {
   const client = useQueryClient();
   const aide = useRef<HTMLDialogElement>(null);
   const [salle, setSalle] = useState(false);
+  const simple = useModeSimple();
 
   // Écran de salle : plein écran, rafraîchissement chaque minute ; sortie par Échap.
   useEffect(() => {
@@ -62,12 +64,16 @@ export default function Outils() {
     ["A", t`12 derniers mois`],
     ["C", t`Activer ou couper la comparaison`],
     ["F", t`Écran de salle (plein écran)`],
+    ["Ctrl K", t`Palette de commandes`],
     ["?", t`Afficher cette aide`],
   ];
 
   const bouton = "flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground";
   return (
     <div className="flex items-center gap-1 print:hidden">
+      <button type="button" className={`${bouton} ${simple ? "bg-primary-soft text-foreground" : ""}`} onClick={() => changerModeSimple(!simple)} aria-label={t`Mode simplifié`} aria-pressed={simple}>
+        <BookOpen className="h-4 w-4" aria-hidden="true" />
+      </button>
       <button type="button" className={bouton} onClick={() => window.print()} aria-label={t`Imprimer cette vue`}>
         <Printer className="h-4 w-4" aria-hidden="true" />
       </button>

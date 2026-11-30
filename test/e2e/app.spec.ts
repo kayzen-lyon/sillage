@@ -321,3 +321,26 @@ test("rapport mensuel : chiffres, classements, flux RSS et compteur public, sans
   await page.waitForLoadState("networkidle");
   await sansViolation(page, "rapport");
 });
+
+test("palette de commandes (Ctrl+K) et mode simplifié pour un client", async ({ page }) => {
+  await page.goto("/app/");
+  await expect(page.getByRole("button", { name: /Visiteurs/ }).first()).toBeVisible();
+  await page.keyboard.press("Control+k");
+  const palette = page.getByRole("dialog", { name: "Palette de commandes" });
+  await expect(palette).toBeVisible();
+  await page.keyboard.type("7 derniers");
+  await page.keyboard.press("Enter");
+  await expect(palette).toBeHidden();
+  await expect(page).toHaveURL(/periode=7j/);
+  await page.keyboard.press("Control+k");
+  await page.keyboard.type("parcours");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { name: "Parcours des visiteurs", level: 1 })).toBeVisible();
+  await page.goto("/app/?simple=1");
+  await expect(page.getByRole("heading", { name: "En bref" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Parcours" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Robots des assistants d'IA" })).toHaveCount(0);
+  await sansViolation(page, "mode simplifié");
+  await page.getByRole("button", { name: "Afficher tous les détails" }).click();
+  await expect(page.getByRole("link", { name: "Parcours" })).toBeVisible();
+});

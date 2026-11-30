@@ -4,6 +4,8 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { BASE_APP, chemin, PREFIXE } from "./base";
 import Outils from "./composants/Outils";
 import BarreFiltres from "./composants/Filtres";
+import Palette from "./composants/Palette";
+import { useModeSimple } from "./simple";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, Outlet, useLocation, useNavigate, useRouterState } from "@tanstack/react-router";
 import { BarChart3, LogIn, LogOut } from "lucide-react";
@@ -123,7 +125,8 @@ export default function Coque() {
     const nom = siteAffiche?.replace(/^www\./, "") ?? marque?.nom;
     document.title = demo ? t`Sillage · Démonstration` : nom ? t`${nom} · Statistiques` : t`Statistiques`;
   }, [demo, marque?.nom, siteAffiche, t]);
-  const onglets = [
+  const simple = useModeSimple();
+  const tous = [
     { to: "/", libelle: t`Vue d'ensemble` },
     { to: "/temps-reel", libelle: t`Temps réel` },
     { to: "/parcours", libelle: t`Parcours` },
@@ -135,6 +138,8 @@ export default function Coque() {
     ...(s?.messages ? [{ to: "/messages", libelle: t`Messages` }] : []),
     { to: "/installer", libelle: t`Installer` },
   ];
+  // Mode simplifié : la vue d'ensemble et le rapport suffisent à un client non technique.
+  const onglets = simple ? tous.filter((o) => o.to === "/" || o.to === "/rapport") : tous;
 
   return (
     <div className="flex min-h-[100dvh] flex-col bg-sunken">
@@ -193,6 +198,7 @@ export default function Coque() {
               ))}
             </nav>
             <Outils />
+            <Palette onglets={tous} />
             </div>
           </div>
         )}
