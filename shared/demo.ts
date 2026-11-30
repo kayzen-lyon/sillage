@@ -48,7 +48,9 @@ const APPAREILS: Poids<[string, string, string]> = [
 ];
 const CAMPAGNES: Poids<string | null> = [[null, 88], ["newsletter / email / novembre", 6], ["linkedin / social / lancement", 4], ["google / cpc / marque", 2]];
 const RECHERCHES: Poids<string> = [["tarifs", 9], ["rgpd", 7], ["cookies", 6], ["installation", 5], ["google analytics", 4], ["facture", 3], ["wordpress", 3], ["export", 2]];
-const INTROUVABLES: Poids<string> = [["/offres/2024/", 4], ["/blog/ancien-article/", 3], ["/tarif/", 2]];
+const INTROUVABLES: [string, string][] = [
+  ["/offres/2024/", "www.google.com"], ["/offres/2024/", "/blog/"], ["/blog/ancien-article/", "/blog/"], ["/offres/2024/", "/"], ["/tarif/", "www.linkedin.com"],
+];
 const ROBOTS: [string, string, number][] = [["GPTBot", "OpenAI", 4], ["ClaudeBot", "Anthropic", 3], ["PerplexityBot", "Perplexity", 2], ["Google-Extended", "Google", 1]];
 
 /** Générateur pseudo-aléatoire propre à un jour : graine FNV-1a de la date, suite
@@ -116,7 +118,11 @@ export function jourDemo(jour: string): JourDemo {
     }
     // Recherches internes, pages introuvables et formulaires abandonnés, tous fictifs.
     if (h() < 0.06) r.evenements.push({ date: fin, visiteur, page: "/blog/", type: "recherche", cible: choisir(RECHERCHES, h) });
-    if (h() < 0.015) r.evenements.push({ date: fin, visiteur, page: choisir(INTROUVABLES, h), type: "introuvable", cible: choisir([["/blog/", 3], ["www.google.com", 2], ["/", 1]], h) });
+    // Le tirage qui suit un test rare est biaisé : l'adresse dépend du rang du visiteur.
+    if (h() < 0.015) {
+      const [page404, origine] = INTROUVABLES[v % INTROUVABLES.length];
+      r.evenements.push({ date: fin, visiteur, page: page404, type: "introuvable", cible: origine });
+    }
     if (h() < 0.03) r.evenements.push({ date: fin, visiteur, page: "/contact/", type: "abandon", cible: "devis" });
   }
   for (const [robot, editeur, n] of ROBOTS) {
