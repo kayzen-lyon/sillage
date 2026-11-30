@@ -447,7 +447,10 @@ interface Lecteur {
 
 async function lecteur(request: Request, env: Env): Promise<Lecteur | null> {
   const acces = await accesSession(request, env);
-  if (acces) return { acces, sites: acces === TOUS ? sitesAutorises(env.ALLOWED_SITES) : [acces], connecte: true };
+  // Une session connectée ne voit que de vraies visites : le site de démonstration, aux
+  // visites fictives, reste réservé aux visiteurs sans compte.
+  const demo = env.DEMO_SITE?.trim();
+  if (acces) return { acces, sites: acces === TOUS ? sitesAutorises(env.ALLOWED_SITES).filter((s) => s !== demo) : [acces], connecte: true };
   const publics = sitesPublics(env);
   return publics.length ? { acces: "public", sites: publics, connecte: false } : null;
 }
