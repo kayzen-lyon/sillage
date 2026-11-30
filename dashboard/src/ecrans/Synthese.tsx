@@ -139,7 +139,7 @@ function Frictions() {
     { type: "abandon", titre: t`Formulaires abandonnés`, aide: t`Commencés puis quittés sans envoi.` },
   ];
   return (
-    <Cadre titre={<Trans>Recherches et frictions</Trans>}>
+    <Cadre titre={<Trans>Recherches et frictions</Trans>} className="lg:col-span-2">
       {q.isPending ? (
         <Squelette lignes={5} />
       ) : q.isError ? (
@@ -149,7 +149,7 @@ function Frictions() {
           <Trans>Les recherches faites sur votre site, les pages introuvables et les formulaires abandonnés apparaîtront ici.</Trans>
         </Vide>
       ) : (
-        <div className="space-y-4">
+        <div className="grid gap-6 md:grid-cols-3">
           {groupes.map((g) => {
             const liste = de(g.type);
             if (!liste.length) return null;
