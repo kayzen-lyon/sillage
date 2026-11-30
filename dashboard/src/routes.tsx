@@ -1,7 +1,7 @@
 // Arbre des écrans (TanStack Router), servi sous /app.
 import { createRootRoute, createRoute, createRouter } from "@tanstack/react-router";
 import Coque from "./Coque";
-import { Connexion, Entreprises, Installer, Journal, TempsReel } from "./ecrans/Autres";
+import { Connexion, Entreprises, Installer, Journal, Messages, TempsReel } from "./ecrans/Autres";
 import Synthese from "./ecrans/Synthese";
 import { validerRecherche } from "./recherche";
 
@@ -14,6 +14,7 @@ const arbre = racine.addChildren([
   ecran("/temps-reel", TempsReel),
   ecran("/entreprises", Entreprises),
   ecran("/journal", Journal),
+  ecran("/messages", Messages),
   ecran("/installer", Installer),
   ecran("/connexion", Connexion),
 ]);

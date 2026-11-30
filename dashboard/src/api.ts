@@ -111,6 +111,20 @@ export interface LigneJournal {
 export const useJournal = (r: Recherche, actif: boolean) =>
   useQuery({ queryKey: ["journal", r], queryFn: () => lireApi<{ lignes: LigneJournal[] }>("journal", parametres(r)), enabled: actif, ...commun });
 
+export interface MessageContact {
+  id: number;
+  date: string;
+  nom: string;
+  email: string;
+  entreprise: string | null;
+  objet: "licence" | "question" | "partenariat" | "autre";
+  message: string;
+  langue: "fr" | "en";
+}
+
+export const useMessages = (actif: boolean) =>
+  useQuery({ queryKey: ["messages"], queryFn: () => lireApi<{ messages: MessageContact[] }>("messages"), enabled: actif, ...commun });
+
 export async function connecter(motDePasse: string): Promise<void> {
   const r = await fetch("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ motDePasse }) });
   if (!r.ok) throw new ErreurApi(r.status, ((await r.json().catch(() => ({}))) as { erreur?: string }).erreur ?? `Erreur ${r.status}`);

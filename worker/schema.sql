@@ -125,3 +125,17 @@ CREATE TABLE IF NOT EXISTS jours (
 
 -- Dernier jour agrégé par site (clé « agrege:<site> », valeur AAAA-MM-JJ).
 CREATE TABLE IF NOT EXISTS etat (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL);
+
+-- Messages du formulaire de contact (instance officielle, CONTACT=1). Gardés 3 ans.
+CREATE TABLE IF NOT EXISTS messages (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  date TEXT NOT NULL DEFAULT (datetime('now')),
+  nom TEXT NOT NULL,
+  email TEXT NOT NULL,
+  entreprise TEXT,
+  objet TEXT NOT NULL,
+  message TEXT NOT NULL,
+  langue TEXT NOT NULL,
+  lu INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS messages_date ON messages (date);

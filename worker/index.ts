@@ -9,6 +9,7 @@
 //   GET  /api/temps-reel   visiteurs des 30 dernières minutes
 //   GET  /api/evenements, /api/robots, /api/performances
 //   GET  /api/entreprises, /api/journal, /api/export   (session requise, jamais en démonstration)
+//   POST /api/contact, GET /api/messages   formulaire de contact (CONTACT=1)
 // Tout le reste (site, tableau de bord, balise /s.js) est servi depuis dist/.
 //
 // L'adresse IP n'est jamais enregistrée. Avec le navigateur et le site, elle
@@ -19,6 +20,7 @@ import { Hono, type Context } from "hono";
 import { TYPES_EVENEMENT, type OrganisationVue, type TypeEvenement } from "../shared/types";
 import { DIMENSIONS_TOP, type DimensionTop, type Marque, type ReponseStats, type Session } from "../shared/stats";
 import { rattraper } from "./agreger";
+import { enregistrer, lireMessage } from "./contact";
 import { alimenterDemo } from "./demo";
 import { classement, clausePeriode, lireFiltres, lirePeriode, periodePrecedente, tempsReel, totauxEtSerie, type Requete } from "./stats";
 import { declencher, lireRegles } from "./alertes";
@@ -54,6 +56,8 @@ export interface Env {
   MARQUE_LOGO?: string;
   /** « 1 » : les moteurs de recherche peuvent indexer le site de présentation (instance officielle seulement). */
   INDEXER?: string;
+  /** « 1 » : formulaire de contact du site de présentation (/api/contact), messages lus dans le tableau de bord. */
+  CONTACT?: string;
 }
 
 const EXPORT_MAX = 50000;
@@ -517,6 +521,7 @@ app.get("/api/session", async (c) => {
     entreprisesActives: l.connecte && c.env.ENTREPRISES === "1",
     publics: sitesPublics(c.env),
     fictif: !l.connecte && !!demo && l.sites.includes(demo),
+    messages: l.connecte && l.acces === TOUS && c.env.CONTACT === "1",
   };
   return c.json(corps);
 });
@@ -672,6 +677,36 @@ app.get("/api/entreprises", async (c) => {
   return c.json({ actives: c.env.ENTREPRISES === "1", lignes });
 });
 
+// Formulaire de contact : JSON (site.ts) ou envoi classique sans JavaScript (redirection 303).
+app.post("/api/contact", async (c) => {
+  if (c.env.CONTACT !== "1") return c.json({ erreur: "Introuvable." }, 404);
+  if (!memeOrigine(c.req.raw)) return new Response(null, { status: 403 });
+  const json = (c.req.header("content-type") ?? "").includes("application/json");
+  let corps: Record<string, unknown> = {};
+  try {
+    corps = json ? ((await c.req.json()) as Record<string, unknown>) : Object.fromEntries((await c.req.formData()).entries());
+  } catch {
+    /* corps illisible : rejeté par la validation */
+  }
+  const r = lireMessage(corps, Date.now());
+  const page = corps.langue === "en" ? "/en/contact/" : "/contact/";
+  const repondre = (statut: number, erreur?: string) =>
+    json ? c.json(erreur ? { erreur } : { ok: true }, statut as 200) : c.redirect(`${page}?${erreur ? "erreur=1" : "envoye=1"}#formulaire`, 303);
+  if (!r.ok) return repondre(400, r.erreur);
+  if (r.robot) return repondre(200);
+  if ((await enregistrer(c.env.DB, r.message)) === "trop") {
+    return repondre(429, corps.langue === "en" ? "Too many messages right now. Please email us instead." : "Trop de messages en ce moment. Écrivez-nous plutôt par e-mail.");
+  }
+  return repondre(200);
+});
+
+app.get("/api/messages", async (c) => {
+  const l = await lecteur(c.req.raw, c.env);
+  if (!l?.connecte || l.acces !== TOUS || c.env.CONTACT !== "1") return refus(c);
+  const { results } = await c.env.DB.prepare("SELECT id, date, nom, email, entreprise, objet, message, langue FROM messages ORDER BY id DESC LIMIT 200").all();
+  return c.json({ messages: results });
+});
+
 app.get("/api/journal", async (c) => {
   const l = await lecteur(c.req.raw, c.env);
   if (!l?.connecte) return refus(c);
@@ -768,6 +803,8 @@ export async function purger(env: Env): Promise<void> {
   await env.DB.prepare("DELETE FROM alertes_envoyees WHERE jour < date('now', '-2 days')").run();
   await env.DB.prepare("DELETE FROM sels WHERE jour < ?").bind(new Date().toISOString().slice(0, 10)).run();
   await env.DB.prepare("DELETE FROM echecs WHERE date < datetime('now', '-1 day')").run();
+  // Messages de contact : 3 ans après leur réception (prospection, recommandation CNIL).
+  await env.DB.prepare("DELETE FROM messages WHERE date < datetime('now', '-3 years')").run();
 }
 
 const sansContexte = { waitUntil: (p: Promise<unknown>) => void p.catch(() => undefined), passThroughOnException: () => undefined, props: {} } as unknown as ExecutionContext;

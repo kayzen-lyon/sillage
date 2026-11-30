@@ -1,9 +1,9 @@
 // Site vitrine : contenu, métadonnées, accessibilité, mobile.
 import { expect, test } from "@playwright/test";
-import { sansDebordement, sansViolation, theme } from "./outils";
+import { sansDebordement, sansViolation, seConnecter, theme } from "./outils";
 
-const PAGES = ["/", "/fonctionnalites/", "/tarifs/", "/installation/", "/confidentialite/", "/mentions-legales/", "/accessibilite/", "/licence/"];
-const PAGES_EN = ["/en/", "/en/features/", "/en/pricing/", "/en/installation/", "/en/privacy/", "/en/legal-notice/", "/en/accessibility/", "/en/license/"];
+const PAGES = ["/", "/fonctionnalites/", "/tarifs/", "/installation/", "/confidentialite/", "/mentions-legales/", "/accessibilite/", "/licence/", "/contact/", "/cgu/", "/cgv/"];
+const PAGES_EN = ["/en/", "/en/features/", "/en/pricing/", "/en/installation/", "/en/privacy/", "/en/legal-notice/", "/en/accessibility/", "/en/license/", "/en/contact/", "/en/terms-of-use/", "/en/terms-of-sale/"];
 
 for (const chemin of PAGES) {
   test(`page ${chemin} : métadonnées, un seul h1, aucune violation axe (clair et sombre)`, async ({ page }) => {
@@ -12,7 +12,7 @@ for (const chemin of PAGES) {
     await expect(page.locator("h1")).toHaveCount(1);
     expect(await page.locator('meta[name="description"]').getAttribute("content")).toBeTruthy();
     expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe(`https://sillage.kayzen-lyon.com${chemin}`);
-    await expect(page.getByRole("link", { name: "Mentions légales" })).toBeVisible();
+    await expect(page.locator("footer").getByRole("link", { name: "Mentions légales" })).toBeVisible();
     await sansViolation(page, `${chemin} clair`);
     await theme(page, true);
     await sansViolation(page, `${chemin} sombre`);
@@ -28,7 +28,7 @@ for (const [i, chemin] of PAGES_EN.entries()) {
     expect(await page.locator('link[rel="alternate"][hreflang="fr"]').getAttribute("href")).toBe(base + PAGES[i]);
     expect(await page.locator('link[rel="alternate"][hreflang="en"]').getAttribute("href")).toBe(base + chemin);
     expect(await page.locator('meta[property="og:locale"]').getAttribute("content")).toBe("en_GB");
-    await expect(page.getByRole("link", { name: "Legal notice" })).toBeVisible();
+    await expect(page.locator("footer").getByRole("link", { name: "Legal notice" })).toBeVisible();
     // Aucun texte français oublié dans les morceaux communs.
     expect(await page.locator("body").innerText()).not.toMatch(/Fonctionnalités|Mentions légales|Confidentialité/);
     await sansViolation(page, `${chemin} clair`);
@@ -72,6 +72,42 @@ test("carte de contact numérique de KAYZEN : QR site, localisation, avis, vCard
   await page.keyboard.press("Escape");
   await expect(carte).toBeHidden();
   await expect(page.getByRole("button", { name: "Carte de contact numérique" })).toBeFocused();
+});
+
+test("formulaire de contact RGPD : erreurs annoncées, envoi, puis lecture dans le tableau de bord", async ({ page }) => {
+  await page.goto("/contact/");
+  await page.getByRole("button", { name: "Envoyer le message" }).click();
+  await expect(page.getByLabel(/^Nom/)).toBeFocused();
+  await expect(page.getByLabel(/^Nom/)).toHaveAttribute("aria-invalid", "true");
+  const unique = `Essai e2e ${Date.now()}`;
+  await page.getByLabel(/^Nom/).fill("Jeanne Essai");
+  await page.getByLabel(/^E-mail/).fill("jeanne@exemple.fr");
+  await page.getByLabel(/^Objet/).selectOption("question");
+  await page.getByLabel(/^Message/).fill(unique);
+  // Le piège à délai écarte les envois de moins de 3 secondes après l'affichage.
+  await page.waitForTimeout(3200);
+  await page.getByRole("button", { name: "Envoyer le message" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "bien arrivé" })).toBeVisible();
+  await sansViolation(page, "contact envoyé");
+  await seConnecter(page);
+  await page.goto("/app/messages");
+  await expect(page.getByRole("heading", { name: "Messages de contact" })).toBeVisible();
+  await expect(page.getByText(unique)).toBeVisible();
+});
+
+test("formulaire de contact : un robot qui remplit le champ piège n'est pas enregistré", async ({ page }) => {
+  await page.goto("/contact/");
+  const statut = await page.evaluate(async () => {
+    const corps = { nom: "Robot", email: "robot@exemple.fr", objet: "autre", message: "Achetez nos backlinks pas chers", langue: "fr", site_web: "https://spam.example" };
+    const r = await fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(corps) });
+    return r.status;
+  });
+  // Réponse de succès : le robot n'apprend rien.
+  expect(statut).toBe(200);
+  await seConnecter(page);
+  await page.goto("/app/messages");
+  await expect(page.getByRole("heading", { name: "Messages de contact" })).toBeVisible();
+  await expect(page.getByText("Achetez nos backlinks")).toHaveCount(0);
 });
 
 test("aucun cookie n'est déposé par le site", async ({ page, context }) => {

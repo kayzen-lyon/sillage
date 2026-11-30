@@ -1,10 +1,10 @@
-// Écrans secondaires : temps réel, entreprises, journal des visites, installation, connexion.
+// Écrans secondaires : temps réel, entreprises, journal des visites, messages, installation, connexion.
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { Building2, Download, EyeOff, History, KeyRound, Radio } from "lucide-react";
+import { Building2, Download, EyeOff, History, KeyRound, Mail, Radio } from "lucide-react";
 import { useState } from "react";
-import { connecter, useEntreprises, useJournal, useSession, useTempsReel } from "../api";
+import { connecter, useEntreprises, useJournal, useMessages, useSession, useTempsReel } from "../api";
 import { Erreur, Squelette, Vide } from "../composants/Etats";
 import { Cadre } from "../composants/Panneau";
 import { useRecherche } from "../etat";
@@ -154,6 +154,59 @@ export function Entreprises() {
             <Trans>Les entreprises individuelles et celles dont l'effectif est inconnu ne sont jamais nommées.</Trans>
           </p>
         </section>
+      )}
+    </div>
+  );
+}
+
+/** Messages du formulaire de contact du site (instance officielle, accès à tous les sites). */
+export function Messages() {
+  const { t } = useLingui();
+  const session = useSession();
+  const q = useMessages(!!session.data?.messages);
+  const objets: Record<string, string> = { licence: t`Licence commerciale`, question: t`Question sur Sillage`, partenariat: t`Partenariat`, autre: t`Autre` };
+  return (
+    <div className="space-y-5">
+      <h1 className="text-2xl font-bold text-foreground">
+        <Trans>Messages de contact</Trans>
+      </h1>
+      <p className="max-w-2xl text-sm text-muted-foreground">
+        <Trans>Messages envoyés depuis le formulaire du site, conservés trois ans puis effacés automatiquement. Répondez par e-mail depuis votre messagerie.</Trans>
+      </p>
+      {!session.data?.messages ? (
+        <Cadre titre={<Trans>Messages</Trans>}>
+          <Vide icone={Mail} titre={t`Le formulaire de contact n'est pas activé sur cette installation`} />
+        </Cadre>
+      ) : q.isPending ? (
+        <Cadre titre={<Trans>Messages</Trans>}>
+          <Squelette lignes={6} />
+        </Cadre>
+      ) : q.isError ? (
+        <Erreur message={q.error.message} reessayer={() => q.refetch()} />
+      ) : !q.data.messages.length ? (
+        <Cadre titre={<Trans>Messages</Trans>}>
+          <Vide icone={Mail} titre={t`Aucun message pour le moment`} />
+        </Cadre>
+      ) : (
+        <ul className="space-y-3">
+          {q.data.messages.map((m) => (
+            <li key={m.id} className="rounded-xl border border-border bg-card p-5 shadow-e1">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <p className="font-heading font-semibold text-foreground">
+                  {m.nom}
+                  {m.entreprise ? <span className="font-normal text-muted-foreground"> · {m.entreprise}</span> : null}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {dateHeure(m.date)} · {objets[m.objet] ?? m.objet} · {m.langue.toUpperCase()}
+                </p>
+              </div>
+              <p className="mt-3 whitespace-pre-line text-sm leading-6 text-foreground">{m.message}</p>
+              <a className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4" href={`mailto:${m.email}`}>
+                {t`Répondre à ${m.email}`}
+              </a>
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );

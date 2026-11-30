@@ -175,6 +175,11 @@
   .vignette-cadre img { @apply h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100; }
   .vignette-nom { @apply block px-3 py-2.5 text-sm font-medium leading-tight text-white/90 group-hover:text-white; }
   .lien { @apply font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary; }
+  /* Formulaire de contact : champs de 48 px, bordure lisible (3:1), focus orange. */
+  .champ-libelle { @apply mb-1.5 block font-heading text-sm font-semibold text-foreground; }
+  .champ { @apply block min-h-12 w-full rounded-xl border border-muted-foreground bg-background px-3.5 py-2.5 text-[15px] text-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 aria-[invalid=true]:border-destructive; }
+  /* Piège à robots : hors de l'écran, jamais masqué par display (certains robots l'ignorent alors). */
+  .piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .prose-sillage { @apply max-w-[68ch] text-[15px] leading-7 text-muted-foreground; }
   .prose-sillage h2 { @apply mb-3 mt-10 text-xl font-bold text-navy; }
   .prose-sillage h3 { @apply mb-2 mt-6 text-base font-semibold text-navy; }

@@ -270,3 +270,55 @@ boutonRefus?.addEventListener("click", () => {
   afficherRefus();
 });
 window.addEventListener("load", afficherRefus);
+
+// ── Formulaire de contact (/contact/) ─────────────────────────────────────────
+// Sans JavaScript, le formulaire s'envoie normalement et le serveur redirige ici
+// avec ?envoye=1 ou ?erreur=1. Avec JavaScript : envoi en JSON, message en place.
+const formulaire = document.querySelector<HTMLFormElement>("[data-contact]");
+if (formulaire) {
+  const succes = document.querySelector<HTMLElement>("[data-contact-succes]");
+  const echec = document.querySelector<HTMLElement>("[data-contact-erreur]");
+  const affiche = formulaire.querySelector<HTMLInputElement>("[data-contact-affiche]");
+  if (affiche) affiche.value = String(Date.now());
+  const objet = new URLSearchParams(location.search).get("objet");
+  const choix = formulaire.querySelector<HTMLSelectElement>("select[name='objet']");
+  if (objet && choix && [...choix.options].some((o) => o.value === objet)) choix.value = objet;
+  const montrer = (ok: boolean, texte?: string) => {
+    succes?.classList.toggle("hidden", !ok);
+    echec?.classList.toggle("hidden", ok);
+    if (!ok && echec && texte) echec.textContent = texte;
+  };
+  const etat = new URLSearchParams(location.search);
+  if (etat.has("envoye")) montrer(true);
+  else if (etat.has("erreur")) montrer(false);
+  formulaire.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    let valide = true;
+    for (const champ of formulaire.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[required], textarea[required]")) {
+      const ok = champ.checkValidity();
+      champ.setAttribute("aria-invalid", String(!ok));
+      if (!ok && valide) champ.focus();
+      valide &&= ok;
+    }
+    if (!valide) return;
+    const bouton = formulaire.querySelector<HTMLButtonElement>("[data-contact-envoyer]");
+    if (bouton) bouton.disabled = true;
+    try {
+      const r = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(formulaire).entries())),
+      });
+      const corps = (await r.json().catch(() => ({}))) as { erreur?: string };
+      if (r.ok) {
+        formulaire.reset();
+        montrer(true);
+        succes?.focus();
+      } else montrer(false, corps.erreur);
+    } catch {
+      montrer(false);
+    } finally {
+      if (bouton) bouton.disabled = false;
+    }
+  });
+}

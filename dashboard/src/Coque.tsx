@@ -178,6 +178,7 @@ export default function Coque() {
     { to: "/", libelle: t`Vue d'ensemble` },
     { to: "/temps-reel", libelle: t`Temps réel` },
     ...(connecte ? [{ to: "/entreprises", libelle: t`Entreprises` }, { to: "/journal", libelle: t`Journal` }] : []),
+    ...(s?.messages ? [{ to: "/messages", libelle: t`Messages` }] : []),
     { to: "/installer", libelle: t`Installer` },
   ];
 

@@ -48,6 +48,8 @@ export interface Session {
   publics: string[];
   /** Démonstration alimentée en visites fictives (DEMO_SITE). */
   fictif?: boolean;
+  /** Messages du formulaire de contact lisibles (instance officielle, accès à tous les sites). */
+  messages?: boolean;
 }
 
 /** Marque blanche de l'installation (MARQUE_NOM, MARQUE_LOGO) ; null : en-tête neutre. */

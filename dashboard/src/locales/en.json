@@ -183,5 +183,15 @@
   "Réinitialiser les options": "Reset options",
   "Taille du texte": "Text size",
   "Thème sombre": "Dark theme",
-  "Très grand": "Extra large"
+  "Très grand": "Extra large",
+  "Aucun message pour le moment": "No messages yet",
+  "Autre": "Other",
+  "Le formulaire de contact n'est pas activé sur cette installation": "The contact form is not enabled on this installation",
+  "Licence commerciale": "Commercial license",
+  "Messages": "Messages",
+  "Messages de contact": "Contact messages",
+  "Messages envoyés depuis le formulaire du site, conservés trois ans puis effacés automatiquement. Répondez par e-mail depuis votre messagerie.": "Messages sent from the site form, kept for three years then erased automatically. Reply by email from your mail app.",
+  "Partenariat": "Partnership",
+  "Question sur Sillage": "Question about Sillage",
+  "Répondre à {0}": "Reply to {0}"
 }

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<!--#include head-->
+    <title>Contact KAYZEN about Sillage: license, question, partnership</title>
+    <meta name="description" content="Write to the Sillage team: commercial license for an agency, technical question or partnership. Reply within two business days." />
+    <link rel="canonical" href="https://sillage.kayzen-lyon.com/en/contact/" />
+  </head>
+  <body>
+<!--#include header-en-->
+    <main id="contenu" class="pt-20">
+      <div class="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.3fr] lg:py-20">
+        <div>
+          <h1 class="text-4xl font-bold text-navy sm:text-5xl">Contact</h1>
+          <p class="mt-4 max-w-md text-lg leading-8 text-muted-foreground">A license for your clients, a question about installation, a partnership idea: write to us, we reply within two business days.</p>
+          <ul class="mt-8 space-y-3 text-[15px]">
+            <li><a class="lien" href="mailto:contact@kayzen-lyon.fr">contact@kayzen-lyon.fr</a></li>
+            <li><a class="lien" href="tel:+33487776861">+33 4 87 77 68 61</a>, Monday to Friday, 9 am to 7 pm (Paris time)</li>
+          </ul>
+        </div>
+
+        <div id="formulaire" class="scroll-mt-28 rounded-xl border border-border bg-card p-6 shadow-e1 sm:p-8">
+          <p class="mb-6 hidden rounded-xl border border-success bg-success/10 p-4 text-sm font-medium text-foreground" role="status" tabindex="-1" data-contact-succes>Thank you, your message has arrived. We will reply by email within two business days.</p>
+          <p class="mb-6 hidden rounded-xl border border-destructive bg-destructive/10 p-4 text-sm font-medium text-foreground" role="alert" data-contact-erreur>The message could not be sent. Check the fields, or email us at contact@kayzen-lyon.fr.</p>
+          <form action="/api/contact" method="post" class="space-y-5" data-contact novalidate>
+            <input type="hidden" name="langue" value="en" />
+            <input type="hidden" name="affiche" value="" data-contact-affiche />
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="c-nom" class="champ-libelle">Name <span aria-hidden="true">*</span></label>
+                <input id="c-nom" name="nom" type="text" required minlength="2" maxlength="100" autocomplete="name" class="champ" />
+              </div>
+              <div>
+                <label for="c-email" class="champ-libelle">Email <span aria-hidden="true">*</span></label>
+                <input id="c-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" class="champ" />
+              </div>
+            </div>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="c-entreprise" class="champ-libelle">Company <span class="font-normal text-muted-foreground">(optional)</span></label>
+                <input id="c-entreprise" name="entreprise" type="text" maxlength="120" autocomplete="organization" class="champ" />
+              </div>
+              <div>
+                <label for="c-objet" class="champ-libelle">Subject <span aria-hidden="true">*</span></label>
+                <select id="c-objet" name="objet" required class="champ">
+                  <option value="licence">Commercial license</option>
+                  <option value="question">Question about Sillage</option>
+                  <option value="partenariat">Partnership</option>
+                  <option value="autre">Other</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="c-message" class="champ-libelle">Message <span aria-hidden="true">*</span></label>
+              <textarea id="c-message" name="message" required minlength="10" maxlength="5000" rows="6" class="champ" aria-describedby="c-message-aide"></textarea>
+              <p id="c-message-aide" class="mt-1.5 text-xs text-muted-foreground">Between 10 and 5,000 characters. Do not include any sensitive data (health, opinions, bank details).</p>
+            </div>
+            <div class="piege" aria-hidden="true">
+              <label for="c-site-web">Leave this field empty</label>
+              <input id="c-site-web" name="site_web" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <p class="text-xs text-muted-foreground"><span aria-hidden="true">*</span> Required fields.</p>
+            <button type="submit" class="bouton-plein" data-contact-envoyer>Send the message</button>
+            <p class="text-xs leading-5 text-muted-foreground">KAYZEN processes this data to answer your request and, if you wish, send you a quote (pre-contractual steps or legitimate interest, art. 6(1)(b) and (f) GDPR). It is never sold or used for marketing without your consent, stays hosted by Cloudflare in the European Union and is erased three years after our last exchange. You can access, correct or erase it, or object to its processing, by writing to contact@kayzen-lyon.fr. Details on the <a class="lien" href="/en/privacy/#contact">privacy</a> page.</p>
+          </form>
+        </div>
+      </div>
+    </main>
+<!--#include footer-en-->
+  </body>
+</html>

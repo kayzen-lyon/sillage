@@ -24,6 +24,7 @@
     "CIBLE": "{}",
     "ALERTES": "[]",
     "INDEXER": "1",
+    "CONTACT": "1",
     // Marque blanche : le tableau de bord privé porte la marque KAYZEN, pas celle de Sillage.
     "MARQUE_NOM": "KAYZEN",
     "MARQUE_LOGO": "/kayzen/logo.webp"

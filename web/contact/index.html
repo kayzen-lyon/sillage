@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+<!--#include head-->
+    <title>Contacter KAYZEN au sujet de Sillage : licence, question, partenariat</title>
+    <meta name="description" content="Écrivez à l'équipe de Sillage : licence commerciale pour une agence, question technique ou partenariat. Réponse sous deux jours ouvrés." />
+    <link rel="canonical" href="https://sillage.kayzen-lyon.com/contact/" />
+  </head>
+  <body>
+<!--#include header-->
+    <main id="contenu" class="pt-20">
+      <div class="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.3fr] lg:py-20">
+        <div>
+          <h1 class="text-4xl font-bold text-navy sm:text-5xl">Contact</h1>
+          <p class="mt-4 max-w-md text-lg leading-8 text-muted-foreground">Une licence pour vos clients, une question sur l'installation, une idée de partenariat : écrivez-nous, nous répondons sous deux jours ouvrés.</p>
+          <ul class="mt-8 space-y-3 text-[15px]">
+            <li><a class="lien" href="mailto:contact@kayzen-lyon.fr">contact@kayzen-lyon.fr</a></li>
+            <li><a class="lien" href="tel:+33487776861">04 87 77 68 61</a>, du lundi au vendredi, de 9 h à 19 h</li>
+          </ul>
+        </div>
+
+        <div id="formulaire" class="scroll-mt-28 rounded-xl border border-border bg-card p-6 shadow-e1 sm:p-8">
+          <p class="mb-6 hidden rounded-xl border border-success bg-success/10 p-4 text-sm font-medium text-foreground" role="status" tabindex="-1" data-contact-succes>Merci, votre message est bien arrivé. Nous vous répondons par e-mail sous deux jours ouvrés.</p>
+          <p class="mb-6 hidden rounded-xl border border-destructive bg-destructive/10 p-4 text-sm font-medium text-foreground" role="alert" data-contact-erreur>Le message n'a pas pu être envoyé. Vérifiez les champs, ou écrivez-nous à contact@kayzen-lyon.fr.</p>
+          <form action="/api/contact" method="post" class="space-y-5" data-contact novalidate>
+            <input type="hidden" name="langue" value="fr" />
+            <input type="hidden" name="affiche" value="" data-contact-affiche />
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="c-nom" class="champ-libelle">Nom <span aria-hidden="true">*</span></label>
+                <input id="c-nom" name="nom" type="text" required minlength="2" maxlength="100" autocomplete="name" class="champ" />
+              </div>
+              <div>
+                <label for="c-email" class="champ-libelle">E-mail <span aria-hidden="true">*</span></label>
+                <input id="c-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" class="champ" />
+              </div>
+            </div>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="c-entreprise" class="champ-libelle">Entreprise <span class="font-normal text-muted-foreground">(facultatif)</span></label>
+                <input id="c-entreprise" name="entreprise" type="text" maxlength="120" autocomplete="organization" class="champ" />
+              </div>
+              <div>
+                <label for="c-objet" class="champ-libelle">Objet <span aria-hidden="true">*</span></label>
+                <select id="c-objet" name="objet" required class="champ">
+                  <option value="licence">Licence commerciale</option>
+                  <option value="question">Question sur Sillage</option>
+                  <option value="partenariat">Partenariat</option>
+                  <option value="autre">Autre</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="c-message" class="champ-libelle">Message <span aria-hidden="true">*</span></label>
+              <textarea id="c-message" name="message" required minlength="10" maxlength="5000" rows="6" class="champ" aria-describedby="c-message-aide"></textarea>
+              <p id="c-message-aide" class="mt-1.5 text-xs text-muted-foreground">Entre 10 et 5 000 caractères. N'y indiquez aucune donnée sensible (santé, opinions, coordonnées bancaires).</p>
+            </div>
+            <!-- Piège à robots : invisible et hors de la tabulation ; un humain ne le remplit jamais. -->
+            <div class="piege" aria-hidden="true">
+              <label for="c-site-web">Ne pas remplir ce champ</label>
+              <input id="c-site-web" name="site_web" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <p class="text-xs text-muted-foreground"><span aria-hidden="true">*</span> Champs obligatoires.</p>
+            <button type="submit" class="bouton-plein" data-contact-envoyer>Envoyer le message</button>
+            <p class="text-xs leading-5 text-muted-foreground">KAYZEN traite ces données pour répondre à votre demande et, si vous le souhaitez, vous adresser un devis (mesures précontractuelles ou intérêt légitime, art. 6.1 b et f du RGPD). Elles ne sont ni revendues ni utilisées pour de la prospection sans votre accord, restent hébergées par Cloudflare dans l'Union européenne et sont effacées trois ans après notre dernier échange. Vous pouvez y accéder, les rectifier, les effacer ou vous opposer à leur traitement en écrivant à contact@kayzen-lyon.fr. Détails sur la page <a class="lien" href="/confidentialite/#contact">confidentialité</a>.</p>
+          </form>
+        </div>
+      </div>
+    </main>
+<!--#include footer-->
+  </body>
+</html>
