@@ -25,13 +25,22 @@
     } catch (e) { /* mesure non prise en charge par ce navigateur */ }
   }
 
+  // Comme la bibliothèque web-vitals : un affichage survenu après que la page a été
+  // masquée ne compte pas (onglet ouvert en arrière-plan, puis regardé plus tard).
+  var masquee = d.visibilityState === "hidden" || d.prerendering ? 0 : Infinity;
+  try {
+    performance.getEntriesByType("visibility-state").forEach(function (e) { if (e.name === "hidden" && e.startTime < masquee) masquee = e.startTime; });
+  } catch (e) { /* entrées non prises en charge */ }
+
   var lcp = 0, cls = 0, inp = 0, envoye = false;
-  observer("largest-contentful-paint", function (e) { lcp = e.startTime; });
+  observer("largest-contentful-paint", function (e) { if (e.startTime < masquee) lcp = e.startTime; });
   observer("layout-shift", function (e) { if (!e.hadRecentInput) cls += e.value; });
   observer("event", function (e) { if (e.interactionId && e.duration > inp) inp = e.duration; }, { durationThreshold: 40 });
 
-  d.addEventListener("visibilitychange", function () {
-    if (d.visibilityState !== "hidden" || envoye || !lcp) return;
+  d.addEventListener("visibilitychange", function (ev) {
+    if (d.visibilityState !== "hidden") return;
+    if (masquee === Infinity) masquee = ev.timeStamp;
+    if (envoye || !lcp) return;
     envoye = true;
     envoyer({ p: location.pathname, v: { lcp: Math.round(lcp), inp: Math.round(inp), cls: Math.round(cls * 1000) / 1000 } });
   });
