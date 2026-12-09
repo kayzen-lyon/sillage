@@ -1,15 +1,18 @@
 # style-src : la seule feuille injectée est celle de React Aria (touch-action des boutons),
 # autorisée par son empreinte. À recalculer si React Aria change cette règle.
+# KAYZ (assistant.kayzen-lyon.com) : script, appels d'API, WebAssembly de la voix et micro sur le site public.
 /*
   X-Content-Type-Options: nosniff
   Strict-Transport-Security: max-age=63072000
   Cross-Origin-Opener-Policy: same-origin
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Permissions-Policy: camera=(), microphone=(self), geolocation=(), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://assistant.kayzen-lyon.com 'wasm-unsafe-eval'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self'; font-src 'self'; connect-src 'self' https://assistant.kayzen-lyon.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
 
 /app/*
+  # Le tableau de bord garde la politique stricte : deux politiques s'additionnent, la plus stricte l'emporte.
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer
 
