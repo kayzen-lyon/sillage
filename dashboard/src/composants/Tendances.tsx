@@ -16,9 +16,9 @@ function Aujourdhui({ d }: { d: Donnees["aujourdhui"] }) {
   const couleur = e === null || Math.abs(e) < 0.05 ? "text-muted-foreground" : e > 0 ? "text-success" : Math.abs(e) < 0.2 ? "text-attention" : "text-destructive";
   return (
     <div>
-      <h3 className="text-sm font-semibold text-foreground">
+      <h2 className="text-sm font-semibold text-foreground">
         <Trans>Aujourd'hui</Trans>
-      </h3>
+      </h2>
       <p className="mt-1 text-sm text-muted-foreground">
         {t`À ${d.heure} (UTC) :`} <strong className="font-heading text-xl font-bold text-foreground tabular">{nombre(d.actuel.visiteurs)}</strong> {t`visiteurs`}
         <br />
@@ -46,9 +46,9 @@ function Anomalies({ liste }: { liste: Donnees["anomalies"] }) {
   };
   return (
     <div>
-      <h3 className="text-sm font-semibold text-foreground">
+      <h2 className="text-sm font-semibold text-foreground">
         <Trans>Jours inhabituels</Trans>
-      </h3>
+      </h2>
       {!liste.length ? (
         <p className="mt-1 text-sm text-muted-foreground">
           <Trans>Aucun jour nettement hors de l'habitude sur la période.</Trans>
@@ -100,9 +100,9 @@ function Prevision({ jours }: { jours: Donnees["prevision"] }) {
   if (!jours.length || !total) {
     return (
       <div>
-        <h3 className="text-sm font-semibold text-foreground">
+        <h2 className="text-sm font-semibold text-foreground">
           <Trans>Prévision à 30 jours</Trans>
-        </h3>
+        </h2>
         <p className="mt-1 text-sm text-muted-foreground">
           <Trans>Il faut quelques semaines d'historique pour estimer la suite.</Trans>
         </p>
@@ -118,9 +118,9 @@ function Prevision({ jours }: { jours: Donnees["prevision"] }) {
   const ligne = jours.map((j, i) => `${x(i)},${y(j.visiteurs)}`).join(" ");
   return (
     <div>
-      <h3 className="text-sm font-semibold text-foreground">
+      <h2 className="text-sm font-semibold text-foreground">
         <Trans>Prévision à 30 jours</Trans>
-      </h3>
+      </h2>
       <p className="mt-1 text-sm text-muted-foreground">
         {t`Environ`} <strong className="font-heading text-xl font-bold text-foreground tabular">{nombre(total)}</strong> {t`visiteurs d'ici le ${jourCourt(jours[jours.length - 1].jour)}`}
         <br />

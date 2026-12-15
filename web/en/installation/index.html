@@ -26,15 +26,15 @@
           <div class="prose-sillage min-w-0">
             <h2 id="deployer">Deploy</h2>
             <p>Get the code and install its dependencies:</p>
-            <pre><code>git clone https://github.com/kayzen-lyon/sillage.git
+            <pre tabindex="0"><code>git clone https://github.com/kayzen-lyon/sillage.git
 cd sillage
 npm install
 npx wrangler login</code></pre>
             <p>Create the database, then copy the identifier it prints (<code>database_id</code>) into <code>wrangler.jsonc</code>:</p>
-            <pre><code>npx wrangler d1 create sillage</code></pre>
+            <pre tabindex="0"><code>npx wrangler d1 create sillage</code></pre>
             <p>Still in <code>wrangler.jsonc</code>, replace <code>ALLOWED_SITES</code> with your domains, separated by commas (for example <code>www.my-site.com,my-site.com</code>). Only these sites can send visits.</p>
             <p>Create the tables, choose the dashboard password, then deploy:</p>
-            <pre><code>npm run db:init
+            <pre tabindex="0"><code>npm run db:init
 npx wrangler secret put DASHBOARD_PASSWORD
 npm run deploy</code></pre>
             <p>Wrangler prints the Worker's address, such as <code>https://sillage.your-account.workers.dev</code>. The dashboard is at <code>/app/</code> on that Worker. You can also give it a subdomain of your own in <code>wrangler.jsonc</code> (the <code>routes</code> section, with <code>custom_domain</code>).</p>
@@ -42,7 +42,7 @@ npm run deploy</code></pre>
             <h2 id="balise">Add the script</h2>
             <p>Paste this line in the head (<code>&lt;head&gt;</code>) of every page, replacing the address with your Worker's:</p>
             <div class="relative">
-              <pre><code id="extrait-balise">&lt;script defer src="https://sillage.your-account.workers.dev/s.js"&gt;&lt;/script&gt;</code></pre>
+              <pre tabindex="0"><code id="extrait-balise">&lt;script defer src="https://sillage.your-account.workers.dev/s.js"&gt;&lt;/script&gt;</code></pre>
               <button type="button" class="bouton-bord absolute right-2 top-2 min-h-[36px] px-3 text-xs" data-copier="extrait-balise">Copy</button>
             </div>
             <p>The script weighs under 2 KB compressed. It sends nothing if the browser sends the Global Privacy Control signal, or if the visitor has opted out (<code>sillage.refuser()</code>). Adding <code>?sillage=exclure</code> to an address on your site excludes your own device.</p>
@@ -70,7 +70,7 @@ npm run deploy</code></pre>
 
             <h2 id="mise-a-jour">Upgrade from 1.0</h2>
             <p>Get the new version, add the aggregate tables, then redeploy:</p>
-            <pre><code>git pull
+            <pre tabindex="0"><code>git pull
 npm install
 npx wrangler d1 execute sillage --remote --file worker/migrations/0005-v2.0.sql
 npm run deploy</code></pre>

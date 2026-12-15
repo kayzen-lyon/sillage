@@ -35,10 +35,10 @@ export default function Notes({ annotations, modifiable, sites, site }: { annota
   return (
     <div className="mt-4 border-t border-border pt-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
+        <h2 className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
           <StickyNote className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
           <Trans>Notes sur la courbe</Trans>
-        </h3>
+        </h2>
         {modifiable && (
           <button type="button" onClick={() => setOuvert((v) => !v)} aria-expanded={ouvert} className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-primary">
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />

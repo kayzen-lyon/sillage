@@ -26,15 +26,15 @@
           <div class="prose-sillage min-w-0">
             <h2 id="deployer">Déployer</h2>
             <p>Récupérez le code et installez ses dépendances :</p>
-            <pre><code>git clone https://github.com/kayzen-lyon/sillage.git
+            <pre tabindex="0"><code>git clone https://github.com/kayzen-lyon/sillage.git
 cd sillage
 npm install
 npx wrangler login</code></pre>
             <p>Créez la base de données, puis recopiez l'identifiant affiché (<code>database_id</code>) dans <code>wrangler.jsonc</code> :</p>
-            <pre><code>npx wrangler d1 create sillage</code></pre>
+            <pre tabindex="0"><code>npx wrangler d1 create sillage</code></pre>
             <p>Toujours dans <code>wrangler.jsonc</code>, remplacez <code>ALLOWED_SITES</code> par vos domaines, séparés par des virgules (par exemple <code>www.mon-site.fr,mon-site.fr</code>). Seuls ces sites peuvent envoyer des visites.</p>
             <p>Créez les tables, choisissez le mot de passe du tableau de bord, puis déployez :</p>
-            <pre><code>npm run db:init
+            <pre tabindex="0"><code>npm run db:init
 npx wrangler secret put DASHBOARD_PASSWORD
 npm run deploy</code></pre>
             <p>Wrangler affiche l'adresse du Worker, du type <code>https://sillage.votre-compte.workers.dev</code>. Le tableau de bord est à l'adresse <code>/app/</code> de ce Worker. Vous pouvez aussi lui donner un sous-domaine à vous dans <code>wrangler.jsonc</code> (rubrique <code>routes</code>, avec <code>custom_domain</code>).</p>
@@ -42,7 +42,7 @@ npm run deploy</code></pre>
             <h2 id="balise">Ajouter la balise</h2>
             <p>Collez cette ligne dans l'en-tête (<code>&lt;head&gt;</code>) de chaque page, en remplaçant l'adresse par celle de votre Worker :</p>
             <div class="relative">
-              <pre><code id="extrait-balise">&lt;script defer src="https://sillage.votre-compte.workers.dev/s.js"&gt;&lt;/script&gt;</code></pre>
+              <pre tabindex="0"><code id="extrait-balise">&lt;script defer src="https://sillage.votre-compte.workers.dev/s.js"&gt;&lt;/script&gt;</code></pre>
               <button type="button" class="bouton-bord absolute right-2 top-2 min-h-[36px] px-3 text-xs" data-copier="extrait-balise">Copier</button>
             </div>
             <p>La balise pèse moins de 2 Ko compressée. Elle n'envoie rien si le navigateur émet le signal Global Privacy Control, ni si le visiteur a refusé la mesure (<code>sillage.refuser()</code>). Ajouter <code>?sillage=exclure</code> à une adresse de votre site écarte votre propre appareil.</p>
@@ -70,7 +70,7 @@ npm run deploy</code></pre>
 
             <h2 id="mise-a-jour">Mettre à jour depuis la 1.0</h2>
             <p>Récupérez la nouvelle version, ajoutez les tables d'agrégats, puis redéployez :</p>
-            <pre><code>git pull
+            <pre tabindex="0"><code>git pull
 npm install
 npx wrangler d1 execute sillage --remote --file worker/migrations/0005-v2.0.sql
 npm run deploy</code></pre>
