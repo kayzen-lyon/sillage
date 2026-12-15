@@ -1,5 +1,6 @@
 // Comportements du site vitrine : thème, menu mobile, lien actif, ombre de l'en-tête.
 import "./styles.css";
+import "./vitrine.css";
 
 const racine = document.documentElement;
 // Textes produits par ce script, dans la langue de la page (<html lang>).
@@ -136,6 +137,156 @@ new IntersectionObserver(([e]) => {
   entete?.classList.toggle("border-border", !e.isIntersecting);
   entete?.classList.toggle("border-transparent", e.isIntersecting);
 }).observe(repere);
+
+// ── En-tête intelligent, méga-menu, retour en haut, bandeau (Header, MegaMenu, ScrollToTop, TopBanner de kayzen-lyon.com) ──
+const enteteFixe = document.querySelector<HTMLElement>("[data-entete]");
+const zoneMega = document.querySelector<HTMLElement>("[data-mega-zone]");
+const declencheur = document.querySelector<HTMLAnchorElement>("[data-mega-declencheur]");
+const panneauMega = document.querySelector<HTMLElement>("[data-mega]");
+const megaOuvert = () => panneauMega?.hidden === false;
+let minuteurMega: number | undefined;
+function ouvrirMega(ouvert: boolean) {
+  if (!panneauMega || !declencheur) return;
+  panneauMega.hidden = !ouvert;
+  declencheur.setAttribute("aria-expanded", String(ouvert));
+  declencheur.querySelector("[data-mega-chevron]")?.classList.toggle("rotate-180", ouvert);
+  if (ouvert) enteteFixe?.setAttribute("data-masque", "false");
+}
+const survolMega = () => {
+  window.clearTimeout(minuteurMega);
+  ouvrirMega(true);
+};
+const sortieMega = () => {
+  minuteurMega = window.setTimeout(() => ouvrirMega(false), 200);
+};
+zoneMega?.addEventListener("mouseenter", survolMega);
+zoneMega?.addEventListener("mouseleave", sortieMega);
+panneauMega?.addEventListener("mouseenter", survolMega);
+panneauMega?.addEventListener("mouseleave", sortieMega);
+// Flèche bas ou Entrée sur le lien : le panneau s'ouvre et le focus y entre ; Échap ferme et rend le focus.
+declencheur?.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowDown" || (e.key === "Enter" && !megaOuvert())) {
+    e.preventDefault();
+    ouvrirMega(true);
+    panneauMega?.querySelector<HTMLElement>("a")?.focus();
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !megaOuvert()) return;
+  const dedans = panneauMega?.contains(document.activeElement);
+  ouvrirMega(false);
+  if (dedans) declencheur?.focus();
+});
+// Le panneau se ferme quand le focus quitte l'en-tête (pas de panneau oublié derrière la tabulation).
+enteteFixe?.addEventListener("focusout", (e) => {
+  const suivant = e.relatedTarget as Node | null;
+  if (suivant && !enteteFixe.contains(suivant)) ouvrirMega(false);
+});
+// Aperçu : le lien survolé ou ciblé au clavier remplace l'image, le titre et la description.
+const apercu = document.querySelector<HTMLElement>("[data-apercu]");
+let minuteurApercu: number | undefined;
+function montrerApercu(lien: HTMLElement) {
+  if (!apercu) return;
+  const img = apercu.querySelector<HTMLImageElement>("[data-apercu-image]");
+  const nouvelle = lien.dataset.apercuImage ?? "";
+  const logo = nouvelle.endsWith("/kayzen/logo.webp");
+  if (img && nouvelle && !img.src.endsWith(nouvelle)) img.src = nouvelle;
+  img?.classList.toggle("object-contain", logo);
+  img?.classList.toggle("p-10", logo);
+  img?.classList.toggle("object-cover", !logo);
+  img?.classList.toggle("object-top", !logo);
+  const titre = apercu.querySelector("[data-apercu-titre]");
+  const desc = apercu.querySelector("[data-apercu-desc]");
+  if (titre) titre.textContent = lien.dataset.apercuTitre ?? "";
+  if (desc) desc.textContent = lien.dataset.apercuDesc ?? "";
+  apercu.classList.remove("mega-apercu-entree");
+  void apercu.offsetWidth;
+  apercu.classList.add("mega-apercu-entree");
+}
+for (const lien of panneauMega?.querySelectorAll<HTMLElement>("[data-mega-lien]") ?? []) {
+  // Court délai au survol : traverser la liste en diagonale ne rejoue pas chaque aperçu croisé. Le clavier est immédiat.
+  lien.addEventListener("mouseenter", () => {
+    window.clearTimeout(minuteurApercu);
+    minuteurApercu = window.setTimeout(() => montrerApercu(lien), 90);
+  });
+  lien.addEventListener("focus", () => {
+    window.clearTimeout(minuteurApercu);
+    montrerApercu(lien);
+  });
+}
+
+// Repli au défilement : 8 px de mouvement pour filtrer les tremblements, 96 px depuis le haut avant d'autoriser
+// le repli, deux lectures consécutives vers le bas ; le retour est immédiat. Jamais replié si un menu est ouvert
+// ou si le focus clavier est dans l'en-tête.
+{
+  const DELTA = 8;
+  const ZONE_HAUT = 96;
+  let dernierY = window.scrollY;
+  let descentes = 0;
+  let enAttente = false;
+  const menuMobileOuvert = () => menu?.classList.contains("hidden") === false;
+  const surDefilement = () => {
+    if (enAttente) return;
+    enAttente = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      const delta = y - dernierY;
+      if (y <= ZONE_HAUT) {
+        descentes = 0;
+        enteteFixe?.setAttribute("data-masque", "false");
+      } else if (delta > DELTA) {
+        descentes += 1;
+        if (descentes >= 2 && !megaOuvert() && !menuMobileOuvert() && !enteteFixe?.contains(document.activeElement)) enteteFixe?.setAttribute("data-masque", "true");
+      } else if (delta < -DELTA) {
+        descentes = 0;
+        enteteFixe?.setAttribute("data-masque", "false");
+      }
+      dernierY = y;
+      enAttente = false;
+    });
+  };
+  window.addEventListener("scroll", surDefilement, { passive: true });
+  enteteFixe?.addEventListener("focusin", () => enteteFixe.setAttribute("data-masque", "false"));
+}
+
+// Retour en haut : visible après 600 px, anneau qui se remplit avec la lecture, focus rendu au contenu.
+const haut = document.querySelector<HTMLButtonElement>("[data-haut]");
+const anneau = document.querySelector<SVGCircleElement>("[data-haut-anneau]");
+if (haut) {
+  const CIRCONFERENCE = 2 * Math.PI * 20;
+  let enAttente = false;
+  const majHaut = () => {
+    if (enAttente) return;
+    enAttente = true;
+    requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const part = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      anneau?.setAttribute("stroke-dashoffset", String(CIRCONFERENCE * (1 - part)));
+      const visible = window.scrollY > 600;
+      haut.dataset.visible = String(visible);
+      haut.tabIndex = visible ? 0 : -1;
+      haut.setAttribute("aria-hidden", String(!visible));
+      enAttente = false;
+    });
+  };
+  window.addEventListener("scroll", majHaut, { passive: true });
+  window.addEventListener("resize", majHaut, { passive: true });
+  majHaut();
+  haut.addEventListener("click", () => {
+    const doux = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: doux ? "smooth" : "auto" });
+    const contenu = document.getElementById("contenu");
+    if (contenu) {
+      contenu.setAttribute("tabindex", "-1");
+      contenu.focus({ preventScroll: true });
+    }
+  });
+}
+
+// Remise de fin d'année du bandeau : elle disparaît seule à la date de fin (le HTML garde l'état du dernier déploiement).
+for (const promo of document.querySelectorAll<HTMLElement>("[data-promo-fin]")) {
+  if (Date.now() >= Date.parse(promo.dataset.promoFin ?? "")) promo.remove();
+}
 
 // ── Options d'accessibilité (AccessibilityToggle de kayzen-lyon.com) ──────────
 // Mêmes clés et classes que public/theme.js, qui les applique avant l'affichage.

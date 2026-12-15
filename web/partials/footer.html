@@ -20,7 +20,7 @@
       <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p class="font-heading text-xl font-bold tracking-tight text-white">Nos applications</p>
-          <p class="mt-1 max-w-xl text-sm text-white/75">Des applications conçues par notre équipe à Lyon, avec un accès direct aux outils disponibles.</p>
+          <p class="mt-1 max-w-xl text-sm text-white/75">Des applications conçues par notre équipe, avec un accès direct aux outils disponibles.</p>
         </div>
         <a href="https://www.kayzen-lyon.com/produits" class="group inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-gold transition-colors hover:text-white">
           <span class="link-grow">Produits</span>
@@ -44,7 +44,7 @@
           <img src="/logo/sillage-symbole-sombre.webp" alt="" width="38" height="46" loading="lazy" decoding="async" class="h-10 w-auto transition-transform duration-500 group-hover:-rotate-2 group-hover:scale-105" />
           <span class="font-heading text-lg font-bold uppercase tracking-tight text-white">Sillage</span>
         </a>
-        <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/75">Conçu à Lyon par KAYZEN, Sillage mesure l’audience d’un site sans cookie ni bandeau, sur votre propre compte Cloudflare, pour les besoins concrets des professionnels.</p>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/75">Conçu par KAYZEN, Sillage mesure l’audience d’un site sans cookie ni bandeau, sur votre propre compte Cloudflare, pour les besoins concrets des professionnels.</p>
         <div class="mt-5 flex flex-wrap items-center gap-2">
           <a href="https://github.com/kayzen-lyon/sillage" class="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/10 px-4 font-heading text-xs font-semibold text-white transition-colors hover:bg-white/20">Code source sur GitHub</a>
           <a href="https://www.linkedin.com/in/kayzen-lyon/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de KAYZEN (nouvel onglet)" class="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/75 transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white">
@@ -57,7 +57,7 @@
         <ul class="mt-6 space-y-2 text-sm text-white/75">
           <li class="flex gap-3">
             <svg class="mt-0.5 h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
-            <span>Lyon 9e, Auvergne-Rhône-Alpes</span>
+            <span>6 rue de Bourgogne, 69009 Lyon</span>
           </li>
           <li class="flex gap-3">
             <svg class="mt-0.5 h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
@@ -151,6 +151,11 @@
     <button type="button" data-a11y-reinitialiser class="min-h-11 w-full text-center text-xs text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground">Réinitialiser les options</button>
   </div>
 </div>
+<!-- Retour en haut de kayzen-lyon.com (ScrollToTop.tsx) : anneau de progression, hors tabulation tant qu'il est invisible. Logique : site.ts. -->
+<button type="button" data-haut tabindex="-1" aria-hidden="true" aria-label="Retour en haut de la page" class="haut-page fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] right-[max(1rem,env(safe-area-inset-right))] z-sticky flex h-11 w-11 items-center justify-center rounded-full bg-card text-muted-foreground shadow-e2 transition-[opacity,transform,color] duration-200 hover:text-foreground md:bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] md:right-[max(1.5rem,env(safe-area-inset-right))]">
+  <svg viewBox="0 0 44 44" class="pointer-events-none absolute inset-0 h-full w-full -rotate-90" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke-width="2.5" class="stroke-border" /><circle data-haut-anneau cx="22" cy="22" r="20" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" class="stroke-gold" /></svg>
+  <svg class="relative h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+</button>
 <script type="module" src="/site.ts"></script>
 <script defer src="/s.js"></script>
 <script defer src="/c.js"></script>

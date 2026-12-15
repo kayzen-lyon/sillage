@@ -1,0 +1,77 @@
+/* Ossature du site vitrine, reprise de kayzen-lyon.com (index.css). Chargé par site.ts seulement :
+   le tableau de bord, qui partage styles.css, n'est pas touché. */
+
+:root {
+  /* Hauteur de l'ossature fixe (bandeau + en-tête) : le <main> et les ancres s'y calent. */
+  --topbanner-h: 36px;
+  --header-h: 80px;
+}
+/* Sous 360 px, le bandeau est retiré : le jeton passe à 0 pour que tout suive. */
+@media (max-width: 359.98px) {
+  :root { --topbanner-h: 0px; }
+}
+html { scroll-padding-top: calc(var(--topbanner-h) + var(--header-h) + 16px); }
+
+/* Outfit seule, comme kayzen-lyon.com (le tableau de bord garde sa police de texte). */
+html body {
+  font-family: "Outfit", system-ui, sans-serif;
+  font-feature-settings: normal;
+}
+.dyslexic-font body { font-family: "Atkinson Hyperlegible", Verdana, system-ui, sans-serif !important; }
+
+/* Barre de progression de lecture : CSS pur, aplat orange. */
+.scroll-progress-bar {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  animation: kz-progression linear;
+  animation-timeline: scroll();
+}
+@keyframes kz-progression { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress-bar { display: none; }
+}
+
+/* En-tête « intelligent » : matériau translucide, il s'efface quand on descend et revient quand on remonte. */
+.site-chrome {
+  background: hsl(var(--background) / 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.site-chrome[data-masque="true"] { transform: translateY(calc(-100% - var(--topbanner-h))); }
+@supports not (backdrop-filter: blur(1px)) {
+  .site-chrome { background: hsl(var(--background) / 0.96); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-chrome { background: hsl(var(--background)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .site-chrome { background: hsl(var(--background)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-chrome { transition: border-color 0.3s ease; }
+}
+
+/* Méga-menu : il descend de l'en-tête dont il pend. */
+@keyframes kz-mega-entree {
+  from { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+.mega-menu-active { transform-origin: 50% 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .mega-menu-active { animation: kz-mega-entree 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+.mega-apercu-entree { animation: kz-mega-entree 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .mega-apercu-entree { animation: none; }
+}
+
+/* Retour en haut : visible après 600 px, hors tabulation avant. */
+.haut-page { opacity: 0; transform: translateY(0.5rem); pointer-events: none; }
+.haut-page[data-visible="true"] { opacity: 1; transform: none; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .haut-page { transition: opacity 0.2s; transform: none; }
+}
+@media print {
+  aside[aria-label], .scroll-progress-bar, .haut-page { display: none !important; }
+}

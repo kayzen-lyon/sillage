@@ -1,6 +1,15 @@
 <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-toast focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">Aller au contenu</a>
 <!-- En-tête repris de kayzen-lyon.com (Header.tsx) : 80 px, logo Sillage, liens Outfit semi-gras soulignés en orange, bouton orange en pilule. -->
-<header class="fixed inset-x-0 top-0 z-header border-b border-transparent bg-background/95 backdrop-blur-sm transition-colors duration-200" data-entete>
+<!-- Bandeau haut de kayzen-lyon.com (TopBanner.tsx) : hauteur verrouillée sur --topbanner-h, retiré sous 360 px. -->
+<aside class="fixed inset-x-0 top-0 z-overlay flex h-[var(--topbanner-h)] items-center overflow-hidden bg-navy-deep max-[359.98px]:hidden" aria-label="Offre en cours">
+  <div class="mx-auto flex w-full max-w-7xl items-center justify-center gap-3 px-4 text-xs sm:px-6 md:text-sm">
+    <a href="https://www.kayzen-lyon.com/tarifs" data-promo-fin="2027-01-01T00:00:00+01:00" class="relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-2.5 py-0.5 font-heading font-bold text-navy-deep transition-colors after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-white"><span dir="ltr">−30 %</span><span class="hidden md:inline">Tarifs · 31/12/2026</span><span class="sr-only md:hidden">Tarifs · 31/12/2026</span></a>
+    <span class="truncate text-white/85"><span class="hidden sm:inline">Devis gratuit, réponse sous 24 h — paiement en trois étapes</span><span class="sm:hidden">Devis gratuit sous 24 h</span></span>
+    <a href="https://www.kayzen-lyon.com/#devis" class="relative inline-flex items-center gap-1 whitespace-nowrap font-heading font-bold text-gold underline decoration-gold/40 underline-offset-4 transition-colors after:absolute after:-inset-x-1.5 after:-inset-y-2.5 hover:text-white hover:decoration-white">Obtenir mon devis<svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  </div>
+</aside>
+<div class="scroll-progress-bar fixed inset-x-0 top-[var(--topbanner-h)] z-toast h-0.5 bg-primary" aria-hidden="true"></div>
+<header class="site-chrome fixed inset-x-0 top-[var(--topbanner-h)] z-header border-b border-transparent" data-entete>
   <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
     <a href="/" class="flex shrink-0 items-center gap-2.5 rounded-lg" aria-label="Sillage par KAYZEN, retour à l'accueil">
       <img src="/logo/sillage-symbole.webp" width="38" height="46" alt="" class="h-11 w-auto shrink-0 dark:hidden" />
@@ -12,7 +21,9 @@
     </a>
 
     <nav class="hidden items-center gap-4 lg:flex xl:gap-6" aria-label="Navigation principale">
-      <a href="/fonctionnalites/" data-nav class="whitespace-nowrap border-b-2 border-transparent py-2 font-heading text-sm font-semibold text-foreground transition-colors duration-150 hover:text-primary">Fonctionnalités</a>
+      <div class="relative" data-mega-zone>
+        <a href="/fonctionnalites/" data-nav data-mega-declencheur aria-expanded="false" aria-controls="mega-menu" class="flex items-center gap-1 whitespace-nowrap border-b-2 border-transparent py-2 font-heading text-sm font-semibold text-foreground transition-colors duration-150 hover:text-primary">Fonctionnalités<svg class="h-3.5 w-3.5 transition-transform duration-200" data-mega-chevron viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+      </div>
       <a href="/app/" class="whitespace-nowrap border-b-2 border-transparent py-2 font-heading text-sm font-semibold text-foreground transition-colors duration-150 hover:text-primary">Démo en direct</a>
       <a href="/tarifs/" data-nav class="whitespace-nowrap border-b-2 border-transparent py-2 font-heading text-sm font-semibold text-foreground transition-colors duration-150 hover:text-primary">Tarifs</a>
       <a href="/installation/" data-nav class="whitespace-nowrap border-b-2 border-transparent py-2 font-heading text-sm font-semibold text-foreground transition-colors duration-150 hover:text-primary">Installation</a>
@@ -58,12 +69,89 @@
     </div>
   </div>
 
-  <nav id="menu-mobile" class="hidden space-y-1 border-t border-border bg-background px-4 py-4 shadow-e3 lg:hidden" aria-label="Navigation mobile">
+  <!-- Méga-menu de kayzen-lyon.com (MegaMenu.tsx) : colonnes « journal » et aperçu du lien survolé ou ciblé au clavier. Logique : site.ts. -->
+  <div id="mega-menu" data-mega hidden role="group" aria-label="Menu des fonctionnalités et des applications KAYZEN" class="mega-menu-active absolute left-0 top-full z-dropdown w-full border-b border-border bg-card shadow-e3 max-lg:!hidden">
+    <div class="mx-auto max-w-7xl px-6 py-8">
+      <div class="grid grid-cols-[minmax(0,1fr)_18rem] gap-10 xl:grid-cols-[minmax(0,1fr)_23rem]">
+        <div class="grid grid-cols-3 content-start gap-x-8">
+        <div role="group" aria-label="Sillage" class="mb-7 break-inside-avoid last:mb-0">
+          <div class="mb-3 flex items-center gap-2">
+            <svg class="h-4 w-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+            <p class="font-heading text-xs font-bold uppercase tracking-widest text-primary">Sillage</p>
+          </div>
+          <ul class="space-y-2">
+            <li><a href="/fonctionnalites/" data-mega-lien data-apercu-image="/captures/tableau-clair-640.webp" data-apercu-titre="Fonctionnalités" data-apercu-desc="Visiteurs, pages, provenances et entreprises, sur un seul écran." class="block min-h-6 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:text-foreground">Fonctionnalités</a></li>
+            <li><a href="/app/" data-mega-lien data-apercu-image="/captures/tableau-clair-640.webp" data-apercu-titre="Démo en direct" data-apercu-desc="Le vrai tableau de bord, sur un site d'exemple aux visites fictives." class="block min-h-6 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:text-foreground">Démo en direct</a></li>
+            <li><a href="/tarifs/" data-mega-lien data-apercu-image="/captures/tableau-clair-640.webp" data-apercu-titre="Tarifs et licence" data-apercu-desc="Gratuit sur votre compte Cloudflare, installation accompagnée en option." class="block min-h-6 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:text-foreground">Tarifs et licence</a></li>
+            <li><a href="/installation/" data-mega-lien data-apercu-image="/captures/tableau-clair-640.webp" data-apercu-titre="Installation" data-apercu-desc="En ligne en dix minutes, sur l'offre gratuite de Cloudflare." class="block min-h-6 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:text-foreground">Installation</a></li>
+            <li><a href="/confidentialite/" data-mega-lien data-apercu-image="/captures/tableau-clair-640.webp" data-apercu-titre="Confidentialité" data-apercu-desc="Aucun cookie, aucune adresse IP stockée, aucun bandeau." class="block min-h-6 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:text-foreground">Confidentialité</a></li>
+          </ul>
+        </div>
+        <div role="group" aria-label="L'agence KAYZEN" class="mb-7 break-inside-avoid last:mb-0">
+          <div class="mb-3 flex items-center gap-2">
+            <svg class="h-4 w-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+            <p class="font-heading text-xs font-bold uppercase tracking-widest text-primary">L'agence KAYZEN</p>
+          </div>
+          <ul class="space-y-2">
+            <li><a href="https://www.kayzen-lyon.com/services" target="_blank" rel="noopener noreferrer" data-mega-lien data-apercu-image="/kayzen/logo.webp" data-apercu-titre="Services" data-apercu-desc="Sites, référencement, applications métier et conformité." class="block min-h-6 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:text-foreground">Services<span class="sr-only"> (nouvel onglet)</span></a></li>
+            <li><a href="https://www.kayzen-lyon.com/tarifs" target="_blank" rel="noopener noreferrer" data-mega-lien data-apercu-image="/kayzen/logo.webp" data-apercu-titre="Tarifs de l'agence" data-apercu-desc="Des prix publiés, un devis gratuit sous 24 h." class="block min-h-6 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:text-foreground">Tarifs de l'agence<span class="sr-only"> (nouvel onglet)</span></a></li>
+            <li><a href="https://www.kayzen-lyon.com/portfolio" target="_blank" rel="noopener noreferrer" data-mega-lien data-apercu-image="/kayzen/logo.webp" data-apercu-titre="Réalisations" data-apercu-desc="Les sites et applications livrés par KAYZEN." class="block min-h-6 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:text-foreground">Réalisations<span class="sr-only"> (nouvel onglet)</span></a></li>
+            <li><a href="https://www.kayzen-lyon.com/expertise" target="_blank" rel="noopener noreferrer" data-mega-lien data-apercu-image="/kayzen/logo.webp" data-apercu-titre="Méthode" data-apercu-desc="Comment nous travaillons, de l'audit à la livraison." class="block min-h-6 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:text-foreground">Méthode<span class="sr-only"> (nouvel onglet)</span></a></li>
+            <li><a href="https://www.kayzen-lyon.com/contact" target="_blank" rel="noopener noreferrer" data-mega-lien data-apercu-image="/kayzen/logo.webp" data-apercu-titre="Contact" data-apercu-desc="Écrire à l'équipe ou réserver un échange." class="block min-h-6 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:text-foreground">Contact<span class="sr-only"> (nouvel onglet)</span></a></li>
+          </ul>
+        </div>
+        <div role="group" aria-label="Applications KAYZEN" class="mb-7 break-inside-avoid last:mb-0">
+          <div class="mb-3 flex items-center gap-2">
+            <svg class="h-4 w-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            <p class="font-heading text-xs font-bold uppercase tracking-widest text-primary">Applications KAYZEN</p>
+          </div>
+          <ul class="space-y-2">
+            <li><a href="https://meteo.kayzen-lyon.com/?ref=sillage" target="_blank" rel="noopener noreferrer" data-mega-lien data-apercu-image="/kayzen/meteo-carte.webp" data-apercu-titre="Météo by KAYZEN" data-apercu-desc="La météo de France, sans publicité." class="block min-h-6 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:text-foreground">Météo by KAYZEN<span class="sr-only"> (nouvel onglet)</span></a></li>
+            <li><a href="https://scripta.kayzen-lyon.com/?ref=sillage" target="_blank" rel="noopener noreferrer" data-mega-lien data-apercu-image="/kayzen/scripta.webp" data-apercu-titre="Scripta" data-apercu-desc="Écrire et mettre en forme vos documents." class="block min-h-6 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:text-foreground">Scripta<span class="sr-only"> (nouvel onglet)</span></a></li>
+            <li><a href="https://kortex.kayzen-lyon.com/?ref=sillage" target="_blank" rel="noopener noreferrer" data-mega-lien data-apercu-image="/kayzen/kortex.webp" data-apercu-titre="Kortex" data-apercu-desc="Un assistant qui connaît vos documents." class="block min-h-6 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:text-foreground">Kortex<span class="sr-only"> (nouvel onglet)</span></a></li>
+            <li><a href="https://foncier.kayzen-lyon.com/?ref=sillage" target="_blank" rel="noopener noreferrer" data-mega-lien data-apercu-image="/kayzen/lex-foncier.webp" data-apercu-titre="Lex Foncier" data-apercu-desc="Le droit foncier, interrogé en langage courant." class="block min-h-6 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:text-foreground">Lex Foncier<span class="sr-only"> (nouvel onglet)</span></a></li>
+            <li><a href="https://trust.kayzen-lyon.com/?ref=sillage" target="_blank" rel="noopener noreferrer" data-mega-lien data-apercu-image="/kayzen/kayzen-trust.webp" data-apercu-titre="Kayzen Trust" data-apercu-desc="Preuves de confiance et conformité de vos sites." class="block min-h-6 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:text-foreground">Kayzen Trust<span class="sr-only"> (nouvel onglet)</span></a></li>
+          </ul>
+        </div>
+        </div>
+        <div aria-hidden="true" data-apercu>
+          <div class="flex aspect-[3/2] w-full items-center justify-center overflow-hidden rounded-2xl bg-muted"><img data-apercu-image src="/captures/tableau-clair-640.webp" alt="" width="640" height="400" loading="lazy" decoding="async" class="h-full w-full object-cover object-top" /></div>
+          <p data-apercu-titre class="mt-4 font-heading text-base font-bold text-foreground">Fonctionnalités</p>
+          <p data-apercu-desc class="mt-1 line-clamp-2 text-sm leading-relaxed text-muted-foreground">Visiteurs, pages, provenances et entreprises, sur un seul écran.</p>
+        </div>
+      </div>
+      <div class="-mx-6 mt-6 flex flex-wrap items-center justify-between gap-4 rounded-b-xl border-t border-border bg-secondary/60 px-6 py-4">
+        <a href="https://www.kayzen-lyon.com/produits" target="_blank" rel="noopener noreferrer" class="font-heading text-sm font-semibold text-primary hover:underline">Tous les produits KAYZEN<span class="sr-only"> (nouvel onglet)</span></a>
+        <a href="https://www.kayzen-lyon.com/#devis" class="bouton-plein !min-h-9 !px-4 text-sm">Obtenir mon devis</a>
+      </div>
+    </div>
+  </div>
+  <nav id="menu-mobile" class="hidden max-h-[calc(100dvh-var(--topbanner-h)-var(--header-h))] space-y-1 overflow-y-auto border-t border-border bg-background px-4 py-4 shadow-e3 lg:hidden" aria-label="Navigation mobile">
     <a href="/fonctionnalites/" class="flex min-h-[44px] items-center rounded-lg px-4 font-heading text-base font-semibold text-foreground hover:bg-muted">Fonctionnalités</a>
     <a href="/app/" class="flex min-h-[44px] items-center rounded-lg px-4 font-heading text-base font-semibold text-foreground hover:bg-muted">Démo en direct</a>
     <a href="/tarifs/" class="flex min-h-[44px] items-center rounded-lg px-4 font-heading text-base font-semibold text-foreground hover:bg-muted">Tarifs</a>
     <a href="/installation/" class="flex min-h-[44px] items-center rounded-lg px-4 font-heading text-base font-semibold text-foreground hover:bg-muted">Installation</a>
     <a href="/confidentialite/" class="flex min-h-[44px] items-center rounded-lg px-4 font-heading text-base font-semibold text-foreground hover:bg-muted">Confidentialité</a>
+    <details class="rounded-lg">
+      <summary class="flex min-h-[44px] cursor-pointer items-center justify-between rounded-lg px-4 font-heading text-base font-semibold text-foreground hover:bg-muted">L'agence KAYZEN<svg class="h-3.5 w-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <ul class="pb-2 ps-4">
+        <li><a href="https://www.kayzen-lyon.com/services" target="_blank" rel="noopener noreferrer" class="flex min-h-[44px] items-center rounded-lg px-4 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">Services<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://www.kayzen-lyon.com/tarifs" target="_blank" rel="noopener noreferrer" class="flex min-h-[44px] items-center rounded-lg px-4 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">Tarifs de l'agence<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://www.kayzen-lyon.com/portfolio" target="_blank" rel="noopener noreferrer" class="flex min-h-[44px] items-center rounded-lg px-4 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">Réalisations<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://www.kayzen-lyon.com/expertise" target="_blank" rel="noopener noreferrer" class="flex min-h-[44px] items-center rounded-lg px-4 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">Méthode<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://www.kayzen-lyon.com/contact" target="_blank" rel="noopener noreferrer" class="flex min-h-[44px] items-center rounded-lg px-4 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">Contact<span class="sr-only"> (nouvel onglet)</span></a></li>
+      </ul>
+    </details>
+    <details class="rounded-lg">
+      <summary class="flex min-h-[44px] cursor-pointer items-center justify-between rounded-lg px-4 font-heading text-base font-semibold text-foreground hover:bg-muted">Applications KAYZEN<svg class="h-3.5 w-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <ul class="pb-2 ps-4">
+        <li><a href="https://meteo.kayzen-lyon.com/?ref=sillage" target="_blank" rel="noopener noreferrer" class="flex min-h-[44px] items-center rounded-lg px-4 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">Météo by KAYZEN<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://scripta.kayzen-lyon.com/?ref=sillage" target="_blank" rel="noopener noreferrer" class="flex min-h-[44px] items-center rounded-lg px-4 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">Scripta<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://kortex.kayzen-lyon.com/?ref=sillage" target="_blank" rel="noopener noreferrer" class="flex min-h-[44px] items-center rounded-lg px-4 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">Kortex<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://foncier.kayzen-lyon.com/?ref=sillage" target="_blank" rel="noopener noreferrer" class="flex min-h-[44px] items-center rounded-lg px-4 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">Lex Foncier<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://trust.kayzen-lyon.com/?ref=sillage" target="_blank" rel="noopener noreferrer" class="flex min-h-[44px] items-center rounded-lg px-4 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">Kayzen Trust<span class="sr-only"> (nouvel onglet)</span></a></li>
+      </ul>
+    </details>
     <div class="flex gap-3 border-t border-border pt-4">
       <a href="/app/connexion" class="bouton-bord flex-1">Connexion</a>
       <a href="/installation/" class="bouton-plein flex-1">Installer</a>
