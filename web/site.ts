@@ -42,7 +42,11 @@ boutonMenu?.addEventListener("click", () => {
   boutonMenu.setAttribute("aria-label", ouvert ? T.fermerMenu : T.ouvrirMenu);
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") fermerMenu();
+  // Échap ferme le menu ouvert et rend le focus à son bouton (sinon il se perd sur le corps de la page).
+  if (e.key === "Escape" && menu && !menu.classList.contains("hidden")) {
+    fermerMenu();
+    boutonMenu?.focus();
+  }
 });
 
 // ── Carte de contact numérique (DigitalContactCard de kayzen-lyon.com) ─────────
