@@ -1,4 +1,16 @@
-# Sillage
+<h1 align="center">Sillage</h1>
+
+<p align="center"><b>Mesure d'audience sans cookie, sans bandeau de consentement et sans adresse IP stockée : parcours, provenance, type de réseau, multi-site. Tourne sur l'offre gratuite de Cloudflare Workers et D1. Une alternative à Google Analytics et Plausible.</b></p>
+
+<p align="center">
+  <a href="https://sillage.kayzen-lyon.com"><img src="https://img.shields.io/badge/Site-sillage.kayzen--lyon.com-B7481F" alt="Site : sillage.kayzen-lyon.com"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licence-BSL--1.1-1F3B61" alt="Licence : BSL-1.1"></a>
+  <a href="https://sillage.kayzen-lyon.com"><img src="https://img.shields.io/badge/Plateformes-Cloudflare%20Workers-0BBE6D" alt="Plateformes : Cloudflare Workers"></a>
+</p>
+
+<p align="center">
+  <a href="https://sillage.kayzen-lyon.com"><img src="docs/captures/site-accueil-clair.png" alt="Capture d'écran du site Sillage" width="860"></a>
+</p>
 
 Savoir qui visite votre site, d'où il vient et ce qu'il lit, **sans cookie, sans bandeau de consentement et sans payer de service tiers**.
 
@@ -247,3 +259,13 @@ Depuis la version 2.0, Sillage est distribué sous **Business Source License 1.1
 > **À faire relire par un juriste.** Le texte de la licence et ses paramètres ont été rédigés sans avis juridique. Faites-les valider avant d'accorder une licence commerciale.
 
 Composants tiers : [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+---
+
+<!-- kayzen-ecosysteme -->
+## Écosystème KAYZEN
+
+Ce projet fait partie des outils publiés par [KAYZEN](https://www.kayzen-lyon.com), agence web et studio produit à Lyon (Tarek Belhadj).
+Autres outils : [Kleaner](https://kleaner.kayzen-lyon.com) (nettoyeur PC) · [KAYZEN Flux](https://flux.kayzen-lyon.com) (vidéos et musiques) · [DocuSûr](https://docusur.kayzen-lyon.com) (PDF locaux) · [Kreate](https://kreate.kayzen-lyon.com) (DESIGN.md) · [Konsent](https://konsent.kayzen-lyon.com) (audit RGPD) · [Kloud](https://kloud.kayzen-lyon.com) (Telegram en lecteur) · [Sillage](https://sillage.kayzen-lyon.com) (audience sans cookie) · [Nexus](https://nexus.kayzen-lyon.com) (SEO et IA) · [Sentinel](https://sentinel.kayzen-lyon.com) (pentest IA) · [Omnillink](https://omnillink.kayzen-lyon.com) (API de liens) · [Kosmos](https://kosmos.kayzen-lyon.com) (astronomie).
+
+Un site, une application ou un outil sur mesure ? [Parlons-en](https://www.kayzen-lyon.com/contact) · contact@kayzen-lyon.fr
