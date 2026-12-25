@@ -292,14 +292,12 @@ button:hover .link-grow::after, button:focus-visible .link-grow::after { transfo
 @keyframes sw-rise { from { transform: translate3d(0, 112%, 0) rotate(2.5deg); } to { transform: none; } }
 @keyframes sw-rise-soft { from { transform: translate3d(0, .35em, 0); } to { transform: none; } }
 @keyframes kz-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes kz-panneau { from { transform: translate3d(14%, 0, 0); } to { transform: none; } }
 @keyframes kz-pose { from { transform: translate3d(0, 24px, 0) scale(1.03); } to { transform: none; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .sw-word { animation: sw-rise .9s cubic-bezier(.22, 1, .36, 1) both; animation-delay: var(--sw-d, 0s); }
   .monte { animation: kz-pop-in .7s cubic-bezier(.34, 1.56, .64, 1) backwards; animation-delay: var(--d, 0s); }
   .gribouillis path { animation: kz-trace .9s cubic-bezier(.65, 0, .35, 1) 1s both; }
-  .panneau-entree { animation: kz-panneau 1.1s cubic-bezier(.22, 1, .36, 1) both; }
   .pose { animation: kz-pose 1.1s cubic-bezier(.22, 1, .36, 1) .25s both; }
   [data-inview="true"] .faisceau::after { animation: kz-faisceau-x 1.6s cubic-bezier(.65, 0, .35, 1) 2 both; animation-delay: var(--d, 0s); }
 }
@@ -363,15 +361,9 @@ button:hover .link-grow::after, button:focus-visible .link-grow::after { transfo
 .vignette-cadre picture { display: contents; }
 .fondu { transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 .fondu.en-charge { opacity: 0; filter: blur(12px) saturate(0.6); }
-/* Capture d'accueil : soulèvement de 4 px et ombre qui s'allonge, sans changer la mise en page. */
-.capture-cadre { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-@media (hover: hover) {
-  .capture-cadre:hover { transform: translateY(-4px); box-shadow: 0 32px 64px -24px hsl(214 45% 18% / 0.32), 0 2px 6px hsl(214 45% 18% / 0.08); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .fondu, .capture-cadre { transition: none; }
+  .fondu { transition: none; }
   .fondu.en-charge { opacity: 1; filter: none; }
-  .capture-cadre:hover { transform: none; }
 }
 
 /* ── Impression d'une vue du tableau de bord ─────────────────────────────────

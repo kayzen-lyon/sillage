@@ -487,3 +487,7 @@ for (const image of document.querySelectorAll<HTMLImageElement>("img.fondu")) {
   image.addEventListener("load", fin, { once: true });
   image.addEventListener("error", fin, { once: true });
 }
+
+// Plan d'eau du haut de page (accueil seulement).
+const planEau = document.querySelector<HTMLElement>("[data-eau]");
+if (planEau) void import("./eau").then((m) => m.eau(planEau));
