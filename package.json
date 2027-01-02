@@ -64,5 +64,8 @@
     "vitest": "^4.1.10",
     "world-atlas": "^2.0.2",
     "wrangler": "^4.40.0"
+  },
+  "overrides": {
+    "ws": "^8.23.4"
   }
 }
